@@ -5,6 +5,7 @@ import { GameScreen } from "../screens/GameScreen";
 import { ResultScreen } from "../screens/ResultScreen";
 import { Onboarding } from "../components/Onboarding";
 import { EmbeddedMobileLaunch } from "../components/EmbeddedMobileLaunch";
+import { DeskScene } from "../components/DeskScene";
 import { isSupporter } from "../monetization/supporter";
 import { trackEvent, type AnalyticsOutcome, bucketSource } from "../analytics/eventLog";
 import { useLang, useLangStore } from "../i18n/useLanguage";
@@ -256,6 +257,7 @@ export function App() {
 
   return (
     <div className="w-full flex justify-center" data-fw-host={hostPresentation}>
+      <DeskScene />
       <EmbeddedMobileLaunch />
       <main
         className={`w-full ${shellClass} fw-safe-pb`}
