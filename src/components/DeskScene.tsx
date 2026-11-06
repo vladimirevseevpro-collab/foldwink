@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Painted desk behind the game: a generated wood surface plus a few cut-out
+ * Painted desk behind the game: a generated desk surface plus a few cut-out
  * props, layered for a light pseudo-3D parallax. The scene is pure CSS keyed
- * on `[data-theme]`, so a theme without a scene stays `display: none` and its
- * images are never requested. This component only feeds the pointer / tilt
- * position into two CSS variables; the layers ease themselves with CSS.
+ * on `[data-theme]`, so only the active theme's images are requested. This
+ * component only feeds the pointer / tilt position into two CSS variables;
+ * the layers ease themselves with CSS.
  */
 const clampUnit = (v: number) => Math.max(-1, Math.min(1, v));
 
@@ -66,9 +66,9 @@ export function DeskScene() {
   return (
     <div ref={ref} className="fw-desk" aria-hidden="true" data-testid="desk-scene">
       <div className="fw-desk-layer fw-desk-base" />
-      <div className="fw-desk-layer fw-desk-prop fw-desk-crane" />
-      <div className="fw-desk-layer fw-desk-prop fw-desk-pencil" />
-      <div className="fw-desk-layer fw-desk-prop fw-desk-mug" />
+      <div className="fw-desk-layer fw-desk-prop fw-desk-c" />
+      <div className="fw-desk-layer fw-desk-prop fw-desk-b" />
+      <div className="fw-desk-layer fw-desk-prop fw-desk-a" />
     </div>
   );
 }
