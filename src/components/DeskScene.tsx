@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
  * Painted desk behind the game: a generated desk surface plus a few cut-out
  * props, layered for a light pseudo-3D parallax. The scene is pure CSS keyed
  * on `[data-theme]`, so only the active theme's images are requested. This
- * component only feeds the pointer / tilt position into two CSS variables;
- * the layers ease themselves with CSS.
+ * component only feeds the pointer / tilt position into two CSS variables on
+ * <html> (the game mat's shadow reads them too); the layers ease with CSS.
  */
 const clampUnit = (v: number) => Math.max(-1, Math.min(1, v));
 
@@ -20,12 +20,20 @@ export function tiltToDesk(gamma: number, beta: number) {
   return { x: clampUnit(gamma / 25), y: clampUnit((beta - 45) / 25) };
 }
 
+/** Turntable frames in the pre-rendered crane sprite (public/desk/<theme>/crane.webp). */
+export const CRANE_FRAMES = 9;
+
+/** Horizontal desk offset → crane sprite frame, 0 … CRANE_FRAMES - 1. */
+export function deskFrame(x: number, frames = CRANE_FRAMES) {
+  return Math.round(((clampUnit(x) + 1) / 2) * (frames - 1));
+}
+
 export function DeskScene() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof window === "undefined") return;
+    if (typeof window === "undefined" || !ref.current) return;
+    const el = document.documentElement;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame: number | null = null;
@@ -35,6 +43,7 @@ export function DeskScene() {
       frame = null;
       el.style.setProperty("--desk-x", x.toFixed(3));
       el.style.setProperty("--desk-y", y.toFixed(3));
+      el.style.setProperty("--desk-frame", String(deskFrame(x)));
     };
     const schedule = (next: { x: number; y: number }) => {
       x = next.x;
@@ -60,6 +69,9 @@ export function DeskScene() {
       window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("deviceorientation", onTilt);
       if (frame !== null) cancelAnimationFrame(frame);
+      el.style.removeProperty("--desk-x");
+      el.style.removeProperty("--desk-y");
+      el.style.removeProperty("--desk-frame");
     };
   }, []);
 

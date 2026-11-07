@@ -635,58 +635,64 @@ button {
    Each desk theme points the four slots at its own images
    (/desk/<theme>/desk|a|b|c.webp); only the active theme's files are fetched.
    Slots: a = round object in a corner, b = long object lying diagonally,
-   c = origami crane on wide screens. --desk-x / --desk-y run from -1 to 1. */
+   c = origami crane on wide screens: a 9-frame turntable pre-rendered in
+   Blender, the frame picked from the pointer (--desk-frame, 0..8). --desk-x / --desk-y run from -1 to 1 and
+   live on <html>, so the game mat can lean its shadow with the props.
+   Depth cues, all transform-only: the desk tilts a little, every prop floats
+   above its own shadow (::before) and the shadow lags behind the prop. */
+:root {
+  --desk-x: 0;
+  --desk-y: 0;
+  --desk-frame: 4;
+}
 .fw-desk {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  --desk-x: 0;
-  --desk-y: 0;
+  perspective: 1400px;
   --desk-shade: 20, 14, 10;
   --desk-dim: 0.38;
   --desk-b-rot: 78deg;
+  --desk-ease: transform 900ms cubic-bezier(0.16, 0.82, 0.25, 1);
 }
 [data-theme="walnut"] .fw-desk {
   --desk-base: url("/desk/walnut/desk.webp");
   --desk-a: url("/desk/walnut/a.webp");
   --desk-b: url("/desk/walnut/b.webp");
-  --desk-c: url("/desk/walnut/c.webp");
+  --desk-c: url("/desk/walnut/crane.webp");
 }
 [data-theme="matcha"] .fw-desk {
   --desk-base: url("/desk/matcha/desk.webp");
   --desk-a: url("/desk/matcha/a.webp");
   --desk-b: url("/desk/matcha/b.webp");
-  --desk-c: url("/desk/matcha/c.webp");
+  --desk-c: url("/desk/matcha/crane.webp");
   --desk-shade: 10, 16, 12;
 }
 [data-theme="midnight"] .fw-desk {
   --desk-base: url("/desk/midnight/desk.webp");
   --desk-a: url("/desk/midnight/a.webp");
   --desk-b: url("/desk/midnight/b.webp");
-  --desk-c: url("/desk/midnight/c.webp");
+  --desk-c: url("/desk/midnight/crane.webp");
   --desk-shade: 8, 10, 18;
 }
 [data-theme="manila"] .fw-desk {
   --desk-base: url("/desk/manila/desk.webp");
   --desk-a: url("/desk/manila/a.webp");
   --desk-b: url("/desk/manila/b.webp");
-  --desk-c: url("/desk/manila/c.webp");
+  --desk-c: url("/desk/manila/crane.webp");
   --desk-shade: 22, 16, 10;
   /* the kraft sheet under the grid is light; keep muted labels readable */
   --desk-dim: 0.52;
 }
 .fw-desk-layer {
   position: absolute;
-  background-repeat: no-repeat;
-  background-size: contain;
-  background-position: center;
-  transition: transform 900ms cubic-bezier(0.16, 0.82, 0.25, 1);
+  transition: var(--desk-ease);
   will-change: transform;
 }
 .fw-desk-base {
-  inset: -28px;
+  inset: -40px;
   background-image:
     radial-gradient(ellipse at 50% 42%, transparent 30%, rgba(var(--desk-shade), 0.6) 100%),
     linear-gradient(
@@ -695,14 +701,41 @@ button {
     ),
     var(--desk-base, none);
   background-size: cover;
-  transform: translate3d(calc(var(--desk-x) * -8px), calc(var(--desk-y) * -8px), 0);
+  background-position: center;
+  /* The desk surface leans with the pointer, as if the table were tilted. */
+  transform: translate3d(calc(var(--desk-x) * -8px), calc(var(--desk-y) * -8px), 0)
+    rotateX(calc(var(--desk-y) * 2deg)) rotateY(calc(var(--desk-x) * -2deg)) scale(1.04);
 }
-.fw-desk-prop {
-  filter: drop-shadow(10px 14px 10px rgba(0, 0, 0, 0.55))
-    drop-shadow(2px 3px 2px rgba(0, 0, 0, 0.35));
+/* A prop is an empty box moved by parallax; ::after draws the object and
+   ::before its cast shadow. The shadow sits on the desk, so it moves less
+   than the object and the gap between them reads as height. */
+.fw-desk-prop::before,
+.fw-desk-prop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--prop-img, none);
+  background-repeat: no-repeat;
+  background-size: var(--prop-size, contain);
+  background-position: var(--prop-pos, center);
+  transition: var(--desk-ease);
+}
+.fw-desk-prop::before {
+  filter: brightness(0) blur(var(--prop-blur, 9px));
+  opacity: 0.5;
+  transform: translate(
+      calc(var(--prop-lift, 12px) * 0.8 + var(--desk-x) * var(--prop-lift, 12px)),
+      calc(var(--prop-lift, 12px) * 1.1 + var(--desk-y) * var(--prop-lift, 12px))
+    )
+    rotate(var(--prop-rot, 0deg)) scale(0.98);
+}
+.fw-desk-prop::after {
+  filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, 0.4));
+  transform: rotate(var(--prop-rot, 0deg));
 }
 .fw-desk-a {
-  background-image: var(--desk-a, none);
+  --prop-img: var(--desk-a);
+  --prop-lift: 14px;
   width: clamp(150px, 24vw, 300px);
   aspect-ratio: 1;
   /* Phones: the top of the screen is header + title, so the object rests in
@@ -721,31 +754,58 @@ button {
   }
 }
 .fw-desk-b {
-  background-image: var(--desk-b, none);
+  --prop-img: var(--desk-b);
+  --prop-rot: var(--desk-b-rot);
+  --prop-lift: 7px;
+  --prop-blur: 5px;
   width: clamp(170px, 26vw, 320px);
   aspect-ratio: 1;
   bottom: clamp(-60px, -3vw, -20px);
   left: clamp(-70px, -4vw, -30px);
-  transform: translate3d(calc(var(--desk-x) * -16px), calc(var(--desk-y) * -16px), 0)
-    rotate(var(--desk-b-rot));
+  transform: translate3d(calc(var(--desk-x) * -16px), calc(var(--desk-y) * -16px), 0);
 }
 .fw-desk-c {
+  --prop-img: var(--desk-c);
+  --prop-size: 900% 100%;
+  --prop-pos: calc(var(--desk-frame) * 12.5%) 0;
+  --prop-lift: 26px;
+  --prop-blur: 12px;
   display: none;
-  background-image: var(--desk-c, none);
-  width: clamp(120px, 12vw, 190px);
-  aspect-ratio: 4 / 3;
+  width: clamp(150px, 15vw, 240px);
+  aspect-ratio: 360 / 241;
   top: 24vh;
   left: 5vw;
-  transform: translate3d(calc(var(--desk-x) * -30px), calc(var(--desk-y) * -30px), 0)
-    rotate(-18deg);
+  transform: translate3d(calc(var(--desk-x) * -30px), calc(var(--desk-y) * -30px), 0);
 }
 @media (min-width: 1100px) {
   .fw-desk-c {
     display: block;
   }
 }
+/* The game mat lies on the desk too: its soft shadow leans with the props. */
+:is(
+    [data-theme="walnut"],
+    [data-theme="matcha"],
+    [data-theme="midnight"],
+    [data-theme="manila"]
+  )
+  .fw-mat-lift::after {
+  content: "";
+  position: absolute;
+  inset: 3% 1% -2% 1%;
+  z-index: -1;
+  border-radius: 1.25rem;
+  background: rgba(0, 0, 0, 0.45);
+  filter: blur(24px);
+  pointer-events: none;
+  transform: translate(calc(6px + var(--desk-x) * 10px), calc(14px + var(--desk-y) * 10px));
+  transition: var(--desk-ease);
+}
 @media (prefers-reduced-motion: reduce) {
-  .fw-desk-layer {
+  .fw-desk-layer,
+  .fw-desk-prop::before,
+  .fw-desk-prop::after,
+  .fw-mat-lift::after {
     transition: none;
   }
 }

@@ -63,7 +63,7 @@ export function Grid({ children, shake, label, flashClass = "" }: Props) {
 
   return (
     <div
-      className={`relative mx-auto w-full max-w-[760px] rounded-2xl bg-surface p-2.5 sm:p-4 border border-line shadow-mat transition-shadow ${flashClass}`}
+      className={`relative mx-auto w-full max-w-[760px] rounded-2xl bg-surface p-2.5 sm:p-4 border border-line shadow-mat transition-shadow fw-mat-lift ${flashClass}`}
     >
       <div
         className="pointer-events-none absolute inset-1.5 sm:inset-2.5 rounded-xl border border-dashed border-line/50"
