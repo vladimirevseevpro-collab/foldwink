@@ -92,7 +92,6 @@ export interface Strings {
     concealedAria: string;
     tabsHintAria: string;
     firstTimeHint: string;
-    firstTimeHintDismiss: string;
   };
   result: {
     noResult: string;
@@ -229,31 +228,15 @@ export interface Strings {
   };
   onboarding: {
     howToPlay: string;
-    progressAria: string;
-    stepLabel: (current: number, total: number) => string;
-    selectTitle: string;
-    selectBody: string;
+    rules: string;
     selectedCount: (selected: number, total: number) => string;
-    demoCards: readonly string[];
+    demoGroups: readonly {
+      readonly label: string;
+      readonly items: readonly [string, string, string, string];
+    }[];
     demoGroupAria: string;
-    submitTitle: string;
-    submitBody: string;
-    correctGroup: string;
-    continueAction: string;
-    tabsTitle: string;
-    tabsHint: string;
-    tabsBody: string;
-    demoTabs: readonly string[];
-    demoCategory: string;
-    wink: string;
-    winkAria: string;
-    winkPrompt: string;
-    winkResult: string;
     skip: string;
-    gotIt: string;
     menuLink: string;
-    guildTitle: string;
-    guildBody: string;
   };
   embed: {
     fullSizeTitle: string;
@@ -413,7 +396,6 @@ export const strings: Record<Lang, Strings> = {
       tabsHintAria: "Tabs hint the hidden categories",
       firstTimeHint:
         "New here? Once per puzzle you can Wink one tab to reveal its full category.",
-      firstTimeHintDismiss: "Got it",
     },
     result: {
       noResult: "No result.",
@@ -557,34 +539,16 @@ export const strings: Record<Lang, Strings> = {
     },
     onboarding: {
       howToPlay: "How to play",
-      progressAria: "Tutorial progress",
-      stepLabel: (current, total) => `Step ${current} of ${total}`,
-      selectTitle: "Find four that belong",
-      selectBody:
-        "Tap all four cards. They share one category; the full puzzle allows 4 mistakes.",
+      rules:
+        "Four of these words belong together. Pick them and submit. A full puzzle hides four such groups and forgives 4 mistakes.",
       selectedCount: (selected, total) => `${selected} of ${total} selected`,
-      demoCards: ["APPLE", "PEAR", "LIME", "PLUM"],
-      demoGroupAria: "Demo group of four fruit cards",
-      submitTitle: "Check your group",
-      submitBody: "When four cards are selected, press Submit.",
-      correctGroup: "Correct — Fruit",
-      continueAction: "Continue",
-      tabsTitle: "Read the Foldwink Tabs",
-      tabsHint: "Four hidden categories",
-      tabsBody:
-        "Tabs reveal category letters as you solve. Once per puzzle, Wink one tab to reveal its full name.",
-      demoTabs: ["F··", "M··", "S··", "T··"],
-      demoCategory: "FRUIT",
-      wink: "✦ Wink",
-      winkAria: "Wink the Fruit tab",
-      winkPrompt: "Tap the highlighted tab to try your one Wink.",
-      winkResult: "Wink reveals a category, but you still find its four cards.",
+      demoGroups: [
+        { label: "Fruit", items: ["APPLE", "PEAR", "LIME", "PLUM"] },
+        { label: "Weather", items: ["RAIN", "SNOW", "WIND", "FOG"] },
+      ],
+      demoGroupAria: "Practice board with two groups of four words",
       skip: "Skip",
-      gotIt: "Got it",
       menuLink: "How to play",
-      guildTitle: "Archive progress & mastery",
-      guildBody:
-        "Your first solve of an official puzzle earns 80 XP. Collection milestones are predictable, and the optional Mastery Challenge has no stake or penalty.",
     },
     embed: {
       fullSizeTitle: "Give the puzzle the whole screen",
@@ -747,7 +711,6 @@ export const strings: Record<Lang, Strings> = {
       tabsHintAria: "Tabs geben Hinweise auf die Kategorien",
       firstTimeHint:
         "Neu hier? Einmal pro Rätsel kannst du einen Tab per Wink aufdecken und siehst die ganze Kategorie.",
-      firstTimeHintDismiss: "Verstanden",
     },
     result: {
       noResult: "Kein Ergebnis.",
@@ -895,34 +858,16 @@ export const strings: Record<Lang, Strings> = {
     },
     onboarding: {
       howToPlay: "So wird gespielt",
-      progressAria: "Fortschritt der Einführung",
-      stepLabel: (current, total) => `Schritt ${current} von ${total}`,
-      selectTitle: "Finde vier passende Karten",
-      selectBody:
-        "Tippe alle vier Karten an — sie haben eine gemeinsame Kategorie. Im echten Spiel sind 4 Fehler erlaubt.",
+      rules:
+        "Vier dieser Wörter gehören zusammen. Wähle sie aus und bestätige. Ein ganzes Rätsel verbirgt vier solche Gruppen und verzeiht 4 Fehler.",
       selectedCount: (selected, total) => `${selected} von ${total} ausgewählt`,
-      demoCards: ["APFEL", "BIRNE", "LIMETTE", "PFLAUME"],
-      demoGroupAria: "Beispielgruppe mit vier Obstkarten",
-      submitTitle: "Prüfe deine Gruppe",
-      submitBody: "Sind vier Karten gewählt, tippe auf Bestätigen.",
-      correctGroup: "Richtig — Obst",
-      continueAction: "Weiter",
-      tabsTitle: "Lies die Foldwink Tabs",
-      tabsHint: "Vier verborgene Kategorien",
-      tabsBody:
-        "Beim Lösen enthüllen Tabs Buchstaben der Kategorien. Einmal pro Spiel deckt Wink einen ganzen Namen auf.",
-      demoTabs: ["O··", "M··", "S··", "T··"],
-      demoCategory: "OBST",
-      wink: "✦ Wink",
-      winkAria: "Wink für den Tab Obst einsetzen",
-      winkPrompt: "Tippe auf den markierten Tab und probiere deinen einen Wink aus.",
-      winkResult: "Wink verrät eine Kategorie; ihre vier Karten musst du trotzdem finden.",
+      demoGroups: [
+        { label: "Obst", items: ["APFEL", "BIRNE", "LIMETTE", "PFLAUME"] },
+        { label: "Wetter", items: ["REGEN", "SCHNEE", "WIND", "NEBEL"] },
+      ],
+      demoGroupAria: "Übungsfeld mit zwei Gruppen aus vier Wörtern",
       skip: "Überspringen",
-      gotIt: "Verstanden",
       menuLink: "Spielregeln",
-      guildTitle: "Archivfortschritt & Meisterschaft",
-      guildBody:
-        "Die erste Lösung eines offiziellen Rätsels bringt 80 XP. Sammlungsziele sind vorhersehbar; die optionale Meisterprüfung hat keinen Einsatz und keine Strafe.",
     },
     embed: {
       fullSizeTitle: "Gib dem Rätsel den ganzen Bildschirm",
@@ -1086,7 +1031,6 @@ export const strings: Record<Lang, Strings> = {
       tabsHintAria: "Вкладки подсказывают скрытые категории",
       firstTimeHint:
         "Впервые здесь? Раз за пазл можно сделать Wink одной вкладке и сразу увидеть её категорию.",
-      firstTimeHintDismiss: "Понятно",
     },
     result: {
       noResult: "Нет результата.",
@@ -1234,34 +1178,16 @@ export const strings: Record<Lang, Strings> = {
     },
     onboarding: {
       howToPlay: "Как играть",
-      progressAria: "Прогресс обучения",
-      stepLabel: (current, total) => `Шаг ${current} из ${total}`,
-      selectTitle: "Найди четыре связанных слова",
-      selectBody:
-        "Выбери все четыре карточки — у них общая категория. В настоящей игре можно ошибиться 4 раза.",
+      rules:
+        "Четыре из этих слов связаны. Выбери их и подтверди. В полной игре таких групп четыре, а ошибиться можно 4 раза.",
       selectedCount: (selected, total) => `Выбрано ${selected} из ${total}`,
-      demoCards: ["ЯБЛОКО", "ГРУША", "ЛАЙМ", "СЛИВА"],
-      demoGroupAria: "Учебная группа из четырёх карточек с фруктами",
-      submitTitle: "Проверь группу",
-      submitBody: "Когда выбраны четыре карточки, нажми «Подтвердить».",
-      correctGroup: "Верно — Фрукты",
-      continueAction: "Дальше",
-      tabsTitle: "Используй Foldwink Tabs",
-      tabsHint: "Четыре скрытые категории",
-      tabsBody:
-        "По мере решения вкладки открывают буквы категорий. Один раз за игру Wink раскрывает название целиком.",
-      demoTabs: ["Ф··", "М··", "С··", "Т··"],
-      demoCategory: "ФРУКТЫ",
-      wink: "✦ Wink",
-      winkAria: "Применить Wink к вкладке «Фрукты»",
-      winkPrompt: "Нажми на выделенную вкладку и попробуй единственный Wink.",
-      winkResult: "Wink раскрывает категорию, но четыре её карточки всё равно нужно найти.",
+      demoGroups: [
+        { label: "Фрукты", items: ["ЯБЛОКО", "ГРУША", "ЛАЙМ", "СЛИВА"] },
+        { label: "Погода", items: ["ДОЖДЬ", "СНЕГ", "ВЕТЕР", "ТУМАН"] },
+      ],
+      demoGroupAria: "Учебное поле: две группы по четыре слова",
       skip: "Пропустить",
-      gotIt: "Понятно",
       menuLink: "Правила игры",
-      guildTitle: "Прогресс архива и мастерство",
-      guildBody:
-        "Каждый новый решённый пазл приносит 80 XP. Условия коллекции понятны заранее, а проверка мастерства необязательна и обходится без ставок и штрафов.",
     },
     embed: {
       fullSizeTitle: "Отдай головоломке весь экран",

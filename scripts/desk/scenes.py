@@ -1,7 +1,7 @@
-"""Render the procedural desk scenes: the hearth and the chalkboard.
+"""Render the procedural desk scenes: the hearth, the chalkboard and the silk.
 
 Usage: python scripts/desk/scenes.py   (needs numpy + Pillow)
-Writes public/desk/{hearth,chalk}/*.webp. Deterministic, no source images.
+Writes public/desk/{hearth,chalk,silk}/*.webp. Deterministic, no source images.
 """
 
 import math
@@ -303,6 +303,32 @@ def ledge(w: int = 1600, h: int = 170) -> None:
     save("chalk/ledge.webp", arr[..., :3], arr[..., 3] / 255, 62)
 
 
+# ---------------------------------------------------------------------- silk
+
+
+def silk(size: int = 1200) -> None:
+    """Loosely draped satin: long folds fanning out from a corner."""
+    y, x = np.mgrid[0:size, 0:size].astype(float) / size
+    # Slow sums of sines instead of noise: silk has no small bumps.
+    wave = 0.05 * np.sin(5.1 * x + 2.2 * y + 0.4) + 0.035 * np.sin(3.3 * y - 6.4 * x + 1.9)
+    fan = np.arctan2(y + 0.55 + wave, x + 0.75 - 0.4 * wave)
+    reach = np.hypot(x + 0.75, y + 0.55)
+    height = np.zeros((size, size))
+    for freq, depth, phase in ((21.0, 1.0, 0.3), (37.0, 0.5, 2.0), (64.0, 0.2, 4.4)):
+        fade = 0.55 + 0.45 * np.sin(reach * (2.1 + freq * 0.07) + phase * 2)
+        fold = 0.5 + 0.5 * np.sin(fan * freq + phase + 1.3 * np.sin(reach * 2.6 + phase))
+        height += depth / freq * fold**1.7 * fade
+    gy, gx = np.gradient(height * size * 5.2)
+    length = np.sqrt(gx**2 + gy**2 + 1)
+    nx, ny, nz = -gx / length, -gy / length, 1 / length
+    diffuse = np.clip(nx * -0.42 + ny * -0.5 + nz * 0.76, 0, 1)
+    sheen = np.clip(nx * -0.23 + ny * -0.27 + nz * 0.935, 0, 1)
+    thread = 1 + 0.02 * noise(size, size, 0.45, 0.02)
+    rgb = np.array([128.0, 92.0, 80.0]) * (0.1 + 0.85 * diffuse**1.6)[..., None]
+    rgb += np.array([255.0, 232.0, 204.0]) * (0.42 * sheen**22)[..., None]
+    save("silk/desk.webp", rgb * thread[..., None], quality=80)
+
+
 brick_wall()
 embers()
 board()
@@ -310,3 +336,4 @@ chalk_strokes("chalk/c.webp", 640, 470, crane_drawing)
 chalk_strokes("chalk/a.webp", 520, 520, fold_steps)
 chalk_strokes("chalk/b.webp", 480, 360, swirls)
 ledge()
+silk()

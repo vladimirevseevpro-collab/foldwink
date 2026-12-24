@@ -58,6 +58,9 @@
 [data-theme="chalk"] {
   --fw-lamp: 236, 240, 220;
 }
+[data-theme="silk"] {
+  --fw-lamp: 255, 214, 190;
+}
 
 .fw-display,
 .fw-screen-title {
@@ -742,6 +745,37 @@
   background: #f1f0e4 var(--fw-washi);
 }
 
+/* ---------- Silk ---------- */
+
+[data-theme="silk"] .fw-desk {
+  --desk-lit-dim: 0.1;
+}
+[data-theme="silk"] :is(.fw-desk-a, .fw-desk-b) {
+  display: none;
+}
+/* A slow gleam slides along the folds. */
+[data-theme="silk"] .fw-desk-shade {
+  inset: -30%;
+  background: linear-gradient(
+    118deg,
+    transparent 40%,
+    rgba(255, 226, 206, 0.13) 50%,
+    transparent 60%
+  );
+  animation: fw-gleam-silk 17s ease-in-out infinite alternate;
+}
+@keyframes fw-gleam-silk {
+  from {
+    transform: translateX(-34%);
+  }
+  to {
+    transform: translateX(34%);
+  }
+}
+[data-theme="silk"] .fw-mote {
+  --mote: 5px;
+}
+
 /* Small print needs calm ground when the desk has something along its edge. */
 .fw-footer {
   position: relative;
@@ -754,4 +788,100 @@
   border-radius: 28px;
   background: color-mix(in srgb, var(--theme-bg) 84%, transparent);
   filter: blur(9px);
+}
+
+/* ---------- Hints without words ---------- */
+
+/* Lamplight falls on one card (or on Submit). The target itself never moves. */
+.fw-beckon {
+  position: relative;
+  z-index: 1;
+  border-radius: 0.5rem;
+  animation: fw-beckon 2.4s ease-in-out infinite;
+}
+@keyframes fw-beckon {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--fw-lamp), 0);
+  }
+  45% {
+    box-shadow:
+      0 0 0 3px rgba(var(--fw-lamp), 0.8),
+      0 0 38px 12px rgba(var(--fw-lamp), 0.55);
+  }
+}
+/* Four empty creases to fill; then they turn into the Submit button. */
+.fw-count-dot {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid color-mix(in srgb, var(--theme-text) 45%, transparent);
+  transform: rotate(45deg);
+  transition:
+    background-color 180ms,
+    border-color 180ms,
+    transform 260ms var(--fw-ease-settle);
+}
+.fw-count-dot[data-on="true"] {
+  border-color: var(--theme-accent);
+  background: var(--theme-accent);
+  transform: rotate(45deg) scale(1.2);
+}
+.fw-surface[data-ready="true"] {
+  animation: fw-surface 380ms var(--fw-ease-settle) backwards;
+}
+.fw-surface.fw-beckon[data-ready="true"] {
+  position: absolute;
+  animation: fw-beckon 2.4s ease-in-out infinite;
+}
+@keyframes fw-surface {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.8);
+  }
+}
+/* First puzzle with tabs: a gleam passes over them now and then. */
+.fw-tabs-gleam button.fw-tab-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(var(--fw-lamp), 0.85) 50%,
+    transparent 62%
+  );
+  transform: translateX(-110%);
+  animation: fw-gleam 6s ease-in-out infinite;
+}
+.fw-tabs-gleam button.fw-tab-item:nth-child(2)::after {
+  animation-delay: 160ms;
+}
+.fw-tabs-gleam button.fw-tab-item:nth-child(3)::after {
+  animation-delay: 320ms;
+}
+.fw-tabs-gleam button.fw-tab-item:nth-child(4)::after {
+  animation-delay: 480ms;
+}
+@keyframes fw-gleam {
+  0%,
+  35% {
+    transform: translateX(-110%);
+  }
+  60%,
+  100% {
+    transform: translateX(110%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Light without movement still points the way. */
+  .fw-beckon,
+  .fw-surface.fw-beckon[data-ready="true"] {
+    animation: none;
+    box-shadow:
+      0 0 0 3px rgba(var(--fw-lamp), 0.8),
+      0 0 38px 12px rgba(var(--fw-lamp), 0.55);
+  }
+  .fw-tabs-gleam button.fw-tab-item::after {
+    content: none;
+  }
 }

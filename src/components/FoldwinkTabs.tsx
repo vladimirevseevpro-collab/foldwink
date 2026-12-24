@@ -84,6 +84,7 @@ export function FoldwinkTabs({
   }, [puzzle.id, gameEnded]);
 
   const handleTabClick = (groupId: string): void => {
+    setShowFirstTimeHint(false);
     if (armedGroupId === groupId) {
       if (armTimer.current !== null) window.clearTimeout(armTimer.current);
       setArmedGroupId(null);
@@ -103,7 +104,7 @@ export function FoldwinkTabs({
 
   return (
     <div
-      className="fw-tabs-wrap mb-2.5 sm:mb-3 max-w-[760px] mx-auto"
+      className={`fw-tabs-wrap ${showFirstTimeHint ? "fw-tabs-gleam" : ""} mb-2.5 sm:mb-3 max-w-[760px] mx-auto`}
       role="group"
       aria-label={t.tabs.label}
     >
@@ -127,18 +128,8 @@ export function FoldwinkTabs({
           )}
         </span>
       </div>
-      {showFirstTimeHint && (
-        <div className="fw-tabs-hint mb-2 flex items-start justify-between gap-2 rounded-lg border border-accent/50 bg-surfaceHi px-2.5 py-2">
-          <span className="text-[11px] leading-snug text-text">{t.tabs.firstTimeHint}</span>
-          <button
-            type="button"
-            onClick={() => setShowFirstTimeHint(false)}
-            className="shrink-0 rounded-md px-2 py-1 text-[11px] font-bold text-accent hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            {t.tabs.firstTimeHintDismiss}
-          </button>
-        </div>
-      )}
+      {/* No tooltip: a gleam runs over the tabs until the player touches one. */}
+      {showFirstTimeHint && <p className="sr-only">{t.tabs.firstTimeHint}</p>}
       <div className="grid grid-cols-2 gap-2">
         {tabs.map((tab, idx) => {
           const colorIdx = colorIndexForGroup(puzzle, tab.groupId);

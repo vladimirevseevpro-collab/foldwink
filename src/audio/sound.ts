@@ -1,6 +1,7 @@
 import { loadTheme } from "../styles/themes";
 import { startAmbience } from "./ambience";
-import { CHALK_CUES, chalkStroke } from "./chalk";
+import { CHALK_CUES, CHALK_SOLVE, chalkStroke } from "./chalk";
+import { SILK_CUES, silkRustle } from "./silk";
 import { SOUND_EVENTS, getSoundCueUrl, type SoundEvent } from "./cues";
 
 export type { SoundEvent } from "./cues";
@@ -465,16 +466,25 @@ export interface PlaySoundOptions {
   eventKey?: string;
 }
 
-/** On the chalkboard, touches sound like chalk instead of paper. */
-function playChalkCue(ctx: AudioContext, event: SoundEvent, dest: AudioNode): boolean {
-  const strokes = CHALK_CUES[event];
-  if (!strokes || loadTheme() !== "chalk") return false;
+/** Materials that answer a touch with their own voice instead of paper. */
+const MATERIAL_CUES = {
+  chalk: { cues: CHALK_CUES, play: chalkStroke, gain: 0.2 },
+  silk: { cues: SILK_CUES, play: silkRustle, gain: 0.16 },
+} as const;
+
+function playMaterialCue(ctx: AudioContext, event: SoundEvent, dest: AudioNode): boolean {
+  const theme = loadTheme();
+  if (theme !== "chalk" && theme !== "silk") return false;
+  const { cues, play, gain } = MATERIAL_CUES[theme];
+  const written = theme === "chalk" && event === "correct";
+  const lengths = written ? CHALK_SOLVE : cues[event];
+  if (!lengths) return false;
   let at = ctx.currentTime;
-  for (const seconds of strokes) {
-    chalkStroke(ctx, dest, getNoiseBuffer(ctx), at, seconds, 0.2);
-    at += seconds + 0.06;
+  for (const seconds of lengths) {
+    play(ctx, dest, getNoiseBuffer(ctx), at, seconds, gain);
+    at += seconds + 0.05;
   }
-  return true;
+  return !written;
 }
 
 export function playSound(event: SoundEvent, options?: PlaySoundOptions): void {
@@ -523,7 +533,7 @@ export function playSound(event: SoundEvent, options?: PlaySoundOptions): void {
   const runCue = (): void => {
     try {
       if (!masterGain) return;
-      if (playChalkCue(ctx, event, masterGain)) return;
+      if (playMaterialCue(ctx, event, masterGain)) return;
       if (!playDecodedCue(ctx, event, masterGain, rate, gainMult)) {
         RECIPES[event](ctx, masterGain);
         void loadCue(ctx, event);

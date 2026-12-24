@@ -125,15 +125,13 @@ await runCases("responsive-smoke", [
     fn: async ({ page }) => {
       await page.goto(BASE_URL);
       const tutorial = page.getByTestId("onboarding");
-      await tutorial.getByText("How to play").waitFor();
+      await tutorial.locator(".fw-card").first().waitFor();
       if ((await tutorial.getAttribute("role")) !== "region") {
         throw new Error("first-run tutorial regressed to a modal");
       }
-      const demoCards = tutorial.locator(
-        '[aria-label="Demo group of four fruit cards"] button[aria-pressed]',
-      );
+      const demoCards = tutorial.locator(".fw-card");
       const demoCardCount = await demoCards.count();
-      if (demoCardCount !== 4) throw new Error(`expected 4 demo cards, got ${demoCardCount}`);
+      if (demoCardCount !== 8) throw new Error(`expected 8 demo cards, got ${demoCardCount}`);
       const firstCard = demoCards.first();
       const cardBox = await firstCard.boundingBox();
       if (!cardBox || cardBox.height < 44) {

@@ -139,6 +139,21 @@ body {
   --theme-glow: radial-gradient(ellipse at center, rgba(240, 240, 220, 0.13), transparent 75%);
 }
 
+[data-theme="silk"] {
+  --theme-bg: #1b1412;
+  --theme-surface: #2a1f1c;
+  --theme-surface-hi: #392b27;
+  --theme-surface-hover: #473630;
+  --theme-text: #fbf1ea;
+  --theme-muted: #dcc7bb;
+  --theme-accent: #e8b7a0;
+  --theme-accent-hi: #f3cbb8;
+  --theme-accent-border: #b98570;
+  --theme-accent-depth: #7c4a39;
+  --theme-line: #574239;
+  --theme-glow: radial-gradient(ellipse at center, rgba(232, 183, 160, 0.13), transparent 75%);
+}
+
 body {
   margin: 0;
   background-color: var(--theme-bg, #1a1614);
@@ -729,6 +744,12 @@ button {
   --desk-shade: 16, 24, 21;
   --desk-dim: 0.1;
 }
+[data-theme="silk"] .fw-desk {
+  --desk-base: url("/desk/silk/desk.webp");
+  --desk-c: url("/desk/walnut/crane.webp");
+  --desk-shade: 24, 16, 14;
+  --desk-dim: 0.2;
+}
 .fw-desk-layer {
   position: absolute;
   transition: var(--desk-ease);
@@ -1015,11 +1036,6 @@ button {
 
 @media (min-width: 401px) and (max-height: 780px) {
   .fw-tabs-wrap {
-    margin-bottom: 0.375rem !important;
-  }
-  .fw-tabs-hint {
-    padding-top: 0.25rem !important;
-    padding-bottom: 0.25rem !important;
     margin-bottom: 0.375rem !important;
   }
   .fw-tab-item {

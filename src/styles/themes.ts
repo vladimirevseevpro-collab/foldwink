@@ -1,4 +1,11 @@
-﻿export type DeskTheme = "walnut" | "matcha" | "midnight" | "manila" | "hearth" | "chalk";
+﻿export type DeskTheme =
+  | "walnut"
+  | "matcha"
+  | "midnight"
+  | "manila"
+  | "hearth"
+  | "chalk"
+  | "silk";
 
 export interface ThemeInfo {
   id: DeskTheme;
@@ -70,6 +77,16 @@ export const THEMES: readonly ThemeInfo[] = [
     icon: "✏️",
     paletteColor: "#f2d16b",
     bgColor: "#18211e",
+    unlockSolvedCount: 0,
+  },
+  {
+    id: "silk",
+    labelEn: "Silk",
+    labelRu: "Шёлк",
+    labelDe: "Seide",
+    icon: "🎀",
+    paletteColor: "#e8b7a0",
+    bgColor: "#1b1412",
     unlockSolvedCount: 0,
   },
 ];

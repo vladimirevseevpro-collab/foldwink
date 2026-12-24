@@ -66,8 +66,8 @@ describe("themes system", () => {
     expect(document.documentElement.getAttribute("data-theme")).toBe("matcha");
   });
 
-  it("defines 6 distinctive desk themes with unlock tiers", () => {
-    expect(THEMES.length).toBe(6);
+  it("defines 7 distinctive desk themes with unlock tiers", () => {
+    expect(THEMES.length).toBe(7);
     expect(THEMES.map((t) => t.id)).toEqual([
       "walnut",
       "matcha",
@@ -75,6 +75,7 @@ describe("themes system", () => {
       "manila",
       "hearth",
       "chalk",
+      "silk",
     ]);
   });
 
