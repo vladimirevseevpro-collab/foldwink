@@ -45,7 +45,11 @@ Easy puzzles have no Foldwink Tabs and no Wink affordance by design.
 
 ### Allowed twist
 
-Use **false trail** only if it doesn't create unfair ambiguity. The Foldwink Tabs and Wink mechanic is the only twist system. Do not add another.
+Use **false trail** only if it doesn't create unfair ambiguity. In ordinary
+puzzles Foldwink Tabs + Wink is the only twist system. Chapter bosses are the
+one exception, asked for by the product owner on 2026-12-24: each boss bends
+exactly one rule, only inside its own boss fight. See
+`docs/PROGRESSION_RULES.md`, "Folds, crane and bosses".
 
 ## Primary goal
 
@@ -171,7 +175,7 @@ Use these subagents proactively when relevant:
 Do not:
 
 - turn Foldwink into a multi-mechanic puzzle platform
-- add a second twist system beyond Foldwink Tabs + Wink
+- add a twist to ordinary puzzles beyond Foldwink Tabs + Wink (chapter bosses bend one rule each, in their own fight only)
 - add a backend, auth, cloud sync, or leaderboard
 - add pay-to-win anything (paid Wink boosts, paid hint reveals on the
   active puzzle, paid retries) — monetization must stay peripheral

@@ -234,3 +234,35 @@ puzzles exist in the pool yet. The long-term content target is
 **500 curated puzzles** (easy + medium + hard), reached via the disciplined
 batch pipeline in `docs/content/BATCH_WORKFLOW.md`. Progression thresholds
 may need retuning once the library crosses ~200 puzzles. Not urgent at 98.
+
+## Folds, crane and bosses
+
+Added 2026-12-24. Code: `src/game/application/rewardPolicy.ts`,
+`src/progression/companion.ts`, `src/progression/bosses.ts`.
+
+**Folds** are the only points. They are stored in the existing `xp` field, so
+older profiles keep every point they earned. Levels and ranks are no longer
+shown; ink, wax and prestige stay in storage but have left the interface.
+
+| Difficulty | 0 mistakes | 1   | 2   | 3+  | Loss, per group found |
+| ---------- | ---------- | --- | --- | --- | --------------------- |
+| Easy       | 100        | 75  | 55  | 40  | 10                    |
+| Medium     | 150        | 110 | 80  | 60  | 15                    |
+| Hard       | 250        | 190 | 140 | 100 | 25                    |
+
+- A win with Wink on offer and unused adds 20.
+- Speed never counts.
+- Each puzzle pays for one win. Before that win it pays for one loss, and the
+  later win is worth the 3-mistake score minus what the loss already paid,
+  because the loss showed the answers. Replays after a win pay nothing.
+
+**The crane** grows from lifetime folds: sheet 0, fledgling 300, crane 1,000,
+flying 2,500, painted 5,000, lantern 9,000, thousand wings 15,000. It never
+shrinks. The number is shown only on the result screen, in the passport and
+for a moment after touching the crane.
+
+**The Fox** (chapter 1) comes closer with each different puzzle solved and sits
+on the desk after five. Its rule: once the first side is solved the sheet turns
+over and the same 16 words regroup. Four mistakes fold the fox back and restart
+the current side; nothing else is lost. The first victory pays 300 folds once
+per profile (receipt `boss:fox`) and leaves its creased sheet on the desk.

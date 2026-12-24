@@ -1,4 +1,5 @@
-import type { CommitSolveRewardInput } from "../progression/archivistProfile";
+import { priorEffortFolds, type CommitSolveRewardInput } from "../progression/archivistProfile";
+import { FOX_BOSS, isBossDefeated } from "../progression/bosses";
 import type { ArchivistProfile } from "../progression/types";
 import { evaluateRewardPolicy, type RewardReceipt } from "../game/application/rewardPolicy";
 import type { ActiveGame } from "../game/types/game";
@@ -124,6 +125,7 @@ export class GamePersistenceCoordinator {
       currentXp: profile.xp,
       currentLevel: profile.level,
       consumedRewardKeys: profile.consumedRewardKeys ?? [],
+      priorEffort: priorEffortFolds(profile, input),
     }).receipt;
   }
 
@@ -283,14 +285,14 @@ export class GamePersistenceCoordinator {
   }
 
   /**
-   * Atomically clears the resumable board and records the one cosmetic stamp.
+   * Atomically clears the resumable board, records the stamp and grants the Fox
+   * boss folds. Returns true only for the first rewarded victory.
    * The repository treats a previously completed record as idempotent.
    */
   completePalimpsest(language: PersistedLanguage, puzzleId: string): boolean {
     const session = this.palimpsestSession(language, puzzleId);
     if (!session) return false;
-    const alreadyCollected =
-      this.optimistic.archivistProfile.collectedStampIds.includes("stamp_palimpsest");
+    const alreadyRewarded = isBossDefeated(this.optimistic.archivistProfile, FOX_BOSS);
     const enqueued = this.enqueue({
       kind: "completePalimpsest",
       commandId: `complete-palimpsest:${language}:${puzzleId}`,
@@ -300,7 +302,7 @@ export class GamePersistenceCoordinator {
       puzzleId,
       stampId: "stamp_palimpsest",
     });
-    return enqueued && !alreadyCollected;
+    return enqueued && !alreadyRewarded;
   }
 
   updateProfileCosmetic(field: "sealId" | "nibId" | "titleId", value: string): boolean {

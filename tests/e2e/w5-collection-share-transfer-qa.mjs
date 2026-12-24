@@ -80,9 +80,23 @@ async function openPassportTransfer(page) {
   await page.getByTestId("profile-transfer-dialog").waitFor();
 }
 
+/** The fox sits on the desk once five different puzzles are solved. */
+async function seedFoxArrival(page) {
+  await page.addInitScript(() => {
+    if (globalThis.localStorage.getItem("foldwink:stats")) return;
+    globalThis.localStorage.setItem(
+      "foldwink:stats",
+      JSON.stringify({
+        gamesPlayed: 5,
+        wins: 5,
+        solvedPuzzleIds: ["seed-1", "seed-2", "seed-3", "seed-4", "seed-5"],
+      }),
+    );
+  });
+}
+
 async function openPalimpsest(page) {
-  await page.getByTestId("menu-secondary-modes-toggle").click();
-  await page.getByTestId("menu-palimpsest-button").click();
+  await page.locator('[data-testid="menu-fox"][data-arrived="true"]').click();
   await page.getByTestId("palimpsest-modal").waitFor();
 }
 
@@ -318,10 +332,11 @@ await runCases("w5-collection-share-transfer", [
     },
   },
   {
-    name: "Palimpsest resumes its exact layer after reload and awards one cosmetic stamp",
+    name: "Palimpsest resumes its exact layer after reload and awards one stamp and the fox folds",
     viewport: { width: 390, height: 844 },
     fn: async ({ page }) => {
       await seedDismissedOnboarding(page);
+      await seedFoxArrival(page);
       await page.goto(BASE_URL);
       await waitForMenu(page);
       const before = (await readAggregateSlots(page)).profile;
@@ -355,8 +370,7 @@ await runCases("w5-collection-share-transfer", [
       await solvePalimpsestGroup(page, ["BLADE", "SWORD", "CANNON", "MACE"]);
       await solvePalimpsestGroup(page, ["BUZZARD", "SWAN", "CRANE", "MAGPIE"]);
       await solvePalimpsestGroup(page, ["BOOT", "SANDAL", "CLOG", "MOCCASIN"]);
-      await page.getByTestId("palimpsest-flip-button").click();
-      await page.waitForTimeout(800);
+      await modal.getByText("The same words. The other side.").waitFor();
       await solvePalimpsestGroup(page, ["BANJO", "BLADE", "BUZZARD", "BOOT"]);
       await solvePalimpsestGroup(page, ["SAX", "SWORD", "SWAN", "SANDAL"]);
       await solvePalimpsestGroup(page, ["CELLO", "CANNON", "CRANE", "CLOG"]);
@@ -373,7 +387,10 @@ await runCases("w5-collection-share-transfer", [
       ) {
         throw new Error("Palimpsest collectible was not awarded exactly once");
       }
-      for (const field of ["xp", "ink", "wax", "prestige"]) {
+      if (after.archivistProfile.xp !== before.archivistProfile.xp + 300) {
+        throw new Error("the fox did not pay its 300 folds exactly once");
+      }
+      for (const field of ["ink", "wax", "prestige"]) {
         if (after.archivistProfile[field] !== before.archivistProfile[field]) {
           throw new Error(`Palimpsest changed ${field}`);
         }

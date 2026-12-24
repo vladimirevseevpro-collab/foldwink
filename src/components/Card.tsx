@@ -54,7 +54,9 @@ function useFitLongestWord(
         button.clientWidth -
         parseFloat(buttonStyle.paddingLeft || "0") -
         parseFloat(buttonStyle.paddingRight || "0") -
-        2;
+        2 -
+        // A solved card carries its group marker in front of the first word.
+        (text.querySelector<HTMLElement>("[data-marker]")?.offsetWidth ?? 0) * 1.25;
       if (!(base > 0) || !(available > 0)) return;
       ctx.font = `${textStyle.fontWeight} ${base}px ${textStyle.fontFamily}`;
       const spacing = parseFloat(textStyle.letterSpacing) || 0;
@@ -364,7 +366,7 @@ export function Card({
         className={`hyphens-manual [overflow-wrap:anywhere] max-w-full relative z-10 tracking-tight ${letterpress}`}
       >
         {marker && (
-          <span className="mr-0.5 text-xs opacity-90" aria-hidden="true">
+          <span data-marker className="mr-0.5 text-xs opacity-90" aria-hidden="true">
             {marker}
           </span>
         )}

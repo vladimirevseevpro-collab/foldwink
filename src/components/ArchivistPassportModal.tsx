@@ -1,11 +1,10 @@
 import { useState, useRef, useEffect } from "react";
-import {
-  loadArchivistProfile,
-  getGuildRank,
-  getXpForLevel,
-} from "../progression/archivistProfile";
+import { loadArchivistProfile } from "../progression/archivistProfile";
 import { STAMP_COLLECTION, SEALS, NIBS, TITLES } from "../progression/stamps";
 import { StampArtwork } from "./StampArtwork";
+import { CompanionCrane } from "./progression/CompanionCrane";
+import { companionForm } from "../progression/companion";
+import { useProgressionStrings } from "../i18n/progressionStrings";
 import { useLang, useT } from "../i18n/useLanguage";
 import { useGameStore } from "../game/state/appStore";
 import { useFeedback } from "../feedback/useFeedback";
@@ -48,20 +47,13 @@ export function ArchivistPassportModal({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const lang = useLang();
   const t = useT();
+  const progression = useProgressionStrings();
   const stats = useGameStore((s) => s.stats);
   const updateProfileCosmetic = useGameStore((s) => s.updateProfileCosmetic);
   const importLegacyPassport = useGameStore((s) => s.importLegacyPassport);
   const solvedCount = uniqueSolvedCount(stats);
   const earnedMilestones = earnedCollectionMilestones(stats);
   const feedback = useFeedback();
-
-  const rank = getGuildRank(profile.level);
-  const curLevelXp = getXpForLevel(profile.level);
-  const nextLevelXp = getXpForLevel(profile.level + 1);
-  const xpProgress = Math.min(
-    100,
-    Math.max(0, ((profile.xp - curLevelXp) / Math.max(1, nextLevelXp - curLevelXp)) * 100),
-  );
 
   const sealString = encodePassportToSeal(profile, getOrCreatePlayerSeed());
   const sealQrResult = tryGenerateQrMatrix(sealString);
@@ -162,12 +154,6 @@ export function ArchivistPassportModal({
       setPendingImport(null);
       setImportInput("");
     }, 1500);
-  };
-
-  const getRankTitle = () => {
-    if (lang === "ru") return rank.titleRu;
-    if (lang === "de") return rank.titleDe;
-    return rank.titleEn;
   };
 
   const getTitleLabel = (tId: string) => {
@@ -445,10 +431,10 @@ export function ArchivistPassportModal({
               </div>
               <p className="text-[11px] text-muted mt-1">
                 {lang === "ru"
-                  ? "XP, уровень, Ink/Wax, статистика и награды останутся на этом устройстве без изменений."
+                  ? "Сгибы, статистика и награды останутся на этом устройстве без изменений."
                   : lang === "de"
-                    ? "XP, Level, Ink/Wax, Statistik und Belohnungen bleiben auf diesem Gerät unverändert."
-                    : "XP, level, Ink/Wax, stats, and rewards stay unchanged on this device."}
+                    ? "Falten, Statistik und Belohnungen bleiben auf diesem Gerät unverändert."
+                    : "Folds, stats, and rewards stay unchanged on this device."}
               </p>
             </div>
 
@@ -544,71 +530,15 @@ export function ArchivistPassportModal({
             role="tabpanel"
             aria-labelledby="passport-tab"
           >
-            <div className="rounded-xl border border-line bg-surfaceHi/50 p-4 space-y-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="text-xs uppercase tracking-wider font-bold text-accent">
-                    {getRankTitle()}
-                  </div>
-                  <div className="text-lg font-extrabold text-text flex items-center gap-1.5 mt-0.5">
-                    <span>{rank.icon}</span>
-                    <span>Lv. {profile.level}</span>
-                    <span className="text-xs font-semibold text-muted">
-                      · {getTitleLabel(profile.titleId)}
-                    </span>
-                  </div>
+            <div className="flex items-center gap-4 rounded-xl border border-line bg-surfaceHi/50 px-4 py-2">
+              <CompanionCrane folds={profile.xp} size={104} />
+              <div className="text-left">
+                <div className="fw-display text-lg font-bold text-text">
+                  {progression.forms[companionForm(profile.xp).id]}
                 </div>
-                <div className="text-right">
-                  <div className="text-xs font-bold text-text tabular-nums">
-                    {profile.xp} XP
-                  </div>
-                  <div className="text-[10px] text-muted">
-                    {t.passport.statLevel} {profile.level}
-                  </div>
-                </div>
-              </div>
-
-              {/* XP Progress Bar */}
-              <div className="space-y-1">
-                <div className="h-2 w-full rounded-full bg-surface border border-line overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-accent to-accent/70 transition-all duration-300"
-                    style={{ width: `${xpProgress}%` }}
-                  />
-                </div>
-                <div className="flex justify-between text-[10px] text-muted">
-                  <span>{profile.xp - curLevelXp} XP</span>
-                  <span>
-                    {nextLevelXp - curLevelXp} XP to Lv. {profile.level + 1}
-                  </span>
-                </div>
-              </div>
-
-              {/* Resource Ledger */}
-              <div className="grid grid-cols-4 gap-2 pt-2 text-center border-t border-line">
-                <div className="p-1.5 rounded-lg bg-surface/80 border border-line">
-                  <div className="text-xs font-bold text-blue-400">💧 {profile.ink}</div>
-                  <div className="text-[9px] text-muted uppercase font-semibold">
-                    {t.passport.statInk}
-                  </div>
-                </div>
-                <div className="p-1.5 rounded-lg bg-surface/80 border border-line">
-                  <div className="text-xs font-bold text-amber-400">🕯️ {profile.wax}</div>
-                  <div className="text-[9px] text-muted uppercase font-semibold">
-                    {t.passport.statWax}
-                  </div>
-                </div>
-                <div className="p-1.5 rounded-lg bg-surface/80 border border-line">
-                  <div className="text-xs font-bold text-yellow-300">👑 {profile.prestige}</div>
-                  <div className="text-[9px] text-muted uppercase font-semibold">Prestige</div>
-                </div>
-                <div className="p-1.5 rounded-lg bg-surface/80 border border-line">
-                  <div className="text-xs font-bold text-red-400">
-                    ⚔️ {profile.contractsWon}
-                  </div>
-                  <div className="text-[9px] text-muted uppercase font-semibold">
-                    {lang === "ru" ? "Контракты" : lang === "de" ? "Verträge" : "Trials"}
-                  </div>
+                <div className="text-sm text-accent">{progression.folds(profile.xp)}</div>
+                <div className="mt-0.5 text-xs text-muted">
+                  {getTitleLabel(profile.titleId)}
                 </div>
               </div>
             </div>

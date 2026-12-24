@@ -1135,6 +1135,14 @@ export function createStore(deps: StoreDeps = defaultDeps) {
             lineageId: puzzle.id,
             context: active.context ?? (active.mode === "daily" ? "daily" : "practice"),
             result,
+            run: {
+              difficulty: puzzle.difficulty,
+              mistakesUsed: summary.mistakesUsed,
+              groupsFound: finalized.active.solvedGroupIds.length,
+              unaided:
+                (finalized.active.rules?.maxWinks ?? 0) > 0 &&
+                finalized.active.winkedGroupId === null,
+            },
             officialLineage: active.context !== "custom" && active.context !== "duel",
           })
         : null;
