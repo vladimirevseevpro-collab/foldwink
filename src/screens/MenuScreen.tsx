@@ -370,11 +370,11 @@ export function MenuScreen() {
       )}
 
       <div className="fw-footer flex w-full max-w-sm flex-col items-center gap-3 text-[13px] text-muted">
+        <ThemeSelector />
         <div className="flex flex-wrap items-center justify-center gap-2">
           <SoundToggle />
           <AmbienceToggle />
           <HapticsToggle />
-          <ThemeSelector />
           <LanguageToggle />
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
