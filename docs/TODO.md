@@ -7,6 +7,13 @@
 - [ ] Theme "Silk".
 - [ ] Owner listens to every cue and room tone on a phone and headphones.
 
+## Progression, step 1 (2026-12-24)
+
+- [x] Folds instead of XP, the paper crane, the Fox boss and the new result block: `docs/reports/FOLDWINK_PROGRESSION_1_FOX.md`.
+- [ ] Step 2: the first ability (Warmth) won from the Fox, and choosing one ability per game.
+- [ ] Reviewed themed puzzle sets for chapters 1-6 (36 per language; 30 per language are editorially ready today, almost all easy).
+- [ ] Check fold values and growth pace with real players.
+
 ## Detailed implementation specification — 2026-09-12
 
 - [x] Produce the requested technical specification: `docs/FOLDWINK_IMPLEMENTATION_SPEC_2026-09-12.md` — architecture/persistence, fair balance, curated onboarding/daily, reward eligibility, Paper Theatre UI, audio/motion, dependencies, privacy-aware measurement, QA and rollout.

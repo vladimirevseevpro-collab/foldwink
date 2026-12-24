@@ -3,7 +3,7 @@ import {
   evaluateRewardPolicy,
   getRewardReceiptId,
   getUniqueSolveRewardKey,
-  UNIQUE_SOLVE_XP,
+  WIN_FOLDS,
   type RewardPolicyInput,
 } from "../rewardPolicy";
 
@@ -15,10 +15,12 @@ const baseInput: RewardPolicyInput = {
   currentXp: 0,
   currentLevel: 1,
   consumedRewardKeys: [],
+  run: { difficulty: "easy", mistakesUsed: 0, groupsFound: 4, unaided: false },
 };
+const CLEAN_EASY = WIN_FOLDS.easy[0];
 
 describe("reward policy v2", () => {
-  it("awards 80 XP once with a deterministic immutable receipt", () => {
+  it("pays a win once with a deterministic immutable receipt", () => {
     const decision = evaluateRewardPolicy(baseInput);
     const rewardKey = "unique-solve:en:official-001";
 
@@ -27,30 +29,38 @@ describe("reward policy v2", () => {
       receiptId: "reward-receipt:v2:unique-solve:en:official-001",
       rewardKey,
       awarded: true,
-      xpGained: UNIQUE_SOLVE_XP,
+      xpGained: CLEAN_EASY,
       prevLevel: 1,
-      newLevel: 1,
+      newLevel: 2,
       reason: "awarded",
     });
-    expect(decision.updatedProfile).toEqual({ xp: 80, level: 1 });
+    expect(decision.updatedProfile).toEqual({ xp: 100, level: 2 });
     expect(decision.consumedRewardKeys).toEqual([rewardKey]);
     expect(Object.isFrozen(decision)).toBe(true);
     expect(Object.isFrozen(decision.receipt)).toBe(true);
     expect(Object.isFrozen(decision.consumedRewardKeys)).toBe(true);
   });
 
-  it("does not grant XP or consume a key for loss or abandonment", () => {
-    for (const result of ["loss", "abandoned"] as const) {
-      const decision = evaluateRewardPolicy({ ...baseInput, result });
+  it("scales a win by difficulty and mistakes, and rewards unused help", () => {
+    const folds = (run: Partial<RewardPolicyInput["run"]>) =>
+      evaluateRewardPolicy({ ...baseInput, run: { ...baseInput.run, ...run } }).receipt
+        .xpGained;
 
-      expect(decision.receipt).toMatchObject({
-        awarded: false,
-        xpGained: 0,
-        reason: "not-a-win",
-      });
-      expect(decision.updatedProfile).toEqual({ xp: 0, level: 1 });
-      expect(decision.consumedRewardKeys).toEqual([]);
-    }
+    expect(folds({ mistakesUsed: 3 })).toBe(40);
+    expect(folds({ difficulty: "medium", mistakesUsed: 1 })).toBe(110);
+    expect(folds({ difficulty: "medium", unaided: true })).toBe(170);
+    expect(folds({ difficulty: "hard" })).toBe(250);
+  });
+
+  it("pays nothing and consumes nothing for an abandoned game", () => {
+    const decision = evaluateRewardPolicy({ ...baseInput, result: "abandoned" });
+
+    expect(decision.receipt).toMatchObject({
+      awarded: false,
+      xpGained: 0,
+      reason: "abandoned",
+    });
+    expect(decision.consumedRewardKeys).toEqual([]);
   });
 
   it("blocks the same official lineage after its reward key was consumed (TEST-03)", () => {
@@ -74,21 +84,35 @@ describe("reward policy v2", () => {
     expect(replay.consumedRewardKeys).toEqual(first.consumedRewardKeys);
   });
 
-  it("keeps a daily loss reward-free while a later practice win earns the one base solve (TEST-05)", () => {
-    const dailyLoss = evaluateRewardPolicy({ ...baseInput, context: "daily", result: "loss" });
-    const practiceWin = evaluateRewardPolicy({
+  it("pays found groups once after a loss and caps the later win (TEST-05)", () => {
+    const run = { ...baseInput.run, mistakesUsed: 4, groupsFound: 2 };
+    const loss = evaluateRewardPolicy({ ...baseInput, context: "daily", result: "loss", run });
+    const carry = {
       ...baseInput,
-      currentXp: dailyLoss.updatedProfile.xp,
-      currentLevel: dailyLoss.updatedProfile.level,
-      consumedRewardKeys: dailyLoss.consumedRewardKeys,
-    });
+      currentXp: loss.updatedProfile.xp,
+      consumedRewardKeys: loss.consumedRewardKeys,
+    };
+    const secondLoss = evaluateRewardPolicy({ ...carry, result: "loss", run });
+    const laterWin = evaluateRewardPolicy({ ...carry, priorEffort: loss.receipt.xpGained });
 
-    expect(dailyLoss.receipt).toMatchObject({
-      awarded: false,
-      xpGained: 0,
-      reason: "not-a-win",
+    expect(loss.receipt).toMatchObject({
+      awarded: true,
+      xpGained: 20,
+      rewardKey: "attempt-effort:en:official-001",
     });
-    expect(practiceWin.receipt).toMatchObject({ awarded: true, xpGained: UNIQUE_SOLVE_XP });
+    expect(secondLoss.receipt).toMatchObject({ awarded: false, xpGained: 0 });
+    expect(laterWin.receipt).toMatchObject({ awarded: true, xpGained: 20 });
+    expect(laterWin.updatedProfile.xp).toBe(WIN_FOLDS.easy[3]);
+  });
+
+  it("pays nothing for losing a puzzle that is already solved", () => {
+    const win = evaluateRewardPolicy(baseInput);
+    const loss = evaluateRewardPolicy({
+      ...baseInput,
+      result: "loss",
+      consumedRewardKeys: win.consumedRewardKeys,
+    });
+    expect(loss.receipt).toMatchObject({ awarded: false, reason: "already-consumed" });
   });
 
   it("allows all official eligible contexts, including base-only mastery", () => {
@@ -101,7 +125,7 @@ describe("reward policy v2", () => {
       "mastery",
     ] as const) {
       const decision = evaluateRewardPolicy({ ...baseInput, context });
-      expect(decision.receipt).toMatchObject({ awarded: true, xpGained: UNIQUE_SOLVE_XP });
+      expect(decision.receipt).toMatchObject({ awarded: true, xpGained: CLEAN_EASY });
     }
   });
 
@@ -126,12 +150,12 @@ describe("reward policy v2", () => {
 
   it("uses stable language-and-lineage identities and never lowers an existing level", () => {
     expect(getUniqueSolveRewardKey("de", "same-lineage")).toBe("unique-solve:de:same-lineage");
-    expect(getRewardReceiptId("de", "same-lineage")).toBe(
+    expect(getRewardReceiptId("unique-solve:de:same-lineage")).toBe(
       "reward-receipt:v2:unique-solve:de:same-lineage",
     );
 
     const decision = evaluateRewardPolicy({ ...baseInput, currentXp: 0, currentLevel: 4 });
     expect(decision.receipt).toMatchObject({ prevLevel: 4, newLevel: 4 });
-    expect(decision.updatedProfile).toEqual({ xp: UNIQUE_SOLVE_XP, level: 4 });
+    expect(decision.updatedProfile).toEqual({ xp: CLEAN_EASY, level: 4 });
   });
 });

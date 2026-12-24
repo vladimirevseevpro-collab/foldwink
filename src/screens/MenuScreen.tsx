@@ -29,6 +29,10 @@ import { PrivacyPrompt } from "../components/PrivacyPrompt";
 import { isSupporter } from "../monetization/supporter";
 import { InstallFoldwink } from "../components/InstallFoldwink";
 import { FoldwinkIcon } from "../components/FoldwinkIcon";
+import { MenuCompanion } from "../components/progression/MenuCompanion";
+import { loadArchivistProfile } from "../progression/archivistProfile";
+import { bossApproach, FOX_BOSS, isBossDefeated } from "../progression/bosses";
+import { uniqueSolvedCount } from "../progression/milestones";
 
 const ArchivistPassportModal = lazy(() =>
   import("../components/ArchivistPassportModal").then((module) => ({
@@ -40,9 +44,9 @@ const IronContractModal = lazy(() =>
     default: module.IronContractModal,
   })),
 );
-const PalimpsestModal = lazy(() =>
-  import("../components/PalimpsestModal").then((module) => ({
-    default: module.PalimpsestModal,
+const FoxBoss = lazy(() =>
+  import("../components/progression/FoxBoss").then((module) => ({
+    default: module.FoxBoss,
   })),
 );
 
@@ -75,7 +79,7 @@ export function MenuScreen() {
   const [consentStatus, setConsent] = useState(() => getConsentStatus());
   const [isPassportOpen, setIsPassportOpen] = useState(false);
   const [isContractOpen, setIsContractOpen] = useState(false);
-  const [isPalimpsestOpen, setIsPalimpsestOpen] = useState(false);
+  const [isFoxOpen, setIsFoxOpen] = useState(false);
   const [graceWaxNotice, setGraceWaxNotice] = useState<string | null>(null);
   const [practiceOpen, setPracticeOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -114,6 +118,8 @@ export function MenuScreen() {
   const hasResumableSnapshot = Boolean(active && puzzle && !active.result);
   const empty = loadedPoolSize === 0 && !hasResumableSnapshot;
   const dailyDone = !!todayDailyRecord;
+  const profile = loadArchivistProfile();
+  const foxBeaten = isBossDefeated(profile, FOX_BOSS);
   const dailyAvailable = Boolean(getDailyEntry(lang, todayLocal()));
   const mReadiness = mediumReadiness(stats);
   const mDisplay = mediumReadinessDisplay(mReadiness, t);
@@ -247,6 +253,15 @@ export function MenuScreen() {
             <DailyCompleteCard
               record={todayDailyRecord}
               currentStreak={calculateDailyStreak(dailyHistory, todayLocal())}
+            />
+          )}
+
+          {ENABLE_ARCHIVIST_LAYER && (
+            <MenuCompanion
+              folds={profile.xp}
+              foxApproach={foxBeaten ? 1 : bossApproach(uniqueSolvedCount(stats), FOX_BOSS)}
+              foxBeaten={foxBeaten}
+              onOpenFox={() => setIsFoxOpen(true)}
             />
           )}
 
@@ -404,16 +419,6 @@ export function MenuScreen() {
                           : "Mastery Challenge"}
                     </Button>
                   )}
-                  {ENABLE_ARCHIVIST_LAYER && (
-                    <Button
-                      variant="secondary"
-                      className="text-xs border-amber-500/50 bg-amber-950/20 text-amber-200 hover:bg-amber-950/40"
-                      onClick={() => setIsPalimpsestOpen(true)}
-                      data-testid="menu-palimpsest-button"
-                    >
-                      📜✨ {t.palimpsest.menuButton}
-                    </Button>
-                  )}
                 </div>
               )}
             </section>
@@ -440,14 +445,8 @@ export function MenuScreen() {
               <IronContractModal onClose={() => setIsContractOpen(false)} />
             )}
 
-            {ENABLE_ARCHIVIST_LAYER && isPalimpsestOpen && (
-              <PalimpsestModal
-                onClose={() => setIsPalimpsestOpen(false)}
-                onOpenPassport={() => {
-                  setIsPalimpsestOpen(false);
-                  setIsPassportOpen(true);
-                }}
-              />
+            {ENABLE_ARCHIVIST_LAYER && isFoxOpen && (
+              <FoxBoss onClose={() => setIsFoxOpen(false)} />
             )}
           </Suspense>
         </>

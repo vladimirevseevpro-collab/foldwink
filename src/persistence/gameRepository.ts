@@ -1,3 +1,4 @@
+import { FOX_BOSS, grantBossReward } from "../progression/bosses";
 import type { RewardReceipt } from "../game/application/rewardPolicy";
 import type { ActiveGame, GameResult, PuzzleRef } from "../game/types/game";
 import type { Puzzle } from "../game/types/puzzle";
@@ -358,7 +359,10 @@ export function applyAggregateMutation(
         ...current,
         profileRevision: current.profileRevision + 1,
         palimpsestSession: null,
-        archivistProfile: { ...current.archivistProfile, collectedStampIds },
+        archivistProfile: grantBossReward(
+          { ...current.archivistProfile, collectedStampIds },
+          FOX_BOSS,
+        ),
       });
     }
 

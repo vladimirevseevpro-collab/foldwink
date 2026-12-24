@@ -26,6 +26,7 @@ import { derivePersonalMoment, mergeDailyHistory, addLocalDays } from "../stats/
 import { formatDuration, computePlayerArchetype } from "../game/engine/result";
 import { bucketDuration, createChallengeUrl } from "../share/challengeLink";
 import { newlyEarnedCollectionMilestone } from "../progression/milestones";
+import { FoldsEarned } from "../components/progression/FoldsEarned";
 import { StampArtwork } from "../components/StampArtwork";
 import { loadResearchState, recordBoardFeedback } from "../analytics/researchCohort";
 import { trackEvent } from "../analytics/eventLog";
@@ -247,6 +248,10 @@ export function ResultScreen() {
         winkedGroupId={active?.winkedGroupId}
       />
 
+      {rewardReceipt && profile && (
+        <FoldsEarned receipt={rewardReceipt} profile={profile} isWin={isWin} />
+      )}
+
       <div className="mt-3 flex flex-col gap-2" data-testid="result-cta-stack">
         {isDaily ? (
           <Button onClick={goToMenu}>{t.result.backToMenu}</Button>
@@ -291,42 +296,6 @@ export function ResultScreen() {
       {isDaily && (
         <div className="mt-3 text-center text-[11px] text-muted">
           <DailyCountdown />
-        </div>
-      )}
-
-      {isWin && rewardReceipt && (
-        <div
-          className="mt-3 rounded-xl fw-panel px-4 py-3 text-center"
-          data-testid="result-reward-receipt"
-        >
-          {rewardReceipt.awarded ? (
-            <>
-              <div className="text-[10px] uppercase tracking-[0.14em] text-muted">
-                {lang === "ru"
-                  ? "Запись в архиве"
-                  : lang === "de"
-                    ? "Archiveintrag"
-                    : "Archive entry"}
-              </div>
-              <div className="mt-1 text-lg font-bold text-accent">
-                +{rewardReceipt.xpGained} XP
-              </div>
-            </>
-          ) : (
-            <div className="text-xs text-muted">
-              {rewardReceipt.reason === "already-consumed"
-                ? lang === "ru"
-                  ? "Повтор: прогресс за этот пазл уже засчитан"
-                  : lang === "de"
-                    ? "Wiederholung: Der Fortschritt wurde bereits gezählt"
-                    : "Replay: this puzzle's progress was already counted"
-                : lang === "ru"
-                  ? "Эта игровая сессия не влияет на прогресс"
-                  : lang === "de"
-                    ? "Diese Spielsitzung zählt nicht zum Fortschritt"
-                    : "This game session does not count toward progression"}
-            </div>
-          )}
         </div>
       )}
 

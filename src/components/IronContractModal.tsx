@@ -33,7 +33,7 @@ export function IronContractModal({ onClose }: IronContractModalProps) {
           condition:
             "Решите задачу Medium. Первая ошибка допускается; вторая неверная четвёрка завершит попытку. Wink остаётся бесплатным.",
           reward:
-            "Без ставки и штрафа. Победа отмечает мастерство; базовый XP выдаётся только один раз за новую задачу.",
+            "Без ставки и штрафа. Победа отмечает мастерство; сгибы даются один раз за новую задачу.",
           start: "Начать испытание",
           cancel: "Не сейчас",
         }
@@ -56,7 +56,7 @@ export function IronContractModal({ onClose }: IronContractModalProps) {
             condition:
               "Solve a Medium puzzle. The first mistake is allowed; the second ends the attempt. Wink remains free.",
             reward:
-              "No stake and no penalty. A win records mastery; base XP is awarded only once for a new puzzle.",
+              "No stake and no penalty. A win records mastery; folds are given once per new puzzle.",
             start: "Start challenge",
             cancel: "Not now",
           };

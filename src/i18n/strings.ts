@@ -313,27 +313,6 @@ export interface Strings {
     tabStamps: string;
     stampsCount: (collected: number, total: number) => string;
   };
-  palimpsest: {
-    menuButton: string;
-    title: string;
-    subtitle: string;
-    obverseBadge: string;
-    reverseBadge: string;
-    obverseCompleteTitle: string;
-    obverseCompleteDesc: string;
-    flipButton: string;
-    completedTitle: string;
-    completedDetail: string;
-    doubleSealBadge: string;
-    archivalReward: string;
-    rulesHint: string;
-    backToMenu: string;
-    outOfMistakesTitle: string;
-    outOfMistakesDesc: string;
-    retryLayer: string;
-    openPassport: string;
-    recordedInPassport: string;
-  };
 }
 
 export const strings: Record<Lang, Strings> = {
@@ -645,29 +624,6 @@ export const strings: Record<Lang, Strings> = {
       tabPassport: "Passport",
       tabStamps: "Stamp Album",
       stampsCount: (c, t) => `${c}/${t} stamps`,
-    },
-    palimpsest: {
-      menuButton: "The Palimpsest",
-      title: "The Palimpsest",
-      subtitle: "Dual-Layer Archival Parchment",
-      obverseBadge: "Obverse Layer (1/2)",
-      reverseBadge: "Reverse Layer (2/2)",
-      obverseCompleteTitle: "✦ Obverse Deciphered! ✦",
-      obverseCompleteDesc:
-        "The surface ink is cleared. A deeper, orthogonal script emerges on the reverse.",
-      flipButton: "Flip Parchment ↷",
-      completedTitle: "Palimpsest Mastered",
-      completedDetail: "Both orthogonal layers of the ancient parchment have been deciphered.",
-      doubleSealBadge: "Double Archival Wax Seal",
-      archivalReward: "Cosmetic record: Palimpsest Stamp · awarded once",
-      rulesHint:
-        "Solve both orthogonal layers of the same 16 words. First by meaning, then by hidden structure.",
-      backToMenu: "Return to Archives",
-      outOfMistakesTitle: "Parchment Spoiled",
-      outOfMistakesDesc: "All 4 mistakes consumed. The ancient ink bled through.",
-      retryLayer: "Retry Layer",
-      openPassport: "Open Passport",
-      recordedInPassport: "Recorded in Archivist Passport",
     },
   },
 
@@ -985,29 +941,6 @@ export const strings: Record<Lang, Strings> = {
       tabStamps: "Marken-Album",
       stampsCount: (c, t) => `${c}/${t} Marken`,
     },
-    palimpsest: {
-      menuButton: "Das Palimpsest",
-      title: "Das Palimpsest",
-      subtitle: "Doppellagiges Pergament",
-      obverseBadge: "Vorderseite (1/2)",
-      reverseBadge: "Rückseite (2/2)",
-      obverseCompleteTitle: "✦ Vorderseite gelöst! ✦",
-      obverseCompleteDesc:
-        "Die Vorderseite ist gelöst. Auf der Rückseite zeigt sich eine zweite, verborgene Regel.",
-      flipButton: "Pergament wenden ↷",
-      completedTitle: "Palimpsest vollendet",
-      completedDetail: "Beide Seiten des alten Pergaments sind entschlüsselt.",
-      doubleSealBadge: "Doppeltes Archiv-Siegel",
-      archivalReward: "Kosmetischer Eintrag: Palimpsest-Marke · einmalig verliehen",
-      rulesHint:
-        "Löse beide Ebenen derselben 16 Wörter. Erst nach Bedeutung, dann nach verborgener Struktur.",
-      backToMenu: "Zurück zum Archiv",
-      outOfMistakesTitle: "Pergament beschädigt",
-      outOfMistakesDesc: "Alle 4 Fehler aufgebraucht. Die alte Tinte ist verlaufen.",
-      retryLayer: "Ebene neu starten",
-      openPassport: "Pass öffnen",
-      recordedInPassport: "Im Archivars-Pass vermerkt",
-    },
   },
 
   ru: {
@@ -1323,29 +1256,6 @@ export const strings: Record<Lang, Strings> = {
       tabPassport: "Паспорт",
       tabStamps: "Альбом марок",
       stampsCount: (c, t) => `${c}/${t} марок`,
-    },
-    palimpsest: {
-      menuButton: "Палимпсест",
-      title: "Палимпсест",
-      subtitle: "Двусторонний пергамент Архива",
-      obverseBadge: "Лицевая сторона (1/2)",
-      reverseBadge: "Оборотная сторона (2/2)",
-      obverseCompleteTitle: "✦ Лицевая сторона разгадана! ✦",
-      obverseCompleteDesc:
-        "Лицевая сторона разгадана. На обороте проявилось второе, скрытое правило.",
-      flipButton: "Перевернуть лист ↷",
-      completedTitle: "Палимпсест разгадан",
-      completedDetail: "Оба слоя древнего документа успешно разгаданы.",
-      doubleSealBadge: "Двойная сургучная печать архива",
-      archivalReward: "Косметическая запись: марка Палимпсеста · выдаётся один раз",
-      rulesHint:
-        "Разгадай обе стороны одних и тех же 16 слов: сначала по смыслу, потом по второму, скрытому правилу.",
-      backToMenu: "В архив",
-      outOfMistakesTitle: "Пергамент испорчен",
-      outOfMistakesDesc: "Превышен лимит в 4 ошибки. Древние чернила расплылись.",
-      retryLayer: "Переписать слой",
-      openPassport: "Открыть паспорт",
-      recordedInPassport: "Занесено в Паспорт архивариуса",
     },
   },
 };
