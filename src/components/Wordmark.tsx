@@ -44,7 +44,11 @@ export function Wordmark({ size = "md", animated = false, subtitle, showSublabel
       {sublabelOn && (
         <div className="mt-2 text-[10px] uppercase text-muted">by Neural Void</div>
       )}
-      {subtitle && <p className="mt-3 text-muted text-sm max-w-xs">{subtitle}</p>}
+      {subtitle && (
+        <p className="fw-hand fw-wordmark-line mt-2 max-w-sm text-balance text-xl leading-tight">
+          {subtitle}
+        </p>
+      )}
     </div>
   );
 }

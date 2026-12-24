@@ -12,6 +12,7 @@ import {
   SOLVED_GROUP_MARKERS,
 } from "../game/solvedColors";
 import { MOTION_CLASS } from "../styles/motion";
+import { bestHyphenation } from "../utils/hyphenate";
 import { FoldedCorner } from "./FoldedCorner";
 
 let measureCtx: CanvasRenderingContext2D | null | undefined;
@@ -25,19 +26,25 @@ function getMeasureCtx(): CanvasRenderingContext2D | null {
   return measureCtx;
 }
 
-/** Smallest font size we shrink a card label to before letting it wrap. */
-const MIN_FIT_PX = 9;
+/** Below this a word is broken with a hyphen instead of shrinking further. */
+const COMFORT_PX = 10.5;
+/** Smallest font size a label may ever get. */
+const MIN_FIT_PX = 8.5;
+
+const SEPARATORS = /([\s\-\u2010\u2011/]+)/u;
 
 /**
  * Shrinks the label so its longest unbreakable word fits on one line.
  * Without this, narrow phones broke German/Russian words mid-word with no
- * hyphen ("Trompet|e", "Kontrabas|ss").
+ * hyphen ("Trompet|e", "Kontrabas|ss"). A word that would need tiny print is
+ * reported back instead, and the card breaks it between syllables.
  */
 function useFitLongestWord(
   value: string,
   buttonRef: React.RefObject<HTMLButtonElement>,
   textRef: React.RefObject<HTMLSpanElement>,
-) {
+): string | null {
+  const [broken, setBroken] = useState<string | null>(null);
   useLayoutEffect(() => {
     const button = buttonRef.current;
     const text = textRef.current;
@@ -60,11 +67,24 @@ function useFitLongestWord(
       if (!(base > 0) || !(available > 0)) return;
       ctx.font = `${textStyle.fontWeight} ${base}px ${textStyle.fontFamily}`;
       const spacing = parseFloat(textStyle.letterSpacing) || 0;
-      let widest = 0;
-      for (const word of value.split(/[\s\-\u2010\u2011/]+/u)) {
-        if (!word) continue;
-        const w = ctx.measureText(word).width + spacing * Array.from(word).length;
-        if (w > widest) widest = w;
+      const measure = (word: string) =>
+        ctx.measureText(word).width + spacing * Array.from(word).length;
+      const longest = value
+        .split(SEPARATORS)
+        .reduce((a, b) => (measure(b) > measure(a) ? b : a), "");
+      let widest = measure(longest);
+      const halves = (base * available) / widest < COMFORT_PX ? bestHyphenation(longest) : null;
+      setBroken(halves ? longest : null);
+      if (halves) {
+        widest = Math.max(
+          ...value
+            .split(SEPARATORS)
+            .map((word) =>
+              word === longest
+                ? Math.max(measure(`${halves[0]}-`), measure(halves[1]))
+                : measure(word),
+            ),
+        );
       }
       if (widest > available) {
         const fitted = Math.max(MIN_FIT_PX, Math.floor(((base * available) / widest) * 2) / 2);
@@ -88,6 +108,24 @@ function useFitLongestWord(
       cancelAnimationFrame(frame);
     };
   }, [value, buttonRef, textRef]);
+  return broken;
+}
+
+/** The label, with one overlong word split. The hyphen is drawn by CSS, so the
+ *  text itself stays the word that was printed on the card. */
+function Label({ value, broken }: { value: string; broken: string | null }) {
+  const halves = broken ? bestHyphenation(broken) : null;
+  if (!broken || !halves) return <>{value}</>;
+  const at = value.indexOf(broken);
+  return (
+    <>
+      {value.slice(0, at)}
+      <span className="fw-hyphen">{halves[0]}</span>
+      <br />
+      {halves[1]}
+      {value.slice(at + broken.length)}
+    </>
+  );
 }
 
 /** Cards are laid by hand: a tiny angle that is stable for each word. */
@@ -137,7 +175,7 @@ export function Card({
 
   const ref = useRef<HTMLButtonElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
-  useFitLongestWord(value, ref, textRef);
+  const broken = useFitLongestWord(value, ref, textRef);
   const [isPressed, setIsPressed] = useState(false);
   // The deal animation must let go afterwards, or it would keep overriding the
   // tilt / lift transform and replay whenever another animation ends.
@@ -373,7 +411,7 @@ export function Card({
             {marker}
           </span>
         )}
-        {value}
+        <Label value={value} broken={broken} />
       </span>
     </button>
   );

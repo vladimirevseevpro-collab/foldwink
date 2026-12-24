@@ -46,7 +46,6 @@ try {
     await page.addInitScript(() => localStorage.setItem("foldwink:onboarded", "true"));
     await page.goto(baseUrl);
     await page.getByTestId("menu-today-card").waitFor({ timeout: 20_000 });
-    await page.getByTestId("menu-practice-toggle").click();
     await page.getByTestId("menu-practice-easy").click();
     const puzzle = await currentPuzzle(page);
     for (const group of puzzle.groups) {

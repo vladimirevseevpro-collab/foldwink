@@ -439,19 +439,21 @@
     0 2px 3px rgba(0, 0, 0, 0.35),
     0 14px 28px rgba(0, 0, 0, 0.32);
 }
-.fw-panel-accent {
-  border-color: color-mix(in srgb, var(--theme-accent) 60%, transparent);
-}
 
-.fw-topbar {
-  background: linear-gradient(
-    color-mix(in srgb, var(--theme-bg) 88%, transparent) 62%,
-    transparent
-  );
-}
-@media (min-width: 640px) {
+/* The bar gets a ground only once the page has scrolled beneath it. */
+@supports (animation-timeline: scroll()) {
   .fw-topbar {
-    background: none;
+    animation: fw-topbar-ground linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 48px;
+  }
+}
+@keyframes fw-topbar-ground {
+  from {
+    background-color: transparent;
+  }
+  to {
+    background-color: color-mix(in srgb, var(--theme-bg) 90%, transparent);
   }
 }
 

@@ -21,7 +21,7 @@ export function FoldsEarned({ receipt, profile, isWin }: Props) {
 
   return (
     <div
-      className={`mt-3 flex items-center gap-3 rounded-xl fw-panel px-4 py-2 ${grew ? "fw-panel-accent" : ""}`}
+      className={"mt-2 flex items-center justify-center gap-2"}
       data-testid="result-reward-receipt"
     >
       <div className="shrink-0">
@@ -29,7 +29,7 @@ export function FoldsEarned({ receipt, profile, isWin }: Props) {
       </div>
       {gained > 0 ? (
         <div className="text-left">
-          <div className="text-lg font-bold text-accent">+{s.folds(gained)}</div>
+          <div className="fw-display text-2xl font-bold text-accent">+{s.folds(gained)}</div>
           {grew && (
             <div className="mt-0.5 text-sm text-text">
               {s.newForm}: <strong>{s.forms[companionForm(after).id]}</strong>

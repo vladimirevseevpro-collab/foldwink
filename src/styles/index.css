@@ -700,27 +700,27 @@ button {
   --desk-b-rot: 78deg;
   --desk-ease: transform 900ms cubic-bezier(0.16, 0.82, 0.25, 1);
 }
-[data-theme="walnut"] .fw-desk {
+[data-theme="walnut"] :is(.fw-desk, .fw-table) {
   --desk-base: url("/desk/walnut/desk.webp");
   --desk-a: url("/desk/walnut/a.webp");
   --desk-b: url("/desk/walnut/b.webp");
   --desk-c: url("/desk/walnut/crane.webp");
 }
-[data-theme="matcha"] .fw-desk {
+[data-theme="matcha"] :is(.fw-desk, .fw-table) {
   --desk-base: url("/desk/matcha/desk.webp");
   --desk-a: url("/desk/matcha/a.webp");
   --desk-b: url("/desk/matcha/b.webp");
   --desk-c: url("/desk/matcha/crane.webp");
   --desk-shade: 10, 16, 12;
 }
-[data-theme="midnight"] .fw-desk {
+[data-theme="midnight"] :is(.fw-desk, .fw-table) {
   --desk-base: url("/desk/midnight/desk.webp");
   --desk-a: url("/desk/midnight/a.webp");
   --desk-b: url("/desk/midnight/b.webp");
   --desk-c: url("/desk/midnight/crane.webp");
   --desk-shade: 8, 10, 18;
 }
-[data-theme="manila"] .fw-desk {
+[data-theme="manila"] :is(.fw-desk, .fw-table) {
   --desk-base: url("/desk/manila/desk.webp");
   --desk-a: url("/desk/manila/a.webp");
   --desk-b: url("/desk/manila/b.webp");
@@ -729,13 +729,13 @@ button {
   /* the kraft sheet under the grid is light; keep muted labels readable */
   --desk-dim: 0.52;
 }
-[data-theme="hearth"] .fw-desk {
+[data-theme="hearth"] :is(.fw-desk, .fw-table) {
   --desk-base: url("/desk/hearth/desk.webp");
   --desk-c: url("/desk/walnut/crane.webp");
   --desk-foot: url("/desk/hearth/embers.webp");
   --desk-shade: 18, 10, 7;
 }
-[data-theme="chalk"] .fw-desk {
+[data-theme="chalk"] :is(.fw-desk, .fw-table) {
   --desk-base: url("/desk/chalk/desk.webp");
   --desk-a: url("/desk/chalk/a.webp");
   --desk-b: url("/desk/chalk/b.webp");
@@ -744,7 +744,7 @@ button {
   --desk-shade: 16, 24, 21;
   --desk-dim: 0.1;
 }
-[data-theme="silk"] .fw-desk {
+[data-theme="silk"] :is(.fw-desk, .fw-table) {
   --desk-base: url("/desk/silk/desk.webp");
   --desk-c: url("/desk/walnut/crane.webp");
   --desk-shade: 24, 16, 14;

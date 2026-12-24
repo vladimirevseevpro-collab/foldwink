@@ -86,7 +86,7 @@ export function DuelVerdictBanner({
     >
       <div className="flex items-center justify-center gap-2">
         <span className="text-xs uppercase font-extrabold tracking-widest text-amber-400">
-          ⚔️ {t.duel.bannerTitle}
+          {t.duel.bannerTitle}
         </span>
       </div>
 
@@ -119,7 +119,7 @@ export function DuelVerdictBanner({
 
       {/* Localized comparison summary */}
       <div className="text-xs font-bold text-muted">
-        {t.duel.yourResult}: {playerMistakes} {t.duel.mistakesWord(playerMistakes)} ⚔️{" "}
+        {t.duel.yourResult}: {playerMistakes} {t.duel.mistakesWord(playerMistakes)} ·{" "}
         {t.duel.challengerResult}: {challengerMistakes}{" "}
         {t.duel.mistakesWord(challengerMistakes)}
       </div>

@@ -269,7 +269,7 @@ export function App() {
   const shellClass =
     !onboarded || screen === "game"
       ? "max-w-[800px] px-3 sm:px-5 fw-safe-pt"
-      : "max-w-xl px-4 fw-safe-pt-screen";
+      : "max-w-xl lg:max-w-4xl px-4 fw-safe-pt-screen";
 
   return (
     <div className="w-full flex justify-center" data-fw-host={hostPresentation}>

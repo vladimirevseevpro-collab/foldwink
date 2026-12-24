@@ -290,10 +290,10 @@ export function GameScreen() {
                 ? t.mode.daily
                 : active.mode === "zen"
                   ? lang === "ru"
-                    ? "СЕРИЯ ДЗЕН 🧘"
+                    ? "СЕРИЯ ДЗЕН"
                     : lang === "de"
-                      ? "ZEN-SERIE 🧘"
-                      : "ZEN STREAK 🧘"
+                      ? "ZEN-SERIE"
+                      : "ZEN STREAK"
                   : t.mode.standard
             }` + (active.mode === "daily" && !active.countsToStats ? ` · ${t.mode.replay}` : "")
           }
@@ -428,11 +428,11 @@ export function GameScreen() {
             </Button>
             <Button
               variant="secondary"
-              className="max-[479px]:min-w-0 max-[479px]:flex-1 max-[479px]:px-2"
+              className="max-[479px]:min-w-0 max-[479px]:flex-1 max-[479px]:px-1.5 max-[479px]:text-sm"
               onClick={handleClear}
               disabled={active.selection.length === 0}
             >
-              <FoldwinkIcon name="clear" size={16} className="mr-1.5" />
+              <FoldwinkIcon name="clear" size={16} className="mr-1.5 max-[479px]:hidden" />
               {t.game.clear}
             </Button>
             <Button
@@ -440,8 +440,8 @@ export function GameScreen() {
               disabled={!canSubmit(active.selection)}
               className={
                 canSubmit(active.selection)
-                  ? "max-[479px]:min-w-0 max-[479px]:flex-1 max-[479px]:px-2 ring-2 ring-accent/40"
-                  : "max-[479px]:min-w-0 max-[479px]:flex-1 max-[479px]:px-2"
+                  ? "max-[479px]:min-w-0 max-[479px]:flex-1 max-[479px]:px-1.5 max-[479px]:text-sm ring-2 ring-accent/40"
+                  : "max-[479px]:min-w-0 max-[479px]:flex-1 max-[479px]:px-1.5 max-[479px]:text-sm"
               }
             >
               {t.game.submit}

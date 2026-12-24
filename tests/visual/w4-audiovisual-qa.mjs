@@ -130,15 +130,14 @@ for (const profile of profiles) {
   await page.getByRole("button", { name: /Passport|Паспорт|Pass/i }).click();
   const modal = page.locator(".fixed.inset-0.z-50").last();
   await modal.waitFor();
-  await modal.locator("button").nth(1).click();
+  await modal.getByRole("tab").nth(1).click();
   await page.waitForTimeout(250);
   const passport = await assertNoOverflow(page, `${profile.name}/passport-stamps`);
   await page.screenshot({
     path: path.join(screenshotsDir, `passport-stamps-${profile.language}-${profile.name}.png`),
   });
-  await modal.getByRole("button", { name: "✕" }).click();
+  await page.getByTestId("passport-close").click();
 
-  await page.getByTestId("menu-practice-toggle").click();
   await page.getByTestId("menu-practice-easy").click();
   await page.waitForSelector('[data-fw-screen="game"] .fw-card', { timeout: 20_000 });
   await page.waitForTimeout(500);

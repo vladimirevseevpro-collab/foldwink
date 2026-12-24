@@ -110,7 +110,7 @@ await runCases("w7-research-qa", [
       await page.getByText("Saved only on this device", { exact: false }).waitFor();
 
       await page.getByTestId("share-result-button").click();
-      await page.getByRole("button", { name: "Result text", exact: true }).click();
+      await page.getByRole("button", { name: "Text", exact: true }).click();
       await page.getByTestId("share-sheet-dialog").waitFor({ state: "detached" });
       await page.getByTestId("share-result-button").click();
       await page.getByTestId("share-sheet-close").click();
