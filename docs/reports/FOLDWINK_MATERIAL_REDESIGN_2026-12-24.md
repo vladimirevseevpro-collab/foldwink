@@ -8,6 +8,9 @@ The painted desk stays; everything on it now looks like an object lying there.
 - `src/fx/paper.ts` (new): canvas cranes and folded shards, used by both confetti components.
 - `src/fx/deskLight.ts` (new): one raw WebGL pass that lights the desk image as relief; the lamp follows pointer or tilt, solves send a ripple. Falls back to the CSS desk.
 - `src/fx/crane.ts` (new): the crane as a small 3D mesh with per-facet light, painted on 2D canvas.
+- `src/fx/foldCrane.ts`, `src/components/FoldCrane.tsx` (new): four solved cards glide together, fold twice and open as a crane. The `fold` cue is cut to the same timeline.
+- `src/audio/ambience.ts` (new): a quiet room tone per theme, synthesised live, with its own switch in the menu. It starts with the first tap and follows mute, theme and tab visibility.
+- Two new themes, open from the start: **By the Fire** (brick wall, breathing coals, sparks, crackle) and **Chalkboard** (slate cards, chalk drawings, chalk strokes instead of paper sounds). Artwork: `scripts/desk/scenes.py`.
 - `scripts/desk/textures.py` (new): regenerates every new texture in `public/textures/`.
 - Alegreya Variable (OFL-1.1) for titles and numerals, Latin and Cyrillic subsets.
 
@@ -22,5 +25,6 @@ No 3D engine or motion library (the owner asked for real light and depth, so two
 
 ## Open risks
 
+- Sound was checked by level and spectrum only; nobody has listened to it yet.
 - Not yet tried on a physical low-end phone. With software rendering (no GPU) the idle board runs at about 35-42 fps, down from 60.
 - The share card image keeps its previous design.

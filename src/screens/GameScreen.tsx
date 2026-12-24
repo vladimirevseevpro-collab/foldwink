@@ -7,6 +7,7 @@ import { Button } from "../components/Button";
 import { MistakesDots } from "../components/MistakesDots";
 import { FoldwinkTabs } from "../components/FoldwinkTabs";
 import { OrigamiFoldLockRow } from "../components/OrigamiFoldLockRow";
+import { FoldCrane } from "../components/FoldCrane";
 import { OrigamiConfetti } from "../components/OrigamiConfetti";
 import { SELECTION_SIZE } from "../game/types/game";
 import { canSubmit } from "../game/engine/submit";
@@ -109,6 +110,9 @@ export function GameScreen() {
         playbackRate: rate,
         eventKey: `${attemptFeedbackKey}:revision:${active?.revision ?? 0}:correct`,
       });
+      feedback("fold", {
+        eventKey: `${attemptFeedbackKey}:revision:${active?.revision ?? 0}:fold`,
+      });
     }
     if (flash === "one-away" && !terminal) {
       feedback("oneAway", {
@@ -205,7 +209,7 @@ export function GameScreen() {
   };
 
   const handleShuffle = (): void => {
-    feedback("select", { playbackRate: 0.88 });
+    feedback("shuffle");
     setShuffleSpinCount((count) => count + 1);
     reshuffleActive();
   };
@@ -290,6 +294,11 @@ export function GameScreen() {
           gameEnded={!!active.result}
         />
         <div className="relative">
+          <FoldCrane
+            selection={active.selection}
+            triggerKey={confettiTrigger}
+            colorIndex={latestSolvedColor}
+          />
           <OrigamiConfetti triggerKey={confettiTrigger} colorIndex={latestSolvedColor} />
           <Grid
             label={t.game.gridAria}

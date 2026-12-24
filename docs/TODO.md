@@ -1,5 +1,12 @@
 # TODO - Foldwink
 
+## ASMR redesign (2026-12-24, branch `claude/visual-richness`)
+
+- [x] Paper materials, live desk light, fold-into-crane, room tones, themes "By the Fire" and "Chalkboard". Report: `docs/reports/FOLDWINK_MATERIAL_REDESIGN_2026-12-24.md`.
+- [ ] First run without instructions: the board teaches by light, motion and sound.
+- [ ] Theme "Silk".
+- [ ] Owner listens to every cue and room tone on a phone and headphones.
+
 ## Detailed implementation specification — 2026-09-12
 
 - [x] Produce the requested technical specification: `docs/FOLDWINK_IMPLEMENTATION_SPEC_2026-09-12.md` — architecture/persistence, fair balance, curated onboarding/daily, reward eligibility, Paper Theatre UI, audio/motion, dependencies, privacy-aware measurement, QA and rollout.

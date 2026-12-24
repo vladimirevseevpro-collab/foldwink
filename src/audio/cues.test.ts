@@ -14,7 +14,7 @@ const audioDir = fileURLToPath(new URL("../../public/audio/", import.meta.url));
 
 describe("sound cue manifest", () => {
   it("maps every semantic event to one unique WAV", () => {
-    expect(SOUND_EVENTS).toHaveLength(9);
+    expect(SOUND_EVENTS).toHaveLength(11);
     expect(new Set(SOUND_EVENTS).size).toBe(SOUND_EVENTS.length);
     expect(Object.keys(SOUND_CUE_FILES)).toEqual([...SOUND_EVENTS]);
     expect(new Set(Object.values(SOUND_CUE_FILES)).size).toBe(SOUND_EVENTS.length);

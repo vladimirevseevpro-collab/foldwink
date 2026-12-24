@@ -17,7 +17,9 @@ export type FeedbackEvent =
   | "win"
   | "loss"
   | "tabReveal"
-  | "sealBreak";
+  | "sealBreak"
+  | "fold"
+  | "shuffle";
 
 const ROUTES: Record<FeedbackEvent, { sound: SoundEvent; haptic: HapticEvent | null }> = {
   select: { sound: "select", haptic: "select" },
@@ -30,6 +32,8 @@ const ROUTES: Record<FeedbackEvent, { sound: SoundEvent; haptic: HapticEvent | n
   win: { sound: "win", haptic: "win" },
   loss: { sound: "loss", haptic: "loss" },
   tabReveal: { sound: "tabReveal", haptic: null },
+  fold: { sound: "fold", haptic: null },
+  shuffle: { sound: "shuffle", haptic: "select" },
   sealBreak: { sound: "tabReveal", haptic: "sealBreak" },
 };
 

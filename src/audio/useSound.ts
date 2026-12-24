@@ -2,8 +2,10 @@ import { useCallback, useSyncExternalStore } from "react";
 import {
   getSoundSettings,
   playSound,
+  setAmbienceEnabled,
   setSoundMuted,
   setSoundVolume,
+  syncAmbience,
   type SoundEvent,
 } from "./sound";
 
@@ -28,6 +30,7 @@ function notify(): void {
 interface SettingsSnapshot {
   muted: boolean;
   volume: number;
+  ambience: boolean;
 }
 
 let snapshot: SettingsSnapshot = getSoundSettings();
@@ -44,19 +47,34 @@ function refresh(): void {
 export function useSoundSettings(): {
   muted: boolean;
   volume: number;
+  ambience: boolean;
   toggleMute: () => void;
+  toggleAmbience: () => void;
   setVolume: (v: number) => void;
 } {
   const s = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
   const toggleMute = useCallback(() => {
     setSoundMuted(!s.muted);
+    syncAmbience();
     refresh();
   }, [s.muted]);
+  const toggleAmbience = useCallback(() => {
+    setAmbienceEnabled(!s.ambience);
+    syncAmbience();
+    refresh();
+  }, [s.ambience]);
   const setVolume = useCallback((v: number) => {
     setSoundVolume(v);
     refresh();
   }, []);
-  return { muted: s.muted, volume: s.volume, toggleMute, setVolume };
+  return {
+    muted: s.muted,
+    volume: s.volume,
+    ambience: s.ambience,
+    toggleMute,
+    toggleAmbience,
+    setVolume,
+  };
 }
 
 import type { PlaySoundOptions } from "./sound";

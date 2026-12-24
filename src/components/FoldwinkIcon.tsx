@@ -12,7 +12,8 @@ export type FoldwinkIconName =
   | "shuffle"
   | "clear"
   | "wink"
-  | "install";
+  | "install"
+  | "ambience";
 
 interface Props extends Omit<SVGProps<SVGSVGElement>, "name"> {
   name: FoldwinkIconName;
@@ -96,6 +97,9 @@ export function FoldwinkIcon({ name, size = 18, className = "", ...props }: Prop
           <path d="M4 12s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5Z" />
           <path d="M9.5 12a2.5 2.5 0 0 0 5 0M17.5 4.5l.7-2M20 6l1.8-1.2" />
         </>
+      )}
+      {name === "ambience" && (
+        <path d="M3 9h10a2.5 2.5 0 1 0-2.4-3.2M3 13h15a2.5 2.5 0 1 1-2.4 3.2M3 17h7" />
       )}
       {name === "install" && (
         <>

@@ -52,6 +52,12 @@
   --theme-muted: #dccdb5;
   --fw-lamp: 255, 206, 128;
 }
+[data-theme="hearth"] {
+  --fw-lamp: 255, 150, 72;
+}
+[data-theme="chalk"] {
+  --fw-lamp: 236, 240, 220;
+}
 
 .fw-display,
 .fw-screen-title {
@@ -544,4 +550,208 @@
   .fw-accordion span {
     animation: none !important;
   }
+}
+
+/* ---------- By the fire ---------- */
+
+/* Full-width strip along the bottom edge: the ember bed or the chalk tray. */
+.fw-desk-foot {
+  display: none;
+  position: absolute;
+  inset: auto -24px -14px;
+  background: var(--desk-foot) center bottom / cover no-repeat;
+  transform: translate3d(calc(var(--desk-x) * -14px), calc(var(--desk-y) * -10px), 0);
+}
+:is([data-theme="hearth"], [data-theme="chalk"]) .fw-desk-foot {
+  display: block;
+}
+[data-theme="hearth"] .fw-desk-foot {
+  height: clamp(60px, 12vh, 118px);
+  mask-image: linear-gradient(transparent, #000 34%);
+}
+/* A quiet, sooty wall: the coals are the only bright thing in the room. */
+[data-theme="hearth"] .fw-desk {
+  --desk-lit-dim: 0.42;
+  --desk-dim: 0.5;
+}
+/* Two glow maps breathe out of step, so the heat wanders between the coals. */
+[data-theme="hearth"] .fw-desk-foot::before,
+[data-theme="hearth"] .fw-desk-foot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/desk/hearth/glow-1.webp") center bottom / cover no-repeat;
+  opacity: 0.12;
+  animation: fw-ember 5.3s ease-in-out infinite alternate;
+}
+[data-theme="hearth"] .fw-desk-foot::after {
+  background-image: url("/desk/hearth/glow-2.webp");
+  animation-duration: 7.9s;
+  animation-delay: -3s;
+}
+@keyframes fw-ember {
+  35% {
+    opacity: 0.5;
+  }
+  55% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0.85;
+  }
+}
+/* Firelight on the wall. */
+[data-theme="hearth"] .fw-desk-shade {
+  inset: auto -10% -6%;
+  height: 74%;
+  background: radial-gradient(
+    ellipse 60% 100% at 50% 100%,
+    rgba(255, 122, 40, 0.42),
+    rgba(255, 96, 24, 0.12) 50%,
+    transparent 76%
+  );
+  animation: fw-firelight 6.7s ease-in-out infinite;
+}
+@keyframes fw-firelight {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  27% {
+    opacity: 0.76;
+  }
+  52% {
+    opacity: 1;
+  }
+  61% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.94;
+  }
+}
+/* Dust turns into sparks that rise from the coals and burn out. */
+[data-theme="hearth"] .fw-mote {
+  --mote: 5px;
+  --fw-mote-color: 255, 176, 84;
+  top: auto !important;
+  bottom: 7vh;
+  animation-name: fw-spark;
+  animation-timing-function: cubic-bezier(0.2, 0.5, 0.5, 1);
+}
+@keyframes fw-spark {
+  0%,
+  52% {
+    opacity: 0;
+    transform: none;
+  }
+  56% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate(16px, -20vh);
+  }
+  84% {
+    opacity: 0.7;
+    transform: translate(-6px, -38vh);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(20px, -54vh) scale(0.4);
+  }
+}
+[data-theme="hearth"] :is(.fw-desk-a, .fw-desk-b) {
+  display: none;
+}
+
+/* ---------- Chalkboard ---------- */
+
+[data-theme="chalk"] .fw-desk {
+  --desk-lit-dim: 0;
+  --desk-b-rot: -4deg;
+}
+[data-theme="chalk"] .fw-desk-foot {
+  height: 84px;
+  background-size: 1600px auto;
+}
+/* Phones: the strip slips further down, clear of the menu footer. */
+@media (max-width: 640px) {
+  :is([data-theme="hearth"], [data-theme="chalk"]) .fw-desk-foot {
+    bottom: -34px;
+  }
+}
+/* Drawings are on the board, not above it: no shadow, no parallax of their own. */
+[data-theme="chalk"] .fw-desk-prop {
+  --prop-size: contain;
+  --prop-pos: center;
+  opacity: 0.5;
+  transform: none;
+}
+[data-theme="chalk"] .fw-desk-prop::before {
+  content: none;
+}
+[data-theme="chalk"] .fw-desk-prop::after {
+  filter: none;
+}
+[data-theme="chalk"] .fw-desk-b {
+  bottom: 96px;
+  left: 2vw;
+}
+[data-theme="chalk"] .fw-desk-a {
+  right: 2vw;
+}
+@media (max-width: 1099px) {
+  [data-theme="chalk"] :is(.fw-desk-a, .fw-desk-b) {
+    display: none;
+  }
+}
+[data-theme="chalk"] .fw-mote {
+  --mote: 5px;
+}
+/* Cards are slips of slate with a chalk outline; a selected one is chalked in. */
+[data-theme="chalk"] .fw-mat {
+  background: rgba(20, 29, 26, 0.55);
+  box-shadow:
+    inset 0 0 0 2px rgba(236, 240, 226, 0.3),
+    inset 0 0 26px rgba(0, 0, 0, 0.35);
+}
+[data-theme="chalk"] .fw-mat-stitch,
+[data-theme="chalk"] .fw-mat-lift::after {
+  display: none;
+}
+[data-theme="chalk"] .fw-card[data-state="idle"] {
+  color: #f4f4ec;
+  border-color: rgba(240, 243, 230, 0.62);
+  background: #2b3a35 linear-gradient(158deg, rgba(255, 255, 255, 0.09), transparent 60%);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+[data-theme="chalk"] .fw-tab-paper.bg-paper {
+  color: #f4f4ec;
+  border-color: rgba(240, 243, 230, 0.5);
+  background: #2b3a35 linear-gradient(158deg, rgba(255, 255, 255, 0.09), transparent 60%);
+}
+[data-theme="chalk"] .fw-tab-paper.bg-paper.border-accent {
+  border-color: var(--theme-accent);
+}
+[data-theme="chalk"] .fw-card[data-state="selected"] {
+  color: #1d2723;
+  border-color: #fffef4;
+  background: #f1f0e4 var(--fw-washi);
+}
+
+/* Small print needs calm ground when the desk has something along its edge. */
+.fw-footer {
+  position: relative;
+}
+:is([data-theme="hearth"], [data-theme="chalk"]) .fw-footer::before {
+  content: "";
+  position: absolute;
+  inset: -14px -22px -18px;
+  z-index: -1;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--theme-bg) 84%, transparent);
+  filter: blur(9px);
 }

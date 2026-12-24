@@ -94,6 +94,7 @@ export function DeskScene() {
       </div>
       <div className="fw-desk-shade" />
       <div className="fw-desk-light" />
+      <div className="fw-desk-layer fw-desk-foot" />
       <DeskAtmosphere />
     </div>
   );

@@ -80,6 +80,28 @@ const THEME_PALETTES: Record<DeskTheme, ShareCardPalette> = {
     accentEdge: "#b87b22",
     ...SHARED_CARD_STAMPS,
   },
+  hearth: {
+    bg: "#170f0c",
+    surface: "#241814",
+    surfaceHi: "#33221b",
+    line: "#4c3328",
+    text: "#fbeee0",
+    muted: "#c3a48f",
+    accent: "#f0843c",
+    accentEdge: "#b85a20",
+    ...SHARED_CARD_STAMPS,
+  },
+  chalk: {
+    bg: "#18211e",
+    surface: "#202c28",
+    surfaceHi: "#2a3934",
+    line: "#42564e",
+    text: "#f4f4ec",
+    muted: "#a5b8af",
+    accent: "#f2d16b",
+    accentEdge: "#bb983a",
+    ...SHARED_CARD_STAMPS,
+  },
 };
 
 export function getShareCardPalette(theme?: DeskTheme): ShareCardPalette {

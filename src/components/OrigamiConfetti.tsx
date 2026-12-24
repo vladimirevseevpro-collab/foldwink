@@ -33,8 +33,8 @@ export function OrigamiConfetti({ triggerKey, colorIndex = 0 }: Props) {
       y,
       spreadX: rect.width * 0.42,
       colors: PALETTE_GROUPS[colorIndex % PALETTE_GROUPS.length],
-      shards: 34,
-      cranes: 5,
+      shards: 24,
+      cranes: 0,
       craneSize: Math.min(34, 18 + rect.width / 50),
       durationMs: 1700,
     });

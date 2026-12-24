@@ -3,7 +3,8 @@
  * origami cranes that flap away. Plain canvas polygons with per-facet light, no
  * libraries. Units are CSS pixels, time is milliseconds.
  */
-import { craneMesh, facetLight, rotate, type Triangle } from "./crane";
+import { craneMesh } from "./crane";
+import { paintMesh } from "./foldCrane";
 
 /** Lighten (amount > 0) or darken (amount < 0) a #rrggbb colour. */
 export function shade(hex: string, amount: number): string {
@@ -26,35 +27,6 @@ function facet(ctx: CanvasRenderingContext2D, fill: string, points: readonly Poi
   ctx.closePath();
   ctx.fillStyle = fill;
   ctx.fill();
-  // A hairline in the same colour closes the seams between facets.
-  ctx.strokeStyle = fill;
-  ctx.lineWidth = 0.02;
-  ctx.stroke();
-}
-
-/** Draws the 3D crane at the current canvas origin, about 2 units long. */
-function drawCrane(
-  ctx: CanvasRenderingContext2D,
-  color: string,
-  flap: number,
-  yaw: number,
-  pitch: number,
-  roll: number,
-): void {
-  const facets = craneMesh(flap)
-    .map((triangle) => triangle.map((v) => rotate(v, yaw, pitch, roll)) as unknown as Triangle)
-    .map((triangle) => ({ triangle, z: triangle[0][2] + triangle[1][2] + triangle[2][2] }))
-    .sort((a, b) => a.z - b.z);
-  for (const { triangle } of facets) {
-    facet(
-      ctx,
-      shade(color, facetLight(triangle) * 1.02 - 0.46),
-      triangle.map(([x, y, z]) => {
-        const depth = 5 / (5 - z);
-        return [x * depth, y * depth] as const;
-      }),
-    );
-  }
 }
 
 /** A square of paper with one diagonal crease, tumbling around its fold. */
@@ -172,10 +144,10 @@ export function playPaperBurst(canvas: HTMLCanvasElement, burst: PaperBurst): ()
         // Bank through a slow turn while heading outwards.
         const turn = Math.sin(t * 1.1 + piece.phase) * 0.55;
         const yaw = (piece.vx < 0 ? Math.PI : 0) + turn + 0.35;
-        drawCrane(
+        paintMesh(
           ctx,
-          piece.color,
-          Math.sin(t * piece.spin + piece.phase),
+          craneMesh(Math.sin(t * piece.spin + piece.phase)),
+          (light) => shade(piece.color, light * 1.02 - 0.46),
           yaw,
           piece.vx < 0 ? 0.38 : -0.38,
           0.42 + Math.sin(t * 1.1 + piece.phase + 1) * 0.3,

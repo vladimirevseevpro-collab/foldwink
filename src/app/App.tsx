@@ -13,7 +13,7 @@ import { getFirstTouch } from "../monetization/attribution";
 import { SupporterThankYou } from "../components/SupporterThankYou";
 import { PersistenceRecoveryBanner } from "../components/PersistenceRecoveryBanner";
 
-import { disposeSound, suspendSound } from "../audio/sound";
+import { disposeSound, suspendSound, syncAmbience } from "../audio/sound";
 import {
   decodeSharedPuzzleFromHash,
   validateAndBuildSharedPuzzle,
@@ -60,9 +60,25 @@ export function App() {
   useEffect(() => {
     const handleVisibility = (): void => {
       if (document.visibilityState === "hidden") suspendSound();
+      else if (awake) syncAmbience();
     };
+    // Room tone starts with the first tap or key and follows the desk theme.
+    let awake = false;
+    const wake = (): void => {
+      awake = true;
+      syncAmbience();
+    };
+    const themes = new MutationObserver(() => {
+      if (awake) syncAmbience();
+    });
+    themes.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+    window.addEventListener("click", wake);
+    window.addEventListener("keydown", wake);
     document.addEventListener("visibilitychange", handleVisibility);
     return () => {
+      themes.disconnect();
+      window.removeEventListener("click", wake);
+      window.removeEventListener("keydown", wake);
       document.removeEventListener("visibilitychange", handleVisibility);
       disposeSound();
     };

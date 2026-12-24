@@ -1,4 +1,4 @@
-﻿export type DeskTheme = "walnut" | "matcha" | "midnight" | "manila";
+﻿export type DeskTheme = "walnut" | "matcha" | "midnight" | "manila" | "hearth" | "chalk";
 
 export interface ThemeInfo {
   id: DeskTheme;
@@ -52,6 +52,26 @@ export const THEMES: readonly ThemeInfo[] = [
     bgColor: "#1f1a14",
     unlockSolvedCount: 20,
   },
+  {
+    id: "hearth",
+    labelEn: "By the Fire",
+    labelRu: "У камина",
+    labelDe: "Am Kamin",
+    icon: "🔥",
+    paletteColor: "#f0843c",
+    bgColor: "#170f0c",
+    unlockSolvedCount: 0,
+  },
+  {
+    id: "chalk",
+    labelEn: "Chalkboard",
+    labelRu: "Меловая доска",
+    labelDe: "Kreidetafel",
+    icon: "✏️",
+    paletteColor: "#f2d16b",
+    bgColor: "#18211e",
+    unlockSolvedCount: 0,
+  },
 ];
 
 function syncThemeColorMeta(theme: DeskTheme): void {
@@ -68,10 +88,7 @@ export function loadTheme(): DeskTheme {
   }
   try {
     const raw = localStorage.getItem(THEME_STORAGE_KEY);
-    if (raw === "matcha" || raw === "midnight" || raw === "manila" || raw === "walnut") {
-      return raw;
-    }
-    return "walnut";
+    return THEMES.find((theme) => theme.id === raw)?.id ?? "walnut";
   } catch {
     return "walnut";
   }

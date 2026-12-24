@@ -5,6 +5,7 @@ import { Wordmark } from "../components/Wordmark";
 import { DailyCompleteCard } from "../components/DailyCompleteCard";
 import { DailyFold } from "../components/DailyFold";
 import { SoundToggle } from "../components/SoundToggle";
+import { AmbienceToggle } from "../components/AmbienceToggle";
 import { HapticsToggle } from "../components/HapticsToggle";
 import { LanguageToggle } from "../components/LanguageToggle";
 import { ThemeSelector } from "../components/ThemeSelector";
@@ -452,9 +453,10 @@ export function MenuScreen() {
         </>
       )}
 
-      <div className="flex w-full max-w-sm flex-col items-center gap-3 text-[11px] text-muted">
+      <div className="fw-footer flex w-full max-w-sm flex-col items-center gap-3 text-[11px] text-muted">
         <div className="flex flex-wrap items-center justify-center gap-2">
           <SoundToggle />
+          <AmbienceToggle />
           <HapticsToggle />
           <ThemeSelector />
           <LanguageToggle />

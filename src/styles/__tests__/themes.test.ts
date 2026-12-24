@@ -66,9 +66,16 @@ describe("themes system", () => {
     expect(document.documentElement.getAttribute("data-theme")).toBe("matcha");
   });
 
-  it("defines 4 distinctive desk themes with unlock tiers", () => {
-    expect(THEMES.length).toBe(4);
-    expect(THEMES.map((t) => t.id)).toEqual(["walnut", "matcha", "midnight", "manila"]);
+  it("defines 6 distinctive desk themes with unlock tiers", () => {
+    expect(THEMES.length).toBe(6);
+    expect(THEMES.map((t) => t.id)).toEqual([
+      "walnut",
+      "matcha",
+      "midnight",
+      "manila",
+      "hearth",
+      "chalk",
+    ]);
   });
 
   it("declares --theme-accent-depth for every desk theme in CSS", () => {

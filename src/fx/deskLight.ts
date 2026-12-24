@@ -172,7 +172,12 @@ export function startDeskLight(canvas: HTMLCanvasElement): () => void {
   const loadDesk = () => {
     const style = getComputedStyle(host);
     const list = (name: string) => style.getPropertyValue(name).split(",").map(Number);
-    const url = /url\(["']?([^"')]+)/u.exec(style.getPropertyValue("--desk-base"))?.[1];
+    // The computed background is absolute; the raw variable would be relative to
+    // the stylesheet and break when the game runs from a sub-folder.
+    const base = host.querySelector(".fw-desk-base");
+    const url = base
+      ? /url\(["']?([^"')]+)["']?\)\s*$/u.exec(getComputedStyle(base).backgroundImage)?.[1]
+      : undefined;
     if (!url) return;
     const image = new Image();
     image.onload = () => {

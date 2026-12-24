@@ -109,6 +109,36 @@ body {
   );
 }
 
+[data-theme="hearth"] {
+  --theme-bg: #170f0c;
+  --theme-surface: #241814;
+  --theme-surface-hi: #33221b;
+  --theme-surface-hover: #402b22;
+  --theme-text: #fbeee0;
+  --theme-muted: #d9bfab;
+  --theme-accent: #f0843c;
+  --theme-accent-hi: #f89c5c;
+  --theme-accent-border: #b85a20;
+  --theme-accent-depth: #83380f;
+  --theme-line: #4c3328;
+  --theme-glow: radial-gradient(ellipse at center, rgba(240, 132, 60, 0.13), transparent 75%);
+}
+
+[data-theme="chalk"] {
+  --theme-bg: #18211e;
+  --theme-surface: #202c28;
+  --theme-surface-hi: #2a3934;
+  --theme-surface-hover: #34463f;
+  --theme-text: #f4f4ec;
+  --theme-muted: #bccbc3;
+  --theme-accent: #f2d16b;
+  --theme-accent-hi: #f8df91;
+  --theme-accent-border: #bb983a;
+  --theme-accent-depth: #6f570f;
+  --theme-line: #42564e;
+  --theme-glow: radial-gradient(ellipse at center, rgba(240, 240, 220, 0.13), transparent 75%);
+}
+
 body {
   margin: 0;
   background-color: var(--theme-bg, #1a1614);
@@ -684,6 +714,21 @@ button {
   /* the kraft sheet under the grid is light; keep muted labels readable */
   --desk-dim: 0.52;
 }
+[data-theme="hearth"] .fw-desk {
+  --desk-base: url("/desk/hearth/desk.webp");
+  --desk-c: url("/desk/walnut/crane.webp");
+  --desk-foot: url("/desk/hearth/embers.webp");
+  --desk-shade: 18, 10, 7;
+}
+[data-theme="chalk"] .fw-desk {
+  --desk-base: url("/desk/chalk/desk.webp");
+  --desk-a: url("/desk/chalk/a.webp");
+  --desk-b: url("/desk/chalk/b.webp");
+  --desk-c: url("/desk/chalk/c.webp");
+  --desk-foot: url("/desk/chalk/ledge.webp");
+  --desk-shade: 16, 24, 21;
+  --desk-dim: 0.1;
+}
 .fw-desk-layer {
   position: absolute;
   transition: var(--desk-ease);
@@ -781,13 +826,7 @@ button {
   }
 }
 /* The game mat lies on the desk too: its soft shadow leans with the props. */
-:is(
-    [data-theme="walnut"],
-    [data-theme="matcha"],
-    [data-theme="midnight"],
-    [data-theme="manila"]
-  )
-  .fw-mat-lift::after {
+[data-theme] .fw-mat-lift::after {
   content: "";
   position: absolute;
   inset: 3% 1% -2% 1%;

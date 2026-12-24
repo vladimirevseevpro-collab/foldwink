@@ -201,6 +201,8 @@ export interface Strings {
   settings: {
     soundOn: string;
     soundOff: string;
+    ambienceOn: string;
+    ambienceOff: string;
     hapticsOn: string;
     hapticsOff: string;
   };
@@ -524,6 +526,8 @@ export const strings: Record<Lang, Strings> = {
     settings: {
       soundOn: "Sound on",
       soundOff: "Sound off",
+      ambienceOn: "Ambience on",
+      ambienceOff: "Ambience off",
       hapticsOn: "Haptics on",
       hapticsOff: "Haptics off",
     },
@@ -859,6 +863,8 @@ export const strings: Record<Lang, Strings> = {
     settings: {
       soundOn: "Ton an",
       soundOff: "Ton aus",
+      ambienceOn: "Atmosphäre an",
+      ambienceOff: "Atmosphäre aus",
       hapticsOn: "Vibration an",
       hapticsOff: "Vibration aus",
     },
@@ -1196,6 +1202,8 @@ export const strings: Record<Lang, Strings> = {
     settings: {
       soundOn: "Звук вкл.",
       soundOff: "Звук выкл.",
+      ambienceOn: "Атмосфера вкл.",
+      ambienceOff: "Атмосфера выкл.",
       hapticsOn: "Вибро вкл.",
       hapticsOff: "Вибро выкл.",
     },
