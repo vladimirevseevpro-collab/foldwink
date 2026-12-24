@@ -24,7 +24,7 @@ Chrome at 390x844 in Russian: ember ready, armed and spent, two warm words of on
 
 ## Open Risks
 
-- Warmth reuses the Wink sound until it has its own.
+- The ember cue is built from the existing wood and paper recordings and has not been judged by ear.
 - Its strength against Wink is a guess and needs real players.
 - Not checked on physical phones or by ear.
 

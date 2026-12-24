@@ -216,7 +216,7 @@ export function GameScreen() {
     if (solvedItems.has(value)) return;
     if (emberArmed) {
       setEmberArmed(false);
-      feedback("wink");
+      feedback("ember");
       warmWord(value);
       return;
     }
