@@ -143,7 +143,7 @@ export function FoldwinkTabs({
         {tabs.map((tab, idx) => {
           const colorIdx = colorIndexForGroup(puzzle, tab.groupId);
           const rot = TAB_ROTATIONS[idx % TAB_ROTATIONS.length];
-          const base = `fw-tab-item relative h-14 overflow-hidden rounded-t-xl rounded-b-[4px] border border-b-2 px-2 py-1.5 font-bold text-center whitespace-normal break-words flex items-center justify-center shadow-tab3D ${rot} before:absolute before:inset-x-2 before:top-1 before:h-[1px] before:bg-white/35 ${tabTextClass(tab.display)} ${MOTION_CLASS.baseTransition} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface`;
+          const base = `fw-tab-item fw-tab-paper relative h-14 overflow-hidden rounded-t-xl rounded-b-[4px] border border-b-2 px-2 py-1.5 font-bold text-center whitespace-normal break-words flex items-center justify-center shadow-tab3D ${rot} ${tabTextClass(tab.display)} ${MOTION_CLASS.baseTransition} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface`;
           const clickable = winkAvailable && !tab.solved;
           const tabKey = tab.solved || tab.winked ? tab.groupId : `${tab.groupId}:${stageKey}`;
 
@@ -152,7 +152,7 @@ export function FoldwinkTabs({
           const isArmed = clickable && armedGroupId === tab.groupId;
           let cls: string;
           if (tab.solved) {
-            cls = `${base} ${SOLVED_COLOR_CLASSES[colorIdx]}`;
+            cls = `${base} fw-washi-${colorIdx + 1} ${SOLVED_COLOR_CLASSES[colorIdx]}`;
           } else if (tab.winked) {
             cls = `${base} bg-paper border-accent text-ink ${MOTION_CLASS.tabFlap}`;
           } else if (isArmed) {

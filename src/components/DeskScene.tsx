@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { DeskAtmosphere } from "./DeskAtmosphere";
 
 /**
  * Painted desk behind the game: a generated desk surface plus a few cut-out
@@ -80,7 +81,14 @@ export function DeskScene() {
       <div className="fw-desk-layer fw-desk-base" />
       <div className="fw-desk-layer fw-desk-prop fw-desk-c" />
       <div className="fw-desk-layer fw-desk-prop fw-desk-b" />
-      <div className="fw-desk-layer fw-desk-prop fw-desk-a" />
+      <div className="fw-desk-layer fw-desk-prop fw-desk-a">
+        <span className="fw-steam" />
+        <span className="fw-steam" />
+        <span className="fw-steam" />
+      </div>
+      <div className="fw-desk-shade" />
+      <div className="fw-desk-light" />
+      <DeskAtmosphere />
     </div>
   );
 }

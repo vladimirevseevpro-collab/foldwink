@@ -241,7 +241,7 @@ export function GameScreen() {
         />
       )}
       <div>
-        <div className="sticky top-0 z-40 -mx-3 sm:-mx-5 mb-2 border-b border-line/40 bg-bg/75 backdrop-blur-md px-3 sm:px-5 sm:rounded-b-xl fw-safe-pt">
+        <div className="sticky top-0 z-40 -mx-3 sm:-mx-5 mb-2 fw-topbar px-3 sm:px-5 fw-safe-pt">
           <button
             type="button"
             data-testid="game-back-sticky"

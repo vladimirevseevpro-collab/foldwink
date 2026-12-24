@@ -49,7 +49,7 @@ export function DailyFold({ history, today = todayLocal(), className = "" }: Pro
 
   return (
     <div
-      className={`rounded-lg border border-line bg-surface px-2 py-2.5 sm:px-3 ${className}`}
+      className={`rounded-xl fw-panel px-2 py-2.5 sm:px-3 ${className}`}
       data-testid="daily-fold"
       role="list"
       aria-label={t.daily.label}

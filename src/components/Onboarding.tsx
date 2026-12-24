@@ -194,8 +194,8 @@ export function Onboarding({ onDismiss, presentation = "dialog", onComplete, onS
                     onClick={() => toggle(index)}
                     className={`relative overflow-hidden min-h-14 rounded-lg border-2 px-2 py-3 text-center text-base font-bold transition-[transform,box-shadow,background-color,border-color] duration-150 ${
                       isSelected
-                        ? "border-accent bg-paperHi text-ink shadow-paperSelected -translate-y-[1px]"
-                        : "border-paperBorder bg-paper text-ink shadow-paperRest hover:shadow-paperHover hover:bg-paperHi"
+                        ? "border-accent fw-tab-paper bg-paperHi text-ink shadow-paperSelected -translate-y-[1px]"
+                        : "border-paperBorder fw-tab-paper bg-paper text-ink shadow-paperRest hover:shadow-paperHover"
                     }`}
                   >
                     {isSelected && <FoldedCorner />}

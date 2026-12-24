@@ -296,7 +296,7 @@ export function ResultScreen() {
 
       {isWin && rewardReceipt && (
         <div
-          className="mt-3 rounded-lg border border-line bg-surface px-4 py-3 text-center"
+          className="mt-3 rounded-xl fw-panel px-4 py-3 text-center"
           data-testid="result-reward-receipt"
         >
           {rewardReceipt.awarded ? (
@@ -332,7 +332,7 @@ export function ResultScreen() {
 
       {earnedMilestone && (
         <div
-          className="mt-3 flex items-center gap-3 rounded-lg border border-accent/60 bg-surface px-4 py-3"
+          className="mt-3 flex items-center gap-3 rounded-xl fw-panel fw-panel-accent px-4 py-3"
           data-testid="result-collection-milestone"
         >
           <StampArtwork stampId={earnedMilestone.id} color={earnedMilestone.color} size={42} />
@@ -354,10 +354,8 @@ export function ResultScreen() {
 
       {isWin && (
         <div
-          className={`mt-3 rounded-lg px-4 py-2.5 text-center border ${
-            grade.noWinkMedium || showNewBest
-              ? "bg-surface border-accent/60"
-              : "bg-surface border-line"
+          className={`mt-3 rounded-xl fw-panel px-4 py-2.5 text-center ${
+            grade.noWinkMedium || showNewBest ? "fw-panel-accent" : ""
           }`}
         >
           <div className="flex items-center justify-center gap-2">
@@ -397,7 +395,7 @@ export function ResultScreen() {
       )}
 
       {!isWin && (
-        <div className="mt-3 rounded-lg bg-surface border border-line px-4 py-3 text-center">
+        <div className="mt-3 rounded-xl fw-panel px-4 py-3 text-center">
           <div className="text-[10px] uppercase text-muted mb-1">{t.result.closeOne}</div>
           <p className="text-sm text-text">
             {pickVariant(t.result.missedVariants, puzzle.id)}{" "}
@@ -406,10 +404,7 @@ export function ResultScreen() {
         </div>
       )}
 
-      <div
-        className="mt-3 rounded-lg border border-line bg-surface px-4 py-3"
-        data-testid="board-feedback"
-      >
+      <div className="mt-3 rounded-xl fw-panel px-4 py-3" data-testid="board-feedback">
         <div className="text-xs text-muted">
           {lang === "ru"
             ? "Какая-то связь показалась неочевидной?"
@@ -474,7 +469,7 @@ export function ResultScreen() {
 
       {isDaily && dailyMoment && (
         <div
-          className="mt-3 rounded-lg border border-line bg-surface px-4 py-3 text-center"
+          className="mt-3 rounded-xl fw-panel px-4 py-3 text-center"
           data-testid="daily-personal-moment"
         >
           <div className="text-[10px] uppercase text-muted">{t.daily.momentLabel}</div>

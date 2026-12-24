@@ -101,7 +101,7 @@ export function StatsScreen() {
       )}
 
       <section
-        className="mt-4 rounded-xl border border-line bg-surface px-4 py-3"
+        className="mt-4 rounded-xl fw-panel px-4 py-3"
         aria-labelledby="collection-progress-title"
         data-testid="stats-collection-progress"
       >
@@ -166,7 +166,7 @@ export function StatsScreen() {
       </div>
 
       {stats.gamesPlayed === 0 && (
-        <div className="mt-4 rounded-lg bg-surface border border-line px-4 py-3 text-center">
+        <div className="mt-4 rounded-xl fw-panel px-4 py-3 text-center">
           <div className="text-[10px] uppercase text-muted mb-1">{t.stats.emptyRecord}</div>
           <p className="text-sm text-text">{t.stats.emptyRecordDetail}</p>
         </div>

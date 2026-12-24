@@ -187,7 +187,7 @@ export function MenuScreen() {
         <>
           {active && puzzle && !active.result && (
             <section
-              className="w-full max-w-[20rem] rounded-xl border border-accent bg-surfaceHi p-4 text-left shadow-ready"
+              className="w-full max-w-[24rem] rounded-xl fw-panel fw-panel-accent p-4 text-left"
               aria-labelledby="continue-puzzle-title"
               data-testid="menu-continue-card"
             >
@@ -203,21 +203,28 @@ export function MenuScreen() {
           )}
 
           <section
-            className="w-full max-w-[20rem] rounded-xl border border-accent/60 bg-surfaceHi/70 p-4 text-left shadow-sm"
+            className="fw-letter w-full max-w-[24rem] p-4 text-left sm:p-5"
             aria-labelledby="today-puzzle-title"
             data-testid="menu-today-card"
           >
-            <div className="fw-kicker flex items-center gap-1.5 text-accent">
-              <FoldwinkIcon name="today" size={14} />
-              {t.daily.todayMarker}
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0 pt-1">
+                <div className="fw-kicker fw-letter-accent flex items-center gap-1.5">
+                  <FoldwinkIcon name="today" size={14} />
+                  {t.daily.todayMarker}
+                </div>
+                <h2 id="today-puzzle-title" className="fw-letter-title mt-1.5 text-ink">
+                  {t.daily.label}
+                </h2>
+                <p className="mt-1.5 text-sm leading-snug text-ink/75">{todayLabel}</p>
+              </div>
+              <div className="fw-calendar-leaf" aria-hidden="true">
+                <span className="fw-display">{new Date().getDate()}</span>
+              </div>
             </div>
-            <h2 id="today-puzzle-title" className="mt-1 fw-screen-title text-text">
-              {t.daily.label}
-            </h2>
-            <p className="mt-1 fw-body-copy text-muted">{todayLabel}</p>
             <Button
               variant={dailyDone ? "secondary" : "primary"}
-              className="mt-3 w-full"
+              className="mt-4 w-full"
               onClick={startDaily}
               disabled={!dailyAvailable}
               data-testid="menu-daily-action"
@@ -229,7 +236,7 @@ export function MenuScreen() {
                 : t.menu.dailyUnavailable}
             </Button>
             {!dailyAvailable && (
-              <p className="mt-2 text-xs leading-relaxed text-muted" role="status">
+              <p className="mt-2 text-xs leading-relaxed text-ink/75" role="status">
                 {t.menu.dailyUnavailableDetail}
               </p>
             )}
@@ -243,7 +250,7 @@ export function MenuScreen() {
           )}
 
           {graceWaxNotice && (
-            <div className="w-full max-w-[20rem] p-2.5 rounded-xl border border-amber-500/50 bg-amber-950/40 text-amber-200 text-xs flex items-center justify-between shadow-sm animate-in fade-in duration-200">
+            <div className="w-full max-w-[24rem] p-2.5 rounded-xl border border-amber-500/50 bg-amber-950/40 text-amber-200 text-xs flex items-center justify-between shadow-sm animate-in fade-in duration-200">
               <span className="font-medium">{graceWaxNotice}</span>
               <button
                 type="button"
@@ -255,11 +262,11 @@ export function MenuScreen() {
             </div>
           )}
 
-          <DailyFold history={dailyHistory} className="w-full max-w-[20rem]" />
+          <DailyFold history={dailyHistory} className="w-full max-w-[24rem]" />
 
-          <div className="flex w-full max-w-[20rem] flex-col gap-3">
+          <div className="flex w-full max-w-[24rem] flex-col gap-3">
             <section
-              className="w-full rounded-xl border border-line bg-surface/60 p-3 text-left"
+              className="w-full rounded-xl fw-panel px-4 py-3 text-left"
               aria-labelledby="practice-title"
             >
               <div className="flex items-center justify-between gap-2">
@@ -272,7 +279,7 @@ export function MenuScreen() {
                 </h2>
                 <button
                   type="button"
-                  className="min-h-11 min-w-11 rounded-md px-2 text-sm font-bold text-accent hover:bg-surfaceHi"
+                  className="min-h-11 min-w-11 rounded-md text-right text-lg font-bold text-accent"
                   aria-expanded={practiceOpen}
                   aria-controls="practice-options"
                   aria-label={practiceOpen ? t.menu.collapse : t.menu.practice}
@@ -282,7 +289,9 @@ export function MenuScreen() {
                   {practiceOpen ? "−" : "+"}
                 </button>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-muted">{t.menu.practiceHint}</p>
+              <p className="-mt-1.5 text-xs leading-relaxed text-muted">
+                {t.menu.practiceHint}
+              </p>
               {practiceOpen && (
                 <div id="practice-options" className="mt-3 flex flex-col gap-2">
                   <Button
@@ -339,13 +348,13 @@ export function MenuScreen() {
               )}
             </section>
             <div className="flex gap-2 w-full">
-              <Button variant="ghost" className="flex-1" onClick={showStats}>
+              <Button variant="secondary" className="flex-1" onClick={showStats}>
                 <FoldwinkIcon name="stats" size={17} className="mr-2 text-accent" />
                 {t.menu.stats}
               </Button>
               {ENABLE_ARCHIVIST_LAYER && (
                 <Button
-                  variant="ghost"
+                  variant="secondary"
                   className="flex-1"
                   onClick={() => setIsPassportOpen(true)}
                 >
@@ -355,7 +364,7 @@ export function MenuScreen() {
               )}
             </div>
 
-            <section className="rounded-xl border border-line bg-surface/40 p-3 text-left">
+            <section className="rounded-xl fw-panel px-4 py-1.5 text-left">
               <button
                 type="button"
                 className="flex min-h-11 w-full items-center justify-between gap-3 text-sm font-semibold text-muted hover:text-text"

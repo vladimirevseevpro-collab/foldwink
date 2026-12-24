@@ -88,6 +88,13 @@ function useFitLongestWord(
   }, [value, buttonRef, textRef]);
 }
 
+/** Cards are laid by hand: a tiny angle that is stable for each word. */
+function restingAngle(value: string): number {
+  let hash = 0;
+  for (const ch of value) hash = (hash * 31 + (ch.codePointAt(0) ?? 0)) % 997;
+  return ((hash % 13) - 6) / 10;
+}
+
 interface Props {
   value: string;
   state: "idle" | "selected" | "solved";
@@ -127,6 +134,9 @@ export function Card({
   const textRef = useRef<HTMLSpanElement>(null);
   useFitLongestWord(value, ref, textRef);
   const [isPressed, setIsPressed] = useState(false);
+  // The deal animation must let go afterwards, or it would keep overriding the
+  // tilt / lift transform and replay whenever another animation ends.
+  const [dealt, setDealt] = useState(false);
 
   // High-performance direct CSS transform parallax with S-curve damping
   const targetTilt = useRef({ x: 0, y: 0 });
@@ -137,7 +147,9 @@ export function Card({
   const isAnimating = useRef(false);
   const reducedMotion = useRef(false);
 
-  const updateFrame = useCallback(() => {
+  const lastFrame = useRef(0);
+
+  const updateFrame = useCallback((now: number) => {
     if (!ref.current) {
       isAnimating.current = false;
       return;
@@ -153,14 +165,18 @@ export function Card({
     // Custom S-curve velocity modulation
     const dist = Math.sqrt(dx * dx + dy * dy);
     const normalizedDist = Math.min(1, dist / 16);
-    const easeFactor =
-      0.12 + 0.16 * (normalizedDist * normalizedDist * (3 - 2 * normalizedDist));
+    const perFrame = 0.18 + 0.1 * (normalizedDist * normalizedDist * (3 - 2 * normalizedDist));
+    // Damping is tuned at 60 fps; scale by elapsed time so slow devices settle
+    // just as fast instead of trailing behind the pointer.
+    const frames = lastFrame.current ? Math.min(6, (now - lastFrame.current) / (1000 / 60)) : 1;
+    lastFrame.current = now;
+    const easeFactor = 1 - (1 - perFrame) ** frames;
 
     currentTilt.current.x += dx * easeFactor;
     currentTilt.current.y += dy * easeFactor;
     currentGlare.current.x += (targetGlare.current.x - currentGlare.current.x) * easeFactor;
     currentGlare.current.y += (targetGlare.current.y - currentGlare.current.y) * easeFactor;
-    currentGlare.current.opacity += dgOp * 0.2;
+    currentGlare.current.opacity += dgOp * (1 - 0.8 ** frames);
 
     const el = ref.current;
     el.dataset.tilting = "true";
@@ -217,6 +233,7 @@ export function Card({
     if (reducedMotion.current || document.hidden) return;
     if (!isAnimating.current) {
       isAnimating.current = true;
+      lastFrame.current = 0;
       rafId.current = requestAnimationFrame(updateFrame);
     }
   }, [updateFrame]);
@@ -255,7 +272,10 @@ export function Card({
       const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const normY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
 
-      targetTilt.current = { x: -normY * 8.5, y: normX * 8.5 };
+      // Flatten out towards the rim: a card that tilts away from a pointer
+      // resting on its edge would leave and re-enter hover forever.
+      const reach = 8.5 * (1 - Math.min(1, Math.max(Math.abs(normX), Math.abs(normY))) ** 4);
+      targetTilt.current = { x: -normY * reach, y: normX * reach };
       targetGlare.current = {
         x: ((e.clientX - rect.left) / rect.width) * 100,
         y: ((e.clientY - rect.top) / rect.height) * 100,
@@ -293,7 +313,7 @@ export function Card({
     variant = `bg-paperHi text-ink border-2 border-accent shadow-paperSelected`;
   } else {
     variant =
-      "bg-paper text-ink border border-paperBorder shadow-paperRest hover:shadow-paperHover hover:bg-paperHi";
+      "bg-paper text-ink border border-paperBorder shadow-paperRest hover:shadow-paperHover";
   }
 
   const wobbleClass = isWobbling ? "fw-tension-wobble" : "";
@@ -308,10 +328,9 @@ export function Card({
   const style: CSSProperties = {
     ...(state === "selected" ? { "--lift": "-2px" } : {}),
     ...(state === "solved" ? ({ "--flip-delay": solvedIndex } as CSSProperties) : {}),
-    ...(dealIndex !== undefined && state === "idle"
-      ? { animationDelay: `${dealIndex * 25}ms` }
-      : {}),
+    ...(dealIndex !== undefined && !dealt ? { animationDelay: `${dealIndex * 25}ms` } : {}),
     ...(isWobbling ? { animationDelay: `${wobblePhase * 55}ms` } : {}),
+    "--rot": `${restingAngle(value)}deg`,
   } as CSSProperties;
 
   const letterpress = state === "solved" ? "fw-letterpress-dark" : "fw-letterpress-paper";
@@ -323,7 +342,10 @@ export function Card({
       data-state={state}
       data-pressed={isPressed}
       type="button"
-      className={`${classes} ${dealIndex !== undefined ? "fw-deal" : ""}`}
+      className={`${classes} ${dealIndex !== undefined && !dealt ? "fw-deal" : ""}`}
+      onAnimationEnd={(e) => {
+        if (e.animationName === "fw-deal") setDealt(true);
+      }}
       style={style}
       aria-pressed={state === "selected"}
       aria-label={ariaLabel}

@@ -20,13 +20,15 @@ export function OrigamiFoldLockRow({ group, colorIndex, isNew }: Props) {
     <div
       className={`col-span-4 relative flex flex-col justify-center items-center px-3 py-2 rounded-xl text-center select-none will-change-transform overflow-hidden ${colorClass} ${depthClass} ${
         isNew ? "fw-origami-fold-enter" : ""
-      } fw-origami-plate min-h-[58px] sm:min-h-[72px] shadow-sm`}
+      } fw-origami-plate fw-washi-${(colorIndex % 4) + 1} min-h-[58px] sm:min-h-[72px] shadow-sm`}
     >
-      {/* Origami horizontal paper fold crease */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-white/20 shadow-[0_1px_1px_rgba(0,0,0,0.15)]"
-        aria-hidden="true"
-      />
+      {/* Four accordion panels, one per card, that unfold into the row. */}
+      <div className="fw-accordion" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
 
       {/* Category header with marker */}
       <div className="relative z-10 flex items-center justify-center gap-1.5 font-extrabold text-xs sm:text-sm tracking-wider uppercase fw-letterpress-paper">

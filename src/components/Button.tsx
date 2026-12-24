@@ -19,9 +19,9 @@ const sizes: Record<Size, string> = {
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-accent text-ink border-accentBorder shadow-accentControl hover:bg-accentHi active:shadow-accentControlPressed",
+    "fw-btn-primary bg-accent text-ink border-accentBorder shadow-accentControl hover:bg-accentHi active:shadow-accentControlPressed",
   secondary:
-    "bg-surfaceHi text-text border-line shadow-control hover:bg-surfaceHover active:shadow-controlPressed",
+    "fw-btn-secondary bg-surfaceHi text-text border-line shadow-control hover:bg-surfaceHover active:shadow-controlPressed",
   ghost: "bg-transparent text-text border-transparent shadow-none hover:bg-surfaceHi",
   danger:
     "bg-danger text-ink border-dangerBorder shadow-dangerControl hover:bg-dangerHi active:shadow-dangerControlPressed",

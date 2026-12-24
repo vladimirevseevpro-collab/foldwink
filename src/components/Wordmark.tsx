@@ -11,7 +11,7 @@ interface Props {
 const TITLE_CLS: Record<NonNullable<Props["size"]>, string> = {
   sm: "text-2xl sm:text-3xl",
   md: "text-4xl sm:text-5xl",
-  lg: "text-5xl sm:text-6xl",
+  lg: "text-6xl sm:text-7xl",
 };
 
 const MARK_PX: Record<NonNullable<Props["size"]>, number> = {
@@ -30,7 +30,9 @@ export function Wordmark({ size = "md", animated = false, subtitle, showSublabel
   return (
     <div className="flex flex-col items-center text-center">
       <BrandMark size={MARK_PX[size]} animated={animated} />
-      <h1 className={`mt-3 font-extrabold tracking-normal leading-none ${TITLE_CLS[size]}`}>
+      <h1
+        className={`fw-display fw-wordmark mt-3 font-extrabold leading-none ${TITLE_CLS[size]}`}
+      >
         <span>Fold</span>
         <span className="text-accent">wink</span>
       </h1>
