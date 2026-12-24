@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useGameStore } from "../game/state/appStore";
 import { Header } from "../components/Header";
 import { Grid } from "../components/Grid";
@@ -16,11 +16,17 @@ import { useFeedback } from "../feedback/useFeedback";
 import { GameTimer } from "../components/GameTimer";
 import { useLang, useT } from "../i18n/useLanguage";
 import { FoldwinkIcon } from "../components/FoldwinkIcon";
-import { EmberButton } from "../components/progression/Ember";
 import { helpUsed, warmthAllowed } from "../game/engine/warmth";
 import { useProgressionStrings } from "../i18n/progressionStrings";
 import { loadArchivistProfile } from "../progression/archivistProfile";
 import { FOX_BOSS, isBossDefeated } from "../progression/bosses";
+
+// Only players who beat the Fox need it, so it stays out of the first load.
+const EmberButton = lazy(() =>
+  import("../components/progression/Ember").then((module) => ({
+    default: module.EmberButton,
+  })),
+);
 
 export function GameScreen() {
   const active = useGameStore((s) => s.active);
@@ -402,13 +408,15 @@ export function GameScreen() {
             </span>
             {emberState && (
               <div className="ml-auto">
-                <EmberButton
-                  state={emberState}
-                  onToggle={() => {
-                    feedback(emberArmed ? "deselect" : "tabReveal");
-                    setEmberArmed(!emberArmed);
-                  }}
-                />
+                <Suspense fallback={<span className="block h-11 w-11" />}>
+                  <EmberButton
+                    state={emberState}
+                    onToggle={() => {
+                      feedback(emberArmed ? "deselect" : "tabReveal");
+                      setEmberArmed(!emberArmed);
+                    }}
+                  />
+                </Suspense>
               </div>
             )}
           </div>
