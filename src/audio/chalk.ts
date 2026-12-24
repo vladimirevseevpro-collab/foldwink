@@ -33,25 +33,38 @@ export function chalkStroke(
   knockLevel.gain.exponentialRampToValueAtTime(0.0001, at + 0.045);
   knock.start(at, Math.random() * 0.2, 0.06);
 
-  const [scrape, level] = layer("bandpass", 2500 + Math.random() * 900, 0.9);
+  // Two voices: the dry body of the scrape and a thin gritty edge on top.
+  const tone = 2300 + Math.random() * 900;
+  const [scrape, level] = layer("bandpass", tone, 1.1);
+  const [grit, gritLevel] = layer("bandpass", tone * 2.1, 3.5);
   level.gain.setValueAtTime(0.0001, at);
+  gritLevel.gain.setValueAtTime(0.0001, at);
   const grains = Math.max(3, Math.round(seconds / 0.011));
   for (let i = 1; i <= grains; i += 1) {
     const u = i / grains;
     const swell = Math.sin(Math.PI * Math.min(1, u * 0.9 + 0.1));
-    level.gain.linearRampToValueAtTime(
-      Math.max(0.0001, gain * swell * (0.45 + Math.random() * 0.55)),
-      at + u * seconds,
-    );
+    const grip = 0.25 + Math.random() * 0.75;
+    const t = at + u * seconds;
+    level.gain.linearRampToValueAtTime(Math.max(0.0001, gain * swell * grip), t);
+    gritLevel.gain.linearRampToValueAtTime(Math.max(0.0001, gain * 0.7 * swell * grip ** 2), t);
   }
-  level.gain.linearRampToValueAtTime(0.0001, at + seconds + 0.012);
-  scrape.start(at, Math.random() * 0.2, seconds + 0.02);
+  for (const [source, envelope] of [
+    [scrape, level],
+    [grit, gritLevel],
+  ] as const) {
+    envelope.gain.linearRampToValueAtTime(0.0001, at + seconds + 0.012);
+    source.start(at, Math.random() * 0.2, seconds + 0.02);
+  }
 }
 
 /** Lengths in seconds of the strokes that replace paper cues on the chalkboard. */
 export const CHALK_CUES: Readonly<Record<string, readonly number[]>> = {
-  select: [0.07],
-  deselect: [0.04],
+  select: [0.11],
+  deselect: [0.05],
   tabReveal: [0.09, 0.06],
-  submit: [0.2],
+  submit: [0.34],
+  shuffle: [0.12, 0.09, 0.14, 0.1],
 };
+
+/** A solved group is also "written" on the board, over the usual chime. */
+export const CHALK_SOLVE = [0.2, 0.13, 0.26, 0.17, 0.42] as const;

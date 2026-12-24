@@ -102,6 +102,17 @@ const THEME_PALETTES: Record<DeskTheme, ShareCardPalette> = {
     accentEdge: "#bb983a",
     ...SHARED_CARD_STAMPS,
   },
+  silk: {
+    bg: "#1b1412",
+    surface: "#2a1f1c",
+    surfaceHi: "#392b27",
+    line: "#574239",
+    text: "#fbf1ea",
+    muted: "#c4aa9d",
+    accent: "#e8b7a0",
+    accentEdge: "#b98570",
+    ...SHARED_CARD_STAMPS,
+  },
 };
 
 export function getShareCardPalette(theme?: DeskTheme): ShareCardPalette {

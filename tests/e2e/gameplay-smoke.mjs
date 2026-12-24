@@ -67,11 +67,11 @@ async function seedSolvedCookingSession(page) {
 
 await runCases("gameplay-smoke", [
   {
-    name: "first visit: two-step tutorial appears and Skip routes to the first starter",
+    name: "first visit: a wordless board appears and Skip routes to the first starter",
     fn: async ({ page }) => {
       await page.goto(BASE_URL);
       const tutorial = page.getByTestId("onboarding");
-      await tutorial.getByText("How to play").waitFor();
+      await tutorial.locator(".fw-card").first().waitFor();
       if ((await tutorial.getAttribute("role")) !== "region") {
         throw new Error("first-run tutorial should be a full page, not a modal dialog");
       }
@@ -86,25 +86,30 @@ await runCases("gameplay-smoke", [
     },
   },
   {
-    name: "onboarding demonstrates the required select-four and Submit actions",
+    name: "first board teaches select-four and Submit by play, with no penalty",
     fn: async ({ page }) => {
       await page.goto(BASE_URL);
       const tutorial = page.getByTestId("onboarding");
-      await tutorial.getByText("How to play").waitFor();
-
-      const demoCards = tutorial.locator(
-        '[aria-label="Demo group of four fruit cards"] button[aria-pressed]',
-      );
-      if ((await demoCards.count()) !== 4) {
-        throw new Error("onboarding should present four selectable demo cards");
+      const card = (name) => tutorial.getByRole("button", { name, exact: true });
+      await card("APPLE").waitFor();
+      if ((await tutorial.locator(".fw-card").count()) !== 8) {
+        throw new Error("the first board should hold eight cards");
       }
-      for (let index = 0; index < 4; index += 1) {
-        await demoCards.nth(index).click();
-      }
+      const submit = tutorial.getByRole("button", { name: "Submit" });
+      if (await submit.isVisible()) throw new Error("Submit surfaced before four cards");
 
-      await tutorial.getByRole("button", { name: "Continue" }).click();
-      await tutorial.getByRole("button", { name: "Submit" }).click();
-      await tutorial.getByText("Correct — Fruit").waitFor();
+      // A pause brings light to one useful card.
+      await tutorial.locator(".fw-beckon .fw-card").waitFor({ timeout: 4_000 });
+
+      for (const name of ["APPLE", "PEAR", "LIME", "RAIN"]) await card(name).click();
+      await submit.click();
+      if ((await tutorial.locator('.fw-card[data-state="selected"]').count()) !== 4) {
+        throw new Error("a miss should keep the selection and cost nothing");
+      }
+      await card("RAIN").click();
+      await card("PLUM").click();
+      await submit.click();
+      await tutorial.locator(".fw-origami-plate", { hasText: "Fruit" }).waitFor();
 
       const beforeFinish = await page.evaluate(() => ({
         onboarded: localStorage.getItem("foldwink:onboarded"),
@@ -115,7 +120,9 @@ await runCases("gameplay-smoke", [
         throw new Error(`tutorial mutated player records: ${JSON.stringify(beforeFinish)}`);
       }
 
-      await tutorial.getByRole("button", { name: "Got it" }).click();
+      for (const name of ["RAIN", "SNOW", "WIND", "FOG"]) await card(name).click();
+      await submit.click();
+      // The first real puzzle opens by itself.
       await page.waitForSelector("header h1", { timeout: 10_000 });
     },
   },

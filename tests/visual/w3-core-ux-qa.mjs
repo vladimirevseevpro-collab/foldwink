@@ -197,14 +197,14 @@ for (const language of languages) {
   await page.goto(baseUrl, { waitUntil: "networkidle", timeout: 20_000 });
   await page.waitForSelector('[data-testid="onboarding"]');
   await stabilize(page);
-  const progressText = await page.locator('[data-testid="onboarding"]').innerText();
-  if (!/2/.test(progressText)) throw new Error(`${language}: onboarding does not expose two steps`);
   await page.screenshot({ path: path.join(screenshotsDir, `onboarding-${language}-390x844.png`) });
-  const demoCards = page.locator('[data-testid="onboarding"] section button[aria-pressed]');
-  for (let index = 0; index < 4; index += 1) await demoCards.nth(index).click();
-  await page.locator('[data-testid="onboarding"] section button').last().click();
-  await page.locator('[data-testid="onboarding"] section button').last().click();
-  await page.locator('[data-testid="onboarding"] section button').last().click();
+  // Cards are dealt from FIRST_BOARD_ORDER (src/game/engine/firstBoard.ts).
+  const board = page.locator('[data-testid="onboarding"]');
+  const words = await board.locator(".fw-card").evaluateAll((cards) => cards.map((c) => c.dataset.key));
+  for (const group of [[0, 2, 5, 7], [1, 3, 4, 6]]) {
+    for (const index of group) await board.locator(`[data-key="${words[index]}"]`).click();
+    await board.locator("button[data-ready]").click();
+  }
   await page.waitForSelector('[data-fw-screen="game"] .fw-card');
   const heading = await page.locator("h1").first().innerText();
   if (heading !== starters[language].title) {

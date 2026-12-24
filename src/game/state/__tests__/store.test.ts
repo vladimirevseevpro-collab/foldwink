@@ -282,7 +282,7 @@ describe("store — result-hold timing", () => {
     expect(store.getState().summary).not.toBeNull();
     expect(store.getState().screen).toBe("game");
     expect(pending).toHaveLength(1);
-    expect(pending[0].ms).toBe(600);
+    expect(pending[0].ms).toBe(520);
     pending[0].cb();
     expect(store.getState().screen).toBe("result");
   });

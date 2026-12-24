@@ -1,5 +1,6 @@
 import type { DeskTheme } from "../styles/themes";
 import { chalkStroke } from "./chalk";
+import { silkRustle } from "./silk";
 
 /**
  * Quiet room tone for each desk, synthesised live: nothing to download, no loop
@@ -10,6 +11,7 @@ import { chalkStroke } from "./chalk";
  *   midnight — summer night: soft air, two crickets taking turns
  *   manila   — rain on the window with single drops close by
  *   hearth   — fire: low draught, crackles, coals ticking, a rare pop
+ *   silk     — a still bedroom: soft air, cloth moving now and then
  *   chalk    — empty classroom: someone writing at the far end of the board
  *
  * Everything sits well under the paper cues. The engine only builds nodes on
@@ -225,6 +227,22 @@ export const SCENES: Record<DeskTheme, Scene> = {
       return between(0.5, 1.4);
     },
   },
+  silk: {
+    beds: [
+      { type: "lowpass", hz: 320, gain: 0.08, swell: 0.06, depth: 0.6 },
+      { type: "bandpass", hz: 2400, q: 0.3, gain: 0.016, swell: 0.1, depth: 0.8 },
+    ],
+    phrase: (room, at) => {
+      const out = place(room, between(-0.6, 0.6), 0.3);
+      let t = at;
+      for (let i = Math.floor(between(1, 4)); i > 0; i -= 1) {
+        const seconds = between(0.35, 1.1);
+        silkRustle(room.ctx, out, room.white, t, seconds, between(0.04, 0.09));
+        t += seconds * between(0.6, 1);
+      }
+      return t - at + between(2.2, 6);
+    },
+  },
   chalk: {
     beds: [
       { type: "lowpass", hz: 230, gain: 0.08, swell: 0.05 },
@@ -235,7 +253,7 @@ export const SCENES: Record<DeskTheme, Scene> = {
       const out = place(room, between(-0.7, 0.7), 0.5);
       let t = at;
       for (let i = Math.floor(between(3, 9)); i > 0; i -= 1) {
-        const seconds = between(0.07, 0.24);
+        const seconds = between(0.09, 0.38);
         chalkStroke(room.ctx, out, room.white, t, seconds, between(0.1, 0.2));
         t += seconds + between(0.05, 0.16);
       }

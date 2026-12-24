@@ -104,11 +104,11 @@ export function GameScreen() {
 
   useEffect(() => {
     if (!flash) return;
-    // On a terminal submit the store now holds the board for ~600 ms
+    // On a terminal submit the store now holds the board for ~520 ms
     // before flipping to ResultScreen. During that hold both `flash` and
     // `active.result` are set. The win/loss cue below supersedes the
     // generic correct/wrong flash cue, so skip it here to avoid double-
-    // playing sound + haptics in the same 600 ms window.
+    // playing sound + haptics in the same 520 ms window.
     const terminal = active?.result != null;
     if (flash === "correct" && !terminal) {
       const solvedCount = active?.solvedGroupIds.length ?? 1;
@@ -139,7 +139,7 @@ export function GameScreen() {
     return () => clearTimeout(id);
   }, [flash, active, attemptFeedbackKey, clearFlash, feedback]);
 
-  // Terminal cue — the store now holds the board visible for ~600 ms
+  // Terminal cue — the store now holds the board visible for ~520 ms
   // after a win/loss before flipping to ResultScreen (see RESULT_HOLD_MS
   // in store.ts). Play the win/loss sound at the moment the board
   // finalises so the climax lands on the grid the player was looking at,
