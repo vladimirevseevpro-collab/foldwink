@@ -205,6 +205,7 @@ export function FoxBoss({ onClose }: Props) {
       titleId="fox-title"
       testId="palimpsest-modal"
       closeOnBackdrop={false}
+      surface="mat"
       panelClassName="relative max-w-lg p-3 text-center sm:p-5"
     >
       <button

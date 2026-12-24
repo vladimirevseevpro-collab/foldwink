@@ -3,8 +3,11 @@
 ## ASMR redesign (2026-12-24, branch `claude/visual-richness`)
 
 - [x] Paper materials, live desk light, fold-into-crane, room tones, themes "By the Fire" and "Chalkboard". Report: `docs/reports/FOLDWINK_MATERIAL_REDESIGN_2026-12-24.md`.
-- [ ] First run without instructions: the board teaches by light, motion and sound.
-- [ ] Theme "Silk".
+- [x] First run without instructions: the board teaches by light, motion and sound.
+- [x] Theme "Silk".
+- [x] Build `e29e337` live on neural-void.com/foldwink since 2026-12-24 (Cloudflare Pages `neural-void-site`).
+- [x] Every secondary screen redrawn as an object on the desk: passport, stamp album, ledger, challenge letter, theme photos, share postcard, transfer and about sheets. Report section "Second pass".
+- [ ] Owner approves and we deploy the second pass.
 - [ ] Owner listens to every cue and room tone on a phone and headphones.
 
 ## Progression, step 1 (2026-12-24)

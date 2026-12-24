@@ -1,0 +1,93 @@
+/* Loaded with the share sheet and the challenge letter. */
+
+/* ---------- Share: the picture, then where it goes ---------- */
+
+.fw-share-photo {
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  margin: 14px auto 0;
+  padding: 8px;
+  background: #fffdf5;
+  box-shadow: 0 6px 16px rgba(60, 34, 10, 0.4);
+  transform: rotate(-1.4deg);
+}
+.fw-share-photo img {
+  display: block;
+  width: 100%;
+  animation: fw-table-in 300ms ease-out;
+}
+.fw-share-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  margin-top: 22px;
+}
+.fw-share-actions button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 7px;
+  min-height: 78px;
+  color: var(--theme-text);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.15;
+}
+.fw-share-actions button > span {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: #fff8e8;
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.24), transparent 55%, rgba(0, 0, 0, 0.18)),
+    var(--theme-accent-depth);
+  box-shadow: 0 3px 7px rgba(60, 34, 10, 0.4);
+  transition: transform 200ms var(--fw-ease-settle);
+}
+.fw-share-actions button:not(:disabled):hover > span {
+  transform: translateY(-3px);
+}
+.fw-share-actions button:disabled {
+  opacity: 0.5;
+}
+.fw-share-actions button[data-busy="true"] {
+  opacity: 1;
+}
+.fw-share-actions button[data-busy="true"] > span {
+  animation: fw-breathe 900ms ease-in-out infinite alternate;
+}
+@keyframes fw-breathe {
+  to {
+    opacity: 0.45;
+  }
+}
+.fw-share-actions button:focus-visible,
+.fw-break-seal:focus-visible {
+  outline: 2px solid var(--theme-accent-depth);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* ---------- The sealed challenge ---------- */
+
+.fw-break-seal {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: 26px auto 0;
+  padding: 4px 18px;
+  font-weight: 750;
+}
+.fw-break-seal svg {
+  filter: drop-shadow(0 5px 4px rgba(60, 20, 6, 0.5));
+  transition: transform 220ms var(--fw-ease-settle);
+}
+.fw-break-seal:hover svg {
+  transform: rotate(-4deg) scale(1.05);
+}
+.fw-break-seal:active svg {
+  transform: scale(0.94);
+}

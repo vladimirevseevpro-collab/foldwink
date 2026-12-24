@@ -96,7 +96,6 @@ async function assertLayout(page, state, language, viewport) {
 }
 
 async function startEasy(page) {
-  await page.getByTestId("menu-practice-toggle").click();
   await page.getByTestId("menu-practice-easy").click();
   await page.waitForSelector('[data-fw-screen="game"] .fw-card', { timeout: 20_000 });
 }
@@ -123,6 +122,9 @@ async function win(page, puzzle, language) {
 
 async function lose(page, puzzle, language) {
   for (let index = 0; index < 4; index += 1) {
+    // A wrong guess stays selected so the player can swap one card.
+    const kept = page.locator('.fw-card[data-state="selected"]');
+    while ((await kept.count()) > 0) await kept.first().click();
     for (const group of puzzle.groups) await clickCard(page, group.items[index]);
     await submit(page, language);
   }
@@ -244,7 +246,6 @@ for (const viewport of viewports) {
   await seed(page, "en");
   await page.goto(baseUrl, { waitUntil: "networkidle", timeout: 20_000 });
   await page.waitForSelector('[data-testid="menu-today-card"]');
-  await page.getByTestId("menu-secondary-modes-toggle").click();
   const trigger = page.getByTestId("menu-mastery-button");
   await trigger.focus();
   await trigger.click();

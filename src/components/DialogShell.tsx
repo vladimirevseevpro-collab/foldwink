@@ -10,7 +10,15 @@ interface DialogShellProps {
   panelClassName?: string;
   testId?: string;
   closeOnBackdrop?: boolean;
+  /** "paper" is a sheet on the desk, "mat" the dark play mat, "bare" just the desk. */
+  surface?: "paper" | "mat" | "bare";
 }
+
+const SURFACE_CLASS = {
+  paper: "fw-sheet",
+  mat: "rounded-xl fw-mat border border-line shadow-2xl",
+  bare: "",
+} as const;
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -29,6 +37,7 @@ export function DialogShell({
   panelClassName = "",
   testId,
   closeOnBackdrop = true,
+  surface = "paper",
 }: DialogShellProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
@@ -46,6 +55,8 @@ export function DialogShell({
     (preferred ?? fallback ?? panelRef.current)?.focus();
 
     const handleKeyDown = (event: KeyboardEvent): void => {
+      // A sheet opened from this one is on top and handles its own keys.
+      if (panelRef.current?.querySelector('[role="dialog"]')) return;
       if (event.key === "Escape") {
         event.preventDefault();
         closeRef.current();
@@ -84,7 +95,7 @@ export function DialogShell({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-4 ${className}`}
+      className={`fixed inset-0 z-50 flex items-center justify-center fw-table p-3 sm:p-4 ${className}`}
       onMouseDown={handleBackdropMouseDown}
       data-testid={testId}
     >
@@ -95,7 +106,7 @@ export function DialogShell({
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         tabIndex={-1}
-        className={`w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain rounded-xl border border-line bg-surface shadow-2xl ${panelClassName}`}
+        className={`w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain focus:outline-none ${SURFACE_CLASS[surface]} ${panelClassName}`}
       >
         {children}
       </div>

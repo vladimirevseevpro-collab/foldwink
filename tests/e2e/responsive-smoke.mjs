@@ -45,7 +45,7 @@ await runCases("responsive-smoke", [
       await seedDismissedOnboarding(page);
       await page.goto(BASE_URL);
       await waitForMenu(page);
-      await page.getByText(/^[\d,]+ puzzles$/).waitFor({ state: "visible" });
+      await page.getByTestId("menu-practice").waitFor({ state: "visible" });
       await assertNoHorizontalScroll(page);
     },
   },

@@ -74,10 +74,16 @@ async function solvePuzzle0004(page) {
   await page.getByTestId("result-screen").waitFor({ timeout: 3_000 });
 }
 
-async function openPassportTransfer(page) {
-  await page.getByRole("button", { name: /Passport/u }).first().click();
+async function openProfileTransfer(page) {
   await page.getByTestId("open-profile-transfer").click();
   await page.getByTestId("profile-transfer-dialog").waitFor();
+}
+
+/** Pasting is the second way in, folded away under the file button. */
+async function pasteTransferText(page, text) {
+  await page.getByTestId("profile-transfer-paste").click();
+  await page.getByTestId("profile-transfer-import-text").fill(text);
+  await page.getByTestId("profile-transfer-preview-action").click();
 }
 
 /** The fox sits on the desk once five different puzzles are solved. */
@@ -219,7 +225,7 @@ await runCases("w5-collection-share-transfer", [
       await seedDismissedOnboarding(page);
       await page.goto(BASE_URL);
       await waitForMenu(page);
-      await openPassportTransfer(page);
+      await openProfileTransfer(page);
 
       const downloadPromise = page.waitForEvent("download");
       await page.getByTestId("profile-transfer-export").click();
@@ -237,8 +243,7 @@ await runCases("w5-collection-share-transfer", [
         "synthetic-imported-marker",
       ];
 
-      await page.getByTestId("profile-transfer-import-text").fill(JSON.stringify(backup));
-      await page.getByTestId("profile-transfer-preview-action").click();
+      await pasteTransferText(page, JSON.stringify(backup));
       await page.getByTestId("profile-transfer-preview").waitFor();
       await page.screenshot({ path: resolve(EVIDENCE_DIR, "profile-import-mobile.png") });
       await Promise.all([
@@ -254,7 +259,7 @@ await runCases("w5-collection-share-transfer", [
       if (!slots.recovery || slots.recovery.stats.solvedPuzzleIds.includes("synthetic-imported-marker")) {
         throw new Error("pre-import recovery was not committed atomically");
       }
-      await openPassportTransfer(page);
+      await openProfileTransfer(page);
       await page.getByTestId("profile-transfer-restore").waitFor();
     },
   },
@@ -266,8 +271,7 @@ await runCases("w5-collection-share-transfer", [
       await page.goto(BASE_URL);
       await waitForMenu(page);
       const before = (await readAggregateSlots(page)).profile;
-      await page.getByRole("button", { name: /Passport/u }).first().click();
-      await page.getByTestId("legacy-passport-open-import").click();
+      await openProfileTransfer(page);
       const longSeed = "s".repeat(128);
       const seal = legacySeal([
         1,
@@ -285,8 +289,7 @@ await runCases("w5-collection-share-transfer", [
         555_555_555,
         444_444_444,
       ]);
-      await page.getByTestId("legacy-passport-input").fill(seal);
-      await page.getByTestId("legacy-passport-review").click();
+      await pasteTransferText(page, seal);
       const preview = page.getByTestId("passport-diff-preview");
       await preview.waitFor();
       if (!(await preview.textContent()).includes("stay unchanged")) {
@@ -323,11 +326,9 @@ await runCases("w5-collection-share-transfer", [
       const pageErrors = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
       await page.getByRole("button", { name: /Passport/u }).first().click();
-      await page.getByTestId("legacy-passport-open-export").click();
-      await page.getByTestId("legacy-passport-certificate").waitFor();
-      await page.getByTestId("legacy-passport-qr-fallback").waitFor();
+      await page.getByTestId("passport-close").waitFor();
       if (pageErrors.length > 0) {
-        throw new Error(`oversized legacy certificate crashed: ${pageErrors.join(" | ")}`);
+        throw new Error(`passport with an oversized seed crashed: ${pageErrors.join(" | ")}`);
       }
     },
   },

@@ -80,7 +80,6 @@ await runCases("pwa-offline-qa", [
         });
         await page.getByTestId("pwa-update-notice").waitFor({ timeout: 15_000 });
 
-        await page.getByTestId("menu-practice-toggle").click();
         await page.getByTestId("menu-practice-easy").click();
         await page.waitForSelector('[data-fw-screen="game"]');
 

@@ -1,5 +1,5 @@
 import { formatDuration } from "../game/engine/result";
-import { useT } from "../i18n/useLanguage";
+import { useLang, useT } from "../i18n/useLanguage";
 import { loadDailyHistory, type DailyHistory } from "../stats/persistence";
 import { listDailyRecords } from "../stats/dailyRitual";
 
@@ -9,28 +9,29 @@ interface Props {
 
 export function DailyArchive({ history }: Props) {
   const t = useT();
+  const day = new Intl.DateTimeFormat(useLang(), { day: "numeric", month: "short" });
   const entries = listDailyRecords(history ?? loadDailyHistory())
     .slice()
     .reverse()
     .slice(0, 30);
 
-  if (entries.length === 0) {
-    return <div className="py-3 text-center text-xs text-muted">{t.daily.noHistoryYet}</div>;
-  }
+  if (entries.length === 0) return null;
 
   return (
-    <div className="space-y-1.5">
+    <div className="fw-sheet mt-5 px-5 py-2">
       {entries.map((record) => {
         const isWin = record.result === "win";
         return (
           <div
             key={record.date}
-            className="flex items-center justify-between rounded-lg border border-line bg-surface px-3 py-2 text-xs"
+            className="fw-ledger-row justify-between text-sm last:border-0"
             data-testid={`daily-archive-row-${record.date}`}
             data-result={record.result}
           >
             <div className="flex items-center gap-2">
-              <span className="tabular-nums text-muted">{record.date}</span>
+              <time dateTime={record.date} className="min-w-14 tabular-nums text-muted">
+                {day.format(new Date(`${record.date}T12:00:00`))}
+              </time>
               <span className={`font-semibold ${isWin ? "text-accent" : "text-muted"}`}>
                 {isWin ? t.daily.solvedShort : t.daily.failedShort}
               </span>

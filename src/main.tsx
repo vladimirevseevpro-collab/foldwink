@@ -12,6 +12,7 @@ import { applyInitialTheme } from "./styles/themes";
 import "@fontsource-variable/manrope/wght.css";
 import "./styles/index.css";
 import "./styles/craft.css";
+import "./styles/sheets.css";
 
 applyInitialTheme();
 setupAutoFullscreen();

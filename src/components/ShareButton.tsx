@@ -56,7 +56,7 @@ export function ShareButton({ text, card, challengeUrl }: Props) {
         <Suspense
           fallback={
             <div
-              className="fixed inset-0 z-50 grid place-items-center bg-black/80 text-sm text-text"
+              className="fw-table fixed inset-0 z-50 grid place-items-center text-sm text-text"
               role="status"
             >
               {lang === "ru" ? "Загрузка…" : lang === "de" ? "Wird geladen…" : "Loading…"}

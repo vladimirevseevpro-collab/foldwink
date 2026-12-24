@@ -6,7 +6,6 @@ import {
   solvedClassForGroup,
   solvedDepthClassForGroup,
 } from "../game/solvedColors";
-import { StatStrip } from "./StatStrip";
 import { VictoryConfetti } from "./VictoryConfetti";
 import { useLang, useT } from "../i18n/useLanguage";
 import { localizeResultLabel } from "../i18n/resultLabels";
@@ -39,33 +38,24 @@ export function ResultSummary({ summary, puzzle, currentStreak, winkedGroupId }:
             {headline}
           </h1>
           <div className="mt-2 flex justify-center">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surfaceHi border border-accent/30 text-accent font-bold text-xs shadow-sm">
-              <span aria-hidden="true">{archetype.icon}</span>
-              <span>{localizeResultLabel(archetype.title, lang)}</span>
-            </div>
+            <span className="fw-hand fw-hand-light text-2xl">
+              {localizeResultLabel(archetype.title, lang)}
+            </span>
           </div>
         </div>
 
-        <div className="relative z-10">
-          <StatStrip
-            cells={[
-              {
-                label: t.resultSummary.time,
-                value: formatDuration(summary.durationMs),
-              },
-              {
-                label: t.resultSummary.mistakes,
-                value: `${summary.mistakesUsed}/4`,
-                tone: summary.mistakesUsed >= 3 ? "muted" : "default",
-              },
-              {
-                label: t.resultSummary.streak,
-                value: currentStreak,
-                tone: isWin && currentStreak > 0 ? "accent" : "default",
-              },
-            ]}
-          />
-        </div>
+        <dl className="fw-tally">
+          {[
+            [t.resultSummary.time, formatDuration(summary.durationMs)],
+            [t.resultSummary.mistakes, `${summary.mistakesUsed}/4`],
+            [t.resultSummary.streak, String(currentStreak)],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dd className="fw-display">{value}</dd>
+              <dt>{label}</dt>
+            </div>
+          ))}
+        </dl>
 
         <div className="relative z-10 space-y-1.5">
           {puzzle.groups.map((g, i) => (

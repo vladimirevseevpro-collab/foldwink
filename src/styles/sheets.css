@@ -1,0 +1,647 @@
+/*
+ * Everything that opens on top of the menu is an object on the same desk:
+ * a sheet of paper, the passport booklet with its tray, the stamp album.
+ */
+
+/* Handwriting: OFL, Latin and Cyrillic only, fetched when first shown. */
+@font-face {
+  font-family: "Marck Script";
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/marck-script/files/marck-script-latin-400-normal.woff2")
+    format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212;
+}
+@font-face {
+  font-family: "Marck Script";
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/marck-script/files/marck-script-cyrillic-400-normal.woff2")
+    format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* The camera moves to a clear part of the desk; the menu is out of the frame. */
+.fw-table {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 34%, rgba(var(--fw-lamp), 0.2), transparent 72%),
+    radial-gradient(ellipse 120% 90% at 50% 40%, transparent 30%, rgba(0, 0, 0, 0.55)),
+    linear-gradient(
+      rgba(var(--desk-shade, 20, 14, 10), 0.5),
+      rgba(var(--desk-shade, 20, 14, 10), 0.5)
+    ),
+    var(--desk-base) center / cover,
+    var(--theme-bg);
+  animation: fw-table-in 260ms ease-out both;
+}
+[data-theme="hearth"] .fw-table {
+  background:
+    radial-gradient(ellipse 100% 46% at 50% 104%, rgba(255, 122, 40, 0.42), transparent 76%),
+    radial-gradient(ellipse 90% 60% at 50% 34%, rgba(var(--fw-lamp), 0.16), transparent 72%),
+    linear-gradient(rgba(18, 10, 7, 0.66), rgba(18, 10, 7, 0.66)),
+    var(--desk-base) center / cover,
+    var(--theme-bg);
+}
+@keyframes fw-table-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- A sheet of paper ---------- */
+
+/* Inside a sheet the theme colours become inks, so every component on it
+   reads as print without knowing where it lies. */
+.fw-sheet {
+  --theme-surface: #fbf3e0;
+  --theme-surface-hi: #f3e8cd;
+  --theme-surface-hover: #eadcb9;
+  --theme-text: #2b1d15;
+  --theme-muted: #665140;
+  --theme-line: #d3c29c;
+  position: relative;
+  border-radius: 5px;
+  color: #2b1d15;
+  text-shadow: none;
+  background:
+    linear-gradient(158deg, rgba(255, 255, 255, 0.6), transparent 46%, rgba(120, 84, 40, 0.16)),
+    var(--fw-washi) 0 0 / 320px,
+    #faf0da;
+  background-blend-mode: normal, multiply, normal;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 0 #d9cca8,
+    0 3px 0 #f6ead0,
+    0 4px 0 #bfae84,
+    0 30px 60px rgba(0, 0, 0, 0.55);
+  /* Never "both": a kept transform would trap the windows opened from a sheet. */
+  animation: fw-sheet-in 340ms var(--fw-ease-settle) backwards;
+}
+@keyframes fw-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) rotate(1.2deg);
+  }
+}
+.fw-sheet .text-accent {
+  color: var(--theme-accent-depth);
+}
+/* Print on paper has no glow; loose text on the desk does (craft.css). */
+[data-fw-screen]
+  :is(.fw-sheet, .fw-letter, .fw-booklet)
+  :is(.text-muted, .text-accent, .fw-kicker) {
+  text-shadow: none;
+}
+.fw-sheet .fw-btn-secondary {
+  background-color: #fffaf0;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 3px 0 #c9b78e,
+    0 8px 14px -6px rgba(60, 34, 10, 0.4);
+}
+
+/* ---------- Handwriting ---------- */
+
+.fw-hand {
+  font-family: "Marck Script", "Segoe Script", cursive;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #5b3418;
+}
+.fw-hand.fw-wordmark-line {
+  color: var(--theme-text);
+  text-shadow: 0 1px 6px var(--theme-bg);
+}
+.fw-hand[data-ink="nib_obsidian"] {
+  color: #17131a;
+}
+.fw-hand[data-ink="nib_silver"] {
+  color: #1f3f6e;
+}
+.fw-hand[data-ink="nib_glass"] {
+  color: #0f6b6d;
+  background: linear-gradient(94deg, #0d5f73, #2a8f7c 38%, #5c4a93 72%, #0d5f73);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* On the desk instead of on paper: written in chalk-light ink. */
+.fw-hand-light {
+  color: var(--theme-accent-hi);
+  text-shadow: 0 1px 6px var(--theme-bg);
+}
+
+.fw-stamp-slot {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  aspect-ratio: 5 / 6;
+  border: 1.5px dashed rgba(92, 58, 22, 0.38);
+  border-radius: 3px;
+}
+.fw-stamp-slot .fw-hand {
+  font-size: 1.9rem;
+  opacity: 0.42;
+}
+.fw-stamp {
+  --hole: 4px;
+  display: block;
+  padding: 7%;
+  background: #fffdf5;
+  /* Perforation: half circles bitten out of all four edges. */
+  mask:
+    radial-gradient(circle at 50% 50%, transparent 32%, #000 36%) calc(var(--hole) * -1)
+      calc(var(--hole) * -1) / calc(var(--hole) * 2) calc(var(--hole) * 2),
+    linear-gradient(#000 0 0) center / calc(100% - var(--hole) * 2) calc(100% - var(--hole) * 2)
+      no-repeat;
+}
+.fw-stamp-print {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 6;
+  padding: 12% 12% 20%;
+  color: #fff8e8;
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.28), transparent 50%, rgba(0, 0, 0, 0.22)),
+    var(--fw-print-1) 0 0 / 14px 7px,
+    var(--stamp);
+}
+.fw-stamp-print svg {
+  width: 100%;
+  height: auto;
+}
+.fw-stamp-value {
+  position: absolute;
+  right: 6%;
+  bottom: 3%;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fw-table,
+  .fw-sheet,
+  .fw-page-top,
+  .fw-album,
+  .fw-writing,
+  .fw-pressed-seal,
+  .fw-story p {
+    animation: none !important;
+  }
+  .fw-writing-pen {
+    display: none;
+  }
+}
+
+/* ---------- Long words on cards ---------- */
+
+.fw-hyphen {
+  white-space: nowrap;
+}
+.fw-hyphen::after {
+  content: "-";
+}
+
+/* ---------- The menu desk ---------- */
+
+.fw-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.fw-day {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  min-width: 0;
+  height: 54px;
+  border-radius: 4px;
+  color: var(--theme-muted);
+  border: 1.5px dashed color-mix(in srgb, var(--theme-text) 26%, transparent);
+  text-shadow: 0 1px 3px var(--theme-bg);
+}
+.fw-day-name {
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+}
+.fw-day-number {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+/* A played day is a leaf that was torn off and folded at the corner. */
+.fw-day:is(
+  [data-state="won"],
+  [data-state="lost"],
+  [data-state="restored"],
+  [data-state="cracked"]
+) {
+  border: 0;
+  color: #2b1d15;
+  text-shadow: none;
+  background:
+    linear-gradient(225deg, transparent 11px, rgba(60, 34, 10, 0.25) 11px, transparent 17px),
+    linear-gradient(158deg, rgba(255, 255, 255, 0.6), transparent 50%),
+    var(--fw-washi) 0 0 / 200px,
+    #faf0da;
+  background-blend-mode: normal, normal, multiply, normal;
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
+}
+.fw-day:is([data-state="won"], [data-state="restored"], [data-state="cracked"])::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  border: 5.5px solid;
+  border-color: transparent transparent var(--theme-accent) var(--theme-accent);
+}
+.fw-day[data-state="lost"] {
+  opacity: 0.62;
+}
+.fw-day[data-today="true"] {
+  border-style: solid;
+  border-color: var(--theme-accent);
+}
+.fw-day-gold {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #c99a2a;
+  stroke-width: 1.5;
+}
+
+.fw-decks {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+}
+.fw-deck {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 10px 0 4px;
+  border-radius: 12px;
+  color: var(--theme-text);
+}
+.fw-deck-label {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow: 0 1px 4px var(--theme-bg);
+}
+.fw-deck-cards {
+  position: relative;
+  width: 92px;
+  height: 108px;
+}
+.fw-deck-cards > span:not(.fw-deck-band) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background:
+    linear-gradient(
+      152deg,
+      rgba(255, 255, 255, 0.55),
+      transparent 44%,
+      rgba(120, 84, 40, 0.16)
+    ),
+    var(--fw-washi) 0 0 / 260px,
+    var(--deck, #fbf3e0);
+  background-blend-mode: normal, multiply, normal;
+  box-shadow:
+    0 2px 0 #b5a47e,
+    0 8px 14px rgba(0, 0, 0, 0.38);
+  transition: transform 260ms var(--fw-ease-settle);
+}
+.fw-deck-cards > span:nth-child(1) {
+  transform: rotate(-7deg) translate(-4px, 3px);
+}
+.fw-deck-cards > span:nth-child(2) {
+  transform: rotate(4.5deg) translate(3px, 1px);
+}
+.fw-deck:not(:disabled):hover .fw-deck-cards > span:nth-child(1) {
+  transform: rotate(-13deg) translate(-9px, 1px);
+}
+.fw-deck:not(:disabled):hover .fw-deck-cards > span:nth-child(2) {
+  transform: rotate(10deg) translate(8px, 0);
+}
+.fw-deck:not(:disabled):hover .fw-deck-top {
+  transform: translateY(-7px);
+}
+.fw-deck:not(:disabled):active .fw-deck-top {
+  transform: translateY(1px);
+}
+.fw-deck-top svg {
+  fill: none;
+  stroke: #6b4a2e;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.fw-deck[data-deck="easy"] {
+  --deck: #f7dc9a;
+}
+.fw-deck[data-deck="medium"] {
+  --deck: #a9dcb5;
+}
+.fw-deck[data-deck="hard"] {
+  --deck: #cfbdf5;
+}
+.fw-deck[data-locked="true"] .fw-deck-cards {
+  filter: saturate(0.35) brightness(0.72);
+}
+.fw-deck[data-locked="true"] .fw-deck-label {
+  color: var(--theme-muted);
+}
+.fw-deck-band {
+  position: absolute;
+  inset: 40px -7px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  border-radius: 2px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.3), transparent 50%, rgba(0, 0, 0, 0.2)), #8a5a3a;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+.fw-deck-band i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid #ffe9c4;
+}
+.fw-deck-band i[data-on="true"] {
+  background: #ffe9c4;
+}
+
+.fw-objects {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.fw-object {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  padding: 8px 2px;
+  border-radius: 12px;
+  color: var(--theme-text);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.15;
+  text-shadow: 0 1px 4px var(--theme-bg);
+  hyphens: manual;
+}
+@media (max-width: 359px) {
+  .fw-object {
+    font-size: 0.6875rem;
+  }
+}
+.fw-object svg {
+  filter: drop-shadow(0 8px 7px rgba(0, 0, 0, 0.5));
+  transition: transform 260ms var(--fw-ease-settle);
+}
+.fw-object:nth-child(odd) svg {
+  transform: rotate(-4deg);
+}
+.fw-object:nth-child(3) svg {
+  transform: none;
+}
+.fw-object:nth-child(4) svg {
+  transform: rotate(5deg);
+}
+.fw-object:hover svg {
+  transform: translateY(-5px) rotate(0);
+}
+.fw-object:active svg {
+  transform: translateY(1px) scale(0.97);
+}
+:is(.fw-deck, .fw-object, .fw-switch, .fw-theme-photo):focus-visible {
+  outline: 2px solid var(--theme-accent-hi);
+  outline-offset: 2px;
+}
+
+.fw-switch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--theme-text);
+  background-color: color-mix(in srgb, var(--theme-surface) 72%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 3px 8px rgba(0, 0, 0, 0.4);
+  transition: color 160ms;
+}
+.fw-switch[aria-pressed="false"] {
+  color: var(--theme-muted);
+}
+.fw-switch-off {
+  position: absolute;
+  inset: 8px;
+}
+.fw-theme-trigger {
+  background-size: cover;
+  box-shadow:
+    0 0 0 2px var(--theme-surface),
+    0 0 0 3.5px var(--theme-accent),
+    0 3px 8px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Choosing a desk: snapshots of the places ---------- */
+
+.fw-themes {
+  max-width: 27rem;
+  padding: 14px 10px 10px;
+}
+.fw-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 12px;
+}
+.fw-theme-photo {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 7px 7px 9px;
+  border-radius: 3px;
+  background: #fffaf0;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 260ms var(--fw-ease-settle),
+    box-shadow 200ms;
+}
+.fw-theme-photo:nth-child(3n + 1) {
+  transform: rotate(-2deg);
+}
+.fw-theme-photo:nth-child(3n) {
+  transform: rotate(1.8deg);
+}
+.fw-theme-photo:last-child {
+  grid-column: 2;
+}
+.fw-theme-photo:not(:disabled):hover,
+.fw-theme-photo[aria-checked="true"] {
+  transform: scale(1.05);
+}
+.fw-theme-photo[aria-checked="true"] {
+  box-shadow:
+    0 0 0 3px var(--theme-accent),
+    0 14px 26px rgba(0, 0, 0, 0.6);
+}
+.fw-theme-photo .fw-hand {
+  min-height: 2.1em;
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.fw-theme-view {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 5px;
+  place-content: center;
+  aspect-ratio: 1;
+  background-size: cover;
+}
+.fw-theme-view i {
+  width: 26px;
+  height: 18px;
+  border-radius: 3px;
+  background: #fbf3e0;
+  box-shadow:
+    0 1.5px 0 #b5a47e,
+    0 4px 6px rgba(0, 0, 0, 0.45);
+}
+.fw-theme-view i:nth-child(3) {
+  background: var(--swatch);
+}
+.fw-theme-photo:disabled .fw-theme-view {
+  filter: grayscale(1) brightness(0.5);
+}
+.fw-theme-photo:disabled .fw-hand {
+  opacity: 0.6;
+}
+.fw-theme-locked {
+  position: absolute;
+  inset: 30% 0 auto;
+  color: #fff8e8;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- Numbers in the ledger ---------- */
+
+.fw-ledger dl {
+  display: grid;
+  gap: 2px;
+}
+.fw-ledger-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 34px;
+  border-bottom: 1px solid rgba(92, 58, 22, 0.18);
+}
+.fw-ledger-row dt {
+  flex: 1;
+  font-size: 0.9375rem;
+  color: var(--theme-muted);
+}
+.fw-ledger-row dd {
+  font-size: 1.45rem;
+}
+.fw-ledger-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.fw-ledger-hero strong {
+  font-size: 4.2rem;
+  font-weight: 800;
+  line-height: 0.85;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-deck-cards > span,
+  .fw-object svg,
+  .fw-theme-photo {
+    transition: none !important;
+  }
+}
+
+/* ---------- The result ---------- */
+
+.fw-tally {
+  margin-block: 14px 18px !important;
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  text-shadow: 0 1px 6px var(--theme-bg);
+}
+.fw-tally dd {
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.fw-tally dt {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--theme-muted);
+}
+.fw-stamp-fresh {
+  animation: fw-press-stamp 520ms 500ms cubic-bezier(0.3, 0, 0.2, 1) backwards;
+}
+@keyframes fw-press-stamp {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) rotate(-12deg) scale(1.5);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.95);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-stamp-fresh {
+    animation: none;
+  }
+}
+
+/* ---------- Menu ---------- */
+
+.fw-menu,
+.fw-menu-side {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+@media (min-width: 1024px) {
+  .fw-menu {
+    display: grid;
+    grid-template-columns: 24rem 22rem;
+    justify-content: center;
+    align-items: center;
+    gap: 4.5rem;
+    margin-block: 1.25rem;
+  }
+  .fw-menu-side:nth-child(2) {
+    gap: 2rem;
+  }
+}

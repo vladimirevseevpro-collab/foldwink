@@ -21,21 +21,20 @@ describe("shareCard renderer", () => {
       solvedGroupIds: ["g1", "g2", "g3", "g4"],
       winkUsed: false,
       winkAvailable: false,
-      archetype: "🎯 THE SNIPER",
+      archetype: "THE SNIPER",
       format: "square",
     };
 
     const storyOpts: ShareCardOptions = {
       ...squareOpts,
       format: "story",
-      sealIcon: "🦅",
-      sealLabel: "Raven Crest",
+      sealId: "seal_raven",
       dateStr: "2026-09-05",
     };
 
     expect(squareOpts.format).toBe("square");
     expect(storyOpts.format).toBe("story");
-    expect(storyOpts.sealIcon).toBe("🦅");
+    expect(storyOpts.sealId).toBe("seal_raven");
     expect(storyOpts.dateStr).toBe("2026-09-05");
   });
 

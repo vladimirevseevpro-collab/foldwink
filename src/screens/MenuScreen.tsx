@@ -12,13 +12,15 @@ import { ThemeSelector } from "../components/ThemeSelector";
 import { AboutFooter } from "../components/AboutFooter";
 import { getConsentStatus, isAnalyticsConfigured, trackEvent } from "../analytics/eventLog";
 import {
+  HARD_UNLOCK_AT,
+  MEDIUM_UNLOCK_AT,
   mediumReadiness,
   hardReadiness,
   mediumReadinessDisplay,
   hardReadinessDisplay,
 } from "../game/engine/readiness";
 import { ENABLE_ARCHIVIST_LAYER } from "../game/config/features";
-import { currentBundle, getRuntimeCatalogSize } from "../puzzles/byLang";
+import { currentBundle } from "../puzzles/byLang";
 import { getDailyEntry } from "../puzzles/catalog";
 import { isIosSafariInBrowser } from "../utils/platform";
 import { useLang, useT } from "../i18n/useLanguage";
@@ -29,15 +31,15 @@ import { PrivacyPrompt } from "../components/PrivacyPrompt";
 import { isSupporter } from "../monetization/supporter";
 import { InstallFoldwink } from "../components/InstallFoldwink";
 import { FoldwinkIcon } from "../components/FoldwinkIcon";
+import { DeskObject } from "../components/menu/DeskObject";
+import { PracticeDecks, type Deck } from "../components/menu/PracticeDecks";
 import { MenuCompanion } from "../components/progression/MenuCompanion";
 import { loadArchivistProfile } from "../progression/archivistProfile";
 import { bossApproach, FOX_BOSS, isBossDefeated } from "../progression/bosses";
 import { uniqueSolvedCount } from "../progression/milestones";
 
-const ArchivistPassportModal = lazy(() =>
-  import("../components/ArchivistPassportModal").then((module) => ({
-    default: module.ArchivistPassportModal,
-  })),
+const Passport = lazy(() =>
+  import("../components/passport/Passport").then((module) => ({ default: module.Passport })),
 );
 const IronContractModal = lazy(() =>
   import("../components/IronContractModal").then((module) => ({
@@ -49,6 +51,20 @@ const FoxBoss = lazy(() =>
     default: module.FoxBoss,
   })),
 );
+
+const ProfileTransferDialog = lazy(() =>
+  import("../components/ProfileTransferDialog").then((module) => ({
+    default: module.ProfileTransferDialog,
+  })),
+);
+
+const ZEN_LABEL = { en: "Zen", ru: "Дзен", de: "Zen" };
+const MASTERY_LABEL = { en: "Challenge", ru: "Испытание", de: "Prüfung" };
+const TRANSFER_LABEL = {
+  en: "Move progress",
+  ru: "Перенести прогресс",
+  de: "Fortschritt übertragen",
+};
 
 export function MenuScreen() {
   const startEasy = useGameStore((s) => s.startEasy);
@@ -69,7 +85,6 @@ export function MenuScreen() {
   void lang;
   const bundle = currentBundle();
   const loadedPoolSize = bundle.pool.length;
-  const poolSize = getRuntimeCatalogSize(lang) ?? loadedPoolSize;
   const langHardPool = bundle.hard;
   const stats = useGameStore((s) => s.stats);
   const todayDailyRecord = useGameStore((s) => s.todayDailyRecord);
@@ -81,8 +96,7 @@ export function MenuScreen() {
   const [isContractOpen, setIsContractOpen] = useState(false);
   const [isFoxOpen, setIsFoxOpen] = useState(false);
   const [graceWaxNotice, setGraceWaxNotice] = useState<string | null>(null);
-  const [practiceOpen, setPracticeOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [isTransferOpen, setIsTransferOpen] = useState(false);
   const [retryingContent, setRetryingContent] = useState(false);
 
   useEffect(() => {
@@ -127,40 +141,33 @@ export function MenuScreen() {
   const hReadiness = hardReadiness(stats, langHardPool.length);
   const hDisplay = hardReadinessDisplay(hReadiness, t);
 
-  const mediumLabelClass =
-    mReadiness.level === "strong"
-      ? "text-accent font-semibold"
-      : mReadiness.level === "recommended"
-        ? "text-text font-semibold"
-        : "text-muted font-semibold";
-
-  const mediumButtonLabel = mReadiness.level === "locked" ? t.menu.mediumLocked : t.menu.medium;
-  const mediumButtonVariant = "secondary" as const;
-  const mediumButtonClass =
-    mReadiness.level === "strong" || mReadiness.level === "recommended"
-      ? "border-accent text-accent"
-      : "";
-
-  const handleMediumClick = () => {
-    if (!mReadiness.unlocked) return;
-    startMedium();
-  };
-
-  const handleHardClick = () => {
-    if (!hReadiness.unlocked || !hReadiness.hasContent) return;
-    startHard();
-  };
-
-  const hardDisabled = !hReadiness.unlocked || !hReadiness.hasContent;
-  const hardButtonLabel =
-    hReadiness.level === "coming-soon"
-      ? t.menu.masterSoon
-      : hReadiness.level === "locked"
-        ? t.menu.masterLocked
-        : t.menu.masterChallenge;
-  const hardButtonVariant = "secondary" as const;
-  const hardButtonClass =
-    hReadiness.unlocked && hReadiness.hasContent ? "border-warning text-warning" : "";
+  const easyWins = Math.max(0, stats.wins - (stats.mediumWins ?? 0) - (stats.hardWins ?? 0));
+  const decks: Deck[] = [
+    { id: "easy", label: t.difficulty.easy, locked: false, onOpen: startEasy },
+    {
+      id: "medium",
+      label: t.difficulty.medium,
+      lockedLabel: t.menu.mediumLocked,
+      locked: !mReadiness.unlocked,
+      progress: { done: easyWins, of: MEDIUM_UNLOCK_AT },
+      onOpen: startMedium,
+    },
+  ];
+  if (hReadiness.hasContent) {
+    decks.push({
+      id: "hard",
+      label: t.difficulty.hard,
+      lockedLabel: t.menu.masterLocked,
+      locked: !hReadiness.unlocked,
+      progress: { done: stats.mediumWins ?? 0, of: HARD_UNLOCK_AT },
+      onOpen: startHard,
+    });
+  }
+  const lockedHint = !mReadiness.unlocked
+    ? mDisplay.caption
+    : hReadiness.hasContent && !hReadiness.unlocked
+      ? hDisplay.caption
+      : null;
 
   return (
     <div className="flex flex-col items-center text-center gap-3 pt-1 sm:pt-3">
@@ -169,7 +176,7 @@ export function MenuScreen() {
       {isAnalyticsConfigured() && consentStatus === "unknown" && <PrivacyPrompt />}
 
       {empty ? (
-        <div className="w-full max-w-xs rounded-lg bg-surface border border-line px-5 py-6 text-center">
+        <div className="fw-sheet w-full max-w-xs px-5 py-6 text-center">
           <div className="text-[10px] uppercase text-muted mb-2">
             {contentIssue ? t.menu.contentUnavailable : t.menu.emptyPool}
           </div>
@@ -191,243 +198,152 @@ export function MenuScreen() {
           )}
         </div>
       ) : (
-        <>
-          {active && puzzle && !active.result && (
-            <section
-              className="w-full max-w-[24rem] rounded-xl fw-panel fw-panel-accent p-4 text-left"
-              aria-labelledby="continue-puzzle-title"
-              data-testid="menu-continue-card"
-            >
-              <div className="fw-kicker text-accent">{t.menu.continueGame}</div>
-              <h2 id="continue-puzzle-title" className="mt-1 text-lg font-extrabold text-text">
-                {puzzle.title}
-              </h2>
-              <p className="mt-1 fw-body-copy text-muted">{t.menu.continueGameDetail}</p>
-              <Button className="mt-3 w-full" onClick={resumeActive}>
-                {t.menu.continueGame}
-              </Button>
-            </section>
-          )}
-
-          <section
-            className="fw-letter w-full max-w-[24rem] p-4 text-left sm:p-5"
-            aria-labelledby="today-puzzle-title"
-            data-testid="menu-today-card"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="min-w-0 pt-1">
-                <div className="fw-kicker fw-letter-accent flex items-center gap-1.5">
-                  <FoldwinkIcon name="today" size={14} />
-                  {t.daily.todayMarker}
-                </div>
-                <h2 id="today-puzzle-title" className="fw-letter-title mt-1.5 text-ink">
-                  {t.daily.label}
-                </h2>
-                <p className="mt-1.5 text-sm leading-snug text-ink/75">{todayLabel}</p>
-              </div>
-              <div className="fw-calendar-leaf" aria-hidden="true">
-                <span className="fw-display">{new Date().getDate()}</span>
-              </div>
-            </div>
-            <Button
-              variant={dailyDone ? "secondary" : "primary"}
-              className="mt-4 w-full"
-              onClick={startDaily}
-              disabled={!dailyAvailable}
-              data-testid="menu-daily-action"
-            >
-              {dailyAvailable
-                ? dailyDone
-                  ? t.menu.replayDaily
-                  : t.menu.playDaily
-                : t.menu.dailyUnavailable}
-            </Button>
-            {!dailyAvailable && (
-              <p className="mt-2 text-xs leading-relaxed text-ink/75" role="status">
-                {t.menu.dailyUnavailableDetail}
-              </p>
-            )}
-          </section>
-
-          {dailyDone && todayDailyRecord && (
-            <DailyCompleteCard
-              record={todayDailyRecord}
-              currentStreak={calculateDailyStreak(dailyHistory, todayLocal())}
-            />
-          )}
-
-          {ENABLE_ARCHIVIST_LAYER && (
-            <MenuCompanion
-              folds={profile.xp}
-              foxApproach={foxBeaten ? 1 : bossApproach(uniqueSolvedCount(stats), FOX_BOSS)}
-              foxBeaten={foxBeaten}
-              onOpenFox={() => setIsFoxOpen(true)}
-            />
-          )}
-
-          {graceWaxNotice && (
-            <div className="w-full max-w-[24rem] p-2.5 rounded-xl border border-amber-500/50 bg-amber-950/40 text-amber-200 text-xs flex items-center justify-between shadow-sm animate-in fade-in duration-200">
-              <span className="font-medium">{graceWaxNotice}</span>
-              <button
-                type="button"
-                onClick={() => setGraceWaxNotice(null)}
-                className="text-muted hover:text-text p-1 text-xs"
+        <div className="fw-menu">
+          <div className="fw-menu-side">
+            {active && puzzle && !active.result && (
+              <section
+                className="fw-sheet w-full max-w-[24rem] p-4 text-left"
+                aria-labelledby="continue-puzzle-title"
+                data-testid="menu-continue-card"
               >
-                ✕
-              </button>
-            </div>
-          )}
-
-          <DailyFold history={dailyHistory} className="w-full max-w-[24rem]" />
-
-          <div className="flex w-full max-w-[24rem] flex-col gap-3">
-            <section
-              className="w-full rounded-xl fw-panel px-4 py-3 text-left"
-              aria-labelledby="practice-title"
-            >
-              <div className="flex items-center justify-between gap-2">
+                <div className="fw-kicker text-accent">{t.menu.continueGame}</div>
                 <h2
-                  id="practice-title"
-                  className="flex items-center gap-2 text-sm font-bold text-text"
+                  id="continue-puzzle-title"
+                  className="mt-1 text-lg font-extrabold text-text"
                 >
-                  <FoldwinkIcon name="practice" size={17} className="text-accent" />
-                  {t.menu.practice}
+                  {puzzle.title}
                 </h2>
+                <p className="mt-1 fw-body-copy text-muted">{t.menu.continueGameDetail}</p>
+                <Button className="mt-3 w-full" onClick={resumeActive}>
+                  {t.menu.continueGame}
+                </Button>
+              </section>
+            )}
+
+            <section
+              className="fw-letter w-full max-w-[24rem] p-4 text-left sm:p-5"
+              aria-labelledby="today-puzzle-title"
+              data-testid="menu-today-card"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="min-w-0 pt-1">
+                  <div className="fw-kicker fw-letter-accent flex items-center gap-1.5">
+                    <FoldwinkIcon name="today" size={14} />
+                    {t.daily.todayMarker}
+                  </div>
+                  <h2 id="today-puzzle-title" className="fw-letter-title mt-1.5 text-ink">
+                    {t.daily.label}
+                  </h2>
+                  <p className="mt-1.5 text-sm leading-snug text-ink/75">{todayLabel}</p>
+                </div>
+                <div className="fw-calendar-leaf" aria-hidden="true">
+                  <span className="fw-display">{new Date().getDate()}</span>
+                </div>
+              </div>
+              <Button
+                variant={dailyDone ? "secondary" : "primary"}
+                className="mt-4 w-full"
+                onClick={startDaily}
+                disabled={!dailyAvailable}
+                data-testid="menu-daily-action"
+              >
+                {dailyAvailable
+                  ? dailyDone
+                    ? t.menu.replayDaily
+                    : t.menu.playDaily
+                  : t.menu.dailyUnavailable}
+              </Button>
+              {!dailyAvailable && (
+                <p className="mt-2 text-xs leading-relaxed text-ink/75" role="status">
+                  {t.menu.dailyUnavailableDetail}
+                </p>
+              )}
+            </section>
+
+            {dailyDone && todayDailyRecord && (
+              <DailyCompleteCard
+                record={todayDailyRecord}
+                currentStreak={calculateDailyStreak(dailyHistory, todayLocal())}
+              />
+            )}
+
+            {ENABLE_ARCHIVIST_LAYER && (
+              <MenuCompanion
+                folds={profile.xp}
+                foxApproach={foxBeaten ? 1 : bossApproach(uniqueSolvedCount(stats), FOX_BOSS)}
+                foxBeaten={foxBeaten}
+                onOpenFox={() => setIsFoxOpen(true)}
+              />
+            )}
+
+            {graceWaxNotice && (
+              <div className="fw-sheet flex w-full max-w-[24rem] items-center justify-between p-3 text-left text-sm">
+                <span className="font-medium">{graceWaxNotice}</span>
                 <button
                   type="button"
-                  className="min-h-11 min-w-11 rounded-md text-right text-lg font-bold text-accent"
-                  aria-expanded={practiceOpen}
-                  aria-controls="practice-options"
-                  aria-label={practiceOpen ? t.menu.collapse : t.menu.practice}
-                  data-testid="menu-practice-toggle"
-                  onClick={() => setPracticeOpen((open) => !open)}
+                  onClick={() => setGraceWaxNotice(null)}
+                  className="min-h-11 min-w-11 text-lg text-muted hover:text-text"
+                  aria-label={t.about.close}
                 >
-                  {practiceOpen ? "−" : "+"}
+                  ×
                 </button>
               </div>
-              <p className="-mt-1.5 text-xs leading-relaxed text-muted">
-                {t.menu.practiceHint}
-              </p>
-              {practiceOpen && (
-                <div id="practice-options" className="mt-3 flex flex-col gap-2">
-                  <Button
-                    variant="secondary"
-                    onClick={startEasy}
-                    data-testid="menu-practice-easy"
-                  >
-                    {t.menu.easy}
-                  </Button>
-                  <Button
-                    variant={mediumButtonVariant}
-                    className={mediumButtonClass}
-                    onClick={handleMediumClick}
-                    disabled={!mReadiness.unlocked}
-                    aria-disabled={!mReadiness.unlocked}
-                  >
-                    {mediumButtonLabel}
-                  </Button>
-                  {!mReadiness.unlocked && (
-                    <p
-                      className="text-center text-[11px] leading-relaxed text-muted"
-                      data-testid="menu-medium-progress-hint"
-                    >
-                      {mDisplay.caption}
-                    </p>
-                  )}
-                  {hReadiness.hasContent && (
-                    <Button
-                      variant={hardButtonVariant}
-                      className={hardButtonClass}
-                      onClick={handleHardClick}
-                      disabled={hardDisabled}
-                      aria-disabled={hardDisabled}
-                    >
-                      {hardButtonLabel}
-                    </Button>
-                  )}
-                  <div className="space-y-1 border-t border-line pt-2 text-center text-[11px] text-muted">
-                    {mReadiness.unlocked && (
-                      <div>
-                        <span className={mediumLabelClass}>{mDisplay.label}</span> ·{" "}
-                        {mDisplay.caption}
-                      </div>
-                    )}
-                    {hReadiness.level !== "hidden" && (
-                      <div>
-                        {hDisplay.label} · {hDisplay.caption}
-                      </div>
-                    )}
-                    {mDisplay.fallback && <div>{mDisplay.fallback}</div>}
-                    {hDisplay.fallback && <div>{hDisplay.fallback}</div>}
-                  </div>
-                </div>
-              )}
-            </section>
-            <div className="flex gap-2 w-full">
-              <Button variant="secondary" className="flex-1" onClick={showStats}>
-                <FoldwinkIcon name="stats" size={17} className="mr-2 text-accent" />
-                {t.menu.stats}
-              </Button>
-              {ENABLE_ARCHIVIST_LAYER && (
-                <Button
-                  variant="secondary"
-                  className="flex-1"
-                  onClick={() => setIsPassportOpen(true)}
-                >
-                  <FoldwinkIcon name="passport" size={17} className="mr-2 text-accent" />
-                  {t.passport.tabPassport}
-                </Button>
-              )}
-            </div>
+            )}
 
-            <section className="rounded-xl fw-panel px-4 py-1.5 text-left">
-              <button
-                type="button"
-                className="flex min-h-11 w-full items-center justify-between gap-3 text-sm font-semibold text-muted hover:text-text"
-                aria-expanded={moreOpen}
-                aria-controls="secondary-modes"
-                data-testid="menu-secondary-modes-toggle"
-                onClick={() => setMoreOpen((open) => !open)}
-              >
-                <span>{t.menu.moreWays}</span>
-                <span aria-hidden="true">{moreOpen ? "−" : "+"}</span>
-              </button>
-              {moreOpen && (
-                <div id="secondary-modes" className="mt-2 flex flex-col gap-2">
-                  <Button
-                    variant="secondary"
-                    className="text-xs border-emerald-600/40 text-emerald-300 hover:bg-emerald-950/20"
-                    onClick={startZen}
-                    data-testid="menu-zen-button"
-                  >
-                    🧘{" "}
-                    {lang === "ru" ? "Режим Дзен" : lang === "de" ? "Zen-Modus" : "Zen Streak"}
-                    {stats.zenStreak ? ` (${stats.zenStreak})` : ""}
-                  </Button>
-                  {ENABLE_ARCHIVIST_LAYER && (
-                    <Button
-                      variant="secondary"
-                      className="text-xs border-red-900/40 text-red-300 hover:bg-red-950/20"
-                      onClick={() => setIsContractOpen(true)}
-                      data-testid="menu-mastery-button"
-                    >
-                      ⚔️{" "}
-                      {lang === "ru"
-                        ? "Проверка мастерства"
-                        : lang === "de"
-                          ? "Meisterprüfung"
-                          : "Mastery Challenge"}
-                    </Button>
-                  )}
-                </div>
+            <DailyFold history={dailyHistory} className="w-full max-w-[24rem]" />
+          </div>
+
+          <div className="fw-menu-side">
+            <section
+              className="mt-3 w-full max-w-[24rem]"
+              aria-label={t.menu.practice}
+              data-testid="menu-practice"
+            >
+              <PracticeDecks decks={decks} />
+              {lockedHint && (
+                <p
+                  className="mt-2 text-[13px] leading-relaxed text-text"
+                  data-testid="menu-medium-progress-hint"
+                >
+                  {lockedHint}
+                </p>
               )}
             </section>
+
+            <nav
+              className="fw-objects mt-2 w-full max-w-[24rem]"
+              data-count={ENABLE_ARCHIVIST_LAYER ? 4 : 2}
+            >
+              <DeskObject name="ledger" label={t.menu.stats} onClick={showStats} />
+              {ENABLE_ARCHIVIST_LAYER && (
+                <DeskObject
+                  name="passport"
+                  label={t.passport.tabPassport}
+                  onClick={() => setIsPassportOpen(true)}
+                />
+              )}
+              <DeskObject
+                name="stone"
+                label={ZEN_LABEL[lang]}
+                badge={stats.zenStreak ? ` · ${stats.zenStreak}` : null}
+                onClick={startZen}
+                testId="menu-zen-button"
+              />
+              {ENABLE_ARCHIVIST_LAYER && (
+                <DeskObject
+                  name="letter"
+                  label={MASTERY_LABEL[lang]}
+                  onClick={() => setIsContractOpen(true)}
+                  testId="menu-mastery-button"
+                />
+              )}
+            </nav>
           </div>
 
           <Suspense
             fallback={
               <div
-                className="fixed inset-0 z-50 grid place-items-center bg-black/80 text-sm text-text"
+                className="fixed inset-0 z-50 grid place-items-center fw-table text-sm text-text"
                 role="status"
               >
                 {lang === "ru" ? "Загрузка…" : lang === "de" ? "Wird geladen…" : "Loading…"}
@@ -435,10 +351,7 @@ export function MenuScreen() {
             }
           >
             {ENABLE_ARCHIVIST_LAYER && isPassportOpen && (
-              <ArchivistPassportModal
-                onClose={() => setIsPassportOpen(false)}
-                onOpenContract={() => setIsContractOpen(true)}
-              />
+              <Passport onClose={() => setIsPassportOpen(false)} />
             )}
 
             {ENABLE_ARCHIVIST_LAYER && isContractOpen && (
@@ -448,11 +361,15 @@ export function MenuScreen() {
             {ENABLE_ARCHIVIST_LAYER && isFoxOpen && (
               <FoxBoss onClose={() => setIsFoxOpen(false)} />
             )}
+
+            {isTransferOpen && (
+              <ProfileTransferDialog language={lang} onClose={() => setIsTransferOpen(false)} />
+            )}
           </Suspense>
-        </>
+        </div>
       )}
 
-      <div className="fw-footer flex w-full max-w-sm flex-col items-center gap-3 text-[11px] text-muted">
+      <div className="fw-footer flex w-full max-w-sm flex-col items-center gap-3 text-[13px] text-muted">
         <div className="flex flex-wrap items-center justify-center gap-2">
           <SoundToggle />
           <AmbienceToggle />
@@ -468,9 +385,16 @@ export function MenuScreen() {
           >
             {t.onboarding.menuLink}
           </button>
+          <button
+            type="button"
+            onClick={() => setIsTransferOpen(true)}
+            className="min-h-8 text-muted hover:text-text underline-offset-2 hover:underline transition-colors"
+            data-testid="open-profile-transfer"
+          >
+            {TRANSFER_LABEL[lang]}
+          </button>
           <AboutFooter />
           <InstallFoldwink />
-          <span className="tabular-nums">{t.menu.poolSize(poolSize)}</span>
         </div>
       </div>
 
