@@ -1,4 +1,6 @@
 ﻿import { describe, expect, it, beforeEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { THEMES, loadTheme, saveTheme } from "../themes";
 
 function installLocalStorage(): void {
@@ -67,5 +69,16 @@ describe("themes system", () => {
   it("defines 4 distinctive desk themes with unlock tiers", () => {
     expect(THEMES.length).toBe(4);
     expect(THEMES.map((t) => t.id)).toEqual(["walnut", "matcha", "midnight", "manila"]);
+  });
+
+  it("declares --theme-accent-depth for every desk theme in CSS", () => {
+    const css = readFileSync(resolve(process.cwd(), "src/styles/index.css"), "utf8");
+    for (const theme of THEMES) {
+      const block = new RegExp(
+        `\\[data-theme="${theme.id}"\\]\\s*\\{[^}]*--theme-accent-depth:`,
+        "s",
+      );
+      expect(css).toMatch(block);
+    }
   });
 });

@@ -79,6 +79,10 @@ export function FoldwinkTabs({
     if (showFirstTimeHint) markMediumHintSeen();
   }, [showFirstTimeHint]);
 
+  useEffect(() => {
+    setArmedGroupId(null);
+  }, [puzzle.id, gameEnded]);
+
   const handleTabClick = (groupId: string): void => {
     if (armedGroupId === groupId) {
       if (armTimer.current !== null) window.clearTimeout(armTimer.current);
@@ -99,11 +103,11 @@ export function FoldwinkTabs({
 
   return (
     <div
-      className="mb-2.5 sm:mb-3 max-w-[760px] mx-auto"
+      className="fw-tabs-wrap mb-2.5 sm:mb-3 max-w-[760px] mx-auto"
       role="group"
       aria-label={t.tabs.label}
     >
-      <div className="flex items-center justify-between mb-2 px-1">
+      <div className="flex items-center justify-between mb-1.5 px-1">
         <span className="text-[11px] uppercase tracking-wider text-muted font-bold">
           {t.tabs.label}
         </span>
@@ -124,7 +128,7 @@ export function FoldwinkTabs({
         </span>
       </div>
       {showFirstTimeHint && (
-        <div className="mb-2 flex items-start justify-between gap-2 rounded-lg border border-accent/50 bg-surfaceHi px-2.5 py-2">
+        <div className="fw-tabs-hint mb-2 flex items-start justify-between gap-2 rounded-lg border border-accent/50 bg-surfaceHi px-2.5 py-2">
           <span className="text-[11px] leading-snug text-text">{t.tabs.firstTimeHint}</span>
           <button
             type="button"
@@ -139,8 +143,9 @@ export function FoldwinkTabs({
         {tabs.map((tab, idx) => {
           const colorIdx = colorIndexForGroup(puzzle, tab.groupId);
           const rot = TAB_ROTATIONS[idx % TAB_ROTATIONS.length];
-          const base = `relative h-14 overflow-hidden rounded-t-xl rounded-b-[4px] border border-b-2 px-2 py-1.5 font-bold text-center whitespace-normal break-words flex items-center justify-center shadow-tab3D ${rot} before:absolute before:inset-x-2 before:top-1 before:h-[1px] before:bg-white/35 ${tabTextClass(tab.display)} ${MOTION_CLASS.baseTransition} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface`;
+          const base = `fw-tab-item relative h-14 overflow-hidden rounded-t-xl rounded-b-[4px] border border-b-2 px-2 py-1.5 font-bold text-center whitespace-normal break-words flex items-center justify-center shadow-tab3D ${rot} before:absolute before:inset-x-2 before:top-1 before:h-[1px] before:bg-white/35 ${tabTextClass(tab.display)} ${MOTION_CLASS.baseTransition} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface`;
           const clickable = winkAvailable && !tab.solved;
+          const tabKey = tab.solved || tab.winked ? tab.groupId : `${tab.groupId}:${stageKey}`;
 
           const showWinkMark = tab.winked || (tab.solved && winkedGroupId === tab.groupId);
 
@@ -173,7 +178,7 @@ export function FoldwinkTabs({
           if (clickable) {
             return (
               <button
-                key={`${tab.groupId}:${stageKey}`}
+                key={tabKey}
                 type="button"
                 className={`${cls} ${revealCls} ${MOTION_CLASS.press}`}
                 aria-label={ariaLabel}
@@ -192,11 +197,7 @@ export function FoldwinkTabs({
           const content =
             tab.winked && !tab.solved ? renderWinkedLabel(tab.display) : tab.display;
           return (
-            <div
-              key={`${tab.groupId}:${stageKey}`}
-              className={`${cls} ${revealCls}`}
-              aria-label={ariaLabel}
-            >
+            <div key={tabKey} className={`${cls} ${revealCls}`} aria-label={ariaLabel}>
               {tab.winked && !tab.solved && <WinkSparkles />}
               {tab.winked && !tab.solved && <FoldedCorner />}
               {showWinkMark && (

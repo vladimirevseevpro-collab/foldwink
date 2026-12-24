@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback, useRef } from "react";
+import { type ReactNode, useCallback, useLayoutEffect, useRef } from "react";
 import { MOTION_CLASS } from "../styles/motion";
 
 interface Props {
@@ -17,6 +17,51 @@ interface Props {
  */
 export function Grid({ children, shake, label, flashClass = "" }: Props) {
   const ref = useRef<HTMLDivElement>(null);
+  const prevRectsRef = useRef<Map<string, DOMRect>>(new Map());
+
+  // Reduced-motion-safe FLIP glide via Web Animations API so card reorder on
+  // solve/shuffle moves smoothly without mutating Card.tsx tilt transforms.
+  useLayoutEffect(() => {
+    const grid = ref.current;
+    if (!grid) return;
+
+    const nodes = Array.from(grid.querySelectorAll<HTMLElement>("[data-key]"));
+    const nextRects = new Map<string, DOMRect>();
+    for (const node of nodes) {
+      const key = node.getAttribute("data-key");
+      if (key) nextRects.set(key, node.getBoundingClientRect());
+    }
+
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+    if (!reducedMotion && prevRectsRef.current.size > 0) {
+      for (const node of nodes) {
+        const key = node.getAttribute("data-key");
+        if (!key || node.getAttribute("data-state") === "solved") continue;
+        const prev = prevRectsRef.current.get(key);
+        const next = nextRects.get(key);
+        if (!prev || !next || typeof node.animate !== "function") continue;
+        const dx = prev.left - next.left;
+        const dy = prev.top - next.top;
+        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+          node.animate(
+            [
+              { transform: `translate3d(${dx}px, ${dy}px, 0)` },
+              { transform: "translate3d(0, 0, 0)" },
+            ],
+            {
+              duration: 260,
+              easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+            },
+          );
+        }
+      }
+    }
+
+    prevRectsRef.current = nextRects;
+  });
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLDivElement>) => {
     const grid = ref.current;

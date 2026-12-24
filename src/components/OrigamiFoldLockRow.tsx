@@ -29,7 +29,7 @@ export function OrigamiFoldLockRow({ group, colorIndex, isNew }: Props) {
       />
 
       {/* Category header with marker */}
-      <div className="relative z-10 flex items-center justify-center gap-1.5 font-extrabold text-xs sm:text-sm tracking-wider uppercase drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]">
+      <div className="relative z-10 flex items-center justify-center gap-1.5 font-extrabold text-xs sm:text-sm tracking-wider uppercase fw-letterpress-paper">
         <span className="opacity-90">{marker}</span>
         <span>{group.label}</span>
       </div>
