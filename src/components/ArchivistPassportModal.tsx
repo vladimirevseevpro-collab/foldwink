@@ -281,7 +281,7 @@ export function ArchivistPassportModal({
             <div className="flex justify-center">
               <canvas
                 ref={canvasRef}
-                className="w-64 h-auto rounded-xl border border-line shadow-2xl bg-[#121613]"
+                className="w-64 h-auto rounded-xl border border-line shadow-2xl bg-bg"
                 data-testid="legacy-passport-certificate"
               />
             </div>

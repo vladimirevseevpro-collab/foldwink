@@ -67,7 +67,7 @@ export function IronContractModal({ onClose }: IronContractModalProps) {
       titleId="mastery-dialog-title"
       descriptionId="mastery-dialog-description"
       initialFocusRef={startButtonRef}
-      panelClassName="relative max-w-sm border-2 border-red-900/60 bg-[#141010] p-6 space-y-4 text-center"
+      panelClassName="relative max-w-sm border-2 border-red-900/60 bg-surface p-6 space-y-4 text-center"
       testId="mastery-dialog"
     >
       <div className="w-14 h-14 mx-auto rounded-full bg-red-950 border-2 border-red-600/50 flex items-center justify-center text-2xl shadow-inner">

@@ -197,12 +197,12 @@ export function PalimpsestModal({ onClose, onOpenPassport }: PalimpsestModalProp
       data-testid="palimpsest-modal"
     >
       <div
-        className={`relative w-full max-w-lg rounded-2xl border-2 border-[#38433a] bg-[#121713] p-5 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto text-center transition-transform duration-700 ${
+        className={`relative w-full max-w-lg rounded-2xl border-2 border-line bg-surface p-5 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto text-center transition-transform duration-700 ${
           isFlipping ? "[transform:rotateY(180deg)_scale(0.95)] opacity-40" : ""
         }`}
       >
         {/* Header Ribbon */}
-        <div className="flex items-center justify-between border-b border-[#252c26] pb-3">
+        <div className="flex items-center justify-between border-b border-line/70 pb-3">
           <div className="flex items-center gap-2">
             <span className="text-amber-400 font-extrabold text-sm tracking-wider">
               📜✨ {t.palimpsest.title}
