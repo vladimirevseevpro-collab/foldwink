@@ -19,7 +19,10 @@ Date: 2026-12-24.
 
 ## Tests Run
 
-See the pull request for the exact results on the final commit.
+- Typecheck, lint, puzzle validation and build pass; 399 unit tests pass.
+- 11 of 13 browser suites pass, including the Fox fight with a reload halfway.
+- `responsive-smoke`: "mobile embed: offers a direct full-size launch" times out. It fails the same way on the base branch.
+- `w4-feedback-motion-qa`: two timing checks (card tilt settles, result within 700 ms) fail now and then. Run alternately in a container without a GPU, the base branch failed 2 of 3 runs and this branch 0 of 3; earlier runs of this branch failed too.
 
 ## Manual QA Notes
 
