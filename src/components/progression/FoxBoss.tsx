@@ -21,6 +21,7 @@ import { Card } from "../Card";
 import { DialogShell } from "../DialogShell";
 import { Grid } from "../Grid";
 import { MistakesDots } from "../MistakesDots";
+import { EmberMark } from "./Ember";
 import { CompanionCrane } from "./CompanionCrane";
 import { FoxFigure } from "./FoxFigure";
 
@@ -240,6 +241,15 @@ export function FoxBoss({ onClose }: Props) {
                 size={104}
               />
               <span className="text-lg font-bold text-accent">+{s.folds(FOX_BOSS.folds)}</span>
+            </div>
+          )}
+          {rewarded && (
+            <div
+              className="mt-3 flex items-center justify-center gap-3 text-sm text-text"
+              data-testid="fox-gift"
+            >
+              <EmberMark state="ready" />
+              {s.warmthStays}
             </div>
           )}
           <Button className="mt-4 w-full" onClick={onClose}>

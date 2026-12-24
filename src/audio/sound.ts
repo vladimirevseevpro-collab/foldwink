@@ -454,6 +454,13 @@ const RECIPES: Record<SoundEvent, Recipe> = {
       playTap(ctx, dest, { duration: 0.03, filterHz: 1700, gain: 0.12, delay: i * 0.045 });
     }
   },
+  // EMBER WAKING — a soft warm breath with a few dry crackles in it.
+  ember: (ctx, dest) => {
+    playBody(ctx, dest, { freq: 150, duration: 0.5, gain: 0.12, type: "sine", decay: 0.5 });
+    [0.02, 0.11, 0.17, 0.33, 0.52].forEach((delay) =>
+      playTap(ctx, dest, { duration: 0.012, filterHz: 3200, gain: 0.1, delay }),
+    );
+  },
 };
 
 export interface PlaySoundOptions {

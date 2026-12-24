@@ -36,6 +36,7 @@ import { canSubmit, findMatchingGroup, guessSignature, isOneAway } from "../engi
 import { applyCorrectGroup, applyIncorrectGuess, isLoss, isWin } from "../engine/progress";
 import { calculateResultSummary, type ResultSummary } from "../engine/result";
 import { canWinkGroup } from "../engine/foldwinkTabs";
+import { helpUsed, warmPartner, warmthAllowed } from "../engine/warmth";
 import { addForegroundDelta, foregroundDelta } from "../timing/foreground";
 import { applyGameResult } from "../../stats/stats";
 import { todayLocal } from "../../utils/date";
@@ -128,6 +129,7 @@ export interface StoreState {
   openHowToPlay: () => void;
   closeHowToPlay: () => void;
   winkTab: (groupId: string) => void;
+  warmWord: (item: string) => void;
   /** Lifecycle seam: flushes only a live monotonic foreground interval. */
   pauseActiveTiming: () => void;
   /** Starts a new non-persisted monotonic interval after visibility/focus. */
@@ -1140,8 +1142,7 @@ export function createStore(deps: StoreDeps = defaultDeps) {
               mistakesUsed: summary.mistakesUsed,
               groupsFound: finalized.active.solvedGroupIds.length,
               unaided:
-                (finalized.active.rules?.maxWinks ?? 0) > 0 &&
-                finalized.active.winkedGroupId === null,
+                (finalized.active.rules?.maxWinks ?? 0) > 0 && !helpUsed(finalized.active),
             },
             officialLineage: active.context !== "custom" && active.context !== "duel",
           })
@@ -1471,6 +1472,7 @@ export function createStore(deps: StoreDeps = defaultDeps) {
     winkTab: (groupId: string) => {
       const { active, puzzle } = get();
       if (!active || !puzzle || active.result) return;
+      if (helpUsed(active)) return;
       if (!canWinkGroup(puzzle, active.solvedGroupIds, active.winkedGroupId, groupId)) return;
       set({
         active: {
@@ -1486,6 +1488,22 @@ export function createStore(deps: StoreDeps = defaultDeps) {
           mode: active.mode,
           difficulty: puzzle.difficulty,
           lang: getLangSync(),
+        },
+      });
+    },
+
+    // Whether the player owns Warmth is decided by the screen that offers it.
+    warmWord: (item: string) => {
+      const { active, puzzle } = get();
+      if (!active || !puzzle || active.result) return;
+      if (helpUsed(active) || !warmthAllowed(active, puzzle)) return;
+      const partner = warmPartner(puzzle, active.solvedGroupIds, active.selection, item);
+      if (partner === null) return;
+      set({
+        active: {
+          ...active,
+          revision: (active.revision ?? 0) + 1,
+          warmth: { from: item, to: partner },
         },
       });
     },

@@ -78,6 +78,8 @@ export interface ActiveGame {
    * for that tab, regardless of the current progressive-reveal stage.
    */
   winkedGroupId: string | null;
+  /** Two words of one group warmed by the Fox's gift. Shares the game's one move with Wink. */
+  warmth?: { from: string; to: string };
 }
 
 export const MAX_MISTAKES = 4;

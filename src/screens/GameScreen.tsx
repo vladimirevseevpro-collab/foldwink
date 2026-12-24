@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useGameStore } from "../game/state/appStore";
 import { Header } from "../components/Header";
 import { Grid } from "../components/Grid";
@@ -16,6 +16,17 @@ import { useFeedback } from "../feedback/useFeedback";
 import { GameTimer } from "../components/GameTimer";
 import { useLang, useT } from "../i18n/useLanguage";
 import { FoldwinkIcon } from "../components/FoldwinkIcon";
+import { helpUsed, warmthAllowed } from "../game/engine/warmth";
+import { useProgressionStrings } from "../i18n/progressionStrings";
+import { loadArchivistProfile } from "../progression/archivistProfile";
+import { FOX_BOSS, isBossDefeated } from "../progression/bosses";
+
+// Only players who beat the Fox need it, so it stays out of the first load.
+const EmberButton = lazy(() =>
+  import("../components/progression/Ember").then((module) => ({
+    default: module.EmberButton,
+  })),
+);
 
 export function GameScreen() {
   const active = useGameStore((s) => s.active);
@@ -28,6 +39,10 @@ export function GameScreen() {
   const goToMenu = useGameStore((s) => s.goToMenu);
   const clearFlash = useGameStore((s) => s.clearFlash);
   const winkTab = useGameStore((s) => s.winkTab);
+  const warmWord = useGameStore((s) => s.warmWord);
+  const [ownsWarmth] = useState(() => isBossDefeated(loadArchivistProfile(), FOX_BOSS));
+  const [emberArmed, setEmberArmed] = useState(false);
+  const progression = useProgressionStrings();
   const feedback = useFeedback();
   const t = useT();
   const lang = useLang();
@@ -193,10 +208,24 @@ export function GameScreen() {
   });
 
   const selectedSet = new Set(active.selection);
+  const emberState =
+    !ownsWarmth || !warmthAllowed(active, puzzle)
+      ? null
+      : helpUsed(active) || active.result
+        ? "spent"
+        : emberArmed
+          ? "armed"
+          : "ready";
 
   const handleToggle = (value: string): void => {
     if (active.result) return;
     if (solvedItems.has(value)) return;
+    if (emberArmed) {
+      setEmberArmed(false);
+      feedback("ember");
+      warmWord(value);
+      return;
+    }
     const already = selectedSet.has(value);
     if (!already && active.selection.length >= SELECTION_SIZE) return;
 
@@ -292,6 +321,7 @@ export function GameScreen() {
           winkedGroupId={active.winkedGroupId}
           onWink={winkTab}
           gameEnded={!!active.result}
+          moveSpent={Boolean(active.warmth)}
         />
         <div className="relative">
           <FoldCrane
@@ -333,6 +363,7 @@ export function GameScreen() {
                     dealIndex={index}
                     isWobbling={flash === "one-away" && isSelected}
                     wobblePhase={active.selection.indexOf(value)}
+                    isWarm={active.warmth?.from === value || active.warmth?.to === value}
                     disabled={!!active.result}
                     onClick={() => handleToggle(value)}
                   />
@@ -348,6 +379,9 @@ export function GameScreen() {
         >
           {flash === "one-away" && (
             <span className="text-[#e0b25e] font-semibold">✦ {t.game.oneAway}</span>
+          )}
+          {emberArmed && !flash && (
+            <span className="font-semibold text-[#e0b25e]">{progression.touchWord}</span>
           )}
           {flash === "repeat" && (
             <span className="text-accent font-semibold">{t.game.alreadyTried}</span>
@@ -372,6 +406,19 @@ export function GameScreen() {
             <span className="text-sm font-semibold text-text tabular-nums">
               {active.selection.length}/{SELECTION_SIZE}
             </span>
+            {emberState && (
+              <div className="ml-auto">
+                <Suspense fallback={<span className="block h-11 w-11" />}>
+                  <EmberButton
+                    state={emberState}
+                    onToggle={() => {
+                      feedback(emberArmed ? "deselect" : "tabReveal");
+                      setEmberArmed(!emberArmed);
+                    }}
+                  />
+                </Suspense>
+              </div>
+            )}
           </div>
           <div className="flex min-w-0 gap-2 max-[479px]:w-full">
             <Button

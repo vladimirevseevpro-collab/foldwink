@@ -10,6 +10,7 @@ export const SOUND_EVENTS = [
   "loss",
   "fold",
   "shuffle",
+  "ember",
 ] as const;
 
 export type SoundEvent = (typeof SOUND_EVENTS)[number];
@@ -26,6 +27,7 @@ export const SOUND_CUE_FILES: Record<SoundEvent, string> = {
   loss: "loss.wav",
   fold: "fold.wav",
   shuffle: "shuffle.wav",
+  ember: "ember.wav",
 };
 
 export function getSoundCueUrl(

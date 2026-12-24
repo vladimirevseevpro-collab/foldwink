@@ -51,6 +51,10 @@ one exception, asked for by the product owner on 2026-12-24: each boss bends
 exactly one rule, only inside its own boss fight. See
 `docs/PROGRESSION_RULES.md`, "Folds, crane and bosses".
 
+Beating a boss may leave the player an ability. A game still has **one**
+special move: spending it on Wink or on an ability is the player's choice. No
+ability works in the Daily, duels or the Mastery trial, and none is ever sold.
+
 ## Primary goal
 
 Grow Foldwink from a closed-beta candidate into a small coherent indie

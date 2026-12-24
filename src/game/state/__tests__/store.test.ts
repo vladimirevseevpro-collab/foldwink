@@ -823,6 +823,34 @@ describe("store — wink mechanic", () => {
   });
 });
 
+describe("store — warmth", () => {
+  function mediumGame() {
+    const store = createStore(makeDeps([mkPuzzle("m1", { difficulty: "medium" })]));
+    store.getState().startMedium();
+    return store;
+  }
+
+  it("warms two words of one group, once, and takes the move from Wink", () => {
+    const store = mediumGame();
+    const items = store.getState().puzzle!.groups[0].items;
+    store.getState().warmWord(items[0]);
+    const warmth = store.getState().active?.warmth;
+    expect(warmth).toEqual({ from: items[0], to: items[1] });
+
+    store.getState().warmWord(store.getState().puzzle!.groups[1].items[0]);
+    store.getState().winkTab("g2");
+    expect(store.getState().active?.warmth).toEqual(warmth);
+    expect(store.getState().active?.winkedGroupId).toBeNull();
+  });
+
+  it("is gone once Wink took the move", () => {
+    const store = mediumGame();
+    store.getState().winkTab("g2");
+    store.getState().warmWord(store.getState().puzzle!.groups[0].items[0]);
+    expect(store.getState().active?.warmth).toBeUndefined();
+  });
+});
+
 describe("store — mastery challenge", () => {
   it("allows one mistake and ends on the second without counting normal stats", () => {
     const puzzle = mkPuzzle("m1", { difficulty: "medium" });

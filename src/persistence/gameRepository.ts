@@ -681,6 +681,7 @@ function sameTerminal(a: PersistedTerminalAttempt, b: PersistedTerminalAttempt):
     JSON.stringify(a.puzzleSnapshot) === JSON.stringify(b.puzzleSnapshot) &&
     a.mistakesUsed === b.mistakesUsed &&
     a.winkedGroupId === b.winkedGroupId &&
+    JSON.stringify(a.warmth) === JSON.stringify(b.warmth) &&
     JSON.stringify(a.solvedGroupIds) === JSON.stringify(b.solvedGroupIds)
   );
 }
@@ -985,7 +986,13 @@ function isValidAttempt(value: unknown, terminal: boolean): boolean {
     !Number.isFinite(startedAt) ||
     startedAt < 0 ||
     typeof value.countsToStats !== "boolean" ||
-    !(value.winkedGroupId === null || typeof value.winkedGroupId === "string")
+    !(value.winkedGroupId === null || typeof value.winkedGroupId === "string") ||
+    !(
+      value.warmth === undefined ||
+      (isRecord(value.warmth) &&
+        order.includes(value.warmth.from as string) &&
+        order.includes(value.warmth.to as string))
+    )
   ) {
     return false;
   }

@@ -46,6 +46,8 @@ interface Props {
   winkedGroupId: string | null;
   onWink: (groupId: string) => void;
   gameEnded: boolean;
+  /** The game's one special move went to another ability. */
+  moveSpent?: boolean;
 }
 
 const TAB_ROTATIONS = [
@@ -61,6 +63,7 @@ export function FoldwinkTabs({
   winkedGroupId,
   onWink,
   gameEnded,
+  moveSpent = false,
 }: Props) {
   const t = useT();
   const [armedGroupId, setArmedGroupId] = useState<string | null>(null);
@@ -99,7 +102,8 @@ export function FoldwinkTabs({
   const tabs = buildFoldwinkTabs(puzzle, solvedGroupIds, winkedGroupId);
   if (tabs.length === 0) return null;
 
-  const winkAvailable = puzzle.difficulty === "medium" && winkedGroupId === null && !gameEnded;
+  const winkAvailable =
+    puzzle.difficulty === "medium" && winkedGroupId === null && !gameEnded && !moveSpent;
   const stageKey = solvedGroupIds.length;
 
   return (
