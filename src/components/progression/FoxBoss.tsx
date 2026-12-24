@@ -31,9 +31,9 @@ interface Props {
 
 type Stage = "obverse" | "obverse_done" | "reverse" | "completed";
 
-const FOLDS_TO_SMOOTH = 8;
+const STEPS_TO_SLEEP = 8;
 const FLASH_MS = 900;
-/** The solved side rests for a moment before the fox turns the sheet. */
+/** The solved side rests for a moment before the sheet turns. */
 const REST_BEFORE_TURN_MS = 1300;
 const HALF_TURN_MS = 320;
 
@@ -47,9 +47,9 @@ function shuffled<T>(items: readonly T[]): T[] {
 }
 
 /**
- * Chapter one's boss. The fox is folded from the very sheet the words are on:
- * every group found smooths out one crease, and halfway through the fox turns
- * the sheet over, so the same sixteen words have to be read another way.
+ * Chapter one's boss. Every group found makes the fox sleepier; halfway through
+ * the sheet with the words turns over, so the same sixteen have to be read
+ * another way.
  */
 export function FoxBoss({ onClose }: Props) {
   const lang = useLang();
@@ -73,7 +73,7 @@ export function FoxBoss({ onClose }: Props) {
 
   const layer = stage === "reverse" || stage === "completed" ? puzzle.reverse : puzzle.obverse;
   const lost = mistakes >= MAX_MISTAKES;
-  const smoothed = (layer === puzzle.reverse ? 4 : 0) + solvedIds.length;
+  const lulled = (layer === puzzle.reverse ? 4 : 0) + solvedIds.length;
 
   useEffect(() => {
     if (stage === "completed") {
@@ -222,9 +222,9 @@ export function FoxBoss({ onClose }: Props) {
       <div
         className="flex justify-center"
         role="img"
-        aria-label={s.foxHealth(smoothed, FOLDS_TO_SMOOTH)}
+        aria-label={s.foxHealth(lulled, STEPS_TO_SLEEP)}
       >
-        <FoxFigure size={ended ? 190 : 124} unfold={lost ? 0 : smoothed / FOLDS_TO_SMOOTH} />
+        <FoxFigure size={ended ? 210 : 136} sleep={lost ? 0 : lulled / STEPS_TO_SLEEP} />
       </div>
 
       {ended ? (

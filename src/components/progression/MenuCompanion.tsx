@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useFeedback } from "../../feedback/useFeedback";
 import { useProgressionStrings } from "../../i18n/progressionStrings";
+import type { View } from "../../popup/stage";
 import { companionForm } from "../../progression/companion";
-import { CompanionCrane } from "./CompanionCrane";
-import { FoxFigure } from "./FoxFigure";
+import { birdPose, growthPose } from "../../popup/growth";
+import { FlatCrane } from "./FlatCrane";
+import { FlatFox } from "./FlatFox";
+import { usePaper } from "./paperStage";
+import { PopupCanvas } from "./PopupCanvas";
 
 interface Props {
   folds: number;
@@ -15,6 +19,14 @@ interface Props {
 
 const NUMBER_MS = 2400;
 const STARTLE_MS = 700;
+/** Without a touch for this long the fox nods off. */
+const DOZE_S = 25;
+const FLUTTER_S = 1.3;
+const OPEN_S = 1.7;
+const GROW_S = 1.9;
+
+/** What the crane looked like when the book was last closed. */
+let foldsLastSeen: number | null = null;
 
 /** The player's crane on the desk, and whoever is creeping up to it. */
 export function MenuCompanion({ folds, foxApproach, foxBeaten, onOpenFox }: Props) {
@@ -23,6 +35,14 @@ export function MenuCompanion({ folds, foxApproach, foxBeaten, onOpenFox }: Prop
   const [taps, setTaps] = useState(0);
   const [numberShown, setNumberShown] = useState(false);
   const [startled, setStartled] = useState(false);
+  const paper = usePaper();
+  const flutterAt = useRef(-Infinity);
+  const wokenAt = useRef(0);
+  const [seen] = useState(() => foldsLastSeen ?? folds);
+  const [firstOpening] = useState(() => foldsLastSeen === null);
+  useEffect(() => {
+    foldsLastSeen = folds;
+  }, [folds]);
   const timers = useRef<{ number?: number; startle?: number }>({});
   useEffect(() => {
     const running = timers.current;
@@ -55,6 +75,79 @@ export function MenuCompanion({ folds, foxApproach, foxBeaten, onOpenFox }: Prop
     timers.current.startle = window.setTimeout(() => setStartled(false), STARTLE_MS);
   };
 
+  const label = (
+    <div
+      className={`pointer-events-none absolute bottom-0 left-[38%] -translate-x-1/2 whitespace-nowrap text-xs font-semibold text-text transition-opacity duration-500 ${
+        numberShown ? "opacity-100" : "opacity-0"
+      }`}
+      aria-hidden="true"
+    >
+      {form} · {s.folds(folds)}
+    </div>
+  );
+
+  const clock = useRef(0);
+  const drawBook = (time: number, look: number, still: boolean): View => {
+    clock.current = time;
+    const opening = still ? 1 : Math.min(1, time / (firstOpening ? OPEN_S : OPEN_S / 2));
+    const open = 1 - Math.pow(1 - opening, 3);
+    const grown = still || seen === folds ? 1 : Math.min(1, (time - OPEN_S / 2) / GROW_S);
+    const flutter = Math.max(0, 1 - (time - flutterAt.current) / FLUTTER_S);
+    const dozing = !still && time - wokenAt.current > DOZE_S;
+    return {
+      kind: "book",
+      time,
+      look,
+      open,
+      zoom: 0.86,
+      smooth: opening < 1 || grown < 1,
+      joy: flutter,
+      bird: grown < 1 ? growthPose(seen, folds, grown) : birdPose(folds),
+      fox:
+        foxApproach > 0
+          ? {
+              near: foxApproach >= 1 ? 1 : foxApproach * 0.45,
+              asleep: foxBeaten || (foxIsHere && dozing),
+              startled: startled ? 1 : 0,
+            }
+          : undefined,
+    };
+  };
+
+  if (paper)
+    return (
+      <div
+        className="relative w-full max-w-[24rem]"
+        data-testid="menu-companion"
+        onPointerDown={() => {
+          wokenAt.current = clock.current;
+        }}
+      >
+        <PopupCanvas width={384} height={246} view={drawBook} fluid />
+        <button
+          type="button"
+          onClick={() => {
+            flutterAt.current = clock.current;
+            touchCrane();
+          }}
+          aria-label={s.companionAria(form, folds)}
+          className="absolute bottom-[14%] left-[8%] h-[62%] w-[42%] rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          data-testid="menu-crane"
+        />
+        {foxApproach > 0 && (
+          <button
+            type="button"
+            onClick={touchFox}
+            aria-label={foxIsHere ? s.fox : s.foxRustle}
+            className="absolute bottom-[14%] right-[8%] h-[72%] w-[40%] rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            data-testid="menu-fox"
+            data-arrived={foxIsHere}
+          />
+        )}
+        {label}
+      </div>
+    );
+
   const hidden = (1 - foxApproach) * 78 + (startled ? 16 : 0);
 
   return (
@@ -69,16 +162,9 @@ export function MenuCompanion({ folds, foxApproach, foxBeaten, onOpenFox }: Prop
         className="absolute left-[38%] top-0 -translate-x-1/2 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         data-testid="menu-crane"
       >
-        <CompanionCrane folds={folds} size={148} flutterKey={taps} />
+        <FlatCrane folds={folds} size={148} flutterKey={taps} />
       </button>
-      <div
-        className={`pointer-events-none absolute bottom-0 left-[38%] -translate-x-1/2 whitespace-nowrap text-xs font-semibold text-muted transition-opacity duration-500 ${
-          numberShown ? "opacity-100" : "opacity-0"
-        }`}
-        aria-hidden="true"
-      >
-        {form} · {s.folds(folds)}
-      </div>
+      {label}
       {foxApproach > 0 && (
         <button
           type="button"
@@ -89,7 +175,7 @@ export function MenuCompanion({ folds, foxApproach, foxBeaten, onOpenFox }: Prop
           data-testid="menu-fox"
           data-arrived={foxIsHere}
         >
-          <FoxFigure
+          <FlatFox
             size={124}
             shadow={foxIsHere ? 0 : 1 - foxApproach * 0.35}
             unfold={foxBeaten ? 1 : 0}

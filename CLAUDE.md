@@ -68,7 +68,9 @@ holding the line on minimalism.
 - no live puzzle generation at runtime
 - no multiplayer
 - no localisation beyond English in 1.0
-- no 3D renderer — clean 2D + subtle 2.5D polish only
+- no 3D engine or library. The one exception, asked for by the product owner on
+  2026-12-24, is our own small paper renderer in `src/popup/` for the pop-up
+  book, the crane and the fox. It must look like cut paper, never like CGI
 - no motion framework, no animation library
 - no casino / FOMO / login-streak-saver retention tricks
 
@@ -185,7 +187,7 @@ Do not:
   active puzzle, paid retries) — monetization must stay peripheral
 - add auto-play ads, interstitials, or banners (only opt-in rewarded)
 - add a motion framework or animation library
-- add a 3D renderer
+- add a 3D engine, or use `src/popup/` outside the book, its figures and the intro
 - generate large batches of puzzles without validator + editorial sign-off
 - make core gameplay dependent on sound being on
 - use network analytics without an explicit privacy surface

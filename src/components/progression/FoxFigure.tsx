@@ -1,40 +1,28 @@
 import { useRef } from "react";
-import { foxMesh } from "../../progression/figures/meshes";
-import { paintFigure } from "../../progression/figures/paint";
-import { PaperCanvas, type PaperFrame } from "./PaperCanvas";
+import { FlatFox } from "./FlatFox";
+import { usePaper } from "./paperStage";
+import { PopupCanvas } from "./PopupCanvas";
 
 interface Props {
   size: number;
-  /** 0 = folded fox, 1 = smoothed-out sheet. */
-  unfold?: number;
-  /** 0 = in the light, 1 = a silhouette. */
-  shadow?: number;
+  /** 0 = wide awake, 1 = asleep behind its tail. */
+  sleep: number;
 }
 
-const FOX_COLOR = [206, 96, 52] as const;
-
-export function FoxFigure({ size, unfold = 0, shadow = 0 }: Props) {
-  const shown = useRef(unfold);
-
-  const draw = ({ ctx, time, look }: PaperFrame) => {
-    const still = time === 0;
-    shown.current = still ? unfold : shown.current + (unfold - shown.current) * 0.07;
-    const alive = 1 - shown.current;
-    const breath = still ? 0 : Math.sin(time / 1100);
-    ctx.save();
-    ctx.fillStyle = "rgba(0,0,0,0.28)";
-    ctx.beginPath();
-    ctx.ellipse(0.1, 1.02, 0.9, 0.12, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.translate(0, 0.05);
-    paintFigure(ctx, foxMesh(shown.current), {
-      color: FOX_COLOR,
-      yaw: (look * 0.5 + breath * 0.06) * alive,
-      tilt: breath * 0.02 * alive,
-      shadow,
-    });
-    ctx.restore();
-  };
-
-  return <PaperCanvas size={size} draw={draw} />;
+/** The fox of chapter one. Every group found makes it a little sleepier. */
+export function FoxFigure({ size, sleep }: Props) {
+  const paper = usePaper();
+  const shown = useRef(sleep);
+  if (!paper) return <FlatFox size={size} unfold={sleep} />;
+  return (
+    <PopupCanvas
+      width={size}
+      height={size}
+      view={(time, look, still) => {
+        shown.current = still ? sleep : shown.current + (sleep - shown.current) * 0.06;
+        const settling = Math.abs(sleep - shown.current) > 0.005;
+        return { kind: "fox", time, look, joy: 0, sleep: shown.current, smooth: settling };
+      }}
+    />
+  );
 }
