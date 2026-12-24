@@ -9,21 +9,83 @@ const WIDTH = 1080;
 const HEIGHT_SQUARE = 1080;
 const HEIGHT_STORY = 1920;
 
-const COLOR = {
-  bg: "#101310",
-  surface: "#1b201c",
-  surfaceHi: "#252b26",
-  line: "#343d36",
-  text: "#f1f4ee",
-  muted: "#a5ada6",
-  accent: "#67d7d0",
-  accentEdge: "#367f7a",
-  paper: "#f1f4ee",
-  paperEdge: "#aeb7ad",
-  ink: "#151a17",
-  solved: ["#f1c75b", "#75c88a", "#ec8b7d", "#b9a2f2"] as const,
-  solvedEdge: ["#b8902e", "#418f58", "#b6574c", "#7c68ba"] as const,
-} as const;
+import { loadTheme, type DeskTheme } from "../styles/themes";
+
+export interface ShareCardPalette {
+  bg: string;
+  surface: string;
+  surfaceHi: string;
+  line: string;
+  text: string;
+  muted: string;
+  accent: string;
+  accentEdge: string;
+  paper: string;
+  paperEdge: string;
+  ink: string;
+  solved: readonly [string, string, string, string];
+  solvedEdge: readonly [string, string, string, string];
+}
+
+const SHARED_CARD_STAMPS = {
+  paper: "#fffdf7",
+  paperEdge: "#b5a47e",
+  ink: "#2b1d15",
+  solved: ["#f3cb65", "#7bc88f", "#ea8878", "#bfa7f2"] as const,
+  solvedEdge: ["#c89f38", "#50a266", "#be5e4e", "#8f74cf"] as const,
+};
+
+const THEME_PALETTES: Record<DeskTheme, ShareCardPalette> = {
+  walnut: {
+    bg: "#1a1614",
+    surface: "#251e19",
+    surfaceHi: "#322720",
+    line: "#48392f",
+    text: "#f7efe1",
+    muted: "#aa9987",
+    accent: "#e27a5b",
+    accentEdge: "#b8573b",
+    ...SHARED_CARD_STAMPS,
+  },
+  matcha: {
+    bg: "#121914",
+    surface: "#1a241e",
+    surfaceHi: "#233128",
+    line: "#324437",
+    text: "#f2f7f2",
+    muted: "#8da693",
+    accent: "#60b278",
+    accentEdge: "#428e57",
+    ...SHARED_CARD_STAMPS,
+  },
+  midnight: {
+    bg: "#10131c",
+    surface: "#181d2c",
+    surfaceHi: "#22293e",
+    line: "#2f3954",
+    text: "#f0f3fa",
+    muted: "#8a95b0",
+    accent: "#a58ded",
+    accentEdge: "#8062d6",
+    ...SHARED_CARD_STAMPS,
+  },
+  manila: {
+    bg: "#1f1a14",
+    surface: "#2b241c",
+    surfaceHi: "#3b3227",
+    line: "#524536",
+    text: "#fbf5ea",
+    muted: "#b5a48d",
+    accent: "#df9f43",
+    accentEdge: "#b87b22",
+    ...SHARED_CARD_STAMPS,
+  },
+};
+
+export function getShareCardPalette(theme?: DeskTheme): ShareCardPalette {
+  const key = theme ?? loadTheme();
+  return THEME_PALETTES[key] ?? THEME_PALETTES.walnut;
+}
 
 const FONT_STACK =
   "'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
@@ -62,6 +124,7 @@ export interface ShareCardOptions {
   sealLabel?: string;
   dateStr?: string;
   kintsugiRestored?: boolean;
+  theme?: DeskTheme;
 }
 
 export function isShareCardSupported(): boolean {
@@ -117,11 +180,12 @@ function fillRoundRect(
 
 function drawFoldedCorner(
   ctx: CanvasRenderingContext2D,
+  palette: ShareCardPalette,
   right: number,
   top: number,
   size: number,
 ): void {
-  ctx.fillStyle = COLOR.accent;
+  ctx.fillStyle = palette.accent;
   ctx.beginPath();
   ctx.moveTo(right - size, top);
   ctx.lineTo(right, top);
@@ -129,7 +193,7 @@ function drawFoldedCorner(
   ctx.closePath();
   ctx.fill();
 
-  ctx.strokeStyle = COLOR.ink;
+  ctx.strokeStyle = palette.ink;
   ctx.lineWidth = Math.max(3, size * 0.09);
   ctx.lineCap = "round";
   ctx.beginPath();
@@ -138,30 +202,39 @@ function drawFoldedCorner(
   ctx.stroke();
 }
 
-function drawBackground(ctx: CanvasRenderingContext2D, height: number): void {
-  ctx.fillStyle = COLOR.bg;
+function drawBackground(
+  ctx: CanvasRenderingContext2D,
+  palette: ShareCardPalette,
+  height: number,
+): void {
+  ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, WIDTH, height);
 
-  ctx.strokeStyle = COLOR.line;
+  ctx.strokeStyle = palette.line;
   ctx.lineWidth = 2;
   roundRect(ctx, 34, 34, WIDTH - 68, height - 68, 18);
   ctx.stroke();
 
-  drawFoldedCorner(ctx, WIDTH - 34, 34, 62);
+  drawFoldedCorner(ctx, palette, WIDTH - 34, 34, 62);
 
-  ctx.fillStyle = COLOR.accent;
+  ctx.fillStyle = palette.accent;
   ctx.fillRect(74, 72, 72, 4);
-  ctx.fillStyle = COLOR.line;
+  ctx.fillStyle = palette.line;
   ctx.fillRect(154, 72, 34, 4);
 }
 
-function drawBrandMark(ctx: CanvasRenderingContext2D, centerX: number, top: number): void {
+function drawBrandMark(
+  ctx: CanvasRenderingContext2D,
+  palette: ShareCardPalette,
+  centerX: number,
+  top: number,
+): void {
   const size = 94;
   const x = centerX - size / 2;
 
-  fillRoundRect(ctx, x, top + 7, size, size, 11, COLOR.paperEdge);
-  fillRoundRect(ctx, x, top, size, size, 11, COLOR.paper);
-  ctx.strokeStyle = COLOR.line;
+  fillRoundRect(ctx, x, top + 7, size, size, 11, palette.paperEdge);
+  fillRoundRect(ctx, x, top, size, size, 11, palette.paper);
+  ctx.strokeStyle = palette.line;
   ctx.lineWidth = 2;
   roundRect(ctx, x, top, size, size, 11);
   ctx.stroke();
@@ -170,7 +243,7 @@ function drawBrandMark(ctx: CanvasRenderingContext2D, centerX: number, top: numb
   const gap = 8;
   const tileX = x + 10;
   const tileY = top + 10;
-  COLOR.solved.forEach((color, index) => {
+  palette.solved.forEach((color, index) => {
     const col = index % 2;
     const row = Math.floor(index / 2);
     fillRoundRect(
@@ -183,10 +256,14 @@ function drawBrandMark(ctx: CanvasRenderingContext2D, centerX: number, top: numb
       color,
     );
   });
-  drawFoldedCorner(ctx, x + size, top, 25);
+  drawFoldedCorner(ctx, palette, x + size, top, 25);
 }
 
-function drawWordmark(ctx: CanvasRenderingContext2D, baseline: number): void {
+function drawWordmark(
+  ctx: CanvasRenderingContext2D,
+  palette: ShareCardPalette,
+  baseline: number,
+): void {
   ctx.font = `800 88px ${FONT_STACK}`;
   ctx.textBaseline = "alphabetic";
   const foldWidth = ctx.measureText("Fold").width;
@@ -194,19 +271,19 @@ function drawWordmark(ctx: CanvasRenderingContext2D, baseline: number): void {
   const x = (WIDTH - foldWidth - winkWidth) / 2;
 
   ctx.textAlign = "left";
-  ctx.fillStyle = COLOR.text;
+  ctx.fillStyle = palette.text;
   ctx.fillText("Fold", x, baseline);
-  ctx.fillStyle = COLOR.accent;
+  ctx.fillStyle = palette.accent;
   ctx.fillText("wink", x + foldWidth, baseline);
 
   const lineY = baseline + 24;
-  ctx.fillStyle = COLOR.line;
+  ctx.fillStyle = palette.line;
   ctx.fillRect(WIDTH / 2 - 86, lineY, 66, 3);
   ctx.fillRect(WIDTH / 2 + 20, lineY, 66, 3);
   ctx.save();
   ctx.translate(WIDTH / 2, lineY + 1);
   ctx.rotate(Math.PI / 4);
-  ctx.strokeStyle = COLOR.accentEdge;
+  ctx.strokeStyle = palette.accentEdge;
   ctx.lineWidth = 3;
   ctx.strokeRect(-7, -7, 14, 14);
   ctx.restore();
@@ -247,16 +324,21 @@ function drawCenteredText(
   ctx.fillText(text, WIDTH / 2, y);
 }
 
-function drawSupporterSeal(ctx: CanvasRenderingContext2D, label: string, top = 112): void {
+function drawSupporterSeal(
+  ctx: CanvasRenderingContext2D,
+  palette: ShareCardPalette,
+  label: string,
+  top = 112,
+): void {
   ctx.save();
   ctx.translate(78, top);
   ctx.rotate(-0.045);
-  fillRoundRect(ctx, 0, 0, 198, 48, 7, COLOR.solved[0]);
-  ctx.strokeStyle = COLOR.solvedEdge[0];
+  fillRoundRect(ctx, 0, 0, 198, 48, 7, palette.solved[0]);
+  ctx.strokeStyle = palette.solvedEdge[0];
   ctx.lineWidth = 2;
   roundRect(ctx, 0, 0, 198, 48, 7);
   ctx.stroke();
-  ctx.fillStyle = COLOR.ink;
+  ctx.fillStyle = palette.ink;
   ctx.font = `800 22px ${FONT_STACK}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
@@ -266,6 +348,7 @@ function drawSupporterSeal(ctx: CanvasRenderingContext2D, label: string, top = 1
 
 function drawArchetypeBadge(
   ctx: CanvasRenderingContext2D,
+  palette: ShareCardPalette,
   badge: string,
   centerX: number,
   centerY: number,
@@ -279,13 +362,13 @@ function drawArchetypeBadge(
   const x = centerX - badgeWidth / 2;
   const y = centerY - badgeHeight / 2;
 
-  fillRoundRect(ctx, x, y, badgeWidth, badgeHeight, 21, COLOR.surfaceHi);
-  ctx.strokeStyle = COLOR.accent;
+  fillRoundRect(ctx, x, y, badgeWidth, badgeHeight, 21, palette.surfaceHi);
+  ctx.strokeStyle = palette.accent;
   ctx.lineWidth = 1.5;
   roundRect(ctx, x, y, badgeWidth, badgeHeight, 21);
   ctx.stroke();
 
-  ctx.fillStyle = COLOR.accent;
+  ctx.fillStyle = palette.accent;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(badge, centerX, centerY);
@@ -294,6 +377,7 @@ function drawArchetypeBadge(
 
 function drawMetricStrip(
   ctx: CanvasRenderingContext2D,
+  palette: ShareCardPalette,
   opts: ShareCardOptions,
   y: number,
 ): void {
@@ -307,41 +391,45 @@ function drawMetricStrip(
   const cells = [
     { value: formatDuration(opts.durationMs), label: labels.time ?? "Time" },
     { value: `${opts.mistakesUsed}/4`, label: labels.mistakes ?? "Mistakes" },
-    { value: thirdValue, label: opts.difficultyLabel ?? opts.difficulty },
+    {
+      value: thirdValue,
+      label: opts.difficulty === "medium" ? (opts.difficultyLabel ?? opts.difficulty) : "LEVEL",
+    },
   ];
 
   const left = 222;
   const width = WIDTH - left * 2;
   const cellWidth = width / cells.length;
-  ctx.fillStyle = COLOR.line;
+  ctx.fillStyle = palette.line;
   ctx.fillRect(left, y, width, 2);
   ctx.fillRect(left, y + 104, width, 2);
 
   cells.forEach((cell, index) => {
     const centerX = left + cellWidth * (index + 0.5);
     if (index > 0) {
-      ctx.fillStyle = COLOR.line;
+      ctx.fillStyle = palette.line;
       ctx.fillRect(left + cellWidth * index, y + 22, 2, 62);
     }
     const valueSize = fittedFontSize(ctx, cell.value, cellWidth - 30, 32, 21, 750);
     ctx.font = `750 ${valueSize}px ${FONT_STACK}`;
-    ctx.fillStyle = COLOR.text;
+    ctx.fillStyle = palette.text;
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
     ctx.fillText(cell.value, centerX, y + 48);
     ctx.font = `650 18px ${FONT_STACK}`;
-    ctx.fillStyle = COLOR.muted;
+    ctx.fillStyle = palette.muted;
     ctx.fillText(cell.label.toUpperCase(), centerX, y + 78, cellWidth - 24);
   });
 }
 
 function drawMarker(
   ctx: CanvasRenderingContext2D,
+  palette: ShareCardPalette,
   row: number,
   centerX: number,
   centerY: number,
 ): void {
-  ctx.fillStyle = COLOR.ink;
+  ctx.fillStyle = palette.ink;
   ctx.beginPath();
   if (row % 4 === 0) {
     ctx.arc(centerX, centerY, 8, 0, Math.PI * 2);
@@ -364,6 +452,7 @@ function drawMarker(
 
 function drawGrid(
   ctx: CanvasRenderingContext2D,
+  palette: ShareCardPalette,
   opts: ShareCardOptions,
   y: number,
   cell = 72,
@@ -378,27 +467,31 @@ function drawGrid(
     for (let col = 0; col < 4; col++) {
       const x = startX + col * (cell + gap);
       const top = y + row * (cell + gap);
-      const fill = solved ? COLOR.solved[row % 4] : COLOR.surfaceHi;
-      const edge = solved ? COLOR.solvedEdge[row % 4] : COLOR.surface;
+      const fill = solved ? palette.solved[row % 4] : palette.surfaceHi;
+      const edge = solved ? palette.solvedEdge[row % 4] : palette.surface;
 
       fillRoundRect(ctx, x, top + 6, cell, cell, 10, edge);
       fillRoundRect(ctx, x, top, cell, cell, 10, fill);
-      ctx.strokeStyle = solved ? edge : COLOR.line;
+      ctx.strokeStyle = solved ? edge : palette.line;
       ctx.lineWidth = 2;
       roundRect(ctx, x, top, cell, cell, 10);
       ctx.stroke();
 
-      if (solved) drawMarker(ctx, row, x + cell / 2, top + cell / 2);
+      if (solved) drawMarker(ctx, palette, row, x + cell / 2, top + cell / 2);
       if (opts.winkedGroupId === groupId && col === 3) {
-        drawFoldedCorner(ctx, x + cell, top, Math.floor(cell * 0.38));
+        drawFoldedCorner(ctx, palette, x + cell, top, Math.floor(cell * 0.38));
       }
     }
   });
 }
 
-function drawPerforation(ctx: CanvasRenderingContext2D, y: number): void {
+function drawPerforation(
+  ctx: CanvasRenderingContext2D,
+  palette: ShareCardPalette,
+  y: number,
+): void {
   ctx.save();
-  ctx.strokeStyle = COLOR.line;
+  ctx.strokeStyle = palette.line;
   ctx.lineWidth = 2;
   ctx.setLineDash([8, 6]);
   ctx.beginPath();
@@ -408,18 +501,18 @@ function drawPerforation(ctx: CanvasRenderingContext2D, y: number): void {
   ctx.setLineDash([]);
 
   // Left and right ticket notch cutouts
-  ctx.fillStyle = COLOR.bg;
+  ctx.fillStyle = palette.bg;
   ctx.beginPath();
   ctx.arc(34, y, 10, -Math.PI / 2, Math.PI / 2);
   ctx.fill();
-  ctx.strokeStyle = COLOR.line;
+  ctx.strokeStyle = palette.line;
   ctx.lineWidth = 2;
   ctx.stroke();
 
   ctx.beginPath();
   ctx.arc(WIDTH - 34, y, 10, Math.PI / 2, -Math.PI / 2);
   ctx.fill();
-  ctx.strokeStyle = COLOR.line;
+  ctx.strokeStyle = palette.line;
   ctx.lineWidth = 2;
   ctx.stroke();
   ctx.restore();
@@ -427,6 +520,7 @@ function drawPerforation(ctx: CanvasRenderingContext2D, y: number): void {
 
 function drawPostalStamp(
   ctx: CanvasRenderingContext2D,
+  palette: ShareCardPalette,
   x: number,
   y: number,
   solved: boolean,
@@ -438,7 +532,7 @@ function drawPostalStamp(
 
   const w = 176;
   const h = 72;
-  const stampColor = solved ? COLOR.accent : COLOR.muted;
+  const stampColor = solved ? palette.accent : palette.muted;
 
   ctx.strokeStyle = stampColor;
   ctx.lineWidth = 2.5;
@@ -446,7 +540,7 @@ function drawPostalStamp(
   ctx.stroke();
 
   // Inner subtle border
-  ctx.strokeStyle = COLOR.line;
+  ctx.strokeStyle = palette.line;
   ctx.lineWidth = 1;
   roundRect(ctx, -w / 2 + 4, -h / 2 + 4, w - 8, h - 8, 5);
   ctx.stroke();
@@ -458,11 +552,11 @@ function drawPostalStamp(
   ctx.fillText("FOLDWINK POST", 0, -12);
 
   ctx.font = `700 11px ${FONT_STACK}`;
-  ctx.fillStyle = COLOR.text;
+  ctx.fillStyle = palette.text;
   ctx.fillText("DAILY EDITION", 0, 4);
 
   ctx.font = `800 12px ${FONT_STACK}`;
-  ctx.fillStyle = solved ? COLOR.solved[0] : COLOR.muted;
+  ctx.fillStyle = solved ? palette.solved[0] : palette.muted;
   ctx.fillText(solved ? "★ SOLVED ★" : label.toUpperCase(), 0, 21);
 
   ctx.restore();
@@ -470,13 +564,14 @@ function drawPostalStamp(
 
 function drawBarcode(
   ctx: CanvasRenderingContext2D,
+  palette: ShareCardPalette,
   x: number,
   y: number,
   width: number,
   height: number,
 ): void {
   ctx.save();
-  ctx.fillStyle = COLOR.line;
+  ctx.fillStyle = palette.line;
   const barCount = 32;
   const barWidth = width / (barCount * 1.5);
   for (let i = 0; i < barCount; i++) {
@@ -487,14 +582,18 @@ function drawBarcode(
   ctx.restore();
 }
 
-function drawFooter(ctx: CanvasRenderingContext2D, height: number): void {
-  drawBarcode(ctx, 74, height - 68, 180, 20);
-  ctx.fillStyle = COLOR.muted;
+function drawFooter(
+  ctx: CanvasRenderingContext2D,
+  palette: ShareCardPalette,
+  height: number,
+): void {
+  drawBarcode(ctx, palette, 74, height - 68, 180, 20);
+  ctx.fillStyle = palette.muted;
   ctx.font = `600 20px ${FONT_STACK}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
   ctx.fillText("neural-void.com/foldwink", WIDTH / 2, height - 52);
-  drawBarcode(ctx, WIDTH - 254, height - 68, 180, 20);
+  drawBarcode(ctx, palette, WIDTH - 254, height - 68, 180, 20);
 }
 
 function drawPersonalWaxSeal(
@@ -575,9 +674,10 @@ function drawPersonalWaxSeal(
   ctx.font = `800 8px ${FONT_STACK}`;
   ctx.fillStyle = kintsugi ? "#ffd700" : "#f5d580";
   ctx.fillText(
-    kintsugi ? "KINTSUGI" : label ? label.toUpperCase().slice(0, 10) : "ARCHIVIST",
+    kintsugi ? "KINTSUGI" : label ? label.toUpperCase().slice(0, 14) : "ARCHIVIST",
     0,
     24,
+    54,
   );
 
   ctx.restore();
@@ -585,6 +685,7 @@ function drawPersonalWaxSeal(
 
 function drawPostalCancellationMark(
   ctx: CanvasRenderingContext2D,
+  palette: ShareCardPalette,
   x: number,
   y: number,
   dateStr: string,
@@ -593,7 +694,8 @@ function drawPostalCancellationMark(
   ctx.translate(x, y);
   ctx.rotate(-0.07);
 
-  const inkColor = "rgba(165, 173, 166, 0.65)";
+  ctx.globalAlpha = 0.65;
+  const inkColor = palette.muted;
   ctx.strokeStyle = inkColor;
 
   // Outer postmark circle
@@ -639,35 +741,37 @@ function drawPostalCancellationMark(
 export function drawShareCard(canvas: HTMLCanvasElement, opts: ShareCardOptions): void {
   const isStory = opts.format === "story";
   const height = isStory ? HEIGHT_STORY : HEIGHT_SQUARE;
+  const palette = getShareCardPalette(opts.theme);
   canvas.width = WIDTH;
   canvas.height = height;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  drawBackground(ctx, height);
+  drawBackground(ctx, palette, height);
 
   if (isStory) {
-    drawBrandMark(ctx, WIDTH / 2, 160);
-    drawWordmark(ctx, 380);
+    drawBrandMark(ctx, palette, WIDTH / 2, 160);
+    drawWordmark(ctx, palette, 380);
 
     if (opts.sealIcon) {
       drawPersonalWaxSeal(ctx, 140, 168, opts.sealIcon, opts.sealLabel, opts.kintsugiRestored);
     }
 
     if (opts.supporter) {
-      drawSupporterSeal(ctx, opts.labels?.supporter ?? "Supporter", 228);
+      drawSupporterSeal(ctx, palette, opts.labels?.supporter ?? "Supporter", 228);
     }
 
     drawPostalStamp(
       ctx,
+      palette,
       WIDTH - 148,
       168,
       opts.result === "win",
       opts.difficultyLabel ?? opts.difficulty,
     );
-    drawPostalCancellationMark(ctx, WIDTH - 275, 168, opts.dateStr ?? todayLocal());
+    drawPostalCancellationMark(ctx, palette, WIDTH - 275, 168, opts.dateStr ?? todayLocal());
 
-    drawCenteredText(ctx, opts.subtitle, 450, 800, 34, 24, 650, COLOR.accent);
+    drawCenteredText(ctx, opts.subtitle, 450, 800, 34, 24, 650, palette.accent);
     const headline =
       opts.result === "win"
         ? (opts.labels?.solved ?? "Solved")
@@ -680,42 +784,52 @@ export function drawShareCard(canvas: HTMLCanvasElement, opts: ShareCardOptions)
       118,
       64,
       800,
-      opts.result === "win" ? COLOR.text : COLOR.muted,
+      opts.result === "win" ? palette.text : palette.muted,
     );
-    drawCenteredText(ctx, opts.title, 620, 800, 32, 22, 650, COLOR.muted);
+    drawCenteredText(ctx, opts.title, 620, 800, 32, 22, 650, palette.muted);
 
     if (opts.archetype) {
-      drawArchetypeBadge(ctx, opts.archetype, WIDTH / 2, 680);
+      drawArchetypeBadge(ctx, palette, opts.archetype, WIDTH / 2, 680);
     }
 
-    drawMetricStrip(ctx, opts, 750);
-    drawGrid(ctx, opts, 920, 108, 18);
+    drawMetricStrip(ctx, palette, opts, 750);
+    drawGrid(ctx, palette, opts, 920, 108, 18);
 
-    drawCenteredText(ctx, "Can you solve today's puzzle?", 1640, 800, 28, 20, 600, COLOR.text);
-    drawPerforation(ctx, 1780);
-    drawFooter(ctx, height);
+    drawCenteredText(
+      ctx,
+      "Can you solve today's puzzle?",
+      1640,
+      800,
+      28,
+      20,
+      600,
+      palette.text,
+    );
+    drawPerforation(ctx, palette, 1780);
+    drawFooter(ctx, palette, height);
   } else {
-    drawBrandMark(ctx, WIDTH / 2, 60);
-    drawWordmark(ctx, 260);
+    drawBrandMark(ctx, palette, WIDTH / 2, 60);
+    drawWordmark(ctx, palette, 260);
 
     if (opts.sealIcon) {
       drawPersonalWaxSeal(ctx, 140, 100, opts.sealIcon, opts.sealLabel, opts.kintsugiRestored);
     }
 
     if (opts.supporter) {
-      drawSupporterSeal(ctx, opts.labels?.supporter ?? "Supporter", 158);
+      drawSupporterSeal(ctx, palette, opts.labels?.supporter ?? "Supporter", 158);
     }
 
     drawPostalStamp(
       ctx,
+      palette,
       WIDTH - 148,
       100,
       opts.result === "win",
       opts.difficultyLabel ?? opts.difficulty,
     );
-    drawPostalCancellationMark(ctx, WIDTH - 275, 100, opts.dateStr ?? todayLocal());
+    drawPostalCancellationMark(ctx, palette, WIDTH - 275, 100, opts.dateStr ?? todayLocal());
 
-    drawCenteredText(ctx, opts.subtitle, 310, 760, 28, 20, 650, COLOR.accent);
+    drawCenteredText(ctx, opts.subtitle, 330, 760, 28, 20, 650, palette.accent);
     const headline =
       opts.result === "win"
         ? (opts.labels?.solved ?? "Solved")
@@ -723,26 +837,26 @@ export function drawShareCard(canvas: HTMLCanvasElement, opts: ShareCardOptions)
     drawCenteredText(
       ctx,
       headline,
-      395,
+      408,
       860,
       96,
       54,
       800,
-      opts.result === "win" ? COLOR.text : COLOR.muted,
+      opts.result === "win" ? palette.text : palette.muted,
     );
-    drawCenteredText(ctx, opts.title, 440, 760, 28, 18, 650, COLOR.muted);
+    drawCenteredText(ctx, opts.title, 450, 760, 28, 18, 650, palette.muted);
 
     if (opts.archetype) {
-      drawArchetypeBadge(ctx, opts.archetype, WIDTH / 2, 490);
-      drawMetricStrip(ctx, opts, 535);
-      drawGrid(ctx, opts, 658);
+      drawArchetypeBadge(ctx, palette, opts.archetype, WIDTH / 2, 496);
+      drawMetricStrip(ctx, palette, opts, 538);
+      drawGrid(ctx, palette, opts, 660);
     } else {
-      drawMetricStrip(ctx, opts, 510);
-      drawGrid(ctx, opts, 635);
+      drawMetricStrip(ctx, palette, opts, 514);
+      drawGrid(ctx, palette, opts, 638);
     }
 
-    drawPerforation(ctx, 978);
-    drawFooter(ctx, height);
+    drawPerforation(ctx, palette, 978);
+    drawFooter(ctx, palette, height);
   }
 }
 

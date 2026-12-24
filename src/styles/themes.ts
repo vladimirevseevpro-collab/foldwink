@@ -7,6 +7,7 @@ export interface ThemeInfo {
   labelDe: string;
   icon: string;
   paletteColor: string;
+  bgColor: string;
   unlockSolvedCount: number;
 }
 
@@ -18,6 +19,7 @@ export const THEMES: readonly ThemeInfo[] = [
     labelDe: "Abend-Walnuss",
     icon: "🌰",
     paletteColor: "#e27a5b",
+    bgColor: "#1a1614",
     unlockSolvedCount: 0,
   },
   {
@@ -27,6 +29,7 @@ export const THEMES: readonly ThemeInfo[] = [
     labelDe: "Matcha-Studio",
     icon: "🍵",
     paletteColor: "#60b278",
+    bgColor: "#121914",
     unlockSolvedCount: 3,
   },
   {
@@ -36,6 +39,7 @@ export const THEMES: readonly ThemeInfo[] = [
     labelDe: "Mitternacht-Kyoto",
     icon: "🌌",
     paletteColor: "#a58ded",
+    bgColor: "#10131c",
     unlockSolvedCount: 10,
   },
   {
@@ -45,9 +49,16 @@ export const THEMES: readonly ThemeInfo[] = [
     labelDe: "Manila-Archiv",
     icon: "📜",
     paletteColor: "#df9f43",
+    bgColor: "#1f1a14",
     unlockSolvedCount: 20,
   },
 ];
+
+function syncThemeColorMeta(theme: DeskTheme): void {
+  if (typeof document === "undefined" || typeof document.querySelector !== "function") return;
+  const info = THEMES.find((t) => t.id === theme) ?? THEMES[0];
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", info.bgColor);
+}
 
 const THEME_STORAGE_KEY = "foldwink:theme";
 
@@ -72,6 +83,7 @@ export function saveTheme(theme: DeskTheme): void {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
     if (typeof document !== "undefined" && document.documentElement) {
       document.documentElement.setAttribute("data-theme", theme);
+      syncThemeColorMeta(theme);
     }
   } catch {
     /* storage unavailable */
@@ -82,4 +94,5 @@ export function applyInitialTheme(): void {
   if (typeof document === "undefined") return;
   const theme = loadTheme();
   document.documentElement.setAttribute("data-theme", theme);
+  syncThemeColorMeta(theme);
 }

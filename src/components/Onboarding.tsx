@@ -1,10 +1,12 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "./Button";
 import { BrandMark } from "./BrandMark";
+import { FoldedCorner } from "./FoldedCorner";
 import { LanguageToggle } from "./LanguageToggle";
 import { useT } from "../i18n/useLanguage";
 import { useLang } from "../i18n/useLanguage";
 import { trackEvent } from "../analytics/eventLog";
+import { useFeedback } from "../feedback/useFeedback";
 
 interface Props {
   onDismiss: () => void;
@@ -18,6 +20,7 @@ type TutorialStep = 1 | 2;
 export function Onboarding({ onDismiss, presentation = "dialog", onComplete, onSkip }: Props) {
   const t = useT();
   const lang = useLang();
+  const feedback = useFeedback();
   const isDialog = presentation === "dialog";
   const [step, setStep] = useState<TutorialStep>(1);
   const [selected, setSelected] = useState<number[]>([]);
@@ -81,9 +84,11 @@ export function Onboarding({ onDismiss, presentation = "dialog", onComplete, onS
   }, [lang]);
   const cards = t.onboarding.demoCards;
   const toggle = (index: number) =>
-    setSelected((current) =>
-      current.includes(index) ? current.filter((item) => item !== index) : [...current, index],
-    );
+    setSelected((current) => {
+      const wasSelected = current.includes(index);
+      feedback(wasSelected ? "deselect" : "select");
+      return wasSelected ? current.filter((item) => item !== index) : [...current, index];
+    });
   const completeSelectionStep = () => {
     trackEvent({
       name: "onboarding_step_completed",
@@ -92,6 +97,7 @@ export function Onboarding({ onDismiss, presentation = "dialog", onComplete, onS
     setStep(2);
   };
   const submitDemoGroup = () => {
+    feedback("correct");
     trackEvent({
       name: "onboarding_step_completed",
       props: { surface: "onboarding", context: "onboarding", lang },
@@ -128,7 +134,7 @@ export function Onboarding({ onDismiss, presentation = "dialog", onComplete, onS
         className={
           isDialog
             ? "w-full max-w-lg rounded-lg bg-surface border border-line p-4 sm:p-6 shadow-2xl"
-            : "w-full max-w-lg py-4"
+            : "w-full max-w-lg rounded-2xl border border-line/70 bg-bg/70 backdrop-blur-md p-5 sm:p-6 shadow-mat"
         }
       >
         <div className="flex items-center justify-between mb-4">
@@ -176,19 +182,27 @@ export function Onboarding({ onDismiss, presentation = "dialog", onComplete, onS
             <p id={descriptionId} className="mt-1 mb-4 text-base leading-relaxed text-muted">
               {t.onboarding.selectBody}
             </p>
-            <div className="grid grid-cols-2 gap-2" aria-label={t.onboarding.demoGroupAria}>
-              {cards.map((card, index) => (
-                <button
-                  key={card}
-                  ref={index === 0 ? firstCardRef : undefined}
-                  type="button"
-                  aria-pressed={selected.includes(index)}
-                  onClick={() => toggle(index)}
-                  className={`min-h-14 rounded-lg border-2 px-2 py-3 text-center text-base font-bold ${selected.includes(index) ? "border-accent bg-paperHi text-ink" : "border-paperBorder bg-paper text-ink"}`}
-                >
-                  {card}
-                </button>
-              ))}
+            <div className="grid grid-cols-2 gap-2.5" aria-label={t.onboarding.demoGroupAria}>
+              {cards.map((card, index) => {
+                const isSelected = selected.includes(index);
+                return (
+                  <button
+                    key={card}
+                    ref={index === 0 ? firstCardRef : undefined}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => toggle(index)}
+                    className={`relative overflow-hidden min-h-14 rounded-lg border-2 px-2 py-3 text-center text-base font-bold transition-[transform,box-shadow,background-color,border-color] duration-150 ${
+                      isSelected
+                        ? "border-accent bg-paperHi text-ink shadow-paperSelected -translate-y-[1px]"
+                        : "border-paperBorder bg-paper text-ink shadow-paperRest hover:shadow-paperHover hover:bg-paperHi"
+                    }`}
+                  >
+                    {isSelected && <FoldedCorner />}
+                    <span className="fw-letterpress-paper">{card}</span>
+                  </button>
+                );
+              })}
             </div>
             <p className="mt-3 text-sm font-semibold text-center text-muted" aria-live="polite">
               {t.onboarding.selectedCount(selected.length, cards.length)}

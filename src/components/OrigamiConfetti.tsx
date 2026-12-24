@@ -19,10 +19,10 @@ interface Particle {
 }
 
 const PALETTE_GROUPS = [
-  ["#ffd700", "#e0b25e", "#fbf5ea", "#b87b22"], // Gold
-  ["#75c88a", "#529f65", "#d6f5dc", "#2e5c38"], // Olive/Green
-  ["#67d7d0", "#45a39d", "#e1fbf9", "#246662"], // Teal/Blue
-  ["#b9a2f2", "#8b6ed6", "#f3effd", "#53389e"], // Purple/Rose
+  ["#f3cb65", "#ffd700", "#fbf5ea", "#c89f38"], // Solved 1 Gold
+  ["#7bc88f", "#50a266", "#dff5e4", "#3d7a4f"], // Solved 2 Sage Green
+  ["#ea8878", "#f4b1a6", "#fdeae6", "#be5e4e"], // Solved 3 Coral
+  ["#bfa7f2", "#8f74cf", "#f3effd", "#6c52ab"], // Solved 4 Lavender
 ];
 
 export function OrigamiConfetti({ triggerKey, colorIndex = 0 }: Props) {

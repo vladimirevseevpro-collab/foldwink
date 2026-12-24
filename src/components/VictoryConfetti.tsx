@@ -1,13 +1,11 @@
 import { useEffect, useRef } from "react";
 
-const PALETTE = [
-  "#67d7d0", // accent mint
-  "#ffd700", // radiant gold
-  "#f1c75b", // solved 1 yellow
-  "#75c88a", // solved 2 green
-  "#ec8b7d", // solved 3 coral
-  "#b9a2f2", // solved 4 lavender
-  "#ffffff", // pure white shimmer
+const BASE_PALETTE = [
+  "#f3cb65", // solved 1 gold
+  "#7bc88f", // solved 2 green
+  "#ea8878", // solved 3 coral
+  "#bfa7f2", // solved 4 lavender
+  "#fffdf7", // warm paper shimmer
 ];
 
 interface Particle {
@@ -56,6 +54,11 @@ export function VictoryConfetti() {
     };
     window.addEventListener("resize", handleResize);
 
+    const activeAccent =
+      getComputedStyle(document.documentElement).getPropertyValue("--theme-accent").trim() ||
+      "#e27a5b";
+    const palette = [activeAccent, ...BASE_PALETTE];
+
     const PARTICLE_COUNT = Math.min(55, Math.floor(width / 16));
     const particles: Particle[] = [];
 
@@ -73,7 +76,7 @@ export function VictoryConfetti() {
         rotationSpeed: (Math.random() - 0.5) * 0.14,
         flip: Math.random() * Math.PI * 2,
         flipSpeed: Math.random() * 0.09 + 0.04,
-        color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+        color: palette[Math.floor(Math.random() * palette.length)],
         isDiamond: Math.random() > 0.65,
         opacity: 1,
       });

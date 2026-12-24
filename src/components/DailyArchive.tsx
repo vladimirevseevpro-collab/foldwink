@@ -25,7 +25,7 @@ export function DailyArchive({ history }: Props) {
         return (
           <div
             key={record.date}
-            className="flex items-center justify-between rounded-lg border border-[#262a33] bg-surface px-3 py-2 text-xs"
+            className="flex items-center justify-between rounded-lg border border-line bg-surface px-3 py-2 text-xs"
             data-testid={`daily-archive-row-${record.date}`}
             data-result={record.result}
           >

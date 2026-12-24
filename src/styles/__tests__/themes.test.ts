@@ -79,6 +79,7 @@ describe("themes system", () => {
         "s",
       );
       expect(css).toMatch(block);
+      expect(theme.bgColor).toMatch(/^#[0-9a-f]{6}$/i);
     }
   });
 });
