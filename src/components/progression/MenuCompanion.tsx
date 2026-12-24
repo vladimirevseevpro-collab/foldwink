@@ -178,7 +178,7 @@ export function MenuCompanion({ folds, foxApproach, foxBeaten, onOpenFox }: Prop
           <FlatFox
             size={124}
             shadow={foxIsHere ? 0 : 1 - foxApproach * 0.35}
-            unfold={foxBeaten ? 1 : 0}
+            sleep={foxBeaten ? 1 : 0}
           />
         </button>
       )}

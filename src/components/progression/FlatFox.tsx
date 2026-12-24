@@ -5,8 +5,8 @@ import { PaperCanvas, type PaperFrame } from "./PaperCanvas";
 
 interface Props {
   size: number;
-  /** 0 = folded fox, 1 = smoothed-out sheet. */
-  unfold?: number;
+  /** 0 = wide awake, 1 = curled up asleep. */
+  sleep?: number;
   /** 0 = in the light, 1 = a silhouette. */
   shadow?: number;
 }
@@ -14,12 +14,12 @@ interface Props {
 const FOX_COLOR = [206, 96, 52] as const;
 
 /** The fox drawn flat, for browsers without WebGL 2. */
-export function FlatFox({ size, unfold = 0, shadow = 0 }: Props) {
-  const shown = useRef(unfold);
+export function FlatFox({ size, sleep = 0, shadow = 0 }: Props) {
+  const shown = useRef(sleep);
 
   const draw = ({ ctx, time, look }: PaperFrame) => {
     const still = time === 0;
-    shown.current = still ? unfold : shown.current + (unfold - shown.current) * 0.07;
+    shown.current = still ? sleep : shown.current + (sleep - shown.current) * 0.07;
     const alive = 1 - shown.current;
     const breath = still ? 0 : Math.sin(time / 1100);
     ctx.save();
@@ -34,6 +34,16 @@ export function FlatFox({ size, unfold = 0, shadow = 0 }: Props) {
       tilt: breath * 0.02 * alive,
       shadow,
     });
+    // Closed eyes appear once the head is down.
+    ctx.globalAlpha = Math.max(0, shown.current * 4 - 3);
+    ctx.strokeStyle = "#2c1712";
+    ctx.lineWidth = 0.045;
+    ctx.lineCap = "round";
+    for (const x of [-0.5, -0.04]) {
+      ctx.beginPath();
+      ctx.arc(x, 0.26, 0.09, Math.PI * 0.15, Math.PI * 0.85);
+      ctx.stroke();
+    }
     ctx.restore();
   };
 
