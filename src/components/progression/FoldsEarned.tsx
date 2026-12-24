@@ -25,7 +25,7 @@ export function FoldsEarned({ receipt, profile, isWin }: Props) {
       data-testid="result-reward-receipt"
     >
       <div className="shrink-0">
-        <CompanionCrane folds={after} from={before} size={92} />
+        <CompanionCrane folds={after} from={before} size={128} />
       </div>
       {gained > 0 ? (
         <div className="text-left">

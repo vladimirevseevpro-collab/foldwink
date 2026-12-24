@@ -6,6 +6,7 @@ import { ResultScreen } from "../screens/ResultScreen";
 import { Onboarding } from "../components/Onboarding";
 import { EmbeddedMobileLaunch } from "../components/EmbeddedMobileLaunch";
 import { DeskScene } from "../components/DeskScene";
+import { Intro, introToPlay } from "../components/Intro";
 import { isSupporter } from "../monetization/supporter";
 import { trackEvent, type AnalyticsOutcome, bucketSource } from "../analytics/eventLog";
 import { useLang, useLangStore } from "../i18n/useLanguage";
@@ -49,6 +50,7 @@ export function App() {
   const startCustomPuzzle = useGameStore((s) => s.startCustomPuzzle);
   const lang = useLang();
 
+  const [intro, setIntro] = useState(introToPlay);
   const initialLang = useRef(lang);
   const customPuzzleLoaded = useRef(false);
   const inboundChallengeHandled = useRef(false);
@@ -275,8 +277,9 @@ export function App() {
     <div className="w-full flex justify-center" data-fw-host={hostPresentation}>
       <DeskScene />
       <EmbeddedMobileLaunch />
+      {intro && <Intro kind={intro} onDone={() => setIntro(null)} />}
       <main
-        className={`w-full ${shellClass} fw-safe-pb`}
+        className={`w-full ${shellClass} fw-safe-pb transition-opacity duration-500 ${intro ? "invisible opacity-0" : ""}`}
         data-fw-screen={onboarded ? screen : "onboarding"}
       >
         <SupporterThankYou />

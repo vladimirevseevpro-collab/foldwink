@@ -20,3 +20,4 @@ test/**
 tests/**
 scripts/**
 pilot/**
+src/popup/origami.json

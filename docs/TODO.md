@@ -7,7 +7,10 @@
 - [x] Theme "Silk".
 - [x] Build `e29e337` live on neural-void.com/foldwink since 2026-12-24 (Cloudflare Pages `neural-void-site`).
 - [x] Every secondary screen redrawn as an object on the desk: passport, stamp album, ledger, challenge letter, theme photos, share postcard, transfer and about sheets. Report section "Second pass".
-- [ ] Owner approves and we deploy the second pass.
+- [x] Owner approved the second pass; build `d349031` live on neural-void.com/foldwink since 2026-12-24.
+- [x] Pop-up book in real-looking paper: menu book, seven crane forms, the Fox, launch intro, desks as photos. Report: `docs/reports/FOLDWINK_POPUP_BOOK_2026-12-24.md`.
+- [ ] Try the pop-up book on real phones: speed, warmth, battery.
+- [ ] Owner approves and we deploy the pop-up book.
 - [ ] Owner listens to every cue and room tone on a phone and headphones.
 
 ## Progression, step 1 (2026-12-24)

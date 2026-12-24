@@ -261,8 +261,11 @@ flying 2,500, painted 5,000, lantern 9,000, thousand wings 15,000. It never
 shrinks. The number is shown only on the result screen, in the passport and
 for a moment after touching the crane.
 
+**The pop-up book** on the menu shows both: the crane on the left page, the fox
+behind the trees or on the right page (`src/popup/`).
+
 **The Fox** (chapter 1) comes closer with each different puzzle solved and sits
-on the desk after five. Its rule: once the first side is solved the sheet turns
-over and the same 16 words regroup. Four mistakes fold the fox back and restart
+on the page after five. Its rule: once the first side is solved the sheet turns
+over and the same 16 words regroup. Four mistakes wake the fox and restart
 the current side; nothing else is lost. The first victory pays 300 folds once
-per profile (receipt `boss:fox`) and leaves its creased sheet on the desk.
+per profile (receipt `boss:fox`); from then on the fox sleeps in the pop-up book on the menu.
