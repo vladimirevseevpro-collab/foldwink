@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { rippleDesk } from "../fx/deskLight";
 import { playPaperBurst } from "../fx/paper";
 
 interface Props {
@@ -24,9 +25,12 @@ export function OrigamiConfetti({ triggerKey, colorIndex = 0 }: Props) {
     const row = board?.querySelector(".fw-origami-fold-enter") ?? board;
     if (!row) return;
     const rect = row.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    rippleDesk(x, y, PALETTE_GROUPS[colorIndex % PALETTE_GROUPS.length][0]);
     return playPaperBurst(canvas, {
-      x: rect.left + rect.width / 2,
-      y: rect.top + rect.height / 2,
+      x,
+      y,
       spreadX: rect.width * 0.42,
       colors: PALETTE_GROUPS[colorIndex % PALETTE_GROUPS.length],
       shards: 34,

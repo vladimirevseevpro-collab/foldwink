@@ -1,8 +1,9 @@
 /**
- * Hand-drawn 2D paper for the celebration effects: folded shards and little
- * origami cranes that flap away. Plain canvas polygons with per-facet shading,
- * no libraries. Units are CSS pixels, time is milliseconds.
+ * Hand-drawn paper for the celebration effects: folded shards and little 3D
+ * origami cranes that flap away. Plain canvas polygons with per-facet light, no
+ * libraries. Units are CSS pixels, time is milliseconds.
  */
+import { craneMesh, facetLight, rotate, type Triangle } from "./crane";
 
 /** Lighten (amount > 0) or darken (amount < 0) a #rrggbb colour. */
 export function shade(hex: string, amount: number): string {
@@ -25,52 +26,35 @@ function facet(ctx: CanvasRenderingContext2D, fill: string, points: readonly Poi
   ctx.closePath();
   ctx.fillStyle = fill;
   ctx.fill();
+  // A hairline in the same colour closes the seams between facets.
+  ctx.strokeStyle = fill;
+  ctx.lineWidth = 0.02;
+  ctx.stroke();
 }
 
-/** A crane in flight, facing +x, about 2 units wide; `flap` runs from -1 to 1. */
-function drawCrane(ctx: CanvasRenderingContext2D, color: string, flap: number): void {
-  const tip = -0.2 - 0.85 * flap;
-  // Far wing, tail, neck and head, body, then the near wing on top.
-  facet(ctx, shade(color, -0.34), [
-    [-0.08, 0],
-    [0.3, 0],
-    [0.24, tip * 0.92],
-  ]);
-  facet(ctx, shade(color, -0.12), [
-    [-0.12, 0.02],
-    [-1, -0.36],
-    [-0.02, 0.24],
-  ]);
-  facet(ctx, shade(color, 0.2), [
-    [0.16, 0],
-    [0.8, -0.52],
-    [0.24, 0.22],
-  ]);
-  facet(ctx, shade(color, -0.25), [
-    [0.8, -0.52],
-    [1.06, -0.36],
-    [0.7, -0.4],
-  ]);
-  facet(ctx, shade(color, -0.2), [
-    [-0.24, 0],
-    [0.36, 0],
-    [0.04, 0.36],
-  ]);
-  facet(ctx, shade(color, 0.1), [
-    [-0.24, 0],
-    [0.04, 0],
-    [0.04, 0.36],
-  ]);
-  facet(ctx, shade(color, 0.42), [
-    [-0.24, 0.03],
-    [0.08, 0.03],
-    [-0.2, tip],
-  ]);
-  facet(ctx, shade(color, 0.16), [
-    [0.08, 0.03],
-    [0.34, 0.03],
-    [-0.2, tip],
-  ]);
+/** Draws the 3D crane at the current canvas origin, about 2 units long. */
+function drawCrane(
+  ctx: CanvasRenderingContext2D,
+  color: string,
+  flap: number,
+  yaw: number,
+  pitch: number,
+  roll: number,
+): void {
+  const facets = craneMesh(flap)
+    .map((triangle) => triangle.map((v) => rotate(v, yaw, pitch, roll)) as unknown as Triangle)
+    .map((triangle) => ({ triangle, z: triangle[0][2] + triangle[1][2] + triangle[2][2] }))
+    .sort((a, b) => a.z - b.z);
+  for (const { triangle } of facets) {
+    facet(
+      ctx,
+      shade(color, facetLight(triangle) * 1.02 - 0.46),
+      triangle.map(([x, y, z]) => {
+        const depth = 5 / (5 - z);
+        return [x * depth, y * depth] as const;
+      }),
+    );
+  }
 }
 
 /** A square of paper with one diagonal crease, tumbling around its fold. */
@@ -184,10 +168,18 @@ export function playPaperBurst(canvas: HTMLCanvasElement, burst: PaperBurst): ()
         const x = piece.x + piece.vx * t;
         const y = piece.y + piece.vy * t + Math.sin(t * 3 + piece.phase) * 10;
         const size = piece.size * (1 - (1 - Math.min(1, t * 2.4)) ** 3);
-        const facing = piece.vx < 0 ? -1 : 1;
-        ctx.setTransform(dpr * size * facing, 0, 0, dpr * size, dpr * x, dpr * y);
-        ctx.rotate(-0.32);
-        drawCrane(ctx, piece.color, Math.sin(t * piece.spin + piece.phase));
+        ctx.setTransform(dpr * size, 0, 0, dpr * size, dpr * x, dpr * y);
+        // Bank through a slow turn while heading outwards.
+        const turn = Math.sin(t * 1.1 + piece.phase) * 0.55;
+        const yaw = (piece.vx < 0 ? Math.PI : 0) + turn + 0.35;
+        drawCrane(
+          ctx,
+          piece.color,
+          Math.sin(t * piece.spin + piece.phase),
+          yaw,
+          piece.vx < 0 ? 0.38 : -0.38,
+          0.42 + Math.sin(t * 1.1 + piece.phase + 1) * 0.3,
+        );
       } else {
         const drag = (1 - Math.exp(-1.6 * t)) / 1.6;
         const x = piece.x + piece.vx * drag + Math.sin(t * 4 + piece.phase) * 6;

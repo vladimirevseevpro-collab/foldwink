@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { moveDeskLamp, startDeskLight } from "../fx/deskLight";
 import { DeskAtmosphere } from "./DeskAtmosphere";
 
 /**
@@ -31,6 +32,9 @@ export function deskFrame(x: number, frames = CRANE_FRAMES) {
 
 export function DeskScene() {
   const ref = useRef<HTMLDivElement>(null);
+  const lightRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => (lightRef.current ? startDeskLight(lightRef.current) : undefined), []);
 
   useEffect(() => {
     if (typeof window === "undefined" || !ref.current) return;
@@ -44,6 +48,7 @@ export function DeskScene() {
       frame = null;
       el.style.setProperty("--desk-x", x.toFixed(3));
       el.style.setProperty("--desk-y", y.toFixed(3));
+      moveDeskLamp(x, y);
       el.style.setProperty("--desk-frame", String(deskFrame(x)));
     };
     const schedule = (next: { x: number; y: number }) => {
@@ -79,6 +84,7 @@ export function DeskScene() {
   return (
     <div ref={ref} className="fw-desk" aria-hidden="true" data-testid="desk-scene">
       <div className="fw-desk-layer fw-desk-base" />
+      <canvas ref={lightRef} className="fw-desk-lit" />
       <div className="fw-desk-layer fw-desk-prop fw-desk-c" />
       <div className="fw-desk-layer fw-desk-prop fw-desk-b" />
       <div className="fw-desk-layer fw-desk-prop fw-desk-a">

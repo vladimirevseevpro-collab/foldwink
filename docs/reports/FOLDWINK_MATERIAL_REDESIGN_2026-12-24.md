@@ -6,6 +6,8 @@ The painted desk stays; everything on it now looks like an object lying there.
 
 - `src/styles/craft.css` (new): washi cards, printed patterns per solved group, felt mat and panels, menu letter, lamp / bamboo / moonlight / blinds, steam, dust.
 - `src/fx/paper.ts` (new): canvas cranes and folded shards, used by both confetti components.
+- `src/fx/deskLight.ts` (new): one raw WebGL pass that lights the desk image as relief; the lamp follows pointer or tilt, solves send a ripple. Falls back to the CSS desk.
+- `src/fx/crane.ts` (new): the crane as a small 3D mesh with per-facet light, painted on 2D canvas.
 - `scripts/desk/textures.py` (new): regenerates every new texture in `public/textures/`.
 - Alegreya Variable (OFL-1.1) for titles and numerals, Latin and Cyrillic subsets.
 
@@ -16,7 +18,7 @@ The painted desk stays; everything on it now looks like an object lying there.
 
 ## Rules kept
 
-2D only, no motion library, no JavaScript frames on an idle board, reduced motion respected, one-screen fit at 1440x900 and 390x844.
+No 3D engine or motion library (the owner asked for real light and depth, so two small hand-written effects replace one), no JavaScript frames on an idle board, reduced motion respected, one-screen fit at 1440x900 and 390x844.
 
 ## Open risks
 

@@ -109,6 +109,27 @@
 [data-theme="manila"] .fw-desk {
   --desk-dim: 0.6;
 }
+/* WebGL desk (src/fx/deskLight.ts); replaces the flat layers once it is lit. */
+.fw-desk {
+  --desk-lit-dim: 0.12;
+}
+[data-theme="manila"] .fw-desk {
+  --desk-lit-dim: 0.45;
+}
+.fw-desk-lit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+}
+.fw-desk[data-lit] .fw-desk-lit {
+  opacity: 1;
+}
+.fw-desk[data-lit] .fw-desk-light {
+  display: none;
+}
 /* Matcha: bamboo outside the window. */
 [data-theme="matcha"] .fw-desk-shade {
   inset: -8% -6% auto auto;

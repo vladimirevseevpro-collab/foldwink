@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { rippleDesk } from "../fx/deskLight";
 import { playPaperBurst } from "../fx/paper";
 
 const PALETTE = ["#f3cb65", "#7bc88f", "#ea8878", "#bfa7f2", "#fffdf7"];
@@ -11,6 +12,7 @@ export function VictoryConfetti() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const { innerWidth: width, innerHeight: height } = window;
+    rippleDesk(width / 2, height * 0.45, PALETTE[0]);
     return playPaperBurst(canvas, {
       x: width / 2,
       y: height * 0.78,

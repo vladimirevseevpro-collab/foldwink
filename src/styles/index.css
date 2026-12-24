@@ -722,8 +722,8 @@ button {
   filter: brightness(0) blur(var(--prop-blur, 9px));
   opacity: 0.5;
   transform: translate(
-      calc(var(--prop-lift, 12px) * 0.8 + var(--desk-x) * var(--prop-lift, 12px)),
-      calc(var(--prop-lift, 12px) * 1.1 + var(--desk-y) * var(--prop-lift, 12px))
+      calc(var(--prop-lift, 12px) * 0.5 - var(--desk-x) * var(--prop-lift, 12px) * 1.5),
+      calc(var(--prop-lift, 12px) * 0.9 - var(--desk-y) * var(--prop-lift, 12px) * 1.2)
     )
     rotate(var(--prop-rot, 0deg)) scale(0.98);
 }
@@ -796,7 +796,7 @@ button {
   background: rgba(0, 0, 0, 0.45);
   filter: blur(24px);
   pointer-events: none;
-  transform: translate(calc(6px + var(--desk-x) * 10px), calc(14px + var(--desk-y) * 10px));
+  transform: translate(calc(var(--desk-x) * -20px), calc(16px + var(--desk-y) * -14px));
   transition: var(--desk-ease);
 }
 @media (prefers-reduced-motion: reduce) {
