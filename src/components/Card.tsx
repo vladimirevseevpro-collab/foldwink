@@ -105,6 +105,8 @@ interface Props {
   onClick: () => void;
   solvedAria?: string;
   isWobbling?: boolean;
+  /** Warmed by the Fox's gift (see `src/styles/ember.css`). */
+  isWarm?: boolean;
   wobblePhase?: number;
 }
 
@@ -118,6 +120,7 @@ export function Card({
   onClick,
   solvedAria,
   isWobbling,
+  isWarm = false,
   wobblePhase = 0,
 }: Props) {
   const glyphCount = Array.from(value).length;
@@ -317,7 +320,7 @@ export function Card({
   }
 
   const wobbleClass = isWobbling ? "fw-tension-wobble" : "";
-  const classes = `fw-card ${base} ${motion} ${variant} ${wobbleClass}${disabled ? " pointer-events-none" : ""}`;
+  const classes = `fw-card ${base} ${motion} ${variant} ${wobbleClass}${isWarm ? " fw-warm" : ""}${disabled ? " pointer-events-none" : ""}`;
   const marker =
     state === "solved"
       ? SOLVED_GROUP_MARKERS[solvedColorIndex % SOLVED_GROUP_MARKERS.length]

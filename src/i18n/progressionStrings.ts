@@ -17,6 +17,10 @@ export interface ProgressionStrings {
   foxBeaten: string;
   foxBeatenDetail: string;
   foxHealth: (unfolded: number, total: number) => string;
+  warmth: string;
+  warmthSpent: string;
+  touchWord: string;
+  warmthStays: string;
   toDesk: string;
   close: string;
 }
@@ -54,6 +58,10 @@ export const PROGRESSION_STRINGS: Record<Lang, ProgressionStrings> = {
     foxBeaten: "The fox lies flat",
     foxBeatenDetail: "Its creases stay on your desk.",
     foxHealth: (done, total) => `Fox: ${done} of ${total} folds smoothed out`,
+    warmth: "Warmth",
+    warmthSpent: "Warmth, already used",
+    touchWord: "Touch a word",
+    warmthStays: "It leaves you its warmth.",
     toDesk: "Back to the desk",
     close: "Close",
   },
@@ -80,6 +88,10 @@ export const PROGRESSION_STRINGS: Record<Lang, ProgressionStrings> = {
     foxBeaten: "Лиса расправлена",
     foxBeatenDetail: "Её складки останутся на твоём столе.",
     foxHealth: (done, total) => `Лиса: расправлено складок ${done} из ${total}`,
+    warmth: "Тепло",
+    warmthSpent: "Тепло, уже потрачено",
+    touchWord: "Коснись слова",
+    warmthStays: "Она оставляет тебе своё тепло.",
     toDesk: "К столу",
     close: "Закрыть",
   },
@@ -106,6 +118,10 @@ export const PROGRESSION_STRINGS: Record<Lang, ProgressionStrings> = {
     foxBeaten: "Der Fuchs liegt flach",
     foxBeatenDetail: "Seine Falten bleiben auf deinem Tisch.",
     foxHealth: (done, total) => `Fuchs: ${done} von ${total} Falten geglättet`,
+    warmth: "Wärme",
+    warmthSpent: "Wärme, schon verbraucht",
+    touchWord: "Berühre ein Wort",
+    warmthStays: "Er lässt dir seine Wärme.",
     toDesk: "Zum Tisch",
     close: "Schließen",
   },

@@ -1,3 +1,4 @@
+import { helpUsed } from "./warmth";
 import type { ActiveGame } from "../types/game";
 import type { Puzzle } from "../types/puzzle";
 import type { ResultSummary } from "./result";
@@ -55,7 +56,7 @@ export function gradeResult(
     summary.result === "win" &&
     puzzle.difficulty === "medium" &&
     active !== null &&
-    active.winkedGroupId === null;
+    !helpUsed(active);
 
   if (base === "loss") {
     return {

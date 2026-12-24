@@ -266,3 +266,18 @@ on the desk after five. Its rule: once the first side is solved the sheet turns
 over and the same 16 words regroup. Four mistakes fold the fox back and restart
 the current side; nothing else is lost. The first victory pays 300 folds once
 per profile (receipt `boss:fox`) and leaves its creased sheet on the desk.
+
+## Abilities
+
+Added 2026-12-24. Code: `src/game/engine/warmth.ts`,
+`src/components/progression/Ember.tsx`.
+
+A Medium game has one special move. The player owns Wink from the start and
+wins more abilities from bosses; the choice is made on the board, by using one.
+Using any of them spends the move and forfeits the unaided bonus.
+
+**Warmth** comes from the Fox. A folded ember lies by the board: touch it, then
+a word, and that word and one more of its group stay warm until the group is
+found. It prefers a word that is not selected yet. It is absent from Easy,
+Hard, Daily, duel and Mastery games. Ownership follows the `boss:fox` receipt,
+so nothing extra is stored in the profile.

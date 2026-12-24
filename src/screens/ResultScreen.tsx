@@ -15,6 +15,8 @@ import { SoundToggle } from "../components/SoundToggle";
 import { SEALS } from "../progression/stamps";
 import { loadArchivistProfile } from "../progression/archivistProfile";
 import { buildShareString } from "../game/engine/share";
+import { helpUsed } from "../game/engine/warmth";
+import { useProgressionStrings } from "../i18n/progressionStrings";
 import { gradeResult } from "../game/engine/grading";
 import { mediumReadiness } from "../game/engine/readiness";
 import { ENABLE_ARCHIVIST_LAYER } from "../game/config/features";
@@ -57,6 +59,7 @@ export function ResultScreen() {
   const duel = useGameStore((s) => s.duel);
   const t = useT();
   const lang = useLang();
+  const progression = useProgressionStrings();
   const feedback = useFeedback();
   const focusRef = useRef<HTMLDivElement>(null);
   const [duelResponseSent, setDuelResponseSent] = useState(false);
@@ -154,7 +157,7 @@ export function ResultScreen() {
         {
           result: summary.result,
           mistakesUsed: summary.mistakesUsed,
-          winkUsed: Boolean(active.winkedGroupId),
+          winkUsed: helpUsed(active),
           durationBucket: bucketDuration(summary.durationMs),
         },
         typeof window === "undefined"
@@ -172,7 +175,8 @@ export function ResultScreen() {
   const mergedDailyHistory = mergeDailyHistory(loadDailyHistory(), todayDailyRecord);
   const dailyMoment = isDaily ? derivePersonalMoment(mergedDailyHistory, today) : null;
 
-  const archetype = computePlayerArchetype(summary, puzzle.difficulty, active?.winkedGroupId);
+  const helpMarker = active?.winkedGroupId ?? active?.warmth?.from;
+  const archetype = computePlayerArchetype(summary, puzzle.difficulty, helpMarker);
 
   const profile = ENABLE_ARCHIVIST_LAYER ? loadArchivistProfile() : null;
   const activeSeal = profile ? (SEALS.find((s) => s.id === profile.sealId) ?? SEALS[0]) : null;
@@ -187,7 +191,7 @@ export function ResultScreen() {
     difficulty: puzzle.difficulty,
     groupOrder: puzzle.groups.map((g) => g.id),
     solvedGroupIds: summary.solvedGroupIds,
-    winkUsed: active?.winkedGroupId !== null && active?.winkedGroupId !== undefined,
+    winkUsed: helpMarker !== undefined,
     winkAvailable: puzzle.difficulty === "medium",
     winkedGroupId: active?.winkedGroupId,
     difficultyLabel: t.difficulty[puzzle.difficulty],
@@ -205,7 +209,7 @@ export function ResultScreen() {
       closeCall: t.resultSummary.outOfMistakes,
       time: t.resultSummary.time,
       mistakes: t.resultSummary.mistakes,
-      winkUsed: t.tabs.winkUsed,
+      winkUsed: active?.warmth ? progression.warmth : t.tabs.winkUsed,
       noWink: t.tabs.winkShort,
       supporter: t.monetization.badgeLabel,
     },
@@ -245,7 +249,7 @@ export function ResultScreen() {
         summary={summary}
         puzzle={puzzle}
         currentStreak={isZen ? (stats.zenStreak ?? 0) : stats.currentStreak}
-        winkedGroupId={active?.winkedGroupId}
+        winkedGroupId={helpMarker}
       />
 
       {rewardReceipt && profile && (
