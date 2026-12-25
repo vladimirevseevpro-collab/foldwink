@@ -26,9 +26,16 @@ import { derivePersonalMoment, mergeDailyHistory, addLocalDays } from "../stats/
 import { formatDuration, computePlayerArchetype } from "../game/engine/result";
 import { bucketDuration, createChallengeUrl } from "../share/challengeLink";
 import { newlyEarnedCollectionMilestone } from "../progression/milestones";
-import { StampArtwork } from "../components/StampArtwork";
+import { FoldsEarned } from "../components/progression/FoldsEarned";
+import { PostageStamp } from "../components/passport/PostageStamp";
 import { loadResearchState, recordBoardFeedback } from "../analytics/researchCohort";
 import { trackEvent } from "../analytics/eventLog";
+
+const INVITE = {
+  en: "Your turn?",
+  ru: "А у тебя получится?",
+  de: "Schaffst du es auch?",
+};
 
 // Deterministic picker: same puzzle id → same copy every replay, so we
 // rotate without introducing variable-reward feel. Empty array safe-guard.
@@ -163,11 +170,6 @@ export function ResultScreen() {
     : null;
   const officialChallengeUrl = challengeUrl?.ok ? challengeUrl.url : undefined;
 
-  const subtitle = isDaily
-    ? t.result.subtitleDaily(today)
-    : isZen
-      ? `${lang === "ru" ? "Серия Дзен" : lang === "de" ? "Zen-Serie" : "Zen Streak"}: ${stats.zenStreak ?? 0}`
-      : t.result.subtitleStandard(Math.max(1, progress.cursor));
   const mergedDailyHistory = mergeDailyHistory(loadDailyHistory(), todayDailyRecord);
   const dailyMoment = isDaily ? derivePersonalMoment(mergedDailyHistory, today) : null;
 
@@ -179,7 +181,7 @@ export function ResultScreen() {
   const cardOptions = {
     mode: (isDaily ? "daily" : "standard") as "daily" | "standard",
     title: puzzle.title,
-    subtitle,
+    subtitle: puzzle.title,
     result: summary.result,
     mistakesUsed: summary.mistakesUsed,
     durationMs: summary.durationMs,
@@ -191,9 +193,8 @@ export function ResultScreen() {
     winkedGroupId: active?.winkedGroupId,
     difficultyLabel: t.difficulty[puzzle.difficulty],
     supporter: isSupporter(),
-    archetype: `${archetype.icon} ${localizeResultLabel(archetype.badge, lang)}`,
-    sealIcon: activeSeal?.icon,
-    sealLabel: activeSeal?.label,
+    archetype: localizeResultLabel(archetype.title, lang),
+    sealId: activeSeal?.id,
     dateStr: isDaily ? today : todayLocal(),
     kintsugiRestored: Boolean(
       todayDailyRecord?.graceWaxUsed ||
@@ -207,6 +208,7 @@ export function ResultScreen() {
       winkUsed: t.tabs.winkUsed,
       noWink: t.tabs.winkShort,
       supporter: t.monetization.badgeLabel,
+      invite: INVITE[lang],
     },
   };
 
@@ -247,6 +249,10 @@ export function ResultScreen() {
         winkedGroupId={active?.winkedGroupId}
       />
 
+      {rewardReceipt && profile && (
+        <FoldsEarned receipt={rewardReceipt} profile={profile} isWin={isWin} />
+      )}
+
       <div className="mt-3 flex flex-col gap-2" data-testid="result-cta-stack">
         {isDaily ? (
           <Button onClick={goToMenu}>{t.result.backToMenu}</Button>
@@ -282,7 +288,6 @@ export function ResultScreen() {
             className="w-full py-2.5 px-4 rounded-xl border border-amber-400/70 bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm"
             data-testid="result-send-duel-response"
           >
-            <span>{duelResponseSent ? "✓" : "⚔️"}</span>
             <span>{duelResponseSent ? t.duel.responseSent : t.duel.sendResponse}</span>
           </button>
         )}
@@ -294,210 +299,138 @@ export function ResultScreen() {
         </div>
       )}
 
-      {isWin && rewardReceipt && (
-        <div
-          className="mt-3 rounded-lg border border-line bg-surface px-4 py-3 text-center"
-          data-testid="result-reward-receipt"
-        >
-          {rewardReceipt.awarded ? (
-            <>
-              <div className="text-[10px] uppercase tracking-[0.14em] text-muted">
-                {lang === "ru"
-                  ? "Запись в архиве"
-                  : lang === "de"
-                    ? "Archiveintrag"
-                    : "Archive entry"}
-              </div>
-              <div className="mt-1 text-lg font-bold text-accent">
-                +{rewardReceipt.xpGained} XP
-              </div>
-            </>
-          ) : (
-            <div className="text-xs text-muted">
-              {rewardReceipt.reason === "already-consumed"
-                ? lang === "ru"
-                  ? "Повтор: прогресс за этот пазл уже засчитан"
-                  : lang === "de"
-                    ? "Wiederholung: Der Fortschritt wurde bereits gezählt"
-                    : "Replay: this puzzle's progress was already counted"
-                : lang === "ru"
-                  ? "Эта игровая сессия не влияет на прогресс"
-                  : lang === "de"
-                    ? "Diese Spielsitzung zählt nicht zum Fortschritt"
-                    : "This game session does not count toward progression"}
-            </div>
-          )}
-        </div>
-      )}
-
-      {earnedMilestone && (
-        <div
-          className="mt-3 flex items-center gap-3 rounded-lg border border-accent/60 bg-surface px-4 py-3"
-          data-testid="result-collection-milestone"
-        >
-          <StampArtwork stampId={earnedMilestone.id} color={earnedMilestone.color} size={42} />
-          <div className="text-left">
-            <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
-              {lang === "ru"
-                ? "Новая страница архива"
-                : lang === "de"
-                  ? "Neue Archivseite"
-                  : "New archive page"}
-            </div>
-            <div className="mt-0.5 text-sm font-bold text-text">
-              {earnedMilestone.label[lang]}
-            </div>
-            <div className="mt-0.5 text-[11px] text-muted">{earnedMilestone.detail[lang]}</div>
+      <section className="fw-sheet mt-5 px-5 py-4 text-center" data-testid="result-note">
+        {earnedMilestone && (
+          <div
+            className="mb-4 flex items-center justify-center gap-4 text-left"
+            data-testid="result-collection-milestone"
+          >
+            <PostageStamp
+              motif={earnedMilestone.id}
+              color={earnedMilestone.color}
+              value={String(earnedMilestone.threshold)}
+              width={82}
+              className="fw-stamp-fresh"
+            />
+            <div className="fw-display text-xl font-bold">{earnedMilestone.label[lang]}</div>
           </div>
-        </div>
-      )}
-
-      {isWin && (
-        <div
-          className={`mt-3 rounded-lg px-4 py-2.5 text-center border ${
-            grade.noWinkMedium || showNewBest
-              ? "bg-surface border-accent/60"
-              : "bg-surface border-line"
-          }`}
-        >
-          <div className="flex items-center justify-center gap-2">
-            <span className="text-[10px] uppercase text-muted">{t.result.grade}</span>
-            <span
-              className={`text-base font-bold ${
-                grade.noWinkMedium || showNewBest ? "text-accent" : "text-text"
-              }`}
-            >
-              {localizeResultLabel(grade.label, lang)}
-            </span>
-          </div>
-          {(grade.caption || showNewBest) && (
-            <div className="text-[11px] text-muted mt-0.5">
-              {showNewBest ? (
-                <>
-                  <span className="text-accent">{t.result.newBest(stats.bestStreak)}</span>
-                  {grade.caption && (
-                    <span className="opacity-70">
-                      {" "}
-                      · {localizeResultLabel(grade.caption, lang)}
-                    </span>
-                  )}
-                </>
-              ) : (
-                localizeResultLabel(grade.caption, lang)
-              )}
-            </div>
-          )}
-          {/* Seeded win affirmation — deterministic per puzzle id, keeps
-              repeat sessions feeling fresh without introducing variable-
-              ratio randomness. */}
-          <div className="text-[11px] text-muted mt-1 italic opacity-80">
-            {pickVariant(t.result.winAffirmations, puzzle.id)}
-          </div>
-        </div>
-      )}
-
-      {!isWin && (
-        <div className="mt-3 rounded-lg bg-surface border border-line px-4 py-3 text-center">
-          <div className="text-[10px] uppercase text-muted mb-1">{t.result.closeOne}</div>
-          <p className="text-sm text-text">
-            {pickVariant(t.result.missedVariants, puzzle.id)}{" "}
-            {isDaily ? t.result.nextDaily : t.result.tryFresh}
-          </p>
-        </div>
-      )}
-
-      <div
-        className="mt-3 rounded-lg border border-line bg-surface px-4 py-3"
-        data-testid="board-feedback"
-      >
-        <div className="text-xs text-muted">
-          {lang === "ru"
-            ? "Какая-то связь показалась неочевидной?"
-            : lang === "de"
-              ? "War eine Verbindung unklar?"
-              : "Was a connection unclear?"}
-        </div>
-        <div className="mt-2 flex gap-2">
-          {(["yes", "no"] as const).map((value) => (
-            <button
-              key={value}
-              type="button"
-              disabled={feedbackRecorded !== null}
-              onClick={() => {
-                if (feedbackRecorded) return;
-                const result = recordBoardFeedback(
-                  value,
-                  active?.puzzleId,
-                  active?.puzzleRef?.contentVersion,
-                  active?.attemptId,
-                );
-                if (result.recorded) {
-                  trackEvent({
-                    name: "board_feedback_recorded",
-                    props: {
-                      surface: "result",
-                      lang,
-                      outcome: value === "yes" ? "accepted" : "dismissed",
-                    },
-                  });
-                }
-                setFeedbackRecorded(value);
-              }}
-              aria-pressed={feedbackRecorded === value}
-              className={`min-h-10 flex-1 rounded-lg border px-3 text-xs transition-colors ${feedbackRecorded === value ? "border-accent bg-accent/15 text-text" : "border-line text-text hover:bg-surfaceHi disabled:opacity-60"}`}
-              data-testid={`board-feedback-${value}`}
-            >
-              {value === "yes"
-                ? lang === "ru"
-                  ? "Да"
-                  : lang === "de"
-                    ? "Ja"
-                    : "Yes"
-                : lang === "ru"
-                  ? "Нет"
-                  : lang === "de"
-                    ? "Nein"
-                    : "No"}
-            </button>
-          ))}
-        </div>
-        {feedbackRecorded && (
-          <p className="mt-2 text-[11px] text-muted" role="status">
-            {lang === "ru"
-              ? "Сохранено только на этом устройстве и попадёт в отчёт лишь при добровольном экспорте."
-              : lang === "de"
-                ? "Nur auf diesem Gerät gespeichert und erst bei einem freiwilligen Export geteilt."
-                : "Saved only on this device and shared only through a voluntary export."}
-          </p>
         )}
-      </div>
-
-      {isDaily && dailyMoment && (
-        <div
-          className="mt-3 rounded-lg border border-line bg-surface px-4 py-3 text-center"
-          data-testid="daily-personal-moment"
-        >
-          <div className="text-[10px] uppercase text-muted">{t.daily.momentLabel}</div>
-          <div className="mt-1 text-sm text-text">
+        {isWin ? (
+          <>
+            <div className="fw-display text-2xl font-extrabold">
+              {localizeResultLabel(grade.label, lang)}
+            </div>
+            {showNewBest && (
+              <p className="mt-1 text-sm font-semibold text-accent">
+                {t.result.newBest(stats.bestStreak)}
+              </p>
+            )}
+            {/* Deterministic per puzzle id, so repeat sessions stay fresh
+                without variable-ratio randomness. */}
+            <p className="fw-hand mt-1 text-xl">
+              {pickVariant(t.result.winAffirmations, puzzle.id)}
+            </p>
+          </>
+        ) : (
+          <>
+            <div className="fw-display text-2xl font-extrabold">{t.result.closeOne}</div>
+            <p className="fw-hand mt-1 text-xl">
+              {pickVariant(t.result.missedVariants, puzzle.id)}{" "}
+              {isDaily ? t.result.nextDaily : t.result.tryFresh}
+            </p>
+          </>
+        )}
+        {isDaily && dailyMoment && (
+          <div
+            className="mt-3 border-t border-line pt-3 text-sm"
+            data-testid="daily-personal-moment"
+          >
             {dailyMoment.kind === "first-daily" && t.daily.momentFirst}
             {dailyMoment.kind === "fastest-win" &&
               t.daily.momentFastest(formatDuration(dailyMoment.record.durationMs))}
             {dailyMoment.kind === "flawless-win" && t.daily.momentFlawless}
             {dailyMoment.kind === "today-logged" && t.daily.momentLogged}
-          </div>
-          {dailyMoment.kind === "fastest-win" && dailyMoment.comparedTo && (
-            <div className="mt-1 text-[11px] text-muted">
-              {t.daily.momentFastestCompared(
-                formatDuration(dailyMoment.comparedTo.durationMs),
-                dailyMoment.comparedTo.date,
-              )}
+            {dailyMoment.kind === "fastest-win" && dailyMoment.comparedTo && (
+              <div className="mt-1 text-xs text-muted">
+                {t.daily.momentFastestCompared(
+                  formatDuration(dailyMoment.comparedTo.durationMs),
+                  dailyMoment.comparedTo.date,
+                )}
+              </div>
+            )}
+            <div className="mt-1 text-xs text-muted">
+              {t.daily.recentSummary(dailyMoment.recent.solved, dailyMoment.recent.recorded)}
             </div>
-          )}
-          <div className="mt-1 text-[11px] text-muted">
-            {t.daily.recentSummary(dailyMoment.recent.solved, dailyMoment.recent.recorded)}
           </div>
+        )}
+        <div
+          className="mt-3 border-t border-line pt-2 text-xs text-muted"
+          data-testid="board-feedback"
+        >
+          <div className="flex flex-wrap items-center justify-center gap-x-2">
+            <span>
+              {lang === "ru"
+                ? "Какая-то связь показалась неочевидной?"
+                : lang === "de"
+                  ? "War eine Verbindung unklar?"
+                  : "Was a connection unclear?"}
+            </span>
+            <span className="flex">
+              {(["yes", "no"] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  disabled={feedbackRecorded !== null}
+                  onClick={() => {
+                    if (feedbackRecorded) return;
+                    const result = recordBoardFeedback(
+                      value,
+                      active?.puzzleId,
+                      active?.puzzleRef?.contentVersion,
+                      active?.attemptId,
+                    );
+                    if (result.recorded) {
+                      trackEvent({
+                        name: "board_feedback_recorded",
+                        props: {
+                          surface: "result",
+                          lang,
+                          outcome: value === "yes" ? "accepted" : "dismissed",
+                        },
+                      });
+                    }
+                    setFeedbackRecorded(value);
+                  }}
+                  aria-pressed={feedbackRecorded === value}
+                  className={`min-h-11 min-w-11 px-2 font-bold underline-offset-4 ${feedbackRecorded === value ? "text-accent underline" : "text-text hover:underline"}`}
+                  data-testid={`board-feedback-${value}`}
+                >
+                  {value === "yes"
+                    ? lang === "ru"
+                      ? "Да"
+                      : lang === "de"
+                        ? "Ja"
+                        : "Yes"
+                    : lang === "ru"
+                      ? "Нет"
+                      : lang === "de"
+                        ? "Nein"
+                        : "No"}
+                </button>
+              ))}
+            </span>
+          </div>
+          {feedbackRecorded && (
+            <p className="mt-2 text-[11px] text-muted" role="status">
+              {lang === "ru"
+                ? "Сохранено только на этом устройстве и попадёт в отчёт лишь при добровольном экспорте."
+                : lang === "de"
+                  ? "Nur auf diesem Gerät gespeichert und erst bei einem freiwilligen Export geteilt."
+                  : "Saved only on this device and shared only through a voluntary export."}
+            </p>
+          )}
         </div>
-      )}
+      </section>
 
       <div className="mt-3 flex flex-col gap-2" data-testid="result-secondary-actions">
         <Button variant="secondary" onClick={showStats}>
@@ -519,7 +452,7 @@ export function ResultScreen() {
       {isWin && <SupporterUnlockCta context="result" />}
 
       <div className="mt-4 flex items-center justify-center">
-        <SoundToggle compact />
+        <SoundToggle />
       </div>
     </div>
   );

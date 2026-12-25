@@ -1,4 +1,11 @@
-﻿export type DeskTheme = "walnut" | "matcha" | "midnight" | "manila";
+﻿export type DeskTheme =
+  | "walnut"
+  | "matcha"
+  | "midnight"
+  | "manila"
+  | "hearth"
+  | "chalk"
+  | "silk";
 
 export interface ThemeInfo {
   id: DeskTheme;
@@ -7,6 +14,7 @@ export interface ThemeInfo {
   labelDe: string;
   icon: string;
   paletteColor: string;
+  bgColor: string;
   unlockSolvedCount: number;
 }
 
@@ -18,6 +26,7 @@ export const THEMES: readonly ThemeInfo[] = [
     labelDe: "Abend-Walnuss",
     icon: "🌰",
     paletteColor: "#e27a5b",
+    bgColor: "#1a1614",
     unlockSolvedCount: 0,
   },
   {
@@ -27,6 +36,7 @@ export const THEMES: readonly ThemeInfo[] = [
     labelDe: "Matcha-Studio",
     icon: "🍵",
     paletteColor: "#60b278",
+    bgColor: "#121914",
     unlockSolvedCount: 3,
   },
   {
@@ -36,6 +46,7 @@ export const THEMES: readonly ThemeInfo[] = [
     labelDe: "Mitternacht-Kyoto",
     icon: "🌌",
     paletteColor: "#a58ded",
+    bgColor: "#10131c",
     unlockSolvedCount: 10,
   },
   {
@@ -45,9 +56,46 @@ export const THEMES: readonly ThemeInfo[] = [
     labelDe: "Manila-Archiv",
     icon: "📜",
     paletteColor: "#df9f43",
+    bgColor: "#1f1a14",
     unlockSolvedCount: 20,
   },
+  {
+    id: "hearth",
+    labelEn: "By the Fire",
+    labelRu: "У камина",
+    labelDe: "Am Kamin",
+    icon: "🔥",
+    paletteColor: "#f0843c",
+    bgColor: "#170f0c",
+    unlockSolvedCount: 0,
+  },
+  {
+    id: "chalk",
+    labelEn: "Chalkboard",
+    labelRu: "Меловая доска",
+    labelDe: "Kreidetafel",
+    icon: "✏️",
+    paletteColor: "#f2d16b",
+    bgColor: "#18211e",
+    unlockSolvedCount: 0,
+  },
+  {
+    id: "silk",
+    labelEn: "Silk",
+    labelRu: "Шёлк",
+    labelDe: "Seide",
+    icon: "🎀",
+    paletteColor: "#e8b7a0",
+    bgColor: "#1b1412",
+    unlockSolvedCount: 0,
+  },
 ];
+
+function syncThemeColorMeta(theme: DeskTheme): void {
+  if (typeof document === "undefined" || typeof document.querySelector !== "function") return;
+  const info = THEMES.find((t) => t.id === theme) ?? THEMES[0];
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", info.bgColor);
+}
 
 const THEME_STORAGE_KEY = "foldwink:theme";
 
@@ -57,10 +105,7 @@ export function loadTheme(): DeskTheme {
   }
   try {
     const raw = localStorage.getItem(THEME_STORAGE_KEY);
-    if (raw === "matcha" || raw === "midnight" || raw === "manila" || raw === "walnut") {
-      return raw;
-    }
-    return "walnut";
+    return THEMES.find((theme) => theme.id === raw)?.id ?? "walnut";
   } catch {
     return "walnut";
   }
@@ -72,6 +117,7 @@ export function saveTheme(theme: DeskTheme): void {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
     if (typeof document !== "undefined" && document.documentElement) {
       document.documentElement.setAttribute("data-theme", theme);
+      syncThemeColorMeta(theme);
     }
   } catch {
     /* storage unavailable */
@@ -82,4 +128,5 @@ export function applyInitialTheme(): void {
   if (typeof document === "undefined") return;
   const theme = loadTheme();
   document.documentElement.setAttribute("data-theme", theme);
+  syncThemeColorMeta(theme);
 }

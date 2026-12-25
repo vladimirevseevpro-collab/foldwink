@@ -41,6 +41,12 @@ for (const dependency of productionPackages) {
   );
 }
 
+// Data derived from other people's work, which no package manager lists.
+const reviewed = await readFile(join(root, "THIRD_PARTY_NOTICES.md"), "utf8");
+const creasePatterns = reviewed.split(/^## /mu).find((part) => part.startsWith("Origami Simulator"));
+if (!creasePatterns) throw new Error("THIRD_PARTY_NOTICES.md lost the Origami Simulator notice.");
+sections.push(creasePatterns.trim());
+
 const body = [
   "FOLDWINK THIRD-PARTY NOTICES",
   "Generated deterministically from the production dependency lockfile.",

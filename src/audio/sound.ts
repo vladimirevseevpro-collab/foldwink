@@ -1,3 +1,7 @@
+import { loadTheme } from "../styles/themes";
+import { startAmbience } from "./ambience";
+import { CHALK_CUES, CHALK_SOLVE, chalkStroke } from "./chalk";
+import { SILK_CUES, silkRustle } from "./silk";
 import { SOUND_EVENTS, getSoundCueUrl, type SoundEvent } from "./cues";
 
 export type { SoundEvent } from "./cues";
@@ -26,10 +30,12 @@ export type { SoundEvent } from "./cues";
 interface SoundSettings {
   muted: boolean;
   volume: number; // 0..1
+  /** Room tone under the cues; only audible while not muted. */
+  ambience: boolean;
 }
 
 const STORAGE_KEY = "foldwink:sound";
-const DEFAULT_SETTINGS: SoundSettings = { muted: false, volume: 0.75 };
+const DEFAULT_SETTINGS: SoundSettings = { muted: false, volume: 0.75, ambience: true };
 
 let cachedSettings: SoundSettings | null = null;
 let audioCtx: AudioContext | null = null;
@@ -66,6 +72,8 @@ function loadSettings(): SoundSettings {
         typeof parsed.volume === "number" && parsed.volume >= 0 && parsed.volume <= 1
           ? parsed.volume
           : DEFAULT_SETTINGS.volume,
+      ambience:
+        typeof parsed.ambience === "boolean" ? parsed.ambience : DEFAULT_SETTINGS.ambience,
     };
     return cachedSettings;
   } catch {
@@ -93,6 +101,40 @@ export function setSoundMuted(muted: boolean): void {
   persistSettings(next);
   if (masterGain) {
     masterGain.gain.value = next.muted ? 0 : next.volume;
+  }
+}
+
+export function setAmbienceEnabled(ambience: boolean): void {
+  const next = { ...loadSettings(), ambience };
+  cachedSettings = next;
+  persistSettings(next);
+}
+
+let ambienceTheme: string | null = null;
+let stopAmbience: (() => void) | null = null;
+
+/**
+ * Brings the room tone in line with mute, the ambience setting and the desk
+ * theme. Call it from a user gesture the first time: browsers keep a new
+ * context silent otherwise.
+ */
+export function syncAmbience(): void {
+  const settings = loadSettings();
+  const theme = settings.muted || !settings.ambience ? null : loadTheme();
+  if (theme !== null) {
+    const ctx = getOrCreateContext();
+    if (!ctx || !masterGain) return;
+    if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
+  }
+  if (theme === ambienceTheme) return;
+  stopAmbience?.();
+  stopAmbience = null;
+  ambienceTheme = theme;
+  if (theme === null || !audioCtx || !masterGain) return;
+  try {
+    stopAmbience = startAmbience(audioCtx, masterGain, theme);
+  } catch {
+    /* decorative only */
   }
 }
 
@@ -397,6 +439,21 @@ const RECIPES: Record<SoundEvent, Recipe> = {
       decay: 0.5,
     });
   },
+  // PAPER FOLD — two firm creases, then the wings catch air.
+  fold: (ctx, dest) => {
+    [0.26, 0.45].forEach((delay) =>
+      playTap(ctx, dest, { duration: 0.09, filterHz: 2400, gain: 0.2, delay }),
+    );
+    [0.68, 0.86, 1.04].forEach((delay) =>
+      playTap(ctx, dest, { duration: 0.11, filterHz: 900, gain: 0.12, delay }),
+    );
+  },
+  // CARD RIFFLE — a small stack running off the thumb.
+  shuffle: (ctx, dest) => {
+    for (let i = 0; i < 6; i += 1) {
+      playTap(ctx, dest, { duration: 0.03, filterHz: 1700, gain: 0.12, delay: i * 0.045 });
+    }
+  },
 };
 
 export interface PlaySoundOptions {
@@ -407,6 +464,27 @@ export interface PlaySoundOptions {
   gainJitter?: number;
   /** Idempotency key for committed state transitions (solve, terminal, Wink). */
   eventKey?: string;
+}
+
+/** Materials that answer a touch with their own voice instead of paper. */
+const MATERIAL_CUES = {
+  chalk: { cues: CHALK_CUES, play: chalkStroke, gain: 0.2 },
+  silk: { cues: SILK_CUES, play: silkRustle, gain: 0.16 },
+} as const;
+
+function playMaterialCue(ctx: AudioContext, event: SoundEvent, dest: AudioNode): boolean {
+  const theme = loadTheme();
+  if (theme !== "chalk" && theme !== "silk") return false;
+  const { cues, play, gain } = MATERIAL_CUES[theme];
+  const written = theme === "chalk" && event === "correct";
+  const lengths = written ? CHALK_SOLVE : cues[event];
+  if (!lengths) return false;
+  let at = ctx.currentTime;
+  for (const seconds of lengths) {
+    play(ctx, dest, getNoiseBuffer(ctx), at, seconds, gain);
+    at += seconds + 0.05;
+  }
+  return !written;
 }
 
 export function playSound(event: SoundEvent, options?: PlaySoundOptions): void {
@@ -455,6 +533,7 @@ export function playSound(event: SoundEvent, options?: PlaySoundOptions): void {
   const runCue = (): void => {
     try {
       if (!masterGain) return;
+      if (playMaterialCue(ctx, event, masterGain)) return;
       if (!playDecodedCue(ctx, event, masterGain, rate, gainMult)) {
         RECIPES[event](ctx, masterGain);
         void loadCue(ctx, event);
@@ -494,6 +573,9 @@ export function suspendSound(): void {
 }
 
 export function disposeSound(): void {
+  stopAmbience?.();
+  stopAmbience = null;
+  ambienceTheme = null;
   if (audioCtx) {
     try {
       void audioCtx.close();

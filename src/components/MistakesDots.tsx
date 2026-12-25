@@ -38,7 +38,7 @@ export function MistakesDots({ used, oneAwayLast = false }: Props) {
                   : `bg-danger shadow-[0_0_8px_rgba(200,70,53,0.7)] ${isLatest ? "fw-dot-pop" : ""}`
                 : isLastRemaining
                   ? "bg-surfaceHi border border-danger/80 shadow-[0_0_6px_rgba(200,70,53,0.5)] animate-pulse"
-                  : "bg-surfaceHi border border-line/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_1px_0_rgba(0,0,0,0.5)]"
+                  : "bg-transparent border-[1.5px] border-muted shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_1px_0_rgba(0,0,0,0.5)]"
             }`}
           />
         );

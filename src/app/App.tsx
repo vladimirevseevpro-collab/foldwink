@@ -4,7 +4,9 @@ import { MenuScreen } from "../screens/MenuScreen";
 import { GameScreen } from "../screens/GameScreen";
 import { ResultScreen } from "../screens/ResultScreen";
 import { Onboarding } from "../components/Onboarding";
-import { EmbeddedMobileLaunch } from "../components/EmbeddedMobileLaunch";
+import { EmbeddedMobileLaunch, shouldAskForFullSize } from "../components/EmbeddedMobileLaunch";
+import { DeskScene } from "../components/DeskScene";
+import { Intro, introToPlay } from "../components/Intro";
 import { isSupporter } from "../monetization/supporter";
 import { trackEvent, type AnalyticsOutcome, bucketSource } from "../analytics/eventLog";
 import { useLang, useLangStore } from "../i18n/useLanguage";
@@ -12,7 +14,7 @@ import { getFirstTouch } from "../monetization/attribution";
 import { SupporterThankYou } from "../components/SupporterThankYou";
 import { PersistenceRecoveryBanner } from "../components/PersistenceRecoveryBanner";
 
-import { disposeSound, suspendSound } from "../audio/sound";
+import { disposeSound, suspendSound, syncAmbience } from "../audio/sound";
 import {
   decodeSharedPuzzleFromHash,
   validateAndBuildSharedPuzzle,
@@ -48,6 +50,8 @@ export function App() {
   const startCustomPuzzle = useGameStore((s) => s.startCustomPuzzle);
   const lang = useLang();
 
+  const [askFullSize, setAskFullSize] = useState(shouldAskForFullSize);
+  const [intro, setIntro] = useState(introToPlay);
   const initialLang = useRef(lang);
   const customPuzzleLoaded = useRef(false);
   const inboundChallengeHandled = useRef(false);
@@ -59,9 +63,25 @@ export function App() {
   useEffect(() => {
     const handleVisibility = (): void => {
       if (document.visibilityState === "hidden") suspendSound();
+      else if (awake) syncAmbience();
     };
+    // Room tone starts with the first tap or key and follows the desk theme.
+    let awake = false;
+    const wake = (): void => {
+      awake = true;
+      syncAmbience();
+    };
+    const themes = new MutationObserver(() => {
+      if (awake) syncAmbience();
+    });
+    themes.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+    window.addEventListener("click", wake);
+    window.addEventListener("keydown", wake);
     document.addEventListener("visibilitychange", handleVisibility);
     return () => {
+      themes.disconnect();
+      window.removeEventListener("click", wake);
+      window.removeEventListener("keydown", wake);
       document.removeEventListener("visibilitychange", handleVisibility);
       disposeSound();
     };
@@ -252,13 +272,19 @@ export function App() {
   const shellClass =
     !onboarded || screen === "game"
       ? "max-w-[800px] px-3 sm:px-5 fw-safe-pt"
-      : "max-w-xl px-4 fw-safe-pt-screen";
+      : "max-w-xl lg:max-w-4xl px-4 fw-safe-pt-screen";
 
   return (
     <div className="w-full flex justify-center" data-fw-host={hostPresentation}>
-      <EmbeddedMobileLaunch />
+      <DeskScene />
+      {/* The opening waits for the answer instead of playing over the question. */}
+      {askFullSize ? (
+        <EmbeddedMobileLaunch onContinue={() => setAskFullSize(false)} />
+      ) : (
+        intro && <Intro kind={intro} onDone={() => setIntro(null)} />
+      )}
       <main
-        className={`w-full ${shellClass} fw-safe-pb`}
+        className={`w-full ${shellClass} fw-safe-pb transition-opacity duration-500 ${intro ? "invisible opacity-0" : ""}`}
         data-fw-screen={onboarded ? screen : "onboarding"}
       >
         <SupporterThankYou />

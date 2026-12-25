@@ -75,6 +75,8 @@ export default [
     files: ["scripts/**/*.{ts,mjs,js,cjs}", "tests/**/*.{ts,mjs,js}"],
     languageOptions: {
       globals: {
+        HTMLCanvasElement: "readonly",
+        WebGL2RenderingContext: "readonly",
         // Node.js runtime globals (scripts/*.mjs run on node)
         process: "readonly",
         console: "readonly",

@@ -96,7 +96,6 @@ async function assertLayout(page, state, language, viewport) {
 }
 
 async function startEasy(page) {
-  await page.getByTestId("menu-practice-toggle").click();
   await page.getByTestId("menu-practice-easy").click();
   await page.waitForSelector('[data-fw-screen="game"] .fw-card', { timeout: 20_000 });
 }
@@ -123,6 +122,9 @@ async function win(page, puzzle, language) {
 
 async function lose(page, puzzle, language) {
   for (let index = 0; index < 4; index += 1) {
+    // A wrong guess stays selected so the player can swap one card.
+    const kept = page.locator('.fw-card[data-state="selected"]');
+    while ((await kept.count()) > 0) await kept.first().click();
     for (const group of puzzle.groups) await clickCard(page, group.items[index]);
     await submit(page, language);
   }
@@ -197,14 +199,14 @@ for (const language of languages) {
   await page.goto(baseUrl, { waitUntil: "networkidle", timeout: 20_000 });
   await page.waitForSelector('[data-testid="onboarding"]');
   await stabilize(page);
-  const progressText = await page.locator('[data-testid="onboarding"]').innerText();
-  if (!/2/.test(progressText)) throw new Error(`${language}: onboarding does not expose two steps`);
   await page.screenshot({ path: path.join(screenshotsDir, `onboarding-${language}-390x844.png`) });
-  const demoCards = page.locator('[data-testid="onboarding"] section button[aria-pressed]');
-  for (let index = 0; index < 4; index += 1) await demoCards.nth(index).click();
-  await page.locator('[data-testid="onboarding"] section button').last().click();
-  await page.locator('[data-testid="onboarding"] section button').last().click();
-  await page.locator('[data-testid="onboarding"] section button').last().click();
+  // Cards are dealt from FIRST_BOARD_ORDER (src/game/engine/firstBoard.ts).
+  const board = page.locator('[data-testid="onboarding"]');
+  const words = await board.locator(".fw-card").evaluateAll((cards) => cards.map((c) => c.dataset.key));
+  for (const group of [[0, 2, 5, 7], [1, 3, 4, 6]]) {
+    for (const index of group) await board.locator(`[data-key="${words[index]}"]`).click();
+    await board.locator("button[data-ready]").click();
+  }
   await page.waitForSelector('[data-fw-screen="game"] .fw-card');
   const heading = await page.locator("h1").first().innerText();
   if (heading !== starters[language].title) {
@@ -244,7 +246,6 @@ for (const viewport of viewports) {
   await seed(page, "en");
   await page.goto(baseUrl, { waitUntil: "networkidle", timeout: 20_000 });
   await page.waitForSelector('[data-testid="menu-today-card"]');
-  await page.getByTestId("menu-secondary-modes-toggle").click();
   const trigger = page.getByTestId("menu-mastery-button");
   await trigger.focus();
   await trigger.click();

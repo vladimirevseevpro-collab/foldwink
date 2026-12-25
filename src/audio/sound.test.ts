@@ -170,11 +170,11 @@ describe("sound runtime", () => {
   it("persists clamped volume and mute settings", () => {
     installBrowserMocks(vi.fn());
 
-    expect(getSoundSettings()).toEqual({ muted: false, volume: 0.75 });
+    expect(getSoundSettings()).toEqual({ muted: false, volume: 0.75, ambience: true });
     setSoundVolume(2);
     setSoundMuted(true);
 
-    expect(getSoundSettings()).toEqual({ muted: true, volume: 1 });
+    expect(getSoundSettings()).toEqual({ muted: true, volume: 1, ambience: true });
   });
 
   it("deduplicates a committed feedback event and rate-limits rapid taps", () => {

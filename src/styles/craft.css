@@ -1,0 +1,889 @@
+/*
+ * Material layer: washi paper, printed patterns, felt mat, lamp light.
+ * Loaded after index.css and purely decorative; geometry stays in index.css
+ * and the components. Textures come from scripts/desk/textures.py.
+ */
+
+/* Display face for titles and numerals (Latin + Cyrillic subsets only). */
+@font-face {
+  font-family: "Alegreya Variable";
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("../../node_modules/@fontsource-variable/alegreya/files/alegreya-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Alegreya Variable";
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("../../node_modules/@fontsource-variable/alegreya/files/alegreya-cyrillic-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+:root {
+  --fw-washi: url("/textures/washi.webp");
+  --fw-felt: url("/textures/felt.webp");
+  /* Traditional prints: waves, hemp leaf, seven treasures, arrow feathers. */
+  --fw-print-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='none' stroke='%23704a00'%3E%3Cpath d='M0 20a20 20 0 0 1 40 0M6 20a14 14 0 0 1 28 0M12 20a8 8 0 0 1 16 0M-20 10a20 20 0 0 1 40 0M-14 10a14 14 0 0 1 28 0M20 10a20 20 0 0 1 40 0M26 10a14 14 0 0 1 28 0'/%3E%3C/g%3E%3C/svg%3E");
+  --fw-print-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48'%3E%3Cpath d='M14 0v48M0 8l28 16M28 8L0 24M0 40l14 8 14-8M0 8l14-8 14 8M0 8v32M28 8v32M0 24l14 24 14-24M0 24L14 0l14 24M0 40l28-16M28 40L0 24' fill='none' stroke='%23064a20' stroke-width='.9'/%3E%3C/svg%3E");
+  --fw-print-3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg fill='none' stroke='%23701c10'%3E%3Ccircle cx='16' cy='16' r='16'/%3E%3Ccircle r='16'/%3E%3Ccircle cx='32' r='16'/%3E%3Ccircle cy='32' r='16'/%3E%3Ccircle cx='32' cy='32' r='16'/%3E%3C/g%3E%3C/svg%3E");
+  --fw-print-4: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='40'%3E%3Cpath d='M0 0l7 8 7-8v20l-7 8-7-8zM14 20l7 8 7-8v20l-7 8-7-8z' fill='%233a1f80' fill-opacity='.5'/%3E%3C/svg%3E");
+  --fw-ink-kicker: var(--theme-accent-depth);
+}
+
+/* Slightly brighter secondary text: it sits on photographs, not flat fills. */
+[data-theme="walnut"] {
+  --theme-muted: #d2c2af;
+  --fw-lamp: 255, 186, 110;
+}
+[data-theme="matcha"] {
+  --theme-muted: #b9cebd;
+  --fw-lamp: 226, 240, 178;
+}
+[data-theme="midnight"] {
+  --theme-muted: #bcc5da;
+  --fw-lamp: 148, 172, 255;
+}
+[data-theme="manila"] {
+  --theme-muted: #dccdb5;
+  --fw-lamp: 255, 206, 128;
+}
+[data-theme="hearth"] {
+  --fw-lamp: 255, 150, 72;
+}
+[data-theme="chalk"] {
+  --fw-lamp: 236, 240, 220;
+}
+[data-theme="silk"] {
+  --fw-lamp: 255, 214, 190;
+}
+
+.fw-display,
+.fw-screen-title {
+  font-family: "Alegreya Variable", Georgia, "Times New Roman", serif;
+  letter-spacing: -0.012em;
+  font-feature-settings: "lnum";
+}
+.fw-screen-title {
+  font-size: calc(var(--fw-type-title) * 1.14);
+  line-height: 1.02;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+/* Loose text on the desk needs an edge against the wood grain. */
+[data-fw-screen] :is(.text-muted, .text-accent, .fw-kicker) {
+  text-shadow:
+    0 1px 2px var(--theme-bg),
+    0 0 8px var(--theme-bg);
+}
+.fw-letter .fw-kicker {
+  text-shadow: none;
+}
+.fw-wordmark {
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35)) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45));
+}
+.fw-result-title {
+  font-size: clamp(2.75rem, 2.2rem + 2.4vw, 3.75rem);
+}
+
+/* ---------- Light over the desk ---------- */
+
+.fw-desk-light,
+.fw-desk-shade {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+/* Lamp pool behind the play area; it follows the pointer a little. */
+.fw-desk-light {
+  inset: -12%;
+  /* Plain alpha, no blend modes: those would repaint the whole desk each frame. */
+  background: radial-gradient(
+    ellipse 52% 56% at 50% 36%,
+    rgba(var(--fw-lamp), 0.17),
+    rgba(var(--fw-lamp), 0.07) 48%,
+    transparent 78%
+  );
+  transform: translate3d(calc(var(--desk-x) * 26px), calc(var(--desk-y) * 18px), 0);
+  transition: var(--desk-ease);
+}
+[data-theme="walnut"] .fw-desk,
+[data-theme="matcha"] .fw-desk,
+[data-theme="midnight"] .fw-desk {
+  --desk-dim: 0.3;
+}
+[data-theme="manila"] .fw-desk {
+  --desk-dim: 0.6;
+}
+/* WebGL desk (src/fx/deskLight.ts); replaces the flat layers once it is lit. */
+.fw-desk {
+  --desk-lit-dim: 0.12;
+}
+[data-theme="manila"] .fw-desk {
+  --desk-lit-dim: 0.45;
+}
+.fw-desk-lit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+}
+.fw-desk[data-lit] .fw-desk-lit {
+  opacity: 1;
+}
+.fw-desk[data-lit] .fw-desk-light {
+  display: none;
+}
+/* Matcha: bamboo outside the window. */
+[data-theme="matcha"] .fw-desk-shade {
+  inset: -8% -6% auto auto;
+  width: max(72vw, 620px);
+  aspect-ratio: 9 / 7;
+  background: url("/textures/bamboo-shadow.webp") center / 100% 100% no-repeat;
+  opacity: 0.62;
+  transform-origin: 100% 0;
+  animation: fw-sway 11s ease-in-out infinite alternate;
+}
+/* Midnight: moonlight through a paned window. Manila: slatted blinds. */
+[data-theme="midnight"] .fw-desk-shade,
+[data-theme="manila"] .fw-desk-shade {
+  inset: 0 auto auto 50%;
+  width: max(125vh, 72vw);
+  aspect-ratio: 1;
+  background: var(--shade) center / 100% 100% no-repeat;
+  opacity: 0.24;
+  transform: translateX(-50%);
+}
+[data-theme="midnight"] .fw-desk-shade {
+  --shade: url("/textures/moonlight.webp");
+}
+[data-theme="manila"] .fw-desk-shade {
+  --shade: url("/textures/blinds.webp");
+  opacity: 0.17;
+}
+@keyframes fw-sway {
+  from {
+    transform: rotate(-1.2deg);
+  }
+  to {
+    transform: rotate(1.6deg) translateX(-10px);
+  }
+}
+
+/* Steam from the coffee and the tea. */
+.fw-steam {
+  display: none;
+}
+[data-theme="walnut"] .fw-steam,
+[data-theme="matcha"] .fw-steam {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  left: 38%;
+  bottom: 48%;
+  width: 20%;
+  height: 74%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 246, 232, 0.34), transparent);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: fw-steam 7s ease-in-out infinite;
+}
+.fw-steam:nth-child(2) {
+  margin-left: 11%;
+  animation-delay: -2.4s !important;
+}
+.fw-steam:nth-child(3) {
+  margin-left: -9%;
+  animation-delay: -4.7s !important;
+}
+@keyframes fw-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(34%) scale(0.6, 0.4);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-24%, -46%) rotate(-14deg) scale(1.5, 1.15);
+  }
+}
+
+/* Floating dust; --mote is its size. */
+.fw-mote {
+  position: absolute;
+  width: var(--mote, 7px);
+  height: var(--mote, 7px);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(var(--fw-mote-color, var(--fw-lamp)), 0.85),
+    rgba(var(--fw-mote-color, var(--fw-lamp)), 0.25) 40%,
+    transparent
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: fw-drift 16s ease-in-out infinite;
+}
+[data-theme="midnight"] .fw-mote {
+  --mote: 22px;
+  --fw-mote-color: 222, 236, 130;
+}
+@media (max-width: 640px) {
+  .fw-mote:nth-of-type(2n) {
+    display: none;
+  }
+}
+@keyframes fw-drift {
+  25% {
+    opacity: 0.9;
+    transform: translate(26px, -18px);
+  }
+  50% {
+    opacity: 0.25;
+    transform: translate(48px, -8px);
+  }
+  72% {
+    opacity: 0.8;
+    transform: translate(30px, -42px);
+  }
+  100% {
+    transform: translate(66px, -64px);
+  }
+}
+
+/* ---------- Paper ---------- */
+
+/* Each card shows a different piece of the same sheet, lit from the top left. */
+.fw-card,
+.fw-tab-paper {
+  background-image:
+    linear-gradient(
+      152deg,
+      rgba(255, 255, 255, 0.55),
+      transparent 42%,
+      rgba(120, 84, 40, 0.13)
+    ),
+    var(--fw-washi);
+  background-blend-mode: normal, multiply;
+  background-size: auto, 320px;
+}
+.fw-card.bg-paper {
+  background-color: #fbf3e0;
+}
+.fw-tab-paper.bg-paper {
+  background-color: #f4e8cd;
+}
+.fw-card:nth-child(4n + 2) {
+  background-position:
+    0 0,
+    110px 60px;
+}
+.fw-card:nth-child(4n + 3) {
+  background-position:
+    0 0,
+    230px 170px;
+}
+.fw-card:nth-child(4n) {
+  background-position:
+    0 0,
+    40px 250px;
+}
+.fw-card[data-state="selected"] {
+  --lift: -5px !important;
+  background-color: #fffaf0;
+}
+
+/* The dog-ear: the desk shows through where the corner used to be. */
+.fw-corner {
+  background: linear-gradient(225deg, var(--theme-bg) 49%, transparent 51%);
+  border-top-right-radius: 6px;
+  animation: fw-corner-fold 220ms var(--fw-ease-settle) both;
+  transform-origin: 100% 0;
+}
+.fw-corner-flap {
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  border-bottom-left-radius: 5px;
+  background: linear-gradient(
+    45deg,
+    var(--theme-accent-hi) 8%,
+    var(--theme-accent) 34%,
+    var(--theme-accent-border) 50%
+  );
+  filter: drop-shadow(-1px 2px 1px rgba(0, 0, 0, 0.3));
+}
+@keyframes fw-corner-fold {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* Printed paper for the four solved colours. */
+.fw-washi-1 {
+  --fw-print: var(--fw-print-1);
+}
+.fw-washi-2 {
+  --fw-print: var(--fw-print-2);
+}
+.fw-washi-3 {
+  --fw-print: var(--fw-print-3);
+}
+.fw-washi-4 {
+  --fw-print: var(--fw-print-4);
+}
+.fw-solved-strip,
+.fw-origami-plate,
+.fw-tab-paper[class*="fw-washi-"] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+/* The print fades out behind the words so they stay easy to read. */
+.fw-solved-strip::before,
+.fw-origami-plate::before,
+.fw-tab-paper[class*="fw-washi-"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fw-print) center;
+  opacity: 0.42;
+  mask-image: linear-gradient(90deg, #000, transparent 30% 70%, #000);
+}
+.fw-solved-strip::before {
+  mask-image: linear-gradient(90deg, transparent 52%, #000);
+}
+.fw-solved-strip {
+  animation: fw-strip-in 480ms var(--fw-ease-settle) backwards;
+}
+@keyframes fw-strip-in {
+  from {
+    opacity: 0;
+    transform: perspective(700px) rotateX(-70deg) translateY(-14px);
+  }
+}
+.fw-accordion {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.fw-accordion span {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.04));
+  border-right: 1px solid rgba(60, 30, 0, 0.16);
+}
+.fw-accordion span:nth-child(even) {
+  background: linear-gradient(90deg, rgba(60, 30, 0, 0.02), rgba(60, 30, 0, 0.1));
+  border-right-color: rgba(255, 255, 255, 0.45);
+}
+.fw-origami-fold-enter .fw-accordion span {
+  animation: fw-panel-open 620ms var(--fw-ease-lift) backwards;
+}
+.fw-origami-fold-enter .fw-accordion span:nth-child(2) {
+  animation-delay: 70ms;
+}
+.fw-origami-fold-enter .fw-accordion span:nth-child(3) {
+  animation-delay: 140ms;
+}
+.fw-origami-fold-enter .fw-accordion span:nth-child(4) {
+  animation-delay: 210ms;
+}
+@keyframes fw-panel-open {
+  from {
+    background-color: rgba(40, 16, 0, 0.6);
+    transform: perspective(500px) rotateY(68deg);
+  }
+  55% {
+    background-color: rgba(255, 255, 255, 0.55);
+  }
+}
+
+/* ---------- Mat, panels, controls ---------- */
+
+.fw-mat {
+  background-color: color-mix(in srgb, var(--theme-surface) 86%, var(--theme-accent-depth));
+  background-image:
+    radial-gradient(ellipse at 50% 0, rgba(var(--fw-lamp), 0.2), transparent 70%),
+    var(--fw-felt);
+  background-blend-mode: normal, overlay;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 2px color-mix(in srgb, var(--theme-accent) 42%, transparent),
+    inset 0 5px 18px rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.14),
+    0 26px 60px rgba(0, 0, 0, 0.5);
+}
+/* Ring utilities use box-shadow too; feedback flashes go through outline. */
+.fw-mat[class*="ring-2"] {
+  outline: 3px solid var(--tw-ring-color);
+  outline-offset: 1px;
+}
+.fw-mat-stitch {
+  border: 1.5px dashed color-mix(in srgb, var(--theme-accent) 40%, transparent);
+}
+.fw-panel {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background-color: color-mix(in srgb, var(--theme-surface-hi) 88%, var(--theme-accent-depth));
+  background-image: linear-gradient(rgba(255, 255, 255, 0.06), transparent 60%), var(--fw-felt);
+  background-blend-mode: normal, overlay;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 2px 3px rgba(0, 0, 0, 0.35),
+    0 14px 28px rgba(0, 0, 0, 0.32);
+}
+
+/* The bar gets a ground only once the page has scrolled beneath it. */
+@supports (animation-timeline: scroll()) {
+  .fw-topbar {
+    animation: fw-topbar-ground linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 48px;
+  }
+}
+@keyframes fw-topbar-ground {
+  from {
+    background-color: transparent;
+  }
+  to {
+    background-color: color-mix(in srgb, var(--theme-bg) 90%, transparent);
+  }
+}
+
+.fw-btn-primary:not(:disabled) {
+  background-image: linear-gradient(
+    rgba(255, 255, 255, 0.26),
+    transparent 52%,
+    rgba(0, 0, 0, 0.07)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 3px 0 var(--theme-accent-depth),
+    0 10px 22px color-mix(in srgb, var(--theme-accent) 30%, transparent);
+}
+.fw-btn-primary:not(:disabled):active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 1px 0 var(--theme-accent-depth);
+}
+.fw-btn-primary:disabled {
+  opacity: 1;
+  border-color: var(--theme-line);
+  background-color: var(--theme-surface-hi);
+  color: var(--theme-muted);
+}
+.fw-btn-secondary {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.08), transparent 60%);
+}
+
+/* ---------- Today's letter on the menu ---------- */
+
+.fw-letter {
+  position: relative;
+  border-radius: 10px;
+  color: #2b1d15;
+  background:
+    linear-gradient(158deg, rgba(255, 255, 255, 0.6), transparent 46%, rgba(120, 84, 40, 0.2)),
+    var(--fw-washi) 0 0 / 320px,
+    #f8edd6;
+  background-blend-mode: normal, multiply, normal;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 4px 0 #b5a47e,
+    0 26px 44px rgba(0, 0, 0, 0.5);
+}
+/* A second sheet peeking out underneath. */
+.fw-letter::before {
+  content: "";
+  position: absolute;
+  inset: 5px 3px -5px;
+  z-index: -1;
+  border-radius: 10px;
+  background: var(--fw-washi), var(--theme-accent);
+  background-blend-mode: multiply;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  transform: rotate(-1.7deg);
+}
+.fw-letter-accent {
+  color: var(--theme-accent-depth);
+}
+.fw-letter-title {
+  font-family: "Alegreya Variable", Georgia, serif;
+  font-size: 2.35rem;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+}
+.fw-calendar-leaf {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 92px;
+  padding-top: 18px;
+  border-radius: 6px;
+  color: #2b1d15;
+  font-size: 3.1rem;
+  font-weight: 800;
+  line-height: 1;
+  transform: rotate(3.5deg);
+  background:
+    var(--fw-print-1) 0 0 / 28px 14px no-repeat,
+    linear-gradient(var(--theme-accent) 20px, #fffdf7 20px);
+  background-repeat: repeat-x, no-repeat;
+  box-shadow:
+    0 1px 0 #d9cca8,
+    0 3px 0 #fffdf7,
+    0 4px 0 #cbbc94,
+    0 10px 16px rgba(60, 34, 10, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fw-desk-shade,
+  .fw-steam,
+  .fw-mote,
+  .fw-corner,
+  .fw-solved-strip,
+  .fw-accordion span {
+    animation: none !important;
+  }
+}
+
+/* ---------- By the fire ---------- */
+
+/* Full-width strip along the bottom edge: the ember bed or the chalk tray. */
+.fw-desk-foot {
+  display: none;
+  position: absolute;
+  inset: auto -24px -14px;
+  background: var(--desk-foot) center bottom / cover no-repeat;
+  transform: translate3d(calc(var(--desk-x) * -14px), calc(var(--desk-y) * -10px), 0);
+}
+:is([data-theme="hearth"], [data-theme="chalk"]) .fw-desk-foot {
+  display: block;
+}
+[data-theme="hearth"] .fw-desk-foot {
+  height: clamp(60px, 12vh, 118px);
+  mask-image: linear-gradient(transparent, #000 34%);
+}
+/* A quiet, sooty wall: the coals are the only bright thing in the room. */
+[data-theme="hearth"] .fw-desk {
+  --desk-lit-dim: 0.42;
+  --desk-dim: 0.5;
+}
+/* Two glow maps breathe out of step, so the heat wanders between the coals. */
+[data-theme="hearth"] .fw-desk-foot::before,
+[data-theme="hearth"] .fw-desk-foot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/desk/hearth/glow-1.webp") center bottom / cover no-repeat;
+  opacity: 0.12;
+  animation: fw-ember 5.3s ease-in-out infinite alternate;
+}
+[data-theme="hearth"] .fw-desk-foot::after {
+  background-image: url("/desk/hearth/glow-2.webp");
+  animation-duration: 7.9s;
+  animation-delay: -3s;
+}
+@keyframes fw-ember {
+  35% {
+    opacity: 0.5;
+  }
+  55% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0.85;
+  }
+}
+/* Firelight on the wall. */
+[data-theme="hearth"] .fw-desk-shade {
+  inset: auto -10% -6%;
+  height: 74%;
+  background: radial-gradient(
+    ellipse 60% 100% at 50% 100%,
+    rgba(255, 122, 40, 0.42),
+    rgba(255, 96, 24, 0.12) 50%,
+    transparent 76%
+  );
+  animation: fw-firelight 6.7s ease-in-out infinite;
+}
+@keyframes fw-firelight {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  27% {
+    opacity: 0.76;
+  }
+  52% {
+    opacity: 1;
+  }
+  61% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.94;
+  }
+}
+/* Dust turns into sparks that rise from the coals and burn out. */
+[data-theme="hearth"] .fw-mote {
+  --mote: 5px;
+  --fw-mote-color: 255, 176, 84;
+  top: auto !important;
+  bottom: 7vh;
+  animation-name: fw-spark;
+  animation-timing-function: cubic-bezier(0.2, 0.5, 0.5, 1);
+}
+@keyframes fw-spark {
+  0%,
+  52% {
+    opacity: 0;
+    transform: none;
+  }
+  56% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate(16px, -20vh);
+  }
+  84% {
+    opacity: 0.7;
+    transform: translate(-6px, -38vh);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(20px, -54vh) scale(0.4);
+  }
+}
+[data-theme="hearth"] :is(.fw-desk-a, .fw-desk-b) {
+  display: none;
+}
+
+/* ---------- Chalkboard ---------- */
+
+[data-theme="chalk"] .fw-desk {
+  --desk-lit-dim: 0;
+  --desk-b-rot: -4deg;
+}
+[data-theme="chalk"] .fw-desk-foot {
+  height: 84px;
+  background-size: 1600px auto;
+}
+/* Phones: the strip slips further down, clear of the menu footer. */
+@media (max-width: 640px) {
+  :is([data-theme="hearth"], [data-theme="chalk"]) .fw-desk-foot {
+    bottom: -34px;
+  }
+}
+/* Drawings are on the board, not above it: no shadow, no parallax of their own. */
+[data-theme="chalk"] .fw-desk-prop {
+  --prop-size: contain;
+  --prop-pos: center;
+  opacity: 0.5;
+  transform: none;
+}
+[data-theme="chalk"] .fw-desk-prop::before {
+  content: none;
+}
+[data-theme="chalk"] .fw-desk-prop::after {
+  filter: none;
+}
+[data-theme="chalk"] .fw-desk-b {
+  bottom: 96px;
+  left: 2vw;
+}
+[data-theme="chalk"] .fw-desk-a {
+  right: 2vw;
+}
+@media (max-width: 1099px) {
+  [data-theme="chalk"] :is(.fw-desk-a, .fw-desk-b) {
+    display: none;
+  }
+}
+[data-theme="chalk"] .fw-mote {
+  --mote: 5px;
+}
+/* Cards are slips of slate with a chalk outline; a selected one is chalked in. */
+[data-theme="chalk"] .fw-mat {
+  background: rgba(20, 29, 26, 0.55);
+  box-shadow:
+    inset 0 0 0 2px rgba(236, 240, 226, 0.3),
+    inset 0 0 26px rgba(0, 0, 0, 0.35);
+}
+[data-theme="chalk"] .fw-mat-stitch,
+[data-theme="chalk"] .fw-mat-lift::after {
+  display: none;
+}
+[data-theme="chalk"] .fw-card[data-state="idle"] {
+  color: #f4f4ec;
+  border-color: rgba(240, 243, 230, 0.62);
+  background: #2b3a35 linear-gradient(158deg, rgba(255, 255, 255, 0.09), transparent 60%);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+[data-theme="chalk"] .fw-tab-paper.bg-paper {
+  color: #f4f4ec;
+  border-color: rgba(240, 243, 230, 0.5);
+  background: #2b3a35 linear-gradient(158deg, rgba(255, 255, 255, 0.09), transparent 60%);
+}
+[data-theme="chalk"] .fw-tab-paper.bg-paper.border-accent {
+  border-color: var(--theme-accent);
+}
+[data-theme="chalk"] .fw-card[data-state="selected"] {
+  color: #1d2723;
+  border-color: #fffef4;
+  background: #f1f0e4 var(--fw-washi);
+}
+
+/* ---------- Silk ---------- */
+
+[data-theme="silk"] .fw-desk {
+  --desk-lit-dim: 0.1;
+}
+[data-theme="silk"] :is(.fw-desk-a, .fw-desk-b) {
+  display: none;
+}
+/* A slow gleam slides along the folds. */
+[data-theme="silk"] .fw-desk-shade {
+  inset: -30%;
+  background: linear-gradient(
+    118deg,
+    transparent 40%,
+    rgba(255, 226, 206, 0.13) 50%,
+    transparent 60%
+  );
+  animation: fw-gleam-silk 17s ease-in-out infinite alternate;
+}
+@keyframes fw-gleam-silk {
+  from {
+    transform: translateX(-34%);
+  }
+  to {
+    transform: translateX(34%);
+  }
+}
+[data-theme="silk"] .fw-mote {
+  --mote: 5px;
+}
+
+/* Small print needs calm ground when the desk has something along its edge. */
+.fw-footer {
+  position: relative;
+}
+:is([data-theme="hearth"], [data-theme="chalk"]) .fw-footer::before {
+  content: "";
+  position: absolute;
+  inset: -14px -22px -18px;
+  z-index: -1;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--theme-bg) 84%, transparent);
+  filter: blur(9px);
+}
+
+/* ---------- Hints without words ---------- */
+
+/* Lamplight falls on one card (or on Submit). The target itself never moves. */
+.fw-beckon {
+  position: relative;
+  z-index: 1;
+  border-radius: 0.5rem;
+  animation: fw-beckon 2.4s ease-in-out infinite;
+}
+@keyframes fw-beckon {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--fw-lamp), 0);
+  }
+  45% {
+    box-shadow:
+      0 0 0 3px rgba(var(--fw-lamp), 0.8),
+      0 0 38px 12px rgba(var(--fw-lamp), 0.55);
+  }
+}
+/* Four empty creases to fill; then they turn into the Submit button. */
+.fw-count-dot {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid color-mix(in srgb, var(--theme-text) 45%, transparent);
+  transform: rotate(45deg);
+  transition:
+    background-color 180ms,
+    border-color 180ms,
+    transform 260ms var(--fw-ease-settle);
+}
+.fw-count-dot[data-on="true"] {
+  border-color: var(--theme-accent);
+  background: var(--theme-accent);
+  transform: rotate(45deg) scale(1.2);
+}
+.fw-surface[data-ready="true"] {
+  animation: fw-surface 380ms var(--fw-ease-settle) backwards;
+}
+.fw-surface.fw-beckon[data-ready="true"] {
+  position: absolute;
+  animation: fw-beckon 2.4s ease-in-out infinite;
+}
+@keyframes fw-surface {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.8);
+  }
+}
+/* First puzzle with tabs: a gleam passes over them now and then. */
+.fw-tabs-gleam button.fw-tab-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(var(--fw-lamp), 0.85) 50%,
+    transparent 62%
+  );
+  transform: translateX(-110%);
+  animation: fw-gleam 6s ease-in-out infinite;
+}
+.fw-tabs-gleam button.fw-tab-item:nth-child(2)::after {
+  animation-delay: 160ms;
+}
+.fw-tabs-gleam button.fw-tab-item:nth-child(3)::after {
+  animation-delay: 320ms;
+}
+.fw-tabs-gleam button.fw-tab-item:nth-child(4)::after {
+  animation-delay: 480ms;
+}
+@keyframes fw-gleam {
+  0%,
+  35% {
+    transform: translateX(-110%);
+  }
+  60%,
+  100% {
+    transform: translateX(110%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Light without movement still points the way. */
+  .fw-beckon,
+  .fw-surface.fw-beckon[data-ready="true"] {
+    animation: none;
+    box-shadow:
+      0 0 0 3px rgba(var(--fw-lamp), 0.8),
+      0 0 38px 12px rgba(var(--fw-lamp), 0.55);
+  }
+  .fw-tabs-gleam button.fw-tab-item::after {
+    content: none;
+  }
+}

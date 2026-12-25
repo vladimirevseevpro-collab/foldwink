@@ -90,13 +90,9 @@ describe("Palimpsest Dual-Layer Engine", () => {
     expect(isPalimpsestOneAway(twoFromGroup, layer)).toBe(false);
   });
 
-  it("ensures palimpsest and passport strings exist for all supported languages", () => {
+  it("ensures passport and duel strings exist for all supported languages", () => {
     for (const l of SUPPORTED_LANGS) {
       const s = strings[l];
-      expect(s.palimpsest.title).toBeTruthy();
-      expect(s.palimpsest.outOfMistakesTitle).toBeTruthy();
-      expect(s.palimpsest.retryLayer).toBeTruthy();
-      expect(s.palimpsest.menuButton).not.toContain("📜✨"); // no duplicate icon prefix
       expect(s.passport.preservedStreak).toBeTruthy();
       expect(s.passport.diffTitle).toBeTruthy();
       expect(s.duel.bannerTitle).toBeTruthy();

@@ -7,6 +7,7 @@ import { Button } from "../components/Button";
 import { MistakesDots } from "../components/MistakesDots";
 import { FoldwinkTabs } from "../components/FoldwinkTabs";
 import { OrigamiFoldLockRow } from "../components/OrigamiFoldLockRow";
+import { FoldCrane } from "../components/FoldCrane";
 import { OrigamiConfetti } from "../components/OrigamiConfetti";
 import { SELECTION_SIZE } from "../game/types/game";
 import { canSubmit } from "../game/engine/submit";
@@ -33,6 +34,7 @@ export function GameScreen() {
   const prevSolvedCount = useRef(0);
   const prevWinkedId = useRef<string | null>(null);
   const [quitArmed, setQuitArmed] = useState(false);
+  const [shuffleSpinCount, setShuffleSpinCount] = useState(0);
   const quitArmTimer = useRef<number | null>(null);
 
   const [confettiTrigger, setConfettiTrigger] = useState(0);
@@ -69,12 +71,16 @@ export function GameScreen() {
         if (active.selection.length > 0) {
           e.preventDefault();
           clearSelection();
+        } else if (quitArmed) {
+          e.preventDefault();
+          if (quitArmTimer.current !== null) window.clearTimeout(quitArmTimer.current);
+          setQuitArmed(false);
         }
       }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [active, submit, clearSelection, feedback]);
+  }, [active, submit, clearSelection, feedback, quitArmed]);
 
   const handleQuit = (): void => {
     if (!quitArmed) {
@@ -89,11 +95,11 @@ export function GameScreen() {
 
   useEffect(() => {
     if (!flash) return;
-    // On a terminal submit the store now holds the board for ~600 ms
+    // On a terminal submit the store now holds the board for ~520 ms
     // before flipping to ResultScreen. During that hold both `flash` and
     // `active.result` are set. The win/loss cue below supersedes the
     // generic correct/wrong flash cue, so skip it here to avoid double-
-    // playing sound + haptics in the same 600 ms window.
+    // playing sound + haptics in the same 520 ms window.
     const terminal = active?.result != null;
     if (flash === "correct" && !terminal) {
       const solvedCount = active?.solvedGroupIds.length ?? 1;
@@ -103,6 +109,9 @@ export function GameScreen() {
       feedback("correct", {
         playbackRate: rate,
         eventKey: `${attemptFeedbackKey}:revision:${active?.revision ?? 0}:correct`,
+      });
+      feedback("fold", {
+        eventKey: `${attemptFeedbackKey}:revision:${active?.revision ?? 0}:fold`,
       });
     }
     if (flash === "one-away" && !terminal) {
@@ -121,7 +130,7 @@ export function GameScreen() {
     return () => clearTimeout(id);
   }, [flash, active, attemptFeedbackKey, clearFlash, feedback]);
 
-  // Terminal cue — the store now holds the board visible for ~600 ms
+  // Terminal cue — the store now holds the board visible for ~520 ms
   // after a win/loss before flipping to ResultScreen (see RESULT_HOLD_MS
   // in store.ts). Play the win/loss sound at the moment the board
   // finalises so the climax lands on the grid the player was looking at,
@@ -199,6 +208,17 @@ export function GameScreen() {
     toggleSelection(value);
   };
 
+  const handleShuffle = (): void => {
+    feedback("shuffle");
+    setShuffleSpinCount((count) => count + 1);
+    reshuffleActive();
+  };
+
+  const handleClear = (): void => {
+    feedback("deselect");
+    clearSelection();
+  };
+
   const handleSubmit = (): void => {
     if (!canSubmit(active.selection)) return;
     feedback("submit");
@@ -225,7 +245,7 @@ export function GameScreen() {
         />
       )}
       <div>
-        <div className="sticky top-0 z-40 -mx-3 sm:-mx-5 mb-3 border-b border-line/60 bg-bg px-3 sm:px-5 fw-safe-pt">
+        <div className="sticky top-0 z-40 -mx-3 sm:-mx-5 mb-2 fw-topbar px-3 sm:px-5 fw-safe-pt">
           <button
             type="button"
             data-testid="game-back-sticky"
@@ -247,10 +267,10 @@ export function GameScreen() {
                 ? t.mode.daily
                 : active.mode === "zen"
                   ? lang === "ru"
-                    ? "СЕРИЯ ДЗЕН 🧘"
+                    ? "СЕРИЯ ДЗЕН"
                     : lang === "de"
-                      ? "ZEN-SERIE 🧘"
-                      : "ZEN STREAK 🧘"
+                      ? "ZEN-SERIE"
+                      : "ZEN STREAK"
                   : t.mode.standard
             }` + (active.mode === "daily" && !active.countsToStats ? ` · ${t.mode.replay}` : "")
           }
@@ -274,6 +294,11 @@ export function GameScreen() {
           gameEnded={!!active.result}
         />
         <div className="relative">
+          <FoldCrane
+            selection={active.selection}
+            triggerKey={confettiTrigger}
+            colorIndex={latestSolvedColor}
+          />
           <OrigamiConfetti triggerKey={confettiTrigger} colorIndex={latestSolvedColor} />
           <Grid
             label={t.game.gridAria}
@@ -317,7 +342,7 @@ export function GameScreen() {
         </div>
 
         <div
-          className="mt-2 h-5 flex items-center justify-center text-[11px] uppercase tracking-[0.14em]"
+          className="fw-game-status mt-2 h-5 flex items-center justify-center text-[11px] uppercase tracking-[0.14em]"
           role="status"
           aria-live="polite"
         >
@@ -328,7 +353,7 @@ export function GameScreen() {
             <span className="text-accent font-semibold">{t.game.alreadyTried}</span>
           )}
         </div>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 max-w-md mx-auto">
+        <div className="fw-game-controls mt-3 flex flex-wrap items-center justify-between gap-3 max-w-md mx-auto max-[479px]:rounded-xl max-[479px]:bg-bg/65 max-[479px]:p-2 max-[479px]:backdrop-blur-sm">
           <div className="flex items-center gap-2 max-[479px]:w-full" aria-live="polite">
             <div
               className="flex gap-1"
@@ -352,18 +377,23 @@ export function GameScreen() {
             <Button
               variant="ghost"
               size="icon"
-              onClick={reshuffleActive}
+              onClick={handleShuffle}
               aria-label={t.game.shuffle}
             >
-              <FoldwinkIcon name="shuffle" size={19} />
+              <FoldwinkIcon
+                key={shuffleSpinCount}
+                name="shuffle"
+                size={19}
+                className={shuffleSpinCount > 0 ? "fw-spin" : ""}
+              />
             </Button>
             <Button
               variant="secondary"
-              className="max-[479px]:min-w-0 max-[479px]:flex-1 max-[479px]:px-2"
-              onClick={clearSelection}
+              className="max-[479px]:min-w-0 max-[479px]:flex-1 max-[479px]:px-1.5 max-[479px]:text-sm"
+              onClick={handleClear}
               disabled={active.selection.length === 0}
             >
-              <FoldwinkIcon name="clear" size={16} className="mr-1.5" />
+              <FoldwinkIcon name="clear" size={16} className="mr-1.5 max-[479px]:hidden" />
               {t.game.clear}
             </Button>
             <Button
@@ -371,8 +401,8 @@ export function GameScreen() {
               disabled={!canSubmit(active.selection)}
               className={
                 canSubmit(active.selection)
-                  ? "max-[479px]:min-w-0 max-[479px]:flex-1 max-[479px]:px-2 ring-2 ring-accent/40"
-                  : "max-[479px]:min-w-0 max-[479px]:flex-1 max-[479px]:px-2"
+                  ? "max-[479px]:min-w-0 max-[479px]:flex-1 max-[479px]:px-1.5 max-[479px]:text-sm ring-2 ring-accent/40"
+                  : "max-[479px]:min-w-0 max-[479px]:flex-1 max-[479px]:px-1.5 max-[479px]:text-sm"
               }
             >
               {t.game.submit}

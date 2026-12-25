@@ -45,7 +45,7 @@ await runCases("responsive-smoke", [
       await seedDismissedOnboarding(page);
       await page.goto(BASE_URL);
       await waitForMenu(page);
-      await page.getByText(/^[\d,]+ puzzles$/).waitFor({ state: "visible" });
+      await page.getByTestId("menu-practice").waitFor({ state: "visible" });
       await assertNoHorizontalScroll(page);
     },
   },
@@ -125,15 +125,13 @@ await runCases("responsive-smoke", [
     fn: async ({ page }) => {
       await page.goto(BASE_URL);
       const tutorial = page.getByTestId("onboarding");
-      await tutorial.getByText("How to play").waitFor();
+      await tutorial.locator(".fw-card").first().waitFor();
       if ((await tutorial.getAttribute("role")) !== "region") {
         throw new Error("first-run tutorial regressed to a modal");
       }
-      const demoCards = tutorial.locator(
-        '[aria-label="Demo group of four fruit cards"] button[aria-pressed]',
-      );
+      const demoCards = tutorial.locator(".fw-card");
       const demoCardCount = await demoCards.count();
-      if (demoCardCount !== 4) throw new Error(`expected 4 demo cards, got ${demoCardCount}`);
+      if (demoCardCount !== 8) throw new Error(`expected 8 demo cards, got ${demoCardCount}`);
       const firstCard = demoCards.first();
       const cardBox = await firstCard.boundingBox();
       if (!cardBox || cardBox.height < 44) {
@@ -200,6 +198,41 @@ await runCases("responsive-smoke", [
       }
       await launch.getByRole("button", { name: "Continue in the small frame" }).click();
       await launch.waitFor({ state: "hidden" });
+    },
+  },
+  {
+    name: "mobile embed: the intro waits for the full-size question",
+    viewport: VIEWPORTS.mobile,
+    contextOptions: { hasTouch: true, isMobile: true },
+    fn: async ({ page }) => {
+      // The intro needs a graphics chip, so the software renderer poses as one.
+      await page.addInitScript(() => {
+        const { getParameter } = WebGL2RenderingContext.prototype;
+        WebGL2RenderingContext.prototype.getParameter = function (key) {
+          return key === 0x9246 ? "Test chip" : getParameter.call(this, key);
+        };
+        const { getContext } = HTMLCanvasElement.prototype;
+        HTMLCanvasElement.prototype.getContext = function (type, options) {
+          return getContext.call(
+            this,
+            type,
+            options && { ...options, failIfMajorPerformanceCaveat: false },
+          );
+        };
+      });
+      await page.setContent(
+        `<iframe title="Foldwink embed" src="${BASE_URL}" style="width:100%;height:760px;border:0"></iframe>`,
+      );
+      const frame = page.frameLocator('iframe[title="Foldwink embed"]');
+      const launch = frame.getByTestId("embedded-mobile-launch");
+      await launch.waitFor({ state: "visible" });
+      if (await frame.getByTestId("intro").count()) {
+        throw new Error("the intro plays over the full-size question");
+      }
+      await launch.getByRole("button", { name: "Continue in the small frame" }).click();
+      await frame.getByTestId("intro").waitFor({ state: "attached" });
+      await frame.getByTestId("intro").waitFor({ state: "detached" });
+      await frame.getByRole("main").waitFor({ state: "visible" });
     },
   },
 ]);

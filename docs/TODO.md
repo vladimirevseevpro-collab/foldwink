@@ -1,5 +1,25 @@
 # TODO - Foldwink
 
+## ASMR redesign (2026-12-24, branch `claude/visual-richness`)
+
+- [x] Paper materials, live desk light, fold-into-crane, room tones, themes "By the Fire" and "Chalkboard". Report: `docs/reports/FOLDWINK_MATERIAL_REDESIGN_2026-12-24.md`.
+- [x] First run without instructions: the board teaches by light, motion and sound.
+- [x] Theme "Silk".
+- [x] Build `e29e337` live on neural-void.com/foldwink since 2026-12-24 (Cloudflare Pages `neural-void-site`).
+- [x] Every secondary screen redrawn as an object on the desk: passport, stamp album, ledger, challenge letter, theme photos, share postcard, transfer and about sheets. Report section "Second pass".
+- [x] Owner approved the second pass; build `d349031` live on neural-void.com/foldwink since 2026-12-24.
+- [x] Pop-up book in real-looking paper: menu book, seven crane forms, the Fox, launch intro, desks as photos. Report: `docs/reports/FOLDWINK_POPUP_BOOK_2026-12-24.md`.
+- [ ] Try the pop-up book on real phones: speed, warmth, battery.
+- [ ] Owner approves and we deploy the pop-up book.
+- [ ] Owner listens to every cue and room tone on a phone and headphones.
+
+## Progression, step 1 (2026-12-24)
+
+- [x] Folds instead of XP, the paper crane, the Fox boss and the new result block: `docs/reports/FOLDWINK_PROGRESSION_1_FOX.md`.
+- [ ] Step 2: the first ability (Warmth) won from the Fox, and choosing one ability per game.
+- [ ] Reviewed themed puzzle sets for chapters 1-6 (36 per language; 30 per language are editorially ready today, almost all easy).
+- [ ] Check fold values and growth pace with real players.
+
 ## Detailed implementation specification — 2026-09-12
 
 - [x] Produce the requested technical specification: `docs/FOLDWINK_IMPLEMENTATION_SPEC_2026-09-12.md` — architecture/persistence, fair balance, curated onboarding/daily, reward eligibility, Paper Theatre UI, audio/motion, dependencies, privacy-aware measurement, QA and rollout.

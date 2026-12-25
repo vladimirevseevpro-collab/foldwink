@@ -21,7 +21,7 @@ await runCases("localization-qa", [
       });
 
       await openPracticePicker(page);
-      const easy = page.getByRole("button", { name: "Лёгкий пазл" });
+      const easy = page.getByRole("button", { name: "Лёгкий" });
       await easy.waitFor({ state: "visible" });
       await easy.click();
       const title = page.locator("header h1");

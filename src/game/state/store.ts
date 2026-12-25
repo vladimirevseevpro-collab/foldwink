@@ -69,7 +69,7 @@ export interface DuelChallengeMetadata {
 // submit before the Result screen takes over. Tuned in the audit top-10
 // recommendation — 550–700 ms felt like the sweet spot between "this
 // lingered" and "why am I still on the game".
-const RESULT_HOLD_MS = 600;
+const RESULT_HOLD_MS = 520;
 
 export interface StoreState {
   screen: AppScreen;
@@ -177,7 +177,7 @@ export interface StoreDeps {
   getPlayerSeed?: () => string | undefined;
   /**
    * Schedule a deferred action. The store uses this to hold the final
-   * painted board visible for ~600 ms after a terminal submit before
+   * painted board visible for ~520 ms after a terminal submit before
    * flipping to the Result screen, so the win/loss climax lands on the
    * grid the player was looking at. Defaults to `setTimeout` in prod;
    * tests pass a fake scheduler that records calls.
@@ -1135,6 +1135,14 @@ export function createStore(deps: StoreDeps = defaultDeps) {
             lineageId: puzzle.id,
             context: active.context ?? (active.mode === "daily" ? "daily" : "practice"),
             result,
+            run: {
+              difficulty: puzzle.difficulty,
+              mistakesUsed: summary.mistakesUsed,
+              groupsFound: finalized.active.solvedGroupIds.length,
+              unaided:
+                (finalized.active.rules?.maxWinks ?? 0) > 0 &&
+                finalized.active.winkedGroupId === null,
+            },
             officialLineage: active.context !== "custom" && active.context !== "duel",
           })
         : null;
@@ -1249,7 +1257,7 @@ export function createStore(deps: StoreDeps = defaultDeps) {
         }
       }
 
-      // Two-phase terminal write: keep the board visible for ~600 ms so the
+      // Two-phase terminal write: keep the board visible for ~520 ms so the
       // win/loss climax lands on the fully-painted grid, then flip to the
       // result screen. Stats + progress + summary commit immediately so
       // persistence observers fire on time; only `screen` is deferred.

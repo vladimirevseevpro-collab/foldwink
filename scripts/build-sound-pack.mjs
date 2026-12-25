@@ -414,6 +414,43 @@ function buildCues(raw) {
         },
       ],
     }),
+    // Cut to FOLD_TIMELINE in src/fx/foldCrane.ts: gather, crease, crease, open, wing beats.
+    fold: makeCue({
+      durationMs: 1_700,
+      targetPeak: 0.42,
+      tracks: [
+        { source: source.paperB, atMs: 20, gain: 0.35, rate: 1.1, lowPassHz: 5_500, fadeOutMs: 60 },
+        { source: source.paperA, atMs: 270, gain: 0.95, rate: 0.82, highPassHz: 120, lowPassHz: 7_500 },
+        { source: source.woodA, atMs: 420, gain: 0.16, rate: 0.7, lowPassHz: 900 },
+        { source: source.paperB, atMs: 460, gain: 0.85, rate: 0.9, highPassHz: 120, lowPassHz: 7_000 },
+        { source: source.paperA, atMs: 650, gain: 0.5, rate: 1.3, highPassHz: 300, lowPassHz: 8_000 },
+        ...[840, 1_010, 1_180, 1_350].map((atMs, beat) => ({
+          source: beat % 2 ? source.paperB : source.paperA,
+          atMs,
+          gain: 0.34 - beat * 0.07,
+          rate: 0.75,
+          lowPassHz: 1_600 - beat * 250,
+          fadeInMs: 35,
+          fadeOutMs: 90,
+        })),
+      ],
+    }),
+    shuffle: makeCue({
+      durationMs: 620,
+      targetPeak: 0.4,
+      tracks: [
+        ...[0, 48, 92, 140, 182, 232, 290].map((atMs, card) => ({
+          source: card % 2 ? source.paperA : source.paperB,
+          atMs,
+          gain: 0.3 + 0.12 * Math.sin((card / 6) * Math.PI),
+          rate: [1.5, 1.38, 1.62, 1.45, 1.7, 1.4, 1.25][card],
+          highPassHz: 260,
+          lowPassHz: 7_500,
+          fadeOutMs: 40,
+        })),
+        { source: source.woodA, atMs: 370, gain: 0.22, rate: 0.85, lowPassHz: 1_400 },
+      ],
+    }),
   };
 }
 

@@ -12,6 +12,7 @@ import {
   SOLVED_GROUP_MARKERS,
 } from "../game/solvedColors";
 import { MOTION_CLASS } from "../styles/motion";
+import { bestHyphenation } from "../utils/hyphenate";
 import { FoldedCorner } from "./FoldedCorner";
 
 let measureCtx: CanvasRenderingContext2D | null | undefined;
@@ -25,19 +26,25 @@ function getMeasureCtx(): CanvasRenderingContext2D | null {
   return measureCtx;
 }
 
-/** Smallest font size we shrink a card label to before letting it wrap. */
-const MIN_FIT_PX = 9;
+/** Below this a word is broken with a hyphen instead of shrinking further. */
+const COMFORT_PX = 10.5;
+/** Smallest font size a label may ever get. */
+const MIN_FIT_PX = 8.5;
+
+const SEPARATORS = /([\s\-\u2010\u2011/]+)/u;
 
 /**
  * Shrinks the label so its longest unbreakable word fits on one line.
  * Without this, narrow phones broke German/Russian words mid-word with no
- * hyphen ("Trompet|e", "Kontrabas|ss").
+ * hyphen ("Trompet|e", "Kontrabas|ss"). A word that would need tiny print is
+ * reported back instead, and the card breaks it between syllables.
  */
 function useFitLongestWord(
   value: string,
   buttonRef: React.RefObject<HTMLButtonElement>,
   textRef: React.RefObject<HTMLSpanElement>,
-) {
+): string | null {
+  const [broken, setBroken] = useState<string | null>(null);
   useLayoutEffect(() => {
     const button = buttonRef.current;
     const text = textRef.current;
@@ -54,15 +61,30 @@ function useFitLongestWord(
         button.clientWidth -
         parseFloat(buttonStyle.paddingLeft || "0") -
         parseFloat(buttonStyle.paddingRight || "0") -
-        2;
+        2 -
+        // A solved card carries its group marker in front of the first word.
+        (text.querySelector<HTMLElement>("[data-marker]")?.offsetWidth ?? 0) * 1.25;
       if (!(base > 0) || !(available > 0)) return;
       ctx.font = `${textStyle.fontWeight} ${base}px ${textStyle.fontFamily}`;
       const spacing = parseFloat(textStyle.letterSpacing) || 0;
-      let widest = 0;
-      for (const word of value.split(/[\s\-\u2010\u2011/]+/u)) {
-        if (!word) continue;
-        const w = ctx.measureText(word).width + spacing * Array.from(word).length;
-        if (w > widest) widest = w;
+      const measure = (word: string) =>
+        ctx.measureText(word).width + spacing * Array.from(word).length;
+      const longest = value
+        .split(SEPARATORS)
+        .reduce((a, b) => (measure(b) > measure(a) ? b : a), "");
+      let widest = measure(longest);
+      const halves = (base * available) / widest < COMFORT_PX ? bestHyphenation(longest) : null;
+      setBroken(halves ? longest : null);
+      if (halves) {
+        widest = Math.max(
+          ...value
+            .split(SEPARATORS)
+            .map((word) =>
+              word === longest
+                ? Math.max(measure(`${halves[0]}-`), measure(halves[1]))
+                : measure(word),
+            ),
+        );
       }
       if (widest > available) {
         const fitted = Math.max(MIN_FIT_PX, Math.floor(((base * available) / widest) * 2) / 2);
@@ -86,6 +108,31 @@ function useFitLongestWord(
       cancelAnimationFrame(frame);
     };
   }, [value, buttonRef, textRef]);
+  return broken;
+}
+
+/** The label, with one overlong word split. The hyphen is drawn by CSS, so the
+ *  text itself stays the word that was printed on the card. */
+function Label({ value, broken }: { value: string; broken: string | null }) {
+  const halves = broken ? bestHyphenation(broken) : null;
+  if (!broken || !halves) return <>{value}</>;
+  const at = value.indexOf(broken);
+  return (
+    <>
+      {value.slice(0, at)}
+      <span className="fw-hyphen">{halves[0]}</span>
+      <br />
+      {halves[1]}
+      {value.slice(at + broken.length)}
+    </>
+  );
+}
+
+/** Cards are laid by hand: a tiny angle that is stable for each word. */
+function restingAngle(value: string): number {
+  let hash = 0;
+  for (const ch of value) hash = (hash * 31 + (ch.codePointAt(0) ?? 0)) % 997;
+  return ((hash % 13) - 6) / 10;
 }
 
 interface Props {
@@ -125,8 +172,11 @@ export function Card({
 
   const ref = useRef<HTMLButtonElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
-  useFitLongestWord(value, ref, textRef);
+  const broken = useFitLongestWord(value, ref, textRef);
   const [isPressed, setIsPressed] = useState(false);
+  // The deal animation must let go afterwards, or it would keep overriding the
+  // tilt / lift transform and replay whenever another animation ends.
+  const [dealt, setDealt] = useState(false);
 
   // High-performance direct CSS transform parallax with S-curve damping
   const targetTilt = useRef({ x: 0, y: 0 });
@@ -137,7 +187,9 @@ export function Card({
   const isAnimating = useRef(false);
   const reducedMotion = useRef(false);
 
-  const updateFrame = useCallback(() => {
+  const lastFrame = useRef(0);
+
+  const updateFrame = useCallback((now: number) => {
     if (!ref.current) {
       isAnimating.current = false;
       return;
@@ -153,14 +205,18 @@ export function Card({
     // Custom S-curve velocity modulation
     const dist = Math.sqrt(dx * dx + dy * dy);
     const normalizedDist = Math.min(1, dist / 16);
-    const easeFactor =
-      0.12 + 0.16 * (normalizedDist * normalizedDist * (3 - 2 * normalizedDist));
+    const perFrame = 0.18 + 0.1 * (normalizedDist * normalizedDist * (3 - 2 * normalizedDist));
+    // Damping is tuned at 60 fps; scale by elapsed time so slow devices settle
+    // just as fast instead of trailing behind the pointer.
+    const frames = lastFrame.current ? Math.min(6, (now - lastFrame.current) / (1000 / 60)) : 1;
+    lastFrame.current = now;
+    const easeFactor = 1 - (1 - perFrame) ** frames;
 
     currentTilt.current.x += dx * easeFactor;
     currentTilt.current.y += dy * easeFactor;
     currentGlare.current.x += (targetGlare.current.x - currentGlare.current.x) * easeFactor;
     currentGlare.current.y += (targetGlare.current.y - currentGlare.current.y) * easeFactor;
-    currentGlare.current.opacity += dgOp * 0.2;
+    currentGlare.current.opacity += dgOp * (1 - 0.8 ** frames);
 
     const el = ref.current;
     el.dataset.tilting = "true";
@@ -217,6 +273,7 @@ export function Card({
     if (reducedMotion.current || document.hidden) return;
     if (!isAnimating.current) {
       isAnimating.current = true;
+      lastFrame.current = 0;
       rafId.current = requestAnimationFrame(updateFrame);
     }
   }, [updateFrame]);
@@ -255,7 +312,10 @@ export function Card({
       const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const normY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
 
-      targetTilt.current = { x: -normY * 8.5, y: normX * 8.5 };
+      // Flatten out towards the rim: a card that tilts away from a pointer
+      // resting on its edge would leave and re-enter hover forever.
+      const reach = 8.5 * (1 - Math.min(1, Math.max(Math.abs(normX), Math.abs(normY))) ** 4);
+      targetTilt.current = { x: -normY * reach, y: normX * reach };
       targetGlare.current = {
         x: ((e.clientX - rect.left) / rect.width) * 100,
         y: ((e.clientY - rect.top) / rect.height) * 100,
@@ -293,7 +353,7 @@ export function Card({
     variant = `bg-paperHi text-ink border-2 border-accent shadow-paperSelected`;
   } else {
     variant =
-      "bg-paper text-ink border border-paperBorder shadow-paperRest hover:shadow-paperHover hover:bg-paperHi";
+      "bg-paper text-ink border border-paperBorder shadow-paperRest hover:shadow-paperHover";
   }
 
   const wobbleClass = isWobbling ? "fw-tension-wobble" : "";
@@ -308,10 +368,9 @@ export function Card({
   const style: CSSProperties = {
     ...(state === "selected" ? { "--lift": "-2px" } : {}),
     ...(state === "solved" ? ({ "--flip-delay": solvedIndex } as CSSProperties) : {}),
-    ...(dealIndex !== undefined && state === "idle"
-      ? { animationDelay: `${dealIndex * 25}ms` }
-      : {}),
+    ...(dealIndex !== undefined && !dealt ? { animationDelay: `${dealIndex * 25}ms` } : {}),
     ...(isWobbling ? { animationDelay: `${wobblePhase * 55}ms` } : {}),
+    "--rot": `${restingAngle(value)}deg`,
   } as CSSProperties;
 
   const letterpress = state === "solved" ? "fw-letterpress-dark" : "fw-letterpress-paper";
@@ -323,7 +382,10 @@ export function Card({
       data-state={state}
       data-pressed={isPressed}
       type="button"
-      className={`${classes} ${dealIndex !== undefined ? "fw-deal" : ""}`}
+      className={`${classes} ${dealIndex !== undefined && !dealt ? "fw-deal" : ""}`}
+      onAnimationEnd={(e) => {
+        if (e.animationName === "fw-deal") setDealt(true);
+      }}
       style={style}
       aria-pressed={state === "selected"}
       aria-label={ariaLabel}
@@ -342,11 +404,11 @@ export function Card({
         className={`hyphens-manual [overflow-wrap:anywhere] max-w-full relative z-10 tracking-tight ${letterpress}`}
       >
         {marker && (
-          <span className="mr-0.5 text-xs opacity-90" aria-hidden="true">
+          <span data-marker className="mr-0.5 text-xs opacity-90" aria-hidden="true">
             {marker}
           </span>
         )}
-        {value}
+        <Label value={value} broken={broken} />
       </span>
     </button>
   );

@@ -18,14 +18,13 @@ const TONE_CLS: Record<NonNullable<Cell["tone"]>, string> = {
 
 /**
  * A compact 2–4 cell metric strip. Used at the top of the result screen and
- * as the hero row on the stats screen. No gradients, no colors beyond the
- * existing token set.
+ * as the hero row on the stats screen.
  */
 export function StatStrip({ cells }: Props) {
   if (cells.length === 0) return null;
   return (
     <div
-      className="flex items-stretch justify-center rounded-lg bg-surface border border-line overflow-hidden"
+      className="flex items-stretch justify-center rounded-xl fw-panel overflow-hidden"
       role="group"
     >
       {cells.map((cell, i) => (
@@ -36,7 +35,7 @@ export function StatStrip({ cells }: Props) {
           }`}
         >
           <div
-            className={`text-lg sm:text-xl font-semibold tabular-nums leading-none truncate ${
+            className={`fw-display text-2xl sm:text-3xl font-bold tabular-nums leading-none truncate ${
               TONE_CLS[cell.tone ?? "default"]
             }`}
           >

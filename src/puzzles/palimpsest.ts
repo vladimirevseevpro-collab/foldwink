@@ -139,7 +139,7 @@ export const PALIMPSEST_RU: PalimpsestPuzzle = {
       },
       {
         id: "ru_obs_2",
-        label: "Хищные птицы",
+        label: "Птицы",
         revealHint: "ПТИЦЫ",
         items: ["БЕРКУТ", "СОКОЛ", "КОРШУН", "ТЕТЕРЕВ"],
       },
