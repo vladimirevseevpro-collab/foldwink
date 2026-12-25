@@ -200,4 +200,39 @@ await runCases("responsive-smoke", [
       await launch.waitFor({ state: "hidden" });
     },
   },
+  {
+    name: "mobile embed: the intro waits for the full-size question",
+    viewport: VIEWPORTS.mobile,
+    contextOptions: { hasTouch: true, isMobile: true },
+    fn: async ({ page }) => {
+      // The intro needs a graphics chip, so the software renderer poses as one.
+      await page.addInitScript(() => {
+        const { getParameter } = WebGL2RenderingContext.prototype;
+        WebGL2RenderingContext.prototype.getParameter = function (key) {
+          return key === 0x9246 ? "Test chip" : getParameter.call(this, key);
+        };
+        const { getContext } = HTMLCanvasElement.prototype;
+        HTMLCanvasElement.prototype.getContext = function (type, options) {
+          return getContext.call(
+            this,
+            type,
+            options && { ...options, failIfMajorPerformanceCaveat: false },
+          );
+        };
+      });
+      await page.setContent(
+        `<iframe title="Foldwink embed" src="${BASE_URL}" style="width:100%;height:760px;border:0"></iframe>`,
+      );
+      const frame = page.frameLocator('iframe[title="Foldwink embed"]');
+      const launch = frame.getByTestId("embedded-mobile-launch");
+      await launch.waitFor({ state: "visible" });
+      if (await frame.getByTestId("intro").count()) {
+        throw new Error("the intro plays over the full-size question");
+      }
+      await launch.getByRole("button", { name: "Continue in the small frame" }).click();
+      await frame.getByTestId("intro").waitFor({ state: "attached" });
+      await frame.getByTestId("intro").waitFor({ state: "detached" });
+      await frame.getByRole("main").waitFor({ state: "visible" });
+    },
+  },
 ]);

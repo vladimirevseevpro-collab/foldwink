@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { BrandMark } from "./BrandMark";
 import {
   embeddedPlayUrl,
@@ -19,18 +18,22 @@ function wasDismissed(): boolean {
   }
 }
 
-export function EmbeddedMobileLaunch() {
-  const t = useT();
-  const [visible, setVisible] = useState(() =>
+/** True while a phone player inside another page still has to choose where to play. */
+export function shouldAskForFullSize(): boolean {
+  return (
+    embeddedPlayUrl() !== null &&
     shouldOfferEmbeddedFullSize({
       embedded: isEmbedded(),
       coarsePointer: isCoarsePointer(),
       dismissed: wasDismissed(),
-    }),
+    })
   );
-  const href = embeddedPlayUrl();
+}
 
-  if (!visible || !href) return null;
+export function EmbeddedMobileLaunch({ onContinue }: { onContinue: () => void }) {
+  const t = useT();
+  const href = embeddedPlayUrl();
+  if (!href) return null;
 
   const continueEmbedded = (): void => {
     try {
@@ -38,7 +41,7 @@ export function EmbeddedMobileLaunch() {
     } catch {
       // Session storage is optional in private or restricted embeds.
     }
-    setVisible(false);
+    onContinue();
   };
 
   return (
