@@ -45,7 +45,10 @@ export function paintFigure(
     })
     .sort((a, b) => a.z - b.z);
   for (const { points, facet, index } of placed) {
-    let base = toward(color, PALE_PAPER, facet.pale);
+    let base =
+      facet.pale < 0
+        ? toward(color, BLACK, -facet.pale)
+        : toward(color, PALE_PAPER, facet.pale);
     if (pattern && index % 3 === 1) base = toward(base, PALE_PAPER, 0.6);
     const light = facetLight(points) * 0.95 - 0.26 + glow * 0.45;
     let fill = light > 0 ? toward(base, WHITE, light) : toward(base, BLACK, -light);

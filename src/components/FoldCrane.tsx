@@ -1,18 +1,20 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
+import type { Motif } from "../figures/motifs";
 import { playFoldCrane, type CardRect } from "../fx/foldCrane";
 import { shade } from "../fx/paper";
+import { hexToRgb } from "../progression/figures/paint";
+import { SOLVED_PAPER } from "../game/solvedColors";
 import { SELECTION_SIZE } from "../game/types/game";
-
-const COLORS = ["#f3cb65", "#7bc88f", "#ea8878", "#bfa7f2"];
 
 interface Props {
   selection: readonly string[];
   triggerKey: number;
   colorIndex: number;
+  motif: Motif;
 }
 
-/** Folds the four cards that were just solved into a crane. */
-export function FoldCrane({ selection, triggerKey, colorIndex }: Props) {
+/** Folds the four cards that were just solved into a figure of their theme. */
+export function FoldCrane({ selection, triggerKey, colorIndex, motif }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cards = useRef<CardRect[]>([]);
 
@@ -50,9 +52,16 @@ export function FoldCrane({ selection, triggerKey, colorIndex }: Props) {
       placed.reduce((sum, c) => sum + pick(c), 0) / placed.length;
     const center = origin.left + origin.width / 2;
     const target = { x: (mean((c) => c.x) + center) / 2, y: mean((c) => c.y) };
-    const color = COLORS[colorIndex % COLORS.length];
-    return playFoldCrane(canvas, placed, target, (light) => shade(color, light * 0.95 - 0.42));
-  }, [triggerKey, colorIndex]);
+    const color = SOLVED_PAPER[colorIndex % SOLVED_PAPER.length];
+    return playFoldCrane(
+      canvas,
+      placed,
+      target,
+      (light) => shade(color, light * 0.95 - 0.42),
+      motif,
+      hexToRgb(color, [243, 203, 101]),
+    );
+  }, [triggerKey, colorIndex, motif]);
 
   return (
     <canvas

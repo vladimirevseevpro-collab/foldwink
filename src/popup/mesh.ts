@@ -4,8 +4,10 @@ import { add, cross, sub, unit, type Vec } from "./vec";
 export type Uv = readonly [number, number];
 type Four<T> = readonly [T, T, T, T];
 
-/** What the shader should treat a triangle as. Folded paper adds its glow (0..0.9). */
-export const Surface = { print: 0, core: 1, ground: 2, folded: 3 } as const;
+/**
+ * What the shader should treat a triangle as. Folded and dyed paper add their glow
+ * (0..0.9); dyed paper has the same colour on both sides. */
+export const Surface = { print: 0, core: 1, ground: 2, folded: 3, dyed: 5 } as const;
 
 export const FLOATS = 14;
 const WHITE: Vec = [1, 1, 1];

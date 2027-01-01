@@ -14,6 +14,9 @@ export const SOLVED_CARD_DEPTH_CLASSES = [
   "shadow-solvedDepth4",
 ] as const;
 
+/** The same four papers as plain colours, for canvas drawings. */
+export const SOLVED_PAPER = ["#f3cb65", "#7bc88f", "#ea8878", "#bfa7f2"] as const;
+
 /**
  * Small Unicode markers placed before solved card text so colour is not the
  * only signal distinguishing the four groups. Accessibility aid for

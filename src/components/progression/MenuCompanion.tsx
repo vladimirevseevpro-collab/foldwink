@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { useLivingFigures } from "../../figures/bookFigures";
+import { useGameStore } from "../../game/state/appStore";
 import { useFeedback } from "../../feedback/useFeedback";
 import { useProgressionStrings } from "../../i18n/progressionStrings";
 import type { View } from "../../popup/stage";
@@ -36,6 +38,7 @@ export function MenuCompanion({ folds, foxApproach, foxBeaten, onOpenFox }: Prop
   const [numberShown, setNumberShown] = useState(false);
   const [startled, setStartled] = useState(false);
   const paper = usePaper();
+  const figures = useLivingFigures(useGameStore((state) => state.stats.solvedPuzzleIds));
   const flutterAt = useRef(-Infinity);
   const wokenAt = useRef(0);
   const [seen] = useState(() => foldsLastSeen ?? folds);
@@ -102,6 +105,7 @@ export function MenuCompanion({ folds, foxApproach, foxBeaten, onOpenFox }: Prop
       zoom: 0.86,
       smooth: opening < 1 || grown < 1,
       joy: flutter,
+      figures,
       bird: grown < 1 ? growthPose(seen, folds, grown) : birdPose(folds),
       fox:
         foxApproach > 0
