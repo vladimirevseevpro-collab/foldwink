@@ -571,8 +571,10 @@
   display: block;
 }
 [data-theme="hearth"] .fw-desk-foot {
-  height: clamp(60px, 12vh, 118px);
-  mask-image: linear-gradient(transparent, #000 34%);
+  height: clamp(112px, 17vh, 156px);
+  /* Always cut at the bottom, never at the top: the heap keeps its edge. */
+  background-size: max(100%, var(--coals, 960px)) auto;
+  background-position: center top;
 }
 /* A quiet, sooty wall: the coals are the only bright thing in the room. */
 [data-theme="hearth"] .fw-desk {
@@ -585,7 +587,8 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/desk/hearth/glow-1.webp") center bottom / cover no-repeat;
+  background: url("/desk/hearth/glow-1.webp") center top / max(100%, var(--coals, 960px)) auto
+    no-repeat;
   opacity: 0.12;
   animation: fw-ember 5.3s ease-in-out infinite alternate;
 }
@@ -638,37 +641,8 @@
     opacity: 0.94;
   }
 }
-/* Dust turns into sparks that rise from the coals and burn out. */
-[data-theme="hearth"] .fw-mote {
-  --mote: 5px;
-  --fw-mote-color: 255, 176, 84;
-  top: auto !important;
-  bottom: 7vh;
-  animation-name: fw-spark;
-  animation-timing-function: cubic-bezier(0.2, 0.5, 0.5, 1);
-}
-@keyframes fw-spark {
-  0%,
-  52% {
-    opacity: 0;
-    transform: none;
-  }
-  56% {
-    opacity: 1;
-  }
-  70% {
-    transform: translate(16px, -20vh);
-  }
-  84% {
-    opacity: 0.7;
-    transform: translate(-6px, -38vh);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(20px, -54vh) scale(0.4);
-  }
-}
-[data-theme="hearth"] :is(.fw-desk-a, .fw-desk-b) {
+/* No dust by the fire: sparks fly instead (src/fx/deskLife.ts). */
+[data-theme="hearth"] :is(.fw-desk-a, .fw-desk-b, .fw-mote) {
   display: none;
 }
 
@@ -686,6 +660,10 @@
 @media (max-width: 640px) {
   :is([data-theme="hearth"], [data-theme="chalk"]) .fw-desk-foot {
     bottom: -34px;
+  }
+  [data-theme="hearth"] .fw-desk-foot {
+    --coals: 720px;
+    height: 98px;
   }
 }
 /* Drawings are on the board, not above it: no shadow, no parallax of their own. */
