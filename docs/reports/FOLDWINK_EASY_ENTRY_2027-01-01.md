@@ -43,7 +43,13 @@ game: the reviewers disagreed or asked for real players first.
 
 ## Tests run
 
-See the pull request for the final run.
+460 unit tests, typecheck, lint, all three puzzle validators and the build
+budget pass. Browser suites: duel and sharing 7/7, first run 12/12, menu and
+progression 8/8, results 5/5, retention 4/4, tabs 12/12, embed 5/5, language 1/1.
+By hand in a browser: a reload in the middle of a borrowed-language duel keeps
+today's solved Daily solved, and a duel inside an embedded phone page opens the
+board without the full-size question. The long `w3-core-ux-qa` picture run was
+not finished; only its changed keyboard part was run.
 
 ## Manual QA notes
 

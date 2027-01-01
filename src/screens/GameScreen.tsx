@@ -449,7 +449,7 @@ export function GameScreen() {
           )}
           {isDuel && firstGame && untouched && !flash && (
             <span
-              className="text-[13px] normal-case tracking-normal text-text"
+              className="text-center text-[13px] normal-case tracking-normal text-text"
               data-testid="duel-rule"
             >
               {progression.duelRule}

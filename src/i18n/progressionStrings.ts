@@ -111,7 +111,7 @@ export const PROGRESSION_STRINGS: Record<Lang, ProgressionStrings> = {
       mistakes === null
         ? "Your friend didn’t solve it. Will you?"
         : `Your friend solved it with ${mistakes === 0 ? "no mistakes" : mistakes === 1 ? "1 mistake" : `${mistakes} mistakes`}. You?`,
-    duelRule: "4 groups of 4. The fourth mistake ends the game.",
+    duelRule: "4 groups of 4. The 4th mistake ends it.",
     duelYou: "You",
     duelFriend: "Friend",
     duelWon: "This one is yours",
@@ -179,7 +179,7 @@ export const PROGRESSION_STRINGS: Record<Lang, ProgressionStrings> = {
         : mistakes === 0
           ? "Друг решил без ошибок. А ты?"
           : `Друг решил, ${mistakes} ${ruPlural(mistakes, "ошибка", "ошибки", "ошибок")}. А ты?`,
-    duelRule: "4 группы по 4 слова. Четвёртая ошибка последняя.",
+    duelRule: "4 группы по 4 слова. 4-я ошибка последняя.",
     duelYou: "Ты",
     duelFriend: "Друг",
     duelWon: "Эта партия твоя",
@@ -247,8 +247,8 @@ export const PROGRESSION_STRINGS: Record<Lang, ProgressionStrings> = {
     duelTease: (mistakes) =>
       mistakes === null
         ? "Dein Freund hat es nicht geschafft. Und du?"
-        : `Dein Freund hat es ${mistakes === 0 ? "fehlerfrei" : `mit ${mistakes} Fehler${mistakes === 1 ? "" : "n"}`} gelöst. Und du?`,
-    duelRule: "4 Gruppen mit je 4 Wörtern. Beim 4. Fehler ist Schluss.",
+        : `Dein Freund: ${mistakes === 0 ? "fehlerfrei" : `${mistakes} Fehler`}. Und du?`,
+    duelRule: "4 mal 4 Wörter. Beim 4. Fehler ist Schluss.",
     duelYou: "Du",
     duelFriend: "Freund",
     duelWon: "Dieses Spiel gehört dir",
