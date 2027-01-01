@@ -1,6 +1,6 @@
 {
   "id": "puzzle-9902",
-  "title": "Early Risers",
+  "title": "Bottoms Up",
   "difficulty": "hard",
   "meta": {
     "theme": "everyday",
@@ -9,57 +9,58 @@
     "fairnessRisk": 1,
     "batch": "champion-2027-01",
     "status": "approved",
-    "phantom": {
-      "label": "Birds",
-      "items": [
-        "Duck",
-        "Swallow",
-        "Swift",
-        "Lark"
+    "alsoFits": {
+      "Lager": [
+        "g2"
+      ],
+      "Straw": [
+        "g3"
+      ],
+      "Stressed": [
+        "g4"
       ]
     }
   },
   "groups": [
     {
       "id": "g1",
-      "label": "Avoid being hit",
+      "label": "Backwards, another word",
       "items": [
-        "Duck",
-        "Weave",
-        "Sidestep",
-        "Swerve"
-      ]
+        "Lager",
+        "Drawer",
+        "Straw",
+        "Stressed"
+      ],
+      "note": "Regal, reward, warts and desserts."
     },
     {
       "id": "g2",
-      "label": "Get food down",
+      "label": "Beers",
       "items": [
-        "Swallow",
-        "Wolf",
-        "Bolt",
-        "Scoff"
-      ],
-      "note": "To wolf or bolt a meal is to eat it fast."
+        "Bitter",
+        "Mild",
+        "Bock",
+        "Pilsner"
+      ]
     },
     {
       "id": "g3",
-      "label": "Irish writers",
+      "label": "Last ___",
       "items": [
-        "Swift",
-        "Wilde",
-        "Shaw",
-        "Stoker"
-      ],
-      "note": "Jonathan Swift, Oscar Wilde, George Bernard Shaw, Bram Stoker."
+        "Laugh",
+        "Hurrah",
+        "Chance",
+        "Call"
+      ]
     },
     {
       "id": "g4",
-      "label": "A bit of fun",
+      "label": "Nervous",
       "items": [
-        "Lark",
-        "Caper",
-        "Romp",
-        "Jape"
+        "Edgy",
+        "Uptight",
+        "Jumpy",
+        "Jittery"
       ]
     }
   ]
