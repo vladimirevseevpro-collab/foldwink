@@ -185,6 +185,8 @@ await runCases("responsive-smoke", [
     viewport: VIEWPORTS.mobile,
     contextOptions: { hasTouch: true, isMobile: true },
     fn: async ({ page }) => {
+      // A blank page is no secure context, and the game checks its content with Web Crypto.
+      await page.goto(`${BASE_URL}privacy.html`);
       await page.setContent(
         `<iframe title="Foldwink embed" src="${BASE_URL}" style="width:100%;height:760px;border:0"></iframe>`,
       );
@@ -220,6 +222,8 @@ await runCases("responsive-smoke", [
           );
         };
       });
+      // A blank page is no secure context, and the game checks its content with Web Crypto.
+      await page.goto(`${BASE_URL}privacy.html`);
       await page.setContent(
         `<iframe title="Foldwink embed" src="${BASE_URL}" style="width:100%;height:760px;border:0"></iframe>`,
       );

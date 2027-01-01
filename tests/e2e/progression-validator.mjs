@@ -270,7 +270,8 @@ await runCases("progression-validator", [
       await page.locator("button", { hasText: "About · Privacy" }).click();
       const resetBtn = page.locator('button[aria-label="Reset all local Foldwink data"]');
       await resetBtn.click(); // arms
-      await resetBtn.click(); // confirms — triggers reload
+      // Confirms. The menu also says "How to play", so wait for the reload itself.
+      await Promise.all([page.waitForEvent("load"), resetBtn.click()]);
       // After reload, onboarding flag is wiped → modal returns.
       await page.waitForSelector("text=How to play", { timeout: 5_000 });
       const stats = await page.evaluate(() => localStorage.getItem("foldwink:stats"));

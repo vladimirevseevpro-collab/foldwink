@@ -10,7 +10,10 @@
 - [x] Owner approved the second pass; build `d349031` live on neural-void.com/foldwink since 2026-12-24.
 - [x] Pop-up book in real-looking paper: menu book, seven crane forms, the Fox, launch intro, desks as photos. Report: `docs/reports/FOLDWINK_POPUP_BOOK_2026-12-24.md`.
 - [ ] Try the pop-up book on real phones: speed, warmth, battery.
-- [ ] Owner approves and we deploy the pop-up book.
+- [x] Owner approved the pop-up book; build `26fe101` live on neural-void.com/foldwink since 2027-01-01.
+- [x] Living figures, tunes, the book by the player's clock and the film postcard. Report: `docs/reports/FOLDWINK_LIVING_BOOK_2027-01-01.md`.
+- [ ] Try the film postcard on iPhone and Android: recording, sending to a messenger.
+- [ ] Owner approves and we deploy the living book with the Owl and the new puzzles.
 - [ ] Owner listens to every cue and room tone on a phone and headphones.
 
 ## Progression, step 1 (2026-12-24)
