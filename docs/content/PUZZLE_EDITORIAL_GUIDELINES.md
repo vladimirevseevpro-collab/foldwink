@@ -42,6 +42,14 @@ Short, practical editorial rules for authoring Foldwink puzzles. These supplemen
 - A good false trail tempts the player with a shape that feels right but collapses on inspection.
 - A bad false trail is indistinguishable from the canonical answer. Reject.
 
+### Declared false links (curated Medium and Hard)
+
+An item may fit a second group only if the whole board still has one answer.
+List it in `meta.alsoFits` (`"Palm": ["g2"]`) and add the board to a batch
+covered by `curatedBoards.test.ts`, which counts every possible partition. Also
+look for the quiet failure: an item that could swap into the trick group while
+the trap item goes back home.
+
 ## Item style
 
 - Prefer common nouns and everyday vocabulary.

@@ -1,0 +1,71 @@
+{
+  "id": "puzzle-9804",
+  "title": "Letting Go",
+  "difficulty": "medium",
+  "editorialSummary": "Skin really is an organ and leaves really go in tea, but these four are things you shed.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Skin": [
+        "g2"
+      ],
+      "Leaves": [
+        "g3"
+      ],
+      "Weight": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Things that are shed",
+      "revealHint": "SHED",
+      "items": [
+        "Skin",
+        "Leaves",
+        "Weight",
+        "Light"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Organs of the body",
+      "revealHint": "ORGANS",
+      "items": [
+        "Heart",
+        "Lung",
+        "Liver",
+        "Kidney"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "For making tea",
+      "revealHint": "BREW",
+      "items": [
+        "Kettle",
+        "Strainer",
+        "Teapot",
+        "Mug"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "At the gym",
+      "revealHint": "GYM",
+      "items": [
+        "Treadmill",
+        "Bench",
+        "Mat",
+        "Rowing Machine"
+      ]
+    }
+  ]
+}

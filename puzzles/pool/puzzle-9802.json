@@ -1,0 +1,74 @@
+{
+  "id": "puzzle-9802",
+  "title": "Pulling Together",
+  "difficulty": "medium",
+  "editorialSummary": "Violin, Racket and Puppet play in an orchestra, on a court and in a toy box; what they share is strings.",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": false,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Violin": [
+        "g2"
+      ],
+      "Racket": [
+        "g3"
+      ],
+      "Puppet": [
+        "g4"
+      ],
+      "Kite": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "They have strings",
+      "revealHint": "STRINGS",
+      "items": [
+        "Violin",
+        "Racket",
+        "Puppet",
+        "Kite"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "In an orchestra",
+      "revealHint": "CONCERT",
+      "items": [
+        "Flute",
+        "Oboe",
+        "Tuba",
+        "Timpani"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Tennis",
+      "revealHint": "COURT",
+      "items": [
+        "Umpire",
+        "Serve",
+        "Baseline",
+        "Ball Boy"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "In the toy box",
+      "revealHint": "PLAY",
+      "items": [
+        "Doll",
+        "Jigsaw",
+        "Building Blocks",
+        "Teddy Bear"
+      ]
+    }
+  ]
+}

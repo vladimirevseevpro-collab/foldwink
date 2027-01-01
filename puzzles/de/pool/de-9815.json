@@ -1,0 +1,67 @@
+{
+  "id": "de-9815",
+  "title": "Vorneweg",
+  "difficulty": "hard",
+  "editorialSummary": "Mausoleum, Hundert und Entertainer beginnen mit Maus, Hund und Ente.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Mausoleum": [
+        "g2"
+      ],
+      "Hundert": [
+        "g3"
+      ],
+      "Entertainer": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Beginnt mit einem Tier",
+      "items": [
+        "Mausoleum",
+        "Hundert",
+        "Entertainer",
+        "Affekt"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Letzte Ruhestätten",
+      "items": [
+        "Pyramide",
+        "Gruft",
+        "Friedhof",
+        "Krypta"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Zahlen und Mengen",
+      "items": [
+        "Dutzend",
+        "Tausend",
+        "Million",
+        "Null"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Auf der Showbühne",
+      "items": [
+        "Moderator",
+        "Komiker",
+        "Sänger",
+        "Zauberer"
+      ]
+    }
+  ]
+}

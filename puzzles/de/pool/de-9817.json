@@ -1,0 +1,71 @@
+{
+  "id": "de-9817",
+  "title": "Hin und zurück",
+  "difficulty": "hard",
+  "editorialSummary": "Nebel, Tor und Eis ergeben rückwärts Leben, rot und sie.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Nebel": [
+        "g2"
+      ],
+      "Tor": [
+        "g3"
+      ],
+      "Eis": [
+        "g2",
+        "g4"
+      ],
+      "Sturm": [
+        "g3"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Rückwärts ein neues Wort",
+      "items": [
+        "Nebel",
+        "Tor",
+        "Eis",
+        "Lager"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Wetter",
+      "items": [
+        "Hagel",
+        "Sturm",
+        "Frost",
+        "Schnee"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Beim Fußball",
+      "items": [
+        "Elfmeter",
+        "Abseits",
+        "Ecke",
+        "Freistoß"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Zum Nachtisch",
+      "items": [
+        "Pudding",
+        "Mousse",
+        "Kompott",
+        "Tiramisu"
+      ]
+    }
+  ]
+}

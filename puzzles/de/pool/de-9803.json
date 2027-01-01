@@ -1,0 +1,71 @@
+{
+  "id": "de-9803",
+  "title": "Voll getroffen",
+  "difficulty": "medium",
+  "editorialSummary": "Sahne, Rad und Nagel haben eigene Plätze, aber alle vier werden geschlagen.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Sahne": [
+        "g2"
+      ],
+      "Rad": [
+        "g3"
+      ],
+      "Nagel": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Das schlägt man",
+      "revealHint": "SCHLAG",
+      "items": [
+        "Sahne",
+        "Rad",
+        "Nagel",
+        "Alarm"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Milchprodukte",
+      "revealHint": "MILCH",
+      "items": [
+        "Quark",
+        "Joghurt",
+        "Käse",
+        "Kefir"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Am Fahrrad",
+      "revealHint": "FAHRRAD",
+      "items": [
+        "Sattel",
+        "Pedal",
+        "Lenker",
+        "Gepäckträger"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Zum Befestigen",
+      "revealHint": "HALT",
+      "items": [
+        "Schraube",
+        "Kabelbinder",
+        "Niete",
+        "Klebstoff"
+      ]
+    }
+  ]
+}

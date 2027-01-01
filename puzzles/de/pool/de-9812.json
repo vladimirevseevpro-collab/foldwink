@@ -1,0 +1,72 @@
+{
+  "id": "de-9812",
+  "title": "Alle Mann an Deck",
+  "difficulty": "medium",
+  "editorialSummary": "Die Leiter braucht die Feuerwehr, also haben Boss und Kapitän das Sagen.",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": false,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Leiter": [
+        "g2",
+        "g3"
+      ],
+      "Boss": [
+        "g4"
+      ],
+      "Kapitän": [
+        "g3"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Bei der Feuerwehr",
+      "revealHint": "FEUER",
+      "items": [
+        "Leiter",
+        "Schlauch",
+        "Sirene",
+        "Hydrant"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Hat das Sagen",
+      "revealHint": "CHEF",
+      "items": [
+        "Boss",
+        "Kapitän",
+        "Direktor",
+        "Präsident"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Auf dem Schiff",
+      "revealHint": "SCHIFF",
+      "items": [
+        "Matrose",
+        "Anker",
+        "Kajüte",
+        "Reling"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Im Videospiel",
+      "revealHint": "SPIEL",
+      "items": [
+        "Level",
+        "Joystick",
+        "Highscore",
+        "Konsole"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "puzzle-9812",
+  "title": "All's Well",
+  "difficulty": "medium",
+  "editorialSummary": "The seasons claim Spring, which pushes Well into the water and Fine into good health.",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": false,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Spring": [
+        "g2"
+      ],
+      "Well": [
+        "g3"
+      ],
+      "Fine": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Seasons",
+      "revealHint": "YEAR",
+      "items": [
+        "Spring",
+        "Summer",
+        "Autumn",
+        "Winter"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Sources of water",
+      "revealHint": "WATER",
+      "items": [
+        "Well",
+        "Stream",
+        "Reservoir",
+        "Lake"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "In good shape",
+      "revealHint": "SHAPE",
+      "items": [
+        "Fine",
+        "Fit",
+        "Healthy",
+        "Strong"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Punishments",
+      "revealHint": "PENALTY",
+      "items": [
+        "Ban",
+        "Detention",
+        "Prison",
+        "Suspension"
+      ]
+    }
+  ]
+}

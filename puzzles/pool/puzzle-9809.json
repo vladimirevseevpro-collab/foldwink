@@ -1,0 +1,71 @@
+{
+  "id": "puzzle-9809",
+  "title": "Without Warning",
+  "difficulty": "medium",
+  "editorialSummary": "Weather, reptiles and timepieces each lose one member to the verb strike.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Lightning": [
+        "g2"
+      ],
+      "Cobra": [
+        "g3"
+      ],
+      "Clock": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "They strike",
+      "revealHint": "STRIKE",
+      "items": [
+        "Lightning",
+        "Cobra",
+        "Clock",
+        "Union"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Kinds of weather",
+      "revealHint": "WEATHER",
+      "items": [
+        "Breeze",
+        "Drizzle",
+        "Fog",
+        "Sleet"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Reptiles",
+      "revealHint": "SCALES",
+      "items": [
+        "Gecko",
+        "Tortoise",
+        "Chameleon",
+        "Iguana"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "They measure time",
+      "revealHint": "TIME",
+      "items": [
+        "Hourglass",
+        "Sundial",
+        "Stopwatch",
+        "Egg Timer"
+      ]
+    }
+  ]
+}

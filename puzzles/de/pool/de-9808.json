@@ -1,0 +1,71 @@
+{
+  "id": "de-9808",
+  "title": "Blind Date",
+  "difficulty": "medium",
+  "editorialSummary": "Würfel, Kartoffel, Hurrikan und Suppe haben Augen, können aber nichts sehen.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Würfel": [
+        "g2"
+      ],
+      "Kartoffel": [
+        "g3"
+      ],
+      "Hurrikan": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Hat Augen, sieht aber nichts",
+      "revealHint": "AUGEN",
+      "items": [
+        "Würfel",
+        "Kartoffel",
+        "Hurrikan",
+        "Suppe"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Für den Spieleabend",
+      "revealHint": "SPIELE",
+      "items": [
+        "Spielbrett",
+        "Wertungsblock",
+        "Sanduhr",
+        "Anleitung"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Gemüse",
+      "revealHint": "GEMÜSE",
+      "items": [
+        "Möhre",
+        "Gurke",
+        "Zucchini",
+        "Brokkoli"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Wetter",
+      "revealHint": "WETTER",
+      "items": [
+        "Gewitter",
+        "Nebel",
+        "Hagel",
+        "Hitzewelle"
+      ]
+    }
+  ]
+}

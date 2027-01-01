@@ -1,0 +1,67 @@
+{
+  "id": "puzzle-9816",
+  "title": "Count Me In",
+  "difficulty": "hard",
+  "editorialSummary": "A tooth, a weight and an adverb share a number tucked inside.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Canine": [
+        "g2"
+      ],
+      "Stone": [
+        "g3"
+      ],
+      "Often": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Contain a hidden number",
+      "items": [
+        "Canine",
+        "Stone",
+        "Often",
+        "Freight"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Kinds of tooth",
+      "items": [
+        "Incisor",
+        "Molar",
+        "Premolar",
+        "Wisdom"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Units of weight",
+      "items": [
+        "Pound",
+        "Ounce",
+        "Gram",
+        "Kilo"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "How frequently?",
+      "items": [
+        "Always",
+        "Rarely",
+        "Seldom",
+        "Never"
+      ]
+    }
+  ]
+}

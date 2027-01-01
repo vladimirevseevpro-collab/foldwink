@@ -1,0 +1,74 @@
+{
+  "id": "puzzle-9810",
+  "title": "Choosy",
+  "difficulty": "medium",
+  "editorialSummary": "Lock, Pocket and Nose belong to a canal, a jacket and an aeroplane until somebody picks them.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Lock": [
+        "g2"
+      ],
+      "Pocket": [
+        "g3"
+      ],
+      "Nose": [
+        "g4"
+      ],
+      "Tail": [
+        "g3"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Things you pick",
+      "revealHint": "PICK",
+      "items": [
+        "Lock",
+        "Pocket",
+        "Nose",
+        "Fight"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Along a canal",
+      "revealHint": "CANAL",
+      "items": [
+        "Towpath",
+        "Narrowboat",
+        "Aqueduct",
+        "Barge"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Parts of a shirt",
+      "revealHint": "SHIRT",
+      "items": [
+        "Collar",
+        "Cuff",
+        "Sleeve",
+        "Hem"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Parts of an aeroplane",
+      "revealHint": "PLANE",
+      "items": [
+        "Wing",
+        "Tail",
+        "Cockpit",
+        "Landing Gear"
+      ]
+    }
+  ]
+}
