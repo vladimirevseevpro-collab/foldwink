@@ -29,7 +29,8 @@ const ROUTES: Record<FeedbackEvent, { sound: SoundEvent; haptic: HapticEvent | n
   oneAway: { sound: "wrong", haptic: "oneAway" },
   correct: { sound: "correct", haptic: "correct" },
   wink: { sound: "wink", haptic: "wink" },
-  win: { sound: "win", haptic: "win" },
+  // The puzzle's own tune celebrates a win; the cards only settle underneath.
+  win: { sound: "correct", haptic: "win" },
   loss: { sound: "loss", haptic: "loss" },
   tabReveal: { sound: "tabReveal", haptic: null },
   fold: { sound: "fold", haptic: null },

@@ -1,8 +1,12 @@
-import { craneMesh, facetLight, rotate, type Triangle, type Vec3 } from "./crane";
+import type { Motif } from "../figures/motifs";
+import { figureMesh, gaitOf, type Gait } from "../figures/shapes";
+import { paintFigure } from "../progression/figures/paint";
+import { facetLight, rotate, type Triangle, type Vec3 } from "./crane";
 
 /**
  * The signature moment: four solved cards glide together, become one sheet,
- * fold twice and open as a crane that flies off. One canvas, no library.
+ * fold twice and open as a figure of their theme that leaves in its own way.
+ * One canvas, no library.
  */
 
 export interface CardRect {
@@ -70,11 +74,69 @@ export function paintMesh(
   }
 }
 
+interface Step {
+  x: number;
+  y: number;
+  /** Turn in the plane of the picture. */
+  roll: number;
+  yaw: number;
+}
+
+/** Way from the board after `fly` seconds, in pixels; x runs towards `side`. */
+export function journey(gait: Gait, fly: number, size: number): Step {
+  const away = 40 * fly + 150 * fly * fly;
+  const sway = Math.sin(fly * 1.4) * 0.35;
+  switch (gait) {
+    case "swim":
+      return {
+        x: 70 * fly + 110 * fly * fly,
+        y: Math.sin(fly * 4.6) * size * 0.28 - 26 * fly,
+        roll: Math.cos(fly * 4.6) * 0.16,
+        yaw: 0.3 + Math.sin(fly * 4.6) * 0.3,
+      };
+    case "hop":
+      return {
+        x: away * 0.9,
+        y: -Math.abs(Math.sin(fly * 5.4)) * size * 0.85,
+        roll: Math.sin(fly * 10.8) * 0.12,
+        yaw: 0.35 + sway * 0.4,
+      };
+    case "rise":
+      return {
+        x: Math.sin(fly * 2.4) * 34 + 24 * fly,
+        y: -50 * fly - 170 * fly * fly,
+        roll: Math.sin(fly * 2.4) * 0.2,
+        yaw: 0.3 + sway,
+      };
+    case "roll": {
+      const x = 60 * fly + 130 * fly * fly;
+      return {
+        x,
+        y:
+          -Math.abs(Math.cos(fly * 4.2)) * size * 0.5 * Math.exp(-fly * 0.8) + size * 0.4 * fly,
+        roll: x / (size * 0.85),
+        yaw: 0.3,
+      };
+    }
+    case "drive":
+      return {
+        x: -18 * Math.sin(Math.min(1, fly * 2.2) * Math.PI) + 210 * fly * fly,
+        y: Math.sin(fly * 30) * 1.2,
+        roll: fly < 0.45 ? 0.06 : -0.07 * Math.exp(-(fly - 0.45) * 3),
+        yaw: 0.3,
+      };
+    default:
+      return { x: away, y: -60 * fly - 190 * fly * fly, roll: -0.3, yaw: 0.45 + sway };
+  }
+}
+
 export function playFoldCrane(
   canvas: HTMLCanvasElement,
   cards: readonly CardRect[],
   target: { x: number; y: number },
   tint: Tint,
+  motif: Motif,
+  color: readonly [number, number, number],
 ): () => void {
   const ctx = canvas.getContext("2d");
   if (!ctx || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
@@ -86,6 +148,7 @@ export function playFoldCrane(
   const size = Math.min(92, 48 + window.innerWidth / 22);
   const side = target.x > window.innerWidth / 2 ? -1 : 1;
   const T = FOLD_TIMELINE;
+  const gait = gaitOf(motif);
 
   let frame = 0;
   let start = 0;
@@ -117,22 +180,27 @@ export function playFoldCrane(
     } else {
       const fly = Math.max(0, t - T.open + 80) / 1000;
       const lift = smooth(T.gather, T.open, t);
-      const x = target.x + side * (40 * fly + 150 * fly * fly);
-      const y = target.y - lift * 16 - 60 * fly - 190 * fly * fly;
+      const step = journey(gait, fly, size);
+      const x = target.x + side * step.x;
+      const y = target.y - lift * 16 + step.y;
       ctx.setTransform(dpr * size, 0, 0, dpr * size, dpr * x, dpr * y);
       ctx.globalAlpha = 1 - smooth(T.end - 500, T.end, t);
       if (t < T.second) {
         const sheet = sheetMesh(smooth(T.gather, T.first, t), smooth(T.first, T.second, t));
         paintMesh(ctx, sheet, tint, lift * 0.25 * side, 0, lift * 0.3);
       } else {
-        // The packet springs open: wings start pressed together above the back.
+        // The packet springs open, a little too far, and settles into its shape.
         const open = smooth(T.second, T.open, t);
-        const beat = Math.sin(fly * 9.5) * Math.min(1, fly * 4);
-        const flap = 1.42 * (1 - open) + 0.25 * open + beat * 0.75;
-        const grow = (0.62 + 0.38 * open) * (1 + 0.12 * Math.sin(open * Math.PI));
-        ctx.scale(grow, grow);
-        const yaw = (side < 0 ? Math.PI : 0) + 0.45 + Math.sin(fly * 1.4) * 0.35;
-        paintMesh(ctx, craneMesh(flap), tint, yaw, side * -0.3 * open, 0.4);
+        const grow = (0.25 + 0.75 * open) * (1 + 0.16 * Math.sin(open * Math.PI));
+        const squash = 0.35 + 0.65 * open;
+        ctx.rotate(side * step.roll * open);
+        // Figures look to the right; on the way left they are turned over.
+        ctx.scale(side * grow * squash, grow);
+        paintFigure(ctx, figureMesh(motif, t / 1000), {
+          color,
+          yaw: step.yaw * open,
+          tilt: 0.25,
+        });
       }
       ctx.globalAlpha = 1;
     }

@@ -1,6 +1,15 @@
 import { loadTheme } from "../styles/themes";
 import { startAmbience } from "./ambience";
 import { CHALK_CUES, CHALK_SOLVE, chalkStroke } from "./chalk";
+import {
+  composeTune,
+  PHRASE_STEPS,
+  playNote,
+  playTune,
+  STEP_S,
+  TUNE_STEPS,
+  type Tune,
+} from "./melody";
 import { SILK_CUES, silkRustle } from "./silk";
 import { SOUND_EVENTS, getSoundCueUrl, type SoundEvent } from "./cues";
 
@@ -561,6 +570,63 @@ export function playSound(event: SoundEvent, options?: PlaySoundOptions): void {
     });
 }
 
+let tune: { seed: string; notes: Tune } | null = null;
+let stopTune: (() => void) | null = null;
+
+function tuneOf(seed: string): Tune {
+  if (tune?.seed !== seed) tune = { seed, notes: composeTune(seed) };
+  return tune.notes;
+}
+
+/** Runs once the context really plays; see the note on iOS in `playSound`. */
+function whenRunning(play: (ctx: AudioContext, dest: AudioNode) => void): void {
+  if (loadSettings().muted) return;
+  const ctx = getOrCreateContext();
+  const dest = masterGain;
+  if (!ctx || !dest) return;
+  const run = () => {
+    try {
+      if (ctx === audioCtx) play(ctx, dest);
+    } catch {
+      /* music is decoration */
+    }
+  };
+  if (ctx.state === "running") run();
+  else void ctx.resume().then(run, () => undefined);
+}
+
+/** A chosen card plucks the next note of the puzzle's tune, under the paper sound. */
+export function playTuneNote(seed: string, index: number): void {
+  const midi = tuneOf(seed).opening[index];
+  if (midi === undefined) return;
+  whenRunning((ctx, dest) =>
+    playNote(ctx, dest, "kalimba", midi, ctx.currentTime, STEP_S * 2, 0.45),
+  );
+}
+
+/** One phrase with as many instruments as there are solved groups, or the whole piece. */
+export function playTuneSoFar(
+  seed: string,
+  { parts, whole, eventKey }: { parts: number; whole: boolean; eventKey: string },
+): void {
+  if (consumedEventKeys.has(eventKey)) return;
+  consumedEventKeys.add(eventKey);
+  whenRunning((ctx, dest) => {
+    stopTune?.();
+    stopTune = playTune(ctx, dest, tuneOf(seed), {
+      parts,
+      steps: whole ? TUNE_STEPS : PHRASE_STEPS,
+      at: ctx.currentTime + (whole ? 0.9 : 0.35),
+    });
+  });
+}
+
+/** Fades the music out, for example when the next puzzle begins. */
+export function quietTune(): void {
+  stopTune?.();
+  stopTune = null;
+}
+
 /** Pause decorative audio while the page is backgrounded. Playback resumes
  * only through the next explicit sound event/user gesture. */
 export function suspendSound(): void {
@@ -573,6 +639,7 @@ export function suspendSound(): void {
 }
 
 export function disposeSound(): void {
+  stopTune = null;
   stopAmbience?.();
   stopAmbience = null;
   ambienceTheme = null;

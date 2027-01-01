@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useGameStore } from "../game/state/appStore";
 import { useT, useLang } from "../i18n/useLanguage";
 import { localizeResultLabel } from "../i18n/resultLabels";
+import { useTune } from "../audio/useSound";
 import { useFeedback } from "../feedback/useFeedback";
 import { Button } from "../components/Button";
 import { ResultSummary } from "../components/ResultSummary";
@@ -64,6 +65,9 @@ export function ResultScreen() {
   const t = useT();
   const lang = useLang();
   const feedback = useFeedback();
+  const tune = useTune(puzzle?.id ?? "");
+  // Leaving the result ends the music.
+  useEffect(() => tune.quiet, [tune]);
   const focusRef = useRef<HTMLDivElement>(null);
   const [duelResponseSent, setDuelResponseSent] = useState(false);
   const [feedbackRecorded, setFeedbackRecorded] = useState<"yes" | "no" | null>(null);
