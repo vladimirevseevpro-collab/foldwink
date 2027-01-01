@@ -32,9 +32,15 @@ The rules live in `docs/PROGRESSION_RULES.md`, section "Champion".
   more. All were fixed, or replaced.
 - Five boards were replaced because they were too easy or open to argument.
 - Second round: 10 of 10 matched, none with a second solution.
-- After it two words changed, checked by the author only: Sand became Teppich,
-  because Asche and Sand mean nearly the same tennis surface, and Shuffle became
-  Amble, because the game has a button with that name.
+- After it two words changed: Sand became Teppich, because Asche and Sand mean
+  nearly the same tennis surface, and Shuffle became Amble, because the game has
+  a button with that name. A third round with a fresh reviewer solved both
+  boards blind again: 2 of 2, no second solution.
+- "Early Risers" (EN) was fair but rated 2 of 5, so "Bottoms Up" replaced it.
+  Its first draft allowed a looser anagram reading with other full solutions.
+  The corrected board was solved blind by another fresh reviewer: one solution.
+- With that, every shipped board has been solved blind in its final wording of
+  the sixteen words.
 - The reviewers worked from language knowledge, without dictionaries.
 
 ## Also fixed
