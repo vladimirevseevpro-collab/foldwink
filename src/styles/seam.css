@@ -1,0 +1,60 @@
+/* The Owl's gift: a bowl mended with gold. */
+.fw-seam {
+  width: 1.75rem;
+  height: 1.75rem;
+  overflow: visible;
+  transition:
+    filter 600ms ease,
+    opacity 400ms ease;
+}
+.fw-seam-bowl {
+  fill: #e9dcc3;
+  stroke: #8d7a62;
+  stroke-width: 0.8;
+}
+.fw-seam-line {
+  fill: none;
+  stroke: #d99a2b;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Nothing is broken yet: a whole bowl, waiting. */
+.fw-seam[data-state="resting"] {
+  opacity: 0.55;
+}
+.fw-seam[data-state="resting"] .fw-seam-line {
+  opacity: 0;
+}
+.fw-seam[data-state="ready"] {
+  animation: fw-seam-glow 2.8s ease-in-out infinite;
+}
+.fw-seam[data-state="ready"] .fw-seam-line {
+  stroke-dasharray: 16;
+  animation: fw-seam-run 900ms ease-out both;
+}
+.fw-seam[data-state="spent"] {
+  filter: grayscale(1) brightness(0.55);
+}
+@keyframes fw-seam-run {
+  from {
+    stroke-dashoffset: 16;
+  }
+}
+@keyframes fw-seam-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px rgb(240 180 70 / 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 8px rgb(240 180 70 / 0.9));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-seam,
+  .fw-seam[data-state="ready"],
+  .fw-seam[data-state="ready"] .fw-seam-line {
+    animation: none;
+    transition: none;
+  }
+}

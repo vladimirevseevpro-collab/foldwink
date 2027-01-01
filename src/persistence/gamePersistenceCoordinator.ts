@@ -1,5 +1,5 @@
 import { priorEffortFolds, type CommitSolveRewardInput } from "../progression/archivistProfile";
-import { FOX_BOSS, isBossDefeated } from "../progression/bosses";
+import { FOX_BOSS, OWL_BOSS, isBossDefeated } from "../progression/bosses";
 import type { ArchivistProfile } from "../progression/types";
 import { evaluateRewardPolicy, type RewardReceipt } from "../game/application/rewardPolicy";
 import type { ActiveGame } from "../game/types/game";
@@ -15,6 +15,7 @@ import {
   type PersistedDailyRecord,
   type PersistedLanguage,
   type LegacyPassportDetails,
+  type PersistedOwlSession,
   type PersistedPalimpsestSession,
   type PersistedTerminalAttempt,
 } from "./gameRepository";
@@ -301,6 +302,36 @@ export class GamePersistenceCoordinator {
       language,
       puzzleId,
       stampId: "stamp_palimpsest",
+    });
+    return enqueued && !alreadyRewarded;
+  }
+
+  owlSession(language: PersistedLanguage, nightId: string): PersistedOwlSession | null {
+    const session = this.optimistic.owlSession ?? null;
+    return session?.language === language && session.nightId === nightId ? session : null;
+  }
+
+  saveOwl(session: PersistedOwlSession): boolean {
+    return this.enqueue({
+      kind: "saveOwl",
+      commandId: `save-owl:${session.language}:${session.nightId}:${session.savedAt}`,
+      expectedProfileRevision: this.optimistic.profileRevision,
+      expectedActiveAttemptId: this.optimistic.activeSession?.active.attemptId ?? null,
+      session,
+    });
+  }
+
+  /** Clears the finished fight and pays the Owl once. True only for that first victory. */
+  completeOwl(language: PersistedLanguage, nightId: string): boolean {
+    if (!this.owlSession(language, nightId)) return false;
+    const alreadyRewarded = isBossDefeated(this.optimistic.archivistProfile, OWL_BOSS);
+    const enqueued = this.enqueue({
+      kind: "completeOwl",
+      commandId: `complete-owl:${language}:${nightId}`,
+      expectedProfileRevision: this.optimistic.profileRevision,
+      expectedActiveAttemptId: this.optimistic.activeSession?.active.attemptId ?? null,
+      language,
+      nightId,
     });
     return enqueued && !alreadyRewarded;
   }

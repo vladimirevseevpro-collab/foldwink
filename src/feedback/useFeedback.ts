@@ -14,6 +14,8 @@ export type FeedbackEvent =
   | "oneAway"
   | "correct"
   | "wink"
+  | "ember"
+  | "seam"
   | "win"
   | "loss"
   | "tabReveal"
@@ -29,6 +31,8 @@ const ROUTES: Record<FeedbackEvent, { sound: SoundEvent; haptic: HapticEvent | n
   oneAway: { sound: "wrong", haptic: "oneAway" },
   correct: { sound: "correct", haptic: "correct" },
   wink: { sound: "wink", haptic: "wink" },
+  ember: { sound: "ember", haptic: "wink" },
+  seam: { sound: "seam", haptic: "wink" },
   // The puzzle's own tune celebrates a win; the cards only settle underneath.
   win: { sound: "correct", haptic: "win" },
   loss: { sound: "loss", haptic: "loss" },

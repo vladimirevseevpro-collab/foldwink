@@ -4,23 +4,23 @@ import {
   getPalimpsestPuzzle,
   isPalimpsestOneAway,
 } from "../../puzzles/palimpsest";
+
+import { useTune } from "../../audio/useSound";
 import { useFeedback } from "../../feedback/useFeedback";
 import {
   completePalimpsestResume,
   loadPalimpsestResume,
   savePalimpsestResume,
 } from "../../game/state/appStore";
-import { SOLVED_COLOR_CLASSES } from "../../game/solvedColors";
 import { MAX_MISTAKES } from "../../game/types/game";
 import { useProgressionStrings } from "../../i18n/progressionStrings";
-import { useLang, useT } from "../../i18n/useLanguage";
+import { useLang } from "../../i18n/useLanguage";
 import { loadArchivistProfile } from "../../progression/archivistProfile";
 import { FOX_BOSS } from "../../progression/bosses";
 import { Button } from "../Button";
-import { Card } from "../Card";
 import { DialogShell } from "../DialogShell";
-import { Grid } from "../Grid";
-import { MistakesDots } from "../MistakesDots";
+import { BossBoard, shuffled, solvedGroupIndex, type BossFlash } from "./BossBoard";
+import { EmberMark } from "./Ember";
 import { CompanionCrane } from "./CompanionCrane";
 import { FoxFigure } from "./FoxFigure";
 
@@ -36,15 +36,6 @@ const FLASH_MS = 900;
 const REST_BEFORE_TURN_MS = 1300;
 const HALF_TURN_MS = 320;
 
-function shuffled<T>(items: readonly T[]): T[] {
-  const next = [...items];
-  for (let i = next.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [next[i], next[j]] = [next[j], next[i]];
-  }
-  return next;
-}
-
 /**
  * Chapter one's boss. Every group found makes the fox sleepier; halfway through
  * the sheet with the words turns over, so the same sixteen have to be read
@@ -52,11 +43,13 @@ function shuffled<T>(items: readonly T[]): T[] {
  */
 export function FoxBoss({ onClose }: Props) {
   const lang = useLang();
-  const t = useT();
   const s = useProgressionStrings();
   const feedback = useFeedback();
   const [puzzle] = useState(() => getPalimpsestPuzzle(lang));
   const [restored] = useState(() => loadPalimpsestResume(lang, puzzle.id));
+  const tune = useTune(puzzle.id);
+  const [fight] = useState(() => Date.now());
+  useEffect(() => tune.quiet, [tune]);
   const [foldsBefore] = useState(() => loadArchivistProfile().xp);
 
   const [stage, setStage] = useState<Stage>(restored?.stage ?? "obverse");
@@ -64,10 +57,11 @@ export function FoxBoss({ onClose }: Props) {
   const [selection, setSelection] = useState<string[]>(() => restored?.selection ?? []);
   const [solvedIds, setSolvedIds] = useState<string[]>(() => restored?.solvedGroupIds ?? []);
   const [mistakes, setMistakes] = useState(restored?.mistakesUsed ?? 0);
-  const [flash, setFlash] = useState<"correct" | "wrong" | "one-away" | null>(null);
+  const [flash, setFlash] = useState<BossFlash>(null);
   const [turning, setTurning] = useState(false);
   const [ended, setEnded] = useState(false);
   const [rewarded, setRewarded] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const completed = useRef(false);
 
   const layer = stage === "reverse" || stage === "completed" ? puzzle.reverse : puzzle.obverse;
@@ -128,10 +122,7 @@ export function FoxBoss({ onClose }: Props) {
     };
   }, [feedback, puzzle.allWords, stage]);
 
-  const groupOf = (word: string) =>
-    layer.groups.findIndex(
-      (group) => solvedIds.includes(group.id) && group.items.includes(word),
-    );
+  const groupOf = (word: string) => solvedGroupIndex(layer, solvedIds, word);
   const frozen = lost || turning || stage === "obverse_done" || stage === "completed";
 
   const toggle = (word: string) => {
@@ -165,6 +156,12 @@ export function FoxBoss({ onClose }: Props) {
       (id) => layer.groups.find((group) => group.id === id)?.items ?? [],
     );
     setOrder([...settled, ...order.filter((word) => !settled.includes(word))]);
+    const over = nextSolved.length === 4 && stage === "reverse";
+    tune.play({
+      parts: nextSolved.length,
+      whole: over,
+      eventKey: `fox:${fight}:${attempt}:${layer.name}:${nextSolved.length}`,
+    });
     if (nextSolved.length < 4) {
       feedback("correct");
     } else {
@@ -174,6 +171,7 @@ export function FoxBoss({ onClose }: Props) {
   };
 
   const retry = () => {
+    setAttempt(attempt + 1);
     setMistakes(0);
     setSelection([]);
     setSolvedIds([]);
@@ -188,16 +186,11 @@ export function FoxBoss({ onClose }: Props) {
     feedback("deselect");
   };
 
-  const message =
-    flash === "one-away"
-      ? t.game.oneAway
-      : flash === "wrong"
-        ? t.game.incorrectGroup
-        : lost
-          ? s.foxFoldsBack
-          : stage === "reverse" && solvedIds.length === 0
-            ? s.foxTurned
-            : "";
+  const message = lost
+    ? s.foxFoldsBack
+    : stage === "reverse" && solvedIds.length === 0
+      ? s.foxTurned
+      : "";
 
   return (
     <DialogShell
@@ -242,6 +235,15 @@ export function FoxBoss({ onClose }: Props) {
               <span className="text-lg font-bold text-accent">+{s.folds(FOX_BOSS.folds)}</span>
             </div>
           )}
+          {rewarded && (
+            <div
+              className="mt-3 flex items-center justify-center gap-3 text-sm text-text"
+              data-testid="fox-gift"
+            >
+              <EmberMark state="ready" />
+              {s.warmthStays}
+            </div>
+          )}
           <Button className="mt-4 w-full" onClick={onClose}>
             {s.toDesk}
           </Button>
@@ -251,95 +253,31 @@ export function FoxBoss({ onClose }: Props) {
           <h2 id="fox-title" className="sr-only">
             {s.fox}
           </h2>
-          <div className="mb-2 flex min-h-6 flex-wrap justify-center gap-1.5">
-            {solvedIds.map((id) => {
-              const index = layer.groups.findIndex((group) => group.id === id);
-              return (
-                <span
-                  key={id}
-                  className={`rounded-md px-2 py-1 text-[11px] font-bold leading-none ${SOLVED_COLOR_CLASSES[index]}`}
-                >
-                  {layer.groups[index].label}
-                </span>
-              );
-            })}
-          </div>
-
-          <div
-            className="transition-transform ease-in motion-reduce:transition-none"
-            style={{
-              transitionDuration: `${HALF_TURN_MS}ms`,
-              transform: turning ? "perspective(900px) rotateY(88deg)" : undefined,
+          <BossBoard
+            label={s.fox}
+            layer={layer}
+            boardKey={layer.name}
+            deal={layer.name === "reverse"}
+            order={order}
+            selection={selection}
+            solvedIds={solvedIds}
+            mistakes={mistakes}
+            flash={flash}
+            frozen={frozen}
+            lost={lost}
+            message={message}
+            turnMs={HALF_TURN_MS}
+            turning={turning}
+            retryTestId="palimpsest-retry-button"
+            onToggle={toggle}
+            onSubmit={submit}
+            onClear={() => {
+              setSelection([]);
+              feedback("deselect");
             }}
-          >
-            <Grid label={s.fox} shake={flash === "wrong" || flash === "one-away"}>
-              {order.map((word, index) => {
-                const group = groupOf(word);
-                const solved = group >= 0;
-                return (
-                  <Card
-                    key={`${layer.name}:${word}`}
-                    value={word}
-                    state={solved ? "solved" : selection.includes(word) ? "selected" : "idle"}
-                    solvedColorIndex={solved ? group : 0}
-                    solvedIndex={index % 4}
-                    dealIndex={layer.name === "reverse" ? index : undefined}
-                    solvedAria={word}
-                    disabled={solved || frozen}
-                    onClick={() => toggle(word)}
-                  />
-                );
-              })}
-            </Grid>
-          </div>
-
-          <p
-            className="flex min-h-9 items-center justify-center text-sm text-muted"
-            role="status"
-          >
-            {message}
-          </p>
-
-          {lost ? (
-            <Button className="w-full" onClick={retry} data-testid="palimpsest-retry-button">
-              {s.foxRetry}
-            </Button>
-          ) : (
-            <>
-              <div className="mb-3 flex justify-center">
-                <MistakesDots used={mistakes} oneAwayLast={flash === "one-away"} />
-              </div>
-              <div className="flex gap-2">
-                <Button
-                  variant="secondary"
-                  size="icon"
-                  onClick={shuffleRest}
-                  disabled={frozen}
-                  aria-label={t.game.shuffle}
-                >
-                  <span aria-hidden="true">⇄</span>
-                </Button>
-                <Button
-                  variant="secondary"
-                  className="whitespace-nowrap !px-3 !text-sm"
-                  onClick={() => {
-                    setSelection([]);
-                    feedback("deselect");
-                  }}
-                  disabled={frozen || selection.length === 0}
-                >
-                  {t.game.clear}
-                </Button>
-                <Button
-                  className="flex-1"
-                  onClick={submit}
-                  disabled={frozen || selection.length !== 4}
-                >
-                  {t.game.submit}
-                </Button>
-              </div>
-            </>
-          )}
+            onShuffle={shuffleRest}
+            onRetry={retry}
+          />
         </>
       )}
     </DialogShell>

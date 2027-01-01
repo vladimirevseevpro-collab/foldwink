@@ -1,3 +1,4 @@
+import { isMoves } from "../game/engine/moves";
 import type { GameResult, PuzzleRef } from "../game/types/game";
 
 export const CHALLENGE_SCHEMA_VERSION = 2 as const;
@@ -12,6 +13,8 @@ export interface ChallengeCreatorResult {
   mistakesUsed: number;
   winkUsed: boolean;
   durationBucket?: DurationBucket;
+  /** How the puzzle was played, see `engine/moves.ts`. */
+  moves?: string;
 }
 
 export interface ChallengePayloadV2 {
@@ -20,6 +23,11 @@ export interface ChallengePayloadV2 {
   puzzle: PuzzleRef;
   rulesVersion: typeof CHALLENGE_RULES_VERSION;
   creatorResult?: ChallengeCreatorResult;
+  /**
+   * Present on an answer: the result of the friend who sent the challenge first.
+   * They open it to compare, not to play again.
+   */
+  answered?: ChallengeCreatorResult;
 }
 
 export type ChallengeDecodeErrorCode =
@@ -61,7 +69,7 @@ function isPuzzleRef(value: unknown): value is PuzzleRef {
   );
 }
 
-function isCreatorResult(value: unknown): value is ChallengeCreatorResult {
+export function isCreatorResult(value: unknown): value is ChallengeCreatorResult {
   if (!isRecord(value)) return false;
   const bucket = value.durationBucket;
   return (
@@ -70,6 +78,7 @@ function isCreatorResult(value: unknown): value is ChallengeCreatorResult {
     Number(value.mistakesUsed) >= 0 &&
     Number(value.mistakesUsed) <= 4 &&
     typeof value.winkUsed === "boolean" &&
+    (value.moves === undefined || isMoves(value.moves)) &&
     (bucket === undefined ||
       bucket === "under-1m" ||
       bucket === "1-3m" ||
@@ -87,7 +96,9 @@ export function validateChallengePayload(value: unknown): ChallengeDecodeResult 
     value.kind !== "official-challenge" ||
     value.rulesVersion !== CHALLENGE_RULES_VERSION ||
     !isPuzzleRef(value.puzzle) ||
-    (value.creatorResult !== undefined && !isCreatorResult(value.creatorResult))
+    (value.creatorResult !== undefined && !isCreatorResult(value.creatorResult)) ||
+    (value.answered !== undefined &&
+      (!isCreatorResult(value.answered) || value.creatorResult === undefined))
   ) {
     return { ok: false, code: "invalid-schema" };
   }
@@ -157,6 +168,7 @@ export function createChallengeUrl(
   puzzle: PuzzleRef,
   creatorResult: ChallengeCreatorResult,
   baseUrl = "",
+  answered?: ChallengeCreatorResult,
 ): ChallengeUrlResult {
   const payload: ChallengePayloadV2 = {
     v: CHALLENGE_SCHEMA_VERSION,
@@ -164,6 +176,7 @@ export function createChallengeUrl(
     puzzle,
     rulesVersion: CHALLENGE_RULES_VERSION,
     creatorResult,
+    ...(answered ? { answered } : {}),
   };
   const token = encodeChallengeToken(payload);
   const base =

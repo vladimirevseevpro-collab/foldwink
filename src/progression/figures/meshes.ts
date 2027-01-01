@@ -169,3 +169,43 @@ export function foxMesh(sleep: number): Facet[] {
     pale,
   }));
 }
+
+type OwlFacet = readonly [pale: number, a: Vec3, b: Vec3, c: Vec3];
+
+/** One half of the owl; the other is its mirror image. */
+const OWL_HALF: readonly OwlFacet[] = [
+  // Tail feathers under the perch line.
+  [0, [0, 0.55, -0.25], [-0.24, 1, -0.2], [0, 0.95, -0.2]],
+  // Flank and folded wing.
+  [0, [-0.44, -0.16, -0.1], [-0.68, 0.34, -0.05], [-0.2, 0.9, 0.05]],
+  [0.25, [-0.44, -0.16, 0], [-0.2, 0.9, 0.05], [-0.3, 0.1, 0.2]],
+  // Breast.
+  [1, [0, -0.08, 0.22], [-0.3, 0.1, 0.18], [-0.2, 0.9, 0.05]],
+  [0.85, [0, -0.08, 0.22], [-0.2, 0.9, 0.05], [0, 0.95, 0.12]],
+  // Head: crown, ear and cheek around a pale heart of a face.
+  [0, [0, -0.72, 0.12], [-0.5, -0.94, 0], [-0.58, -0.42, 0]],
+  [1, [0, -0.72, 0.14], [-0.58, -0.42, 0.06], [-0.02, -0.06, 0.34]],
+  [0.3, [-0.58, -0.42, 0], [-0.44, -0.08, 0], [-0.02, -0.04, 0.3]],
+  // Beak.
+  [0.45, [0, -0.34, 0.5], [-0.07, -0.26, 0.38], [0, -0.12, 0.44]],
+];
+
+/** From here upwards the facets belong to the head, which sinks in sleep. */
+const OWL_HEAD_FROM = 5;
+
+export function owlMesh(sleep: number): Facet[] {
+  const settle = (v: Vec3, facet: number): Vec3 =>
+    facet >= OWL_HEAD_FROM
+      ? [v[0] * (1 + sleep * 0.06), v[1] + sleep * 0.16, v[2] + sleep * 0.08]
+      : [v[0] * (1 + sleep * 0.1), v[1] > 0.5 ? v[1] : v[1] + sleep * 0.1, v[2]];
+  return OWL_HALF.flatMap(([pale, ...corners], facet) => {
+    const half = corners.map((v) => settle(v, facet));
+    return [
+      { points: half as unknown as Facet["points"], pale },
+      {
+        points: half.map(([x, y, z]) => [-x, y, z]) as unknown as Facet["points"],
+        pale: pale * 0.92,
+      },
+    ];
+  });
+}

@@ -1,4 +1,6 @@
-import { FOX_BOSS, grantBossReward } from "../progression/bosses";
+import { isMoves } from "../game/engine/moves";
+import { isCreatorResult } from "../share/challengeLink";
+import { FOX_BOSS, grantBossReward, isBossDefeated, OWL_BOSS } from "../progression/bosses";
 import type { RewardReceipt } from "../game/application/rewardPolicy";
 import type { ActiveGame, GameResult, PuzzleRef } from "../game/types/game";
 import type { Puzzle } from "../game/types/puzzle";
@@ -63,6 +65,18 @@ export interface PersistedPalimpsestSession {
   savedAt: number;
 }
 
+/** The Owl's fight: three boards in a row, the mistakes are shared. */
+export interface PersistedOwlSession {
+  nightId: string;
+  language: PersistedLanguage;
+  round: number;
+  order: string[];
+  selection: string[];
+  solvedGroupIds: string[];
+  mistakesUsed: number;
+  savedAt: number;
+}
+
 /** A self-contained daily record; the key is always `${language}:${date}`. */
 export interface PersistedDailyRecord extends DailyRecord {
   language: PersistedLanguage;
@@ -93,6 +107,8 @@ export interface PersistedAggregateV2 {
   activeSession: PersistedActiveSession | null;
   /** Additive W5 field. Undefined is accepted only while loading older v2 records. */
   palimpsestSession?: PersistedPalimpsestSession | null;
+  /** Additive field, 2027-01. Absent on older records. */
+  owlSession?: PersistedOwlSession | null;
   /** Unacknowledged terminal result that must survive a reload. */
   pendingResultAttemptId: string | null;
   terminalAttempts: Record<string, PersistedTerminalAttempt>;
@@ -128,6 +144,23 @@ export interface SavePalimpsestMutation {
   expectedProfileRevision: number;
   expectedActiveAttemptId: string | null;
   session: PersistedPalimpsestSession;
+}
+
+export interface SaveOwlMutation {
+  kind: "saveOwl";
+  commandId: string;
+  expectedProfileRevision: number;
+  expectedActiveAttemptId: string | null;
+  session: PersistedOwlSession;
+}
+
+export interface CompleteOwlMutation {
+  kind: "completeOwl";
+  commandId: string;
+  expectedProfileRevision: number;
+  expectedActiveAttemptId: string | null;
+  language: PersistedLanguage;
+  nightId: string;
 }
 
 export interface CompletePalimpsestMutation {
@@ -225,6 +258,8 @@ export type AggregateMutation =
   | SaveInProgressMutation
   | SavePalimpsestMutation
   | CompletePalimpsestMutation
+  | SaveOwlMutation
+  | CompleteOwlMutation
   | FinalizeAttemptMutation
   | AbandonAttemptMutation
   | AcknowledgeResultMutation
@@ -301,6 +336,13 @@ export function applyAggregateMutation(
       return { ok: true, state: current, idempotent: true };
     }
   }
+  if (
+    mutation.kind === "completeOwl" &&
+    !current.owlSession &&
+    isBossDefeated(current.archivistProfile, OWL_BOSS)
+  ) {
+    return { ok: true, state: current, idempotent: true };
+  }
   if (mutation.expectedProfileRevision !== current.profileRevision) {
     return conflict("profile-revision", current);
   }
@@ -363,6 +405,33 @@ export function applyAggregateMutation(
           { ...current.archivistProfile, collectedStampIds },
           FOX_BOSS,
         ),
+      });
+    }
+
+    case "saveOwl":
+      if (!isValidOwlSession(mutation.session)) {
+        return error("invalid-mutation", "saveOwl requires a valid bounded session.");
+      }
+      return committed({
+        ...current,
+        profileRevision: current.profileRevision + 1,
+        owlSession: mutation.session,
+      });
+
+    case "completeOwl": {
+      const session = current.owlSession ?? null;
+      if (
+        !session ||
+        session.nightId !== mutation.nightId ||
+        session.language !== mutation.language
+      ) {
+        return conflict("active-attempt", current);
+      }
+      return committed({
+        ...current,
+        profileRevision: current.profileRevision + 1,
+        owlSession: null,
+        archivistProfile: grantBossReward(current.archivistProfile, OWL_BOSS),
       });
     }
 
@@ -681,6 +750,8 @@ function sameTerminal(a: PersistedTerminalAttempt, b: PersistedTerminalAttempt):
     JSON.stringify(a.puzzleSnapshot) === JSON.stringify(b.puzzleSnapshot) &&
     a.mistakesUsed === b.mistakesUsed &&
     a.winkedGroupId === b.winkedGroupId &&
+    JSON.stringify(a.warmth) === JSON.stringify(b.warmth) &&
+    a.seam === b.seam &&
     JSON.stringify(a.solvedGroupIds) === JSON.stringify(b.solvedGroupIds)
   );
 }
@@ -750,6 +821,9 @@ export function isPersistedAggregateV2(value: unknown): value is PersistedAggreg
       (candidate.palimpsestSession === undefined ||
         candidate.palimpsestSession === null ||
         isValidPalimpsestSession(candidate.palimpsestSession)) &&
+      (candidate.owlSession === undefined ||
+        candidate.owlSession === null ||
+        isValidOwlSession(candidate.owlSession)) &&
       (candidate.pendingResultAttemptId === null ||
         typeof candidate.pendingResultAttemptId === "string") &&
       isValidTerminalAttempts(candidate.terminalAttempts) &&
@@ -878,6 +952,27 @@ function isValidPalimpsestSession(value: unknown): value is PersistedPalimpsestS
   return stage !== "obverse_done" || (solvedGroupIds.length === 4 && selection.length === 0);
 }
 
+function isValidOwlSession(value: unknown): value is PersistedOwlSession {
+  if (!isRecord(value)) return false;
+  const { order, selection, solvedGroupIds } = value;
+  return (
+    typeof value.nightId === "string" &&
+    /^[a-z0-9_-]{1,80}$/u.test(value.nightId) &&
+    (value.language === "en" || value.language === "ru" || value.language === "de") &&
+    isNonNegativeInteger(value.round) &&
+    value.round <= 2 &&
+    isUniqueStringArray(order, 16) &&
+    order.length === 16 &&
+    isUniqueStringArray(selection, 4) &&
+    selection.every((word) => order.includes(word)) &&
+    isUniqueStringArray(solvedGroupIds, 4) &&
+    solvedGroupIds.every((id) => /^[a-z0-9_-]{1,80}$/u.test(id)) &&
+    isNonNegativeInteger(value.mistakesUsed) &&
+    value.mistakesUsed <= 4 &&
+    Number.isFinite(value.savedAt)
+  );
+}
+
 function isValidRules(value: unknown): value is NonNullable<ActiveGame["rules"]> {
   if (!isRecord(value)) return false;
   return (
@@ -985,7 +1080,16 @@ function isValidAttempt(value: unknown, terminal: boolean): boolean {
     !Number.isFinite(startedAt) ||
     startedAt < 0 ||
     typeof value.countsToStats !== "boolean" ||
-    !(value.winkedGroupId === null || typeof value.winkedGroupId === "string")
+    !(value.winkedGroupId === null || typeof value.winkedGroupId === "string") ||
+    !(
+      value.warmth === undefined ||
+      (isRecord(value.warmth) &&
+        order.includes(value.warmth.from as string) &&
+        order.includes(value.warmth.to as string))
+    ) ||
+    !(value.seam === undefined || value.seam === true) ||
+    !(value.moves === undefined || isMoves(value.moves)) ||
+    !(value.challenge === undefined || isCreatorResult(value.challenge))
   ) {
     return false;
   }

@@ -35,6 +35,7 @@ const allAgents = [
   "tests/e2e/localization-qa.mjs",
   "tests/e2e/w4-feedback-motion-qa.mjs",
   "tests/e2e/w5-collection-share-transfer-qa.mjs",
+  "tests/e2e/owl-and-seam-qa.mjs",
   "tests/e2e/w7-research-qa.mjs",
   "tests/e2e/w7-pilot-export-ops-qa.mjs",
   "tests/e2e/w7-pilot-observation-ops-qa.mjs",

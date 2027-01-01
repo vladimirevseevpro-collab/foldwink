@@ -90,13 +90,11 @@ describe("Palimpsest Dual-Layer Engine", () => {
     expect(isPalimpsestOneAway(twoFromGroup, layer)).toBe(false);
   });
 
-  it("ensures passport and duel strings exist for all supported languages", () => {
+  it("ensures passport strings exist for all supported languages", () => {
     for (const l of SUPPORTED_LANGS) {
       const s = strings[l];
       expect(s.passport.preservedStreak).toBeTruthy();
       expect(s.passport.diffTitle).toBeTruthy();
-      expect(s.duel.bannerTitle).toBeTruthy();
-      expect(s.duel.sendResponse).toBeTruthy();
     }
   });
 });

@@ -5,11 +5,11 @@ import { renderShareCard, type ShareCardOptions } from "../share/shareCard";
 import type { Lang } from "../i18n/strings";
 import { FoldwinkIcon, type FoldwinkIconName } from "./FoldwinkIcon";
 import { trackEvent } from "../analytics/eventLog";
+import { copyText, isUserCancellation, shareText, type ShareOutcome } from "../share/sendLink";
 import { usePostcardFilm } from "./usePostcardFilm";
 import "../styles/share.css";
 
 type ShareAction = "film" | "text" | "challenge" | "square" | "story";
-type ShareOutcome = "shared" | "unsupported" | "failed" | "cancelled";
 type Fallback =
   | { kind: "text"; text: string; label: string }
   | { kind: "image"; blob: Blob; filename: string; label: string };
@@ -86,27 +86,6 @@ const COPY: Record<Lang, Copy> = {
   },
 };
 
-function isUserCancellation(error: unknown): boolean {
-  if (!error || typeof error !== "object") return false;
-  const value = error as { name?: unknown; message?: unknown };
-  return (
-    value.name === "AbortError" ||
-    (typeof value.message === "string" && /cancel|abort/i.test(value.message))
-  );
-}
-
-async function shareText(text: string, url?: string): Promise<ShareOutcome> {
-  if (typeof navigator === "undefined" || typeof navigator.share !== "function") {
-    return "unsupported";
-  }
-  try {
-    await navigator.share({ text, url });
-    return "shared";
-  } catch (error) {
-    return isUserCancellation(error) ? "cancelled" : "failed";
-  }
-}
-
 async function shareImage(blob: Blob, filename: string, text: string): Promise<ShareOutcome> {
   if (typeof navigator === "undefined" || typeof navigator.share !== "function") {
     return "unsupported";
@@ -120,15 +99,6 @@ async function shareImage(blob: Blob, filename: string, text: string): Promise<S
     return "shared";
   } catch (error) {
     return isUserCancellation(error) ? "cancelled" : "failed";
-  }
-}
-
-async function copyText(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    return false;
   }
 }
 
@@ -162,12 +132,21 @@ function downloadBlob(blob: Blob, filename: string): void {
 export interface ShareSheetProps {
   card: ShareCardOptions;
   challengeUrl?: string;
+  /** What the friend reads next to the link. Gives nothing of the puzzle away. */
+  challengeText?: string;
   lang: Lang;
   onClose: () => void;
   text: string;
 }
 
-export function ShareSheet({ card, challengeUrl, lang, onClose, text }: ShareSheetProps) {
+export function ShareSheet({
+  card,
+  challengeUrl,
+  challengeText,
+  lang,
+  onClose,
+  text,
+}: ShareSheetProps) {
   const [busyAction, setBusyAction] = useState<ShareAction | null>(null);
   const [fallback, setFallback] = useState<Fallback | null>(null);
   const [status, setStatus] = useState<string>("");
@@ -248,8 +227,7 @@ export function ShareSheet({ card, challengeUrl, lang, onClose, text }: ShareShe
     if (!challengeUrl) return;
     resetActionState();
     setBusyAction("challenge");
-    const challengeText = `${text}\n${challengeUrl}`;
-    const outcome = await shareText(challengeText, challengeUrl);
+    const outcome = await shareText(challengeText ?? text, challengeUrl);
     reportOutcome(outcome, { kind: "text", text: challengeUrl, label: copy.copy });
     setBusyAction(null);
   }

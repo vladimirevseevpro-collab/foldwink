@@ -451,6 +451,40 @@ function buildCues(raw) {
         { source: source.woodA, atMs: 370, gain: 0.22, rate: 0.85, lowPassHz: 1_400 },
       ],
     }),
+    // A coal waking under the finger: a slow warm breath, then dry crackles that thin out.
+    ember: makeCue({
+      durationMs: 850,
+      targetPeak: 0.4,
+      tracks: [
+        { source: source.woodA, gain: 0.5, rate: 0.55, lowPassHz: 700, fadeInMs: 8, fadeOutMs: 120 },
+        { source: source.paperA, atMs: 30, gain: 0.4, rate: 0.45, lowPassHz: 1_100, fadeInMs: 90, fadeOutMs: 250 },
+        ...[40, 128, 176, 305, 338, 520, 690].map((atMs, spark) => ({
+          source: source.paperB.slice(0, Math.round(0.03 * SAMPLE_RATE)),
+          atMs,
+          gain: [0.9, 0.55, 0.8, 0.45, 0.7, 0.4, 0.25][spark],
+          rate: [1.9, 2.3, 1.7, 2.5, 2.1, 1.8, 2.4][spark],
+          highPassHz: 1_200,
+          fadeOutMs: 8,
+        })),
+      ],
+    }),
+    // Porcelain touched by a brush: one small tick, then the gold runs along the crack.
+    seam: makeCue({
+      durationMs: 1_100,
+      targetPeak: 0.38,
+      tracks: [
+        { source: source.woodA.slice(0, Math.round(0.05 * SAMPLE_RATE)), gain: 0.5, rate: 2.6, highPassHz: 900, fadeOutMs: 25 },
+        { source: source.paperA, atMs: 60, gain: 0.45, rate: 0.8, highPassHz: 1_400, lowPassHz: 5_200, fadeInMs: 120, fadeOutMs: 300 },
+        ...[200, 340, 500, 700].map((atMs, drop) => ({
+          source: source.woodA.slice(0, Math.round(0.12 * SAMPLE_RATE)),
+          atMs,
+          gain: [0.3, 0.26, 0.22, 0.2][drop],
+          rate: [3, 3.37, 4, 4.5][drop],
+          highPassHz: 700,
+          fadeOutMs: 70,
+        })),
+      ],
+    }),
   };
 }
 

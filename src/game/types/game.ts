@@ -1,3 +1,5 @@
+import type { ChallengeCreatorResult } from "../../share/challengeLink";
+
 export type GameMode = "daily" | "standard" | "zen";
 export type AppScreen = "menu" | "game" | "result" | "stats";
 export type GameResult = "win" | "loss";
@@ -78,6 +80,14 @@ export interface ActiveGame {
    * for that tab, regardless of the current progressive-reveal stage.
    */
   winkedGroupId: string | null;
+  /** Two words of one group warmed by the Fox's gift. Shares the game's one move with Wink. */
+  warmth?: { from: string; to: string };
+  /** One mistake was mended by the Owl's gift and left out of `mistakesUsed`. */
+  seam?: true;
+  /** Every submitted quartet, see `engine/moves.ts`. Absent on older saved games. */
+  moves?: string;
+  /** The friend's result this game answers; kept here so a reload does not lose it. */
+  challenge?: ChallengeCreatorResult;
 }
 
 export const MAX_MISTAKES = 4;

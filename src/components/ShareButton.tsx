@@ -15,9 +15,10 @@ interface Props {
   text: string;
   card: ShareCardOptions;
   challengeUrl?: string;
+  challengeText?: string;
 }
 
-export function ShareButton({ text, card, challengeUrl }: Props) {
+export function ShareButton({ text, card, challengeUrl, challengeText }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const t = useT();
   const lang = useLang();
@@ -66,6 +67,7 @@ export function ShareButton({ text, card, challengeUrl }: Props) {
           <ShareSheet
             card={card}
             challengeUrl={challengeUrl}
+            challengeText={challengeText}
             lang={lang}
             onClose={() => setIsOpen(false)}
             text={text}
