@@ -1,0 +1,68 @@
+{
+  "id": "de-9904",
+  "title": "Viel Lärm um nichts",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Asche": [
+        "g1"
+      ],
+      "Pulver": [
+        "g1"
+      ],
+      "Blech": [
+        "g1",
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Geld",
+      "items": [
+        "Kohle",
+        "Moos",
+        "Kies",
+        "Mäuse"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Darauf spielt man Tennis",
+      "items": [
+        "Asche",
+        "Rasen",
+        "Teppich",
+        "Hartplatz"
+      ],
+      "note": "Asche ist ein Belag aus Ziegelmehl."
+    },
+    {
+      "id": "g3",
+      "label": "Back___",
+      "items": [
+        "Pulver",
+        "Blech",
+        "Ofen",
+        "Stube"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Unsinn",
+      "items": [
+        "Quark",
+        "Mist",
+        "Stuss",
+        "Schmarrn"
+      ]
+    }
+  ]
+}

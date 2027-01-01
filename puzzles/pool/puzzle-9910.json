@@ -1,0 +1,67 @@
+{
+  "id": "puzzle-9910",
+  "title": "Last Orders",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Engine": [
+        "g4"
+      ],
+      "Portrait": [
+        "g3"
+      ],
+      "Crumble": [
+        "g2"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Hide a drink",
+      "items": [
+        "Swine",
+        "Engine",
+        "Portrait",
+        "Crumble"
+      ],
+      "note": "Swine has wine, engine has gin, portrait has port, crumble has rum."
+    },
+    {
+      "id": "g2",
+      "label": "Puddings",
+      "items": [
+        "Trifle",
+        "Fool",
+        "Sponge",
+        "Tart"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Types of painting",
+      "items": [
+        "Landscape",
+        "Still Life",
+        "Abstract",
+        "Miniature"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Fire ___",
+      "items": [
+        "Drill",
+        "Escape",
+        "Fly",
+        "Work"
+      ]
+    }
+  ]
+}

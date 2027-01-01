@@ -73,6 +73,7 @@ export interface Strings {
     easy: string;
     medium: string;
     hard: string;
+    champion: string;
   };
   mode: {
     daily: string;
@@ -193,6 +194,8 @@ export interface Strings {
     masterLocked: string;
     hardComingSoon: string;
     moreMediumWins: (n: number) => string;
+    championLocked: string;
+    moreMasterWins: (n: number) => string;
     youAreReady: string;
     slowerRevealsNoWink: string;
     toughStretch: string;
@@ -342,6 +345,7 @@ export const strings: Record<Lang, Strings> = {
       easy: "Easy",
       medium: "Medium",
       hard: "Master",
+      champion: "Champion",
     },
     mode: {
       daily: "Daily",
@@ -467,6 +471,8 @@ export const strings: Record<Lang, Strings> = {
       masterLocked: "Master Challenge — locked",
       hardComingSoon: "Hard puzzles coming soon",
       moreMediumWins: (n) => `${n} more Medium ${n === 1 ? "win" : "wins"} to unlock`,
+      championLocked: "Champion — locked",
+      moreMasterWins: (n) => `${n} more Master ${n === 1 ? "win" : "wins"} to open Champion`,
       youAreReady: "You're ready",
       slowerRevealsNoWink: "No hint tabs, no Wink — pure deduction",
       toughStretch: "Tough stretch — try a Medium to rebuild momentum.",
@@ -621,6 +627,7 @@ export const strings: Record<Lang, Strings> = {
       easy: "Leicht",
       medium: "Mittel",
       hard: "Meister",
+      champion: "Champion",
     },
     mode: {
       daily: "Tagesrätsel",
@@ -749,6 +756,9 @@ export const strings: Record<Lang, Strings> = {
       hardComingSoon: "Meister-Rätsel kommen bald",
       moreMediumWins: (n) =>
         `Noch ${n} Mittel-${n === 1 ? "Sieg" : "Siege"}, dann ist Meister frei`,
+      championLocked: "Champion — gesperrt",
+      moreMasterWins: (n) =>
+        `Noch ${n} ${n === 1 ? "Sieg" : "Siege"} auf Meister, dann öffnet sich Champion`,
       youAreReady: "Du bist bereit",
       slowerRevealsNoWink: "Ohne Hinweis-Tabs und Wink — reine Logik",
       toughStretch: "Harte Phase — spiel ein Mittel-Rätsel, um wieder in Schwung zu kommen.",
@@ -905,6 +915,7 @@ export const strings: Record<Lang, Strings> = {
       easy: "Лёгкий",
       medium: "Средний",
       hard: "Мастер",
+      champion: "Чемпион",
     },
     mode: {
       daily: "Пазл дня",
@@ -1033,6 +1044,9 @@ export const strings: Record<Lang, Strings> = {
       hardComingSoon: "Мастер-пазлы скоро",
       moreMediumWins: (n) =>
         `Ещё ${n} ${n === 1 ? "победа" : n < 5 ? "победы" : "побед"} на среднем — и откроется Мастер`,
+      championLocked: "Чемпион — закрыт",
+      moreMasterWins: (n) =>
+        `Ещё ${n} ${n === 1 ? "победа" : n < 5 ? "победы" : "побед"} на «Мастере» — и откроется «Чемпион»`,
       youAreReady: "Ты готов",
       slowerRevealsNoWink: "Без подсказок и Wink — только логика",
       toughStretch: "Тяжёлая полоса — сыграй средний пазл, чтобы вернуть ритм.",

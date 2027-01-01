@@ -23,6 +23,8 @@ export interface PuzzleMeta {
    * requires exactly one. Authoring data only; never shipped to the player.
    */
   alsoFits?: Record<string, string[]>;
+  /** A tempting category that is no group: its members are spread over the board. */
+  phantom?: { label: string; items: string[] };
   /** Explicit word-play flag — even for borderline attribute/wordplay mediums. */
   wordplay?: boolean;
   /** Editor's assessment of fairness risk, 0–3 (0 = safe, 3 = fragile). */
@@ -72,6 +74,8 @@ export interface PuzzleGroup {
    * `"___ FLY"` you typically set `revealHint: "FLY"`.
    */
   revealHint?: string;
+  /** Why the four belong together, shown after a Champion game. */
+  note?: string;
 }
 
 export interface Puzzle {

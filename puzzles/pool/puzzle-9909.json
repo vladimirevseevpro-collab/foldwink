@@ -1,0 +1,67 @@
+{
+  "id": "puzzle-9909",
+  "title": "Out of Joint",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Earth": [
+        "g3"
+      ],
+      "Inch": [
+        "g2"
+      ],
+      "Lamp": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Rearrange for a body part",
+      "items": [
+        "Earth",
+        "Below",
+        "Inch",
+        "Lamp"
+      ],
+      "note": "Heart, elbow, chin and palm were shuffled."
+    },
+    {
+      "id": "g2",
+      "label": "Move slowly",
+      "items": [
+        "Creep",
+        "Crawl",
+        "Edge",
+        "Amble"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Underfoot in the garden",
+      "items": [
+        "Soil",
+        "Sod",
+        "Turf",
+        "Clay"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Give light",
+      "items": [
+        "Torch",
+        "Beacon",
+        "Lantern",
+        "Candle"
+      ]
+    }
+  ]
+}

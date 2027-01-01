@@ -1,0 +1,72 @@
+{
+  "id": "de-9901",
+  "title": "Tierisch gut",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Wolf": [
+        "g1"
+      ]
+    },
+    "phantom": {
+      "label": "Tiere",
+      "items": [
+        "Strauß",
+        "Hahn",
+        "Ente",
+        "Wolf"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Komponisten",
+      "items": [
+        "Strauß",
+        "Bach",
+        "Wagner",
+        "Reger"
+      ],
+      "note": "Johann Sebastian Bach, Johann Strauß, Richard Wagner, Max Reger."
+    },
+    {
+      "id": "g2",
+      "label": "Arbeit für den Klempner",
+      "items": [
+        "Hahn",
+        "Siphon",
+        "Rohr",
+        "Abfluss"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Frei erfunden",
+      "items": [
+        "Ente",
+        "Märchen",
+        "Flunkerei",
+        "Seemannsgarn"
+      ],
+      "note": "Eine Ente ist auch eine Falschmeldung."
+    },
+    {
+      "id": "g4",
+      "label": "Zerkleinert Lebensmittel",
+      "items": [
+        "Wolf",
+        "Reibe",
+        "Hobel",
+        "Mörser"
+      ],
+      "note": "Gemeint ist der Fleischwolf."
+    }
+  ]
+}

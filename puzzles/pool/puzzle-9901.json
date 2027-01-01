@@ -1,0 +1,65 @@
+{
+  "id": "puzzle-9901",
+  "title": "Well Spoken",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Won": [
+        "g2"
+      ],
+      "Too": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Sound like numbers",
+      "items": [
+        "Won",
+        "Fore",
+        "Ate",
+        "Too"
+      ],
+      "note": "One, four, eight and two."
+    },
+    {
+      "id": "g2",
+      "label": "Asian currencies",
+      "items": [
+        "Yen",
+        "Yuan",
+        "Rupee",
+        "Baht"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Golf course",
+      "items": [
+        "Green",
+        "Rough",
+        "Bunker",
+        "Flag"
+      ],
+      "note": "Fore! is only shouted there."
+    },
+    {
+      "id": "g4",
+      "label": "In addition",
+      "items": [
+        "Plus",
+        "Likewise",
+        "Besides",
+        "Moreover"
+      ]
+    }
+  ]
+}

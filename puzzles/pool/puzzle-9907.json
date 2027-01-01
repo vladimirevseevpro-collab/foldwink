@@ -1,0 +1,67 @@
+{
+  "id": "puzzle-9907",
+  "title": "Capital Idea",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Polish": [
+        "g3"
+      ],
+      "Nice": [
+        "g2"
+      ],
+      "Job": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "A capital letter changes the sound",
+      "items": [
+        "Polish",
+        "Reading",
+        "Nice",
+        "Job"
+      ],
+      "note": "A Polish polish, Reading the town, Nice in France, Job in the Bible."
+    },
+    {
+      "id": "g2",
+      "label": "Biscuits",
+      "items": [
+        "Custard Cream",
+        "Digestive",
+        "Garibaldi",
+        "Shortbread"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Make it shine",
+      "items": [
+        "Buff",
+        "Wax",
+        "Burnish",
+        "Gloss"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Line of work",
+      "items": [
+        "Post",
+        "Trade",
+        "Calling",
+        "Craft"
+      ]
+    }
+  ]
+}

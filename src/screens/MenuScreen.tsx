@@ -12,6 +12,7 @@ import { ThemeSelector } from "../components/ThemeSelector";
 import { AboutFooter } from "../components/AboutFooter";
 import { getConsentStatus, isAnalyticsConfigured, trackEvent } from "../analytics/eventLog";
 import {
+  CHAMPION_UNLOCK_AT,
   HARD_UNLOCK_AT,
   MEDIUM_UNLOCK_AT,
   mediumReadiness,
@@ -20,7 +21,7 @@ import {
   hardReadinessDisplay,
 } from "../game/engine/readiness";
 import { ENABLE_ARCHIVIST_LAYER } from "../game/config/features";
-import { currentBundle } from "../puzzles/byLang";
+import { championIds, currentBundle, ensureNextArchiveChunk } from "../puzzles/byLang";
 import { getDailyEntry } from "../puzzles/catalog";
 import { isIosSafariInBrowser } from "../utils/platform";
 import { useLang, useT } from "../i18n/useLanguage";
@@ -82,6 +83,7 @@ export function MenuScreen() {
   const startEasy = useGameStore((s) => s.startEasy);
   const startMedium = useGameStore((s) => s.startMedium);
   const startHard = useGameStore((s) => s.startHard);
+  const startChampion = useGameStore((s) => s.startChampion);
   const startDaily = useGameStore((s) => s.startDaily);
   const startZen = useGameStore((s) => s.startZen);
   const active = useGameStore((s) => s.active);
@@ -164,6 +166,10 @@ export function MenuScreen() {
   // A newcomer's desk holds only what can be opened soon.
   const pastBeginning = mReadiness.unlocked || hReadiness.unlocked;
 
+  // The first payload of some languages has no Master board, which hid the
+  // deck until a game was played. Fetch the next one for whoever may see it.
+  useSyncMasterDeck(pastBeginning && loadedPoolSize > 0 && langHardPool.length === 0);
+
   const easyWins = Math.max(0, stats.wins - (stats.mediumWins ?? 0) - (stats.hardWins ?? 0));
   const decks: Deck[] = [
     { id: "easy", label: t.difficulty.easy, locked: false, onOpen: startEasy },
@@ -186,11 +192,30 @@ export function MenuScreen() {
       onOpen: startHard,
     });
   }
+  const champions = championIds(lang);
+  const hardWins = stats.hardWins ?? 0;
+  const championOpen = hardWins >= CHAMPION_UNLOCK_AT;
+  if (champions.length > 0 && hReadiness.unlocked) {
+    decks.push({
+      id: "champion",
+      label: t.difficulty.champion,
+      lockedLabel: t.readiness.championLocked,
+      locked: !championOpen,
+      progress: { done: hardWins, of: CHAMPION_UNLOCK_AT },
+      tally: {
+        done: champions.filter((id) => stats.solvedPuzzleIds.includes(id)).length,
+        of: champions.length,
+      },
+      onOpen: startChampion,
+    });
+  }
   const lockedHint = !mReadiness.unlocked
     ? mDisplay.caption
     : hReadiness.hasContent && !hReadiness.unlocked
       ? hDisplay.caption
-      : null;
+      : champions.length > 0 && !championOpen && hReadiness.unlocked
+        ? t.readiness.moreMasterWins(CHAMPION_UNLOCK_AT - hardWins)
+        : null;
 
   return (
     <div className="flex flex-col items-center text-center gap-3 pt-1 sm:pt-3">
@@ -437,6 +462,19 @@ export function MenuScreen() {
       )}
     </div>
   );
+}
+
+function useSyncMasterDeck(missing: boolean): void {
+  useGameStore((s) => s.poolSize);
+  const lang = useLang();
+  useEffect(() => {
+    if (!missing) return;
+    void ensureNextArchiveChunk(lang)
+      .then(() => useGameStore.setState({ poolSize: currentBundle().pool.length }))
+      .catch(() => {
+        // Offline without that payload: the deck stays away, as before.
+      });
+  }, [missing, lang]);
 }
 
 /** "Saturday, 10 October" in the player's language; the tagline already sits under the wordmark. */

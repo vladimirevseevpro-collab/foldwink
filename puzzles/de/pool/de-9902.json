@@ -1,0 +1,66 @@
+{
+  "id": "de-9902",
+  "title": "Große Pause",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "phantom": {
+      "label": "In der Schule",
+      "items": [
+        "Tafel",
+        "Heft",
+        "Bank",
+        "Note"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "So gibt es Schokolade",
+      "items": [
+        "Tafel",
+        "Riegel",
+        "Streusel",
+        "Praline"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Teile eines Schwerts",
+      "items": [
+        "Heft",
+        "Klinge",
+        "Schneide",
+        "Knauf"
+      ],
+      "note": "Das Heft ist der Griff."
+    },
+    {
+      "id": "g3",
+      "label": "Turngeräte",
+      "items": [
+        "Bank",
+        "Barren",
+        "Bock",
+        "Reck"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Für die Nase",
+      "items": [
+        "Note",
+        "Bouquet",
+        "Aroma",
+        "Hauch"
+      ],
+      "note": "Ein Parfüm hat Noten."
+    }
+  ]
+}

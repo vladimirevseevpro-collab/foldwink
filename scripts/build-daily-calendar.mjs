@@ -28,6 +28,7 @@
  *   node scripts/build-daily-calendar.mjs [--start=YYYY-MM-DD]
  */
 
+import { isChampionId } from "../src/puzzles/champion.ts";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -137,7 +138,7 @@ function choosePuzzle({ tier, pool, duplicateIds, usedIds, labelLastUsed, dayInd
   for (const puzzle of pool) {
     if (puzzle.difficulty !== tier) continue;
     if (duplicateIds.has(puzzle.id) || usedIds.has(puzzle.id)) continue;
-    if (NOT_FOR_DAILY.has(puzzle.id)) continue;
+    if (NOT_FOR_DAILY.has(puzzle.id) || isChampionId(puzzle.id)) continue;
     if (tier === "medium" && !hasFullTabs(puzzle)) continue;
     const labels = puzzle.groups.map(labelKey);
     const collides = labels.some((label) => {
