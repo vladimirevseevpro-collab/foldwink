@@ -3,6 +3,8 @@ import { startAmbience } from "./ambience";
 import { CHALK_CUES, CHALK_SOLVE, chalkStroke } from "./chalk";
 import {
   composeTune,
+  homeward,
+  PARTS,
   PHRASE_STEPS,
   playNote,
   playTune,
@@ -625,6 +627,36 @@ export function playTuneSoFar(
 export function quietTune(): void {
   stopTune?.();
   stopTune = null;
+}
+
+/**
+ * The end of the tune for a film. The film always carries its music; the
+ * speakers follow the mute switch as usual.
+ */
+export function recordTune(
+  seed: string,
+): { stream: MediaStream; start: () => void; stop: () => void } | null {
+  const ctx = getOrCreateContext();
+  if (!ctx || !masterGain || typeof ctx.createMediaStreamDestination !== "function")
+    return null;
+  quietTune();
+  if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
+  const film = ctx.createMediaStreamDestination();
+  const both = ctx.createGain();
+  both.connect(film);
+  both.connect(masterGain);
+  return {
+    stream: film.stream,
+    start: () => {
+      if (ctx !== audioCtx) return;
+      stopTune = playTune(ctx, both, homeward(tuneOf(seed)), {
+        parts: PARTS.length,
+        steps: TUNE_STEPS,
+        at: ctx.currentTime + 0.1,
+      });
+    },
+    stop: quietTune,
+  };
 }
 
 /** Pause decorative audio while the page is backgrounded. Playback resumes

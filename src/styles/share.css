@@ -11,6 +11,16 @@
   box-shadow: 0 6px 16px rgba(60, 34, 10, 0.4);
   transform: rotate(-1.4deg);
 }
+.fw-share-photo[data-film="true"] {
+  width: min(100%, 300px, 44dvh);
+  aspect-ratio: 4 / 5;
+}
+.fw-share-photo :is(canvas, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .fw-share-photo img {
   display: block;
   width: 100%;

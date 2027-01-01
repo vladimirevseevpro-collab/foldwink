@@ -5,9 +5,10 @@ import { renderShareCard, type ShareCardOptions } from "../share/shareCard";
 import type { Lang } from "../i18n/strings";
 import { FoldwinkIcon, type FoldwinkIconName } from "./FoldwinkIcon";
 import { trackEvent } from "../analytics/eventLog";
+import { usePostcardFilm } from "./usePostcardFilm";
 import "../styles/share.css";
 
-type ShareAction = "text" | "challenge" | "square" | "story";
+type ShareAction = "film" | "text" | "challenge" | "square" | "story";
 type ShareOutcome = "shared" | "unsupported" | "failed" | "cancelled";
 type Fallback =
   | { kind: "text"; text: string; label: string }
@@ -19,6 +20,8 @@ interface Copy {
   text: string;
   challenge: string;
   square: string;
+  film: string;
+  filmSaved: string;
   story: string;
   copied: string;
   downloaded: string;
@@ -36,6 +39,8 @@ const COPY: Record<Lang, Copy> = {
     text: "Text",
     challenge: "Challenge",
     square: "Picture",
+    film: "Film",
+    filmSaved: "Film saved.",
     story: "Story",
     copied: "Copied.",
     downloaded: "Image downloaded.",
@@ -51,6 +56,8 @@ const COPY: Record<Lang, Copy> = {
     text: "Текст",
     challenge: "Вызов другу",
     square: "Картинка",
+    film: "Ролик",
+    filmSaved: "Ролик сохранён.",
     story: "Сторис",
     copied: "Скопировано.",
     downloaded: "Картинка скачана.",
@@ -66,6 +73,8 @@ const COPY: Record<Lang, Copy> = {
     text: "Text",
     challenge: "Herausfordern",
     square: "Bild",
+    film: "Film",
+    filmSaved: "Film gespeichert.",
     story: "Story",
     copied: "Kopiert.",
     downloaded: "Bild heruntergeladen.",
@@ -167,6 +176,7 @@ export function ShareSheet({ card, challengeUrl, lang, onClose, text }: ShareShe
   const firstCard = useRef(card);
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const copy = COPY[lang];
+  const film = usePostcardFilm(card);
   const previewUrl = useMemo(
     () => (fallback?.kind === "image" ? URL.createObjectURL(fallback.blob) : null),
     [fallback],
@@ -259,6 +269,23 @@ export function ShareSheet({ card, challengeUrl, lang, onClose, text }: ShareShe
     setBusyAction(null);
   }
 
+  async function handleFilm(): Promise<void> {
+    if (!film.blob) return;
+    resetActionState();
+    const filename = film.blob.type.includes("mp4") ? "foldwink.mp4" : "foldwink.webm";
+    setBusyAction("film");
+    const outcome = await shareImage(film.blob, filename, text);
+    setBusyAction(null);
+    if (outcome === "shared" || outcome === "cancelled") {
+      reportOutcome(outcome, { kind: "text", text, label: copy.copy });
+      return;
+    }
+    // Most computers cannot share files: the film is simply handed over.
+    downloadBlob(film.blob, filename);
+    trackShareOutcome("share_completed");
+    setStatus(copy.filmSaved);
+  }
+
   async function handleCopy(): Promise<void> {
     if (!fallback) return;
     const copied =
@@ -286,12 +313,20 @@ export function ShareSheet({ card, challengeUrl, lang, onClose, text }: ShareShe
     run: () => void;
     disabled?: boolean;
   }[] = [
-    {
-      id: "square",
-      icon: "picture",
-      label: copy.square,
-      run: () => void handleImage("square"),
-    },
+    film.state === "none"
+      ? {
+          id: "square",
+          icon: "picture",
+          label: copy.square,
+          run: () => void handleImage("square"),
+        }
+      : {
+          id: "film",
+          icon: "film",
+          label: copy.film,
+          run: () => void handleFilm(),
+          disabled: film.state === "recording",
+        },
     { id: "story", icon: "phone", label: copy.story, run: () => void handleImage("story") },
     { id: "text", icon: "text", label: copy.text, run: () => void handleText() },
   ];
@@ -329,8 +364,21 @@ export function ShareSheet({ card, challengeUrl, lang, onClose, text }: ShareShe
       </div>
 
       {!fallback && (
-        <div className="fw-share-photo" aria-hidden="true">
-          {photoUrl && <img src={photoUrl} alt="" data-testid="share-sheet-photo" />}
+        <div className="fw-share-photo" data-film={film.state !== "none"} aria-hidden="true">
+          {film.state === "none" && photoUrl && (
+            <img src={photoUrl} alt="" data-testid="share-sheet-photo" />
+          )}
+          {film.state === "recording" && <canvas ref={film.canvasRef} />}
+          {film.url && (
+            <video
+              src={film.url}
+              autoPlay
+              loop
+              muted
+              playsInline
+              data-testid="share-sheet-film"
+            />
+          )}
         </div>
       )}
 
@@ -341,7 +389,7 @@ export function ShareSheet({ card, challengeUrl, lang, onClose, text }: ShareShe
             type="button"
             onClick={run}
             disabled={isBusy || disabled}
-            data-busy={busyAction === id}
+            data-busy={busyAction === id || (id === "film" && film.state === "recording")}
             data-testid={`share-sheet-action-${id}`}
           >
             <span aria-hidden="true">

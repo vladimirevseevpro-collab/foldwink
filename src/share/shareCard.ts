@@ -122,7 +122,7 @@ export function getShareCardPalette(theme?: DeskTheme): ShareCardPalette {
   return THEME_PALETTES[key] ?? THEME_PALETTES.walnut;
 }
 
-const FONT_STACK =
+export const FONT_STACK =
   "'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 
 export interface ShareCardLabels {
@@ -169,17 +169,17 @@ export function isShareCardSupported(): boolean {
   );
 }
 
-function formatDuration(ms: number): string {
+export function formatDuration(ms: number): string {
   const total = Math.max(0, Math.floor(ms / 1000));
   const minutes = Math.floor(total / 60);
   const seconds = total % 60;
   return `${minutes}:${String(seconds).padStart(2, "0")}`;
 }
 
-const SERIF = "'Alegreya Variable', Georgia, serif";
-const HAND = "'Marck Script', 'Segoe Script', cursive";
-const INK = "#2b1d15";
-const SEPIA = "#5b3418";
+export const SERIF = "'Alegreya Variable', Georgia, serif";
+export const HAND = "'Marck Script', 'Segoe Script', cursive";
+export const INK = "#2b1d15";
+export const SEPIA = "#5b3418";
 const FAINT = "rgba(92, 58, 22, 0.4)";
 
 interface CardImages {
@@ -205,7 +205,7 @@ function roundRect(
 }
 
 /** The largest size, down to `min`, at which the text fits; sets the font. */
-function fitFont(
+export function fitFont(
   ctx: CanvasRenderingContext2D,
   text: string,
   maxWidth: number,
@@ -239,7 +239,7 @@ function dropShadow(ctx: CanvasRenderingContext2D, blur: number, y: number, alph
 }
 
 /** The player's own desk, lit by the same lamp as in the game. */
-function drawDesk(
+export function drawDesk(
   ctx: CanvasRenderingContext2D,
   palette: ShareCardPalette,
   height: number,
@@ -268,7 +268,7 @@ function drawDesk(
   ctx.fillRect(0, 0, WIDTH, height);
 }
 
-function drawSheet(
+export function drawSheet(
   ctx: CanvasRenderingContext2D,
   w: number,
   h: number,
@@ -426,7 +426,7 @@ function drawBoard(
   });
 }
 
-function drawWax(
+export function drawWax(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -481,6 +481,32 @@ function drawWax(
   ctx.restore();
 }
 
+/** The board in small, for the film. */
+export function drawMiniBoard(
+  ctx: CanvasRenderingContext2D,
+  opts: ShareCardOptions,
+  x: number,
+  y: number,
+): void {
+  drawBoard(ctx, opts, x, y, 100, 42, 13);
+}
+
+/** The name of the game in two inks. */
+export function drawWordmark(
+  ctx: CanvasRenderingContext2D,
+  palette: ShareCardPalette,
+  x: number,
+  y: number,
+  size: number,
+): void {
+  ctx.font = `800 ${size}px ${SERIF}`;
+  ctx.fillStyle = INK;
+  ctx.fillText("Fold", x, y);
+  const width = ctx.measureText("Fold").width;
+  ctx.fillStyle = inkOf(palette.accentEdge);
+  ctx.fillText("wink", x + width, y);
+}
+
 /** A postcard from the game: the player's desk, one sheet, their own seal. */
 export function drawShareCard(
   canvas: HTMLCanvasElement,
@@ -509,12 +535,7 @@ export function drawShareCard(
 
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
-  ctx.font = `800 58px ${SERIF}`;
-  ctx.fillStyle = INK;
-  ctx.fillText("Fold", pad, 116);
-  const foldWidth = ctx.measureText("Fold").width;
-  ctx.fillStyle = inkOf(palette.accentEdge);
-  ctx.fillText("wink", pad + foldWidth, 116);
+  drawWordmark(ctx, palette, pad, 116, 58);
   ctx.fillStyle = SEPIA;
   ctx.font = `650 25px ${FONT_STACK}`;
   ctx.fillText(opts.subtitle, pad, 158, inner - 280);
@@ -582,21 +603,28 @@ function loadImage(path: string): Promise<HTMLImageElement | null> {
   });
 }
 
+/**
+ * Canvas only uses faces that are already loaded, so this asks for them too.
+ * The desk and the paper are optional: without them the card stays plain.
+ */
+export async function loadCardImages(theme?: DeskTheme): Promise<CardImages> {
+  const sample = "Foldwink Решено Größe";
+  const [desk, washi] = await Promise.all([
+    loadImage(`desk/${theme ?? loadTheme()}/desk.webp`),
+    loadImage("textures/washi.webp"),
+    document.fonts?.load(`400 40px ${HAND}`, sample),
+    document.fonts?.load(`800 40px ${SERIF}`, sample),
+    document.fonts?.load(`650 24px ${FONT_STACK}`, sample),
+  ]);
+  return { desk, washi };
+}
+
 export async function renderShareCard(opts: ShareCardOptions): Promise<Blob | null> {
   if (!isShareCardSupported()) return null;
   try {
-    // Canvas only uses faces that are already loaded, so ask for them first.
-    // The desk and the paper are optional: without them the card stays plain.
-    const sample = "Foldwink Решено Größe";
-    const [desk, washi] = await Promise.all([
-      loadImage(`desk/${opts.theme ?? loadTheme()}/desk.webp`),
-      loadImage("textures/washi.webp"),
-      document.fonts?.load(`400 40px ${HAND}`, sample),
-      document.fonts?.load(`800 40px ${SERIF}`, sample),
-      document.fonts?.load(`650 24px ${FONT_STACK}`, sample),
-    ]);
+    const images = await loadCardImages(opts.theme);
     const canvas = document.createElement("canvas");
-    drawShareCard(canvas, opts, { desk, washi });
+    drawShareCard(canvas, opts, images);
     return await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
   } catch {
     return null;

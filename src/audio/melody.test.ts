@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { composeTune, PARTS, PHRASE_STEPS, TUNE_STEPS } from "./melody";
+import { composeTune, homeward, PARTS, PHRASE_STEPS, TUNE_STEPS } from "./melody";
 
 describe("the tune of a puzzle", () => {
   const seeds = Array.from({ length: 200 }, (_, i) => `puzzle-${i}`);
@@ -27,6 +27,15 @@ describe("the tune of a puzzle", () => {
       for (const part of PARTS)
         expect(notes.some((n) => n.part === part && n.step < PHRASE_STEPS)).toBe(true);
       expect(opening).toHaveLength(4);
+    }
+  });
+
+  it("cuts a short film version that starts at once and has every instrument", () => {
+    for (const seed of ["a", "en-0001", "ru-0420"]) {
+      const { notes } = homeward(composeTune(seed));
+      expect(Math.min(...notes.map((note) => note.step))).toBe(0);
+      expect(Math.max(...notes.map((note) => note.step))).toBeLessThan(TUNE_STEPS / 2 + 2);
+      expect(new Set(notes.map((note) => note.part)).size).toBe(4);
     }
   });
 });

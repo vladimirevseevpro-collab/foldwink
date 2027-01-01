@@ -5,6 +5,7 @@ import {
   playTuneNote,
   playTuneSoFar,
   quietTune,
+  recordTune,
   setAmbienceEnabled,
   setSoundMuted,
   setSoundVolume,
@@ -95,12 +96,14 @@ export function useTune(seed: string): {
   pluck: (index: number) => void;
   play: (options: { parts: number; whole: boolean; eventKey: string }) => void;
   quiet: () => void;
+  record: () => ReturnType<typeof recordTune>;
 } {
   return useMemo(
     () => ({
       pluck: (index) => playTuneNote(seed, index),
       play: (options) => playTuneSoFar(seed, options),
       quiet: quietTune,
+      record: () => recordTune(seed),
     }),
     [seed],
   );

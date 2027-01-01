@@ -229,6 +229,17 @@ function room(ctx: BaseAudioContext, dest: AudioNode): GainNode {
   return input;
 }
 
+/** The second half of a tune: the refrain and the way home, for the short film. */
+export function homeward(tune: Tune): Tune {
+  const half = TUNE_STEPS / 2;
+  return {
+    ...tune,
+    notes: tune.notes
+      .filter((note) => note.step >= half)
+      .map((note) => ({ ...note, step: note.step - half })),
+  };
+}
+
 /** Plays the tune from its start. Returns a function that fades it out. */
 export function playTune(
   ctx: BaseAudioContext,
