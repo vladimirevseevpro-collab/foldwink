@@ -54,3 +54,19 @@ rendering.
 ## Go / No-Go
 
 Go for owner review. Deploying needs a new approval.
+
+## Addendum: moving rooms (2027-01-01)
+
+Asked for by the product owner: coals that do not fade into the wall, sparks by
+the fire and leaves on the wooden desk.
+
+- The coals were cut off and faded at the top on wide screens. They are now a
+  heap with the edge of whole coals, lower in the middle where the buttons are.
+- `src/fx/deskLife.ts` (2.7 KB gzip, loaded after the game): sparks, leaves that
+  fall, rest and blow away, sinking chalk dust. Paths are computed once and run
+  on the compositor, without animation frames. Silk sways at 20 pictures a second
+  in the existing desk shader, only on a real graphics chip.
+- No three.js and no video loops: the desk shader already existed, and both
+  would have weighed many times more for the same effect.
+- Reduced motion and hidden tabs stop everything.
+- Battery use on real phones is not measured.

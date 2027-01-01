@@ -18,6 +18,8 @@ uniform sampler2D tex;
 uniform vec2 res, texRes, lamp;
 uniform vec3 lampColor, shade, waveColor, wave;
 uniform float dim;
+// Seconds of slow movement under a cloth; 0 = the desk lies still.
+uniform float sway;
 
 float height(vec2 uv) { return dot(texture2D(tex, uv).rgb, vec3(0.35, 0.5, 0.15)); }
 
@@ -27,10 +29,15 @@ void main() {
   float cover = max(res.x / texRes.x, res.y / texRes.y) * 1.05;
   vec2 uv = (screen - 0.5 * res - lamp * -0.008 * res.y) / (texRes * cover) + 0.5;
   vec2 px = 1.3 / texRes;
+  float breath = min(1.0, sway * 0.25);
+  vec2 fold = vec2(sin(pos.y * 4.1 + pos.x * 2.3 + sway * 0.52), sin(pos.x * 3.4 - pos.y * 1.9 - sway * 0.41));
+  uv += fold * 0.007 * breath;
 
   float gx = height(uv + vec2(px.x, 0.0)) - height(uv - vec2(px.x, 0.0));
   float gy = height(uv + vec2(0.0, px.y)) - height(uv - vec2(0.0, px.y));
   vec2 slope = vec2(gx, gy) * 5.0;
+
+  slope += fold.yx * 0.11 * breath;
 
   // Ripple: a travelling ridge that bends the normals and carries colour.
   vec2 away = pos - wave.xy;
@@ -65,6 +72,7 @@ type Rgb = [number, number, number];
 interface Desk {
   move(x: number, y: number): void;
   ripple(x: number, y: number, color: string): void;
+  sway(seconds: number): void;
 }
 
 let current: Desk | null = null;
@@ -77,6 +85,11 @@ export function moveDeskLamp(x: number, y: number): void {
 /** Sends a ring of light over the desk from a viewport point. */
 export function rippleDesk(x: number, y: number, color: string): void {
   current?.ripple(x, y, color);
+}
+
+/** Moves the cloth to its shape at this second. */
+export function swayDesk(seconds: number): void {
+  current?.sway(seconds);
 }
 
 export function parseHex(hex: string): Rgb {
@@ -116,6 +129,7 @@ export function startDeskLight(canvas: HTMLCanvasElement): () => void {
     lamp: at("lamp"),
     wave: at("wave"),
     waveColor: at("waveColor"),
+    sway: at("sway"),
   };
 
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -189,6 +203,7 @@ export function startDeskLight(canvas: HTMLCanvasElement): () => void {
       gl.uniform3f(at("lampColor"), lr / 255, lg / 255, lb / 255);
       gl.uniform3f(at("shade"), sr / 255, sg / 255, sb / 255);
       gl.uniform1f(at("dim"), Number(style.getPropertyValue("--desk-lit-dim")) || 0);
+      gl.uniform1f(at("sway"), 0);
       ready = true;
       redraw();
       host.dataset.lit = "true";
@@ -221,6 +236,12 @@ export function startDeskLight(canvas: HTMLCanvasElement): () => void {
       lamp.tx = x;
       lamp.ty = y;
       wake();
+    },
+    sway(seconds) {
+      if (!ready || still) return;
+      gl.uniform1f(uniform.sway, seconds);
+      // A running frame draws it anyway.
+      if (!frame) redraw();
     },
     ripple(x, y, color) {
       if (still) return;
