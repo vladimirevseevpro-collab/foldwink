@@ -14,7 +14,7 @@ itch.io.
   (146 files); a clean rebuild of the commit reproduces every file.
 - The pilot contract, operator form, observation validator and template pin
   this build instead of `dist/` and `package.json`.
-- Daily runs through 2027-02-10 (two schedules since 2026-10-14).
+- Daily runs through 2027-04-11 (three schedules since 2026-10-14).
 - W7 remains incomplete: physical devices, real participants and complete
   D1/D7 windows are still required.
 

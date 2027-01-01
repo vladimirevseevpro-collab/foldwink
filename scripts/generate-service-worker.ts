@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readdir, writeFile } from "node:fs/promises";
+import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join, relative, resolve, sep } from "node:path";
 
 type GenerateOptions = {
@@ -137,7 +137,16 @@ export async function generateServiceWorker({ outDir, base }: GenerateOptions): 
     throw new Error("Cannot generate service worker: Vite output has no hashed assets");
   }
   const precache = selected.map((path) => toPrecachePath(join(resolvedOutDir, path), resolvedOutDir, base));
-  const cacheVersion = createHash("sha256").update(precache.join("\n")).digest("hex").slice(0, 12);
+  // Every shipped byte counts, not only the hashed names: puzzles, the Daily
+  // calendar and sounds keep their names, so a change in them alone must still
+  // give returning players a new worker with a fresh cache.
+  const hash = createHash("sha256");
+  for (const file of files.sort()) {
+    const path = relative(resolvedOutDir, file).split(sep).join("/");
+    if (path === "sw.js") continue;
+    hash.update(`${path}\n`).update(await readFile(file));
+  }
+  const cacheVersion = hash.digest("hex").slice(0, 12);
   await writeFile(join(resolvedOutDir, "sw.js"), renderServiceWorker(precache, cacheVersion), "utf8");
   console.log(`Generated service worker (${precache.length} exact build assets; cache ${cacheVersion}).`);
 }

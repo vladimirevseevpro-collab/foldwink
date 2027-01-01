@@ -419,11 +419,13 @@ function finalizeIfEnded(
   puzzle: Puzzle,
   now: number,
 ): { active: ActiveGame; ended: boolean } {
+  // The device clock may have been set back while the game was running.
+  const endedAt = Math.max(now, active.startedAt);
   if (isWin(active, puzzle)) {
-    return { active: { ...active, result: "win", endedAt: now }, ended: true };
+    return { active: { ...active, result: "win", endedAt }, ended: true };
   }
   if (isLoss(active)) {
-    return { active: { ...active, result: "loss", endedAt: now }, ended: true };
+    return { active: { ...active, result: "loss", endedAt }, ended: true };
   }
   return { active, ended: false };
 }
@@ -1434,6 +1436,8 @@ export function createStore(deps: StoreDeps = defaultDeps) {
         false,
       );
       active.parentAttemptId = previous.attemptId;
+      // A retry keeps the rules of the lost game: the Master trial allows two mistakes.
+      if (previous.rules) active.rules = { ...previous.rules };
       active.starterEntryId = previous.starterEntryId;
       set({
         screen: "game",

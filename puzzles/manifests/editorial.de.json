@@ -4571,6 +4571,1506 @@
       },
       "playtest": null,
       "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0167",
+        "lineageId": "de-0167",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Geografie"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0152",
+        "lineageId": "de-0152",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "Gesundheit"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0145",
+        "lineageId": "de-0145",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Sport"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0177",
+        "lineageId": "de-0177",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Geografie"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0179",
+        "lineageId": "de-0179",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Geografie"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0180",
+        "lineageId": "de-0180",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Geografie"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0183",
+        "lineageId": "de-0183",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "Natur"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0169",
+        "lineageId": "de-0169",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Geografie"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0181",
+        "lineageId": "de-0181",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Natur"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0148",
+        "lineageId": "de-0148",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Sport"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0182",
+        "lineageId": "de-0182",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Natur"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0184",
+        "lineageId": "de-0184",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Umwelt"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0185",
+        "lineageId": "de-0185",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Technik"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0186",
+        "lineageId": "de-0186",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Umwelt"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0170",
+        "lineageId": "de-0170",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Geografie"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0188",
+        "lineageId": "de-0188",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Natur"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0189",
+        "lineageId": "de-0189",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Wirtschaft"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0190",
+        "lineageId": "de-0190",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Wirtschaft"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0191",
+        "lineageId": "de-0191",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Wissenschaft"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0192",
+        "lineageId": "de-0192",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Wissenschaft"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0193",
+        "lineageId": "de-0193",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Wissenschaft"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0194",
+        "lineageId": "de-0194",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Wissenschaft"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0195",
+        "lineageId": "de-0195",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Natur"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0196",
+        "lineageId": "de-0196",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Wissenschaft"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0199",
+        "lineageId": "de-0199",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Politik"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0200",
+        "lineageId": "de-0200",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "Geschichte"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0201",
+        "lineageId": "de-0201",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "reformation"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0203",
+        "lineageId": "de-0203",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "preussen"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0205",
+        "lineageId": "de-0205",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "erster-weltkrieg"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0228",
+        "lineageId": "de-0228",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "nibelungen"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0206",
+        "lineageId": "de-0206",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "weimarer-republik"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0209",
+        "lineageId": "de-0209",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "ddr-brd"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0210",
+        "lineageId": "de-0210",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "mauerfall"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0211",
+        "lineageId": "de-0211",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "bundeskanzler"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0229",
+        "lineageId": "de-0229",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "artus"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0212",
+        "lineageId": "de-0212",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "bundeslaender"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0213",
+        "lineageId": "de-0213",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "inseln"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0214",
+        "lineageId": "de-0214",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "mittelgebirge"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0215",
+        "lineageId": "de-0215",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "tiefebene"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0216",
+        "lineageId": "de-0216",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "ruhrgebiet"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0217",
+        "lineageId": "de-0217",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "rheinland"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0218",
+        "lineageId": "de-0218",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "bayern-regionen"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0219",
+        "lineageId": "de-0219",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "brandenburg-berlin"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0220",
+        "lineageId": "de-0220",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "mecklenburg-vorp"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0221",
+        "lineageId": "de-0221",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "grimm-figuren"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0223",
+        "lineageId": "de-0223",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "fabelwesen"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0224",
+        "lineageId": "de-0224",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "griechische-mythologie"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0225",
+        "lineageId": "de-0225",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "nordische-mythologie"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0226",
+        "lineageId": "de-0226",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "germanische-goetter"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0227",
+        "lineageId": "de-0227",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "volksagen"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0231",
+        "lineageId": "de-0231",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "lesen-schreiben"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0232",
+        "lineageId": "de-0232",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "literatur-klassiker"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0233",
+        "lineageId": "de-0233",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "moderne-literatur"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0234",
+        "lineageId": "de-0234",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "kriminalromane"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0235",
+        "lineageId": "de-0235",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "sciencefiction"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0236",
+        "lineageId": "de-0236",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "fantasy"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0238",
+        "lineageId": "de-0238",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "reiseberichte"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0230",
+        "lineageId": "de-0230",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "hexerei"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0240",
+        "lineageId": "de-0240",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "fernsehen"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-0241",
+        "lineageId": "de-0241",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "kino"
+      ],
+      "anchorGroupId": "group_a",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
     }
   ]
 }
