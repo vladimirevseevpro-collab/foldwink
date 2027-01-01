@@ -114,7 +114,7 @@ export function composeTune(seed: string): Tune {
         part: "musicBox",
         step: start + i * 2 + 1,
         length: 2,
-        midi: degree(harmony[bar] + 10 + [0, 2, 4, 2][(i + bar) % 4]),
+        midi: degree(harmony[bar] + (harmony[bar] > 2 ? 5 : 10) + [0, 2, 4, 2][(i + bar) % 4]),
       });
   }
   // All four meet on the last chord.

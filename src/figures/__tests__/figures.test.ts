@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MOTIF_CODES, motifForGroup, motifFromCode, type Motif } from "../motifs";
+import { livingFigures } from "../bookFigures";
 import { figureMesh, gaitOf } from "../shapes";
 import { journey } from "../../fx/foldCrane";
 
@@ -49,5 +50,15 @@ describe("figures of solved groups", () => {
       expect(Math.hypot(from.x, from.y), motif).toBeLessThan(60);
       expect(Math.hypot(to.x, to.y), motif).toBeGreaterThan(200);
     }
+  });
+
+  it("keeps the newest figures in the book, one of each kind and no second crane", () => {
+    const map = { old: "fbau", new: "cfnf" };
+    const motifs = (ids: string[]) => livingFigures(ids, map).map(({ motif }) => motif);
+    expect(motifs(["old", "new"])).toEqual(["fish", "note", "bird", "cat", "cup"]);
+    expect(motifs(["unknown"])).toEqual([]);
+    expect(livingFigures(["new"], map)[0].color).not.toEqual(
+      livingFigures(["old"], map)[0].color,
+    );
   });
 });
