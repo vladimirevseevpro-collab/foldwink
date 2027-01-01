@@ -200,6 +200,41 @@ await runCases("w5-collection-share-transfer", [
     },
   },
   {
+    name: "a newcomer enters a duel without a tutorial and gets their own language back",
+    viewport: { width: 390, height: 844 },
+    fn: async ({ page }) => {
+      // A broken link changes nothing.
+      await page.goto(challengeUrl({ puzzle: { ...PUZZLE_REF, language: "ru" } }));
+      await page.getByTestId("shared-link-error").waitFor({ timeout: 20_000 });
+      const language = () => page.evaluate(() => document.documentElement.lang);
+      if ((await language()) !== "en") throw new Error("a broken link changed the language");
+
+      const id = "ru-0129";
+      const puzzle = JSON.parse(await readFile(resolve(`puzzles/ru/pool/${id}.json`), "utf8"));
+      await page.goto("about:blank");
+      await page.goto(
+        challengeUrl({
+          puzzle: { ...PUZZLE_REF, language: "ru", puzzleId: id, lineageId: id },
+          creatorResult: { result: "win", mistakesUsed: 1, winkUsed: false },
+        }),
+      );
+      await page.locator('[data-fw-screen="game"]').waitFor({ timeout: 20_000 });
+      await page.getByText("Друг решил, 1 ошибка. А ты?").waitFor();
+      await page.getByTestId("duel-rule").waitFor();
+      for (const [index, group] of puzzle.groups.entries()) {
+        for (const item of group.items) {
+          await page.locator(`button[aria-label="${item}"]`).first().click();
+        }
+        await page.getByRole("button", { name: "Подтвердить", exact: true }).click();
+        if (index === 0) await page.getByTestId("duel-rule").waitFor({ state: "detached" });
+      }
+      await page.getByTestId("result-send-duel-response").waitFor();
+      await page.getByTestId("result-next-puzzle").click();
+      await page.getByText("Everyday Mix").waitFor();
+      if ((await language()) !== "en") throw new Error("the own language did not return");
+    },
+  },
+  {
     name: "one share sheet respects AbortError and exposes manual fallback on real failure",
     viewport: { width: 1440, height: 900 },
     fn: async ({ page }) => {

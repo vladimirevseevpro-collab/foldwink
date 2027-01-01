@@ -103,6 +103,11 @@ export function langGetPuzzleByIdStrict(id: string): Puzzle | undefined {
   return bundleFor(getLangSync()).getById(id);
 }
 
+/** A board of a language that is loaded but not necessarily the selected one. */
+export function getPuzzleIn(language: Lang, id: string): Puzzle | undefined {
+  return runtimeCatalog.getPuzzle(language, id);
+}
+
 export function langGetPool(): readonly Puzzle[] {
   return currentBundle().pool;
 }

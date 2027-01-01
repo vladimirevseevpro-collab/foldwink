@@ -48,6 +48,8 @@ interface Props {
   gameEnded: boolean;
   /** The game's one special move went to another ability. */
   moveSpent?: boolean;
+  /** Keeps the first-time note for a later game. */
+  quiet?: boolean;
 }
 
 const TAB_ROTATIONS = [
@@ -64,12 +66,13 @@ export function FoldwinkTabs({
   onWink,
   gameEnded,
   moveSpent = false,
+  quiet = false,
 }: Props) {
   const t = useT();
   const [armedGroupId, setArmedGroupId] = useState<string | null>(null);
   const armTimer = useRef<number | null>(null);
   const [showFirstTimeHint, setShowFirstTimeHint] = useState(
-    () => puzzle.difficulty === "medium" && shouldShowMediumHint(),
+    () => !quiet && puzzle.difficulty === "medium" && shouldShowMediumHint(),
   );
 
   useEffect(() => {

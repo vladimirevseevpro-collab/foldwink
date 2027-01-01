@@ -154,6 +154,9 @@ export function MenuScreen() {
   const hReadiness = hardReadiness(stats, langHardPool.length);
   const hDisplay = hardReadinessDisplay(hReadiness, t);
 
+  // A newcomer's desk holds only what can be opened soon.
+  const pastBeginning = mReadiness.unlocked || hReadiness.unlocked;
+
   const easyWins = Math.max(0, stats.wins - (stats.mediumWins ?? 0) - (stats.hardWins ?? 0));
   const decks: Deck[] = [
     { id: "easy", label: t.difficulty.easy, locked: false, onOpen: startEasy },
@@ -166,7 +169,7 @@ export function MenuScreen() {
       onOpen: startMedium,
     },
   ];
-  if (hReadiness.hasContent) {
+  if (hReadiness.hasContent && pastBeginning) {
     decks.push({
       id: "hard",
       label: t.difficulty.hard,
@@ -326,10 +329,7 @@ export function MenuScreen() {
               )}
             </section>
 
-            <nav
-              className="fw-objects mt-2 w-full max-w-[24rem]"
-              data-count={ENABLE_ARCHIVIST_LAYER ? 4 : 2}
-            >
+            <nav className="fw-objects mt-2 w-full max-w-[24rem]">
               <DeskObject name="ledger" label={t.menu.stats} onClick={showStats} />
               {ENABLE_ARCHIVIST_LAYER && (
                 <DeskObject
@@ -345,7 +345,7 @@ export function MenuScreen() {
                 onClick={startZen}
                 testId="menu-zen-button"
               />
-              {ENABLE_ARCHIVIST_LAYER && (
+              {ENABLE_ARCHIVIST_LAYER && pastBeginning && (
                 <DeskObject
                   name="letter"
                   label={MASTERY_LABEL[lang]}

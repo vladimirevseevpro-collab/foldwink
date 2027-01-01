@@ -9,7 +9,7 @@
  * Compares two results of the same puzzle. Speed never counts, so that the game
  * stays calm.
  */
-import type { GameResult } from "../types/game";
+import { MAX_MISTAKES, type GameResult } from "../types/game";
 
 export type DuelOutcome = "victory" | "tie" | "defeat";
 
@@ -19,6 +19,23 @@ export interface DuelSide {
   /** Unknown in links from before challenges carried it. */
   winkUsed?: boolean;
   moves?: string;
+}
+
+interface DuelStart {
+  challengerMistakes: number;
+  challenge: { source: "legacy" | "challenge-v2"; creatorResult?: DuelSide };
+}
+
+/** What is known about the friend's game; links from before 2027 carry only mistakes. */
+export function friendSide(duel: DuelStart | null): DuelSide | null {
+  if (!duel) return null;
+  const { source, creatorResult } = duel.challenge;
+  if (creatorResult) return creatorResult;
+  if (source !== "legacy") return null;
+  return {
+    result: duel.challengerMistakes >= MAX_MISTAKES ? "loss" : "win",
+    mistakesUsed: duel.challengerMistakes,
+  };
 }
 
 /** Solving comes first, then fewer mistakes, then doing it without help. */

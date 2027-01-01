@@ -79,10 +79,12 @@ await runCases("gameplay-smoke", [
       await page.waitForSelector("header h1", { timeout: 10_000 });
       const onboarded = await page.evaluate(() => localStorage.getItem("foldwink:onboarded"));
       if (onboarded !== "true") throw new Error(`onboarded flag not set: ${onboarded}`);
-      const modeSubtitle = await page.locator("header p").first().textContent();
-      if (!modeSubtitle?.toLowerCase().includes("standard")) {
-        throw new Error(`Skip should route to the starter path; subtitle was "${modeSubtitle}"`);
+      const title = await page.locator("header h1").textContent();
+      if (title !== "Everyday Mix") {
+        throw new Error(`Skip should route to the first starter; title was "${title}"`);
       }
+      // The very first game has no difficulty or mode words.
+      if (await page.locator("header p").count()) throw new Error("the first game has a subtitle");
     },
   },
   {

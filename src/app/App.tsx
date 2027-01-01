@@ -9,7 +9,8 @@ import { DeskScene } from "../components/DeskScene";
 import { Intro, introToPlay } from "../components/Intro";
 import { isSupporter } from "../monetization/supporter";
 import { trackEvent, type AnalyticsOutcome, bucketSource } from "../analytics/eventLog";
-import { useLang, useLangStore } from "../i18n/useLanguage";
+import { getLangSync, useLang } from "../i18n/useLanguage";
+import { borrowLanguage, returnLanguage } from "../i18n/languageLoan";
 import { getFirstTouch } from "../monetization/attribution";
 import { SupporterThankYou } from "../components/SupporterThankYou";
 import { PersistenceRecoveryBanner } from "../components/PersistenceRecoveryBanner";
@@ -19,8 +20,8 @@ import {
   decodeSharedPuzzleFromHash,
   validateAndBuildSharedPuzzle,
 } from "../share/urlHashPuzzle";
-import { decodeChallengeToken } from "../share/challengeLink";
-import { ensurePuzzleLoaded, langGetPuzzleByIdStrict } from "../puzzles/byLang";
+import { decodeChallengeToken, hasDuelLink } from "../share/challengeLink";
+import { ensurePuzzleLoaded, getPuzzleIn } from "../puzzles/byLang";
 import { getEditorialRecord } from "../puzzles/catalog";
 import type { DuelSide } from "../game/engine/duel";
 import type { Puzzle } from "../game/types/puzzle";
@@ -62,6 +63,8 @@ export function App() {
     mine: DuelSide;
     friend: DuelSide;
   } | null>(null);
+  // The board of a friend's duel is on its way: nothing else shows up before it.
+  const [duelArriving, setDuelArriving] = useState(() => hasDuelLink(window.location));
   const initialLang = useRef(lang);
   const customPuzzleLoaded = useRef(false);
   const inboundChallengeHandled = useRef(false);
@@ -107,11 +110,9 @@ export function App() {
   };
 
   useEffect(() => {
-    if (typeof window === "undefined" || inboundChallengeHandled.current) return;
+    if (inboundChallengeHandled.current || !hasDuelLink(window.location)) return;
     const hasV2Challenge = /(?:^#|[&#])c=/u.test(window.location.hash);
     const query = new URLSearchParams(window.location.search);
-    const hasLegacyChallenge = query.has("vs");
-    if (!hasV2Challenge && !hasLegacyChallenge) return;
     inboundChallengeHandled.current = true;
 
     void (async () => {
@@ -125,14 +126,13 @@ export function App() {
         }
 
         const { puzzle: ref, creatorResult, answered } = decoded.payload;
-        useLangStore.getState().setLang(ref.language);
         try {
           await ensurePuzzleLoaded(ref.language, ref.puzzleId);
         } catch {
           setSharedLinkError("unavailable");
           return;
         }
-        const puzzle = langGetPuzzleByIdStrict(ref.puzzleId);
+        const puzzle = getPuzzleIn(ref.language, ref.puzzleId);
         const editorial = getEditorialRecord(ref.language, ref.puzzleId);
         if (
           !puzzle ||
@@ -146,6 +146,8 @@ export function App() {
         if (answered && creatorResult) {
           setDuelAnswer({ puzzle, mine: answered, friend: creatorResult });
         } else {
+          // Only a duel that really starts may change the language.
+          borrowLanguage(ref.language);
           if (!onboarded) completeOnboarding();
           startDuel(ref.puzzleId, creatorResult?.mistakesUsed ?? 0, 0, {
             source: "challenge-v2",
@@ -167,8 +169,14 @@ export function App() {
       const validMistakes =
         Number.isInteger(mistakesRaw) && mistakesRaw >= 0 && mistakesRaw <= 4;
       const validTime = Number.isInteger(timeRaw) && timeRaw >= 0 && timeRaw <= 86_400;
-      if (!validId || !validMistakes || !validTime || !langGetPuzzleByIdStrict(puzzleId)) {
+      if (!validId || !validMistakes || !validTime) {
         setSharedLinkError(validId ? "unavailable" : "invalid");
+        return;
+      }
+      const language = getLangSync();
+      await ensurePuzzleLoaded(language, puzzleId).catch(() => undefined);
+      if (!getPuzzleIn(language, puzzleId)) {
+        setSharedLinkError("unavailable");
         return;
       }
       if (!onboarded) completeOnboarding();
@@ -182,8 +190,14 @@ export function App() {
         "",
         remaining ? `${window.location.pathname}?${remaining}` : window.location.pathname,
       );
-    })();
+    })().finally(() => setDuelArriving(false));
   }, [onboarded, completeOnboarding, startDuel]);
+
+  // After the duel the player has their own language again.
+  const duelOpen = duelArriving || active?.context === "duel";
+  useEffect(() => {
+    if (!duelOpen) void returnLanguage();
+  }, [duelOpen]);
 
   const dismissSharedLinkError = (): void => {
     if (typeof window !== "undefined") {
@@ -303,7 +317,7 @@ export function App() {
         </Suspense>
       )}
       <main
-        className={`w-full ${shellClass} fw-safe-pb transition-opacity duration-500 ${intro ? "invisible opacity-0" : ""}`}
+        className={`w-full ${shellClass} fw-safe-pb transition-opacity duration-500 ${intro || duelArriving ? "invisible opacity-0" : ""}`}
         data-fw-screen={onboarded ? screen : "onboarding"}
       >
         <SupporterThankYou />

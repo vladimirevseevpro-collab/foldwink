@@ -12,10 +12,11 @@ import { describe, expect, it } from "vitest";
 import {
   createChallengeUrl,
   decodeChallengeToken,
+  hasDuelLink,
   type ChallengeCreatorResult,
 } from "../../../share/challengeLink";
 import type { Puzzle } from "../../types/puzzle";
-import { duelOutcome, type DuelSide } from "../duel";
+import { duelOutcome, friendSide, type DuelSide } from "../duel";
 import { decodeMoves, encodeMove, isMoves } from "../moves";
 
 const puzzle = {
@@ -99,5 +100,33 @@ describe("challenge link with moves", () => {
       ok: false,
       code: "invalid-schema",
     });
+  });
+});
+
+describe("the friend's side of a duel", () => {
+  it("reads new links, old links and links without a result", () => {
+    const creatorResult: DuelSide = { result: "win", mistakesUsed: 1, winkUsed: true };
+    const duel = (source: "legacy" | "challenge-v2", challengerMistakes: number) => ({
+      challengerMistakes,
+      challenge: { source },
+    });
+    expect(friendSide(null)).toBeNull();
+    expect(
+      friendSide({
+        challengerMistakes: 1,
+        challenge: { source: "challenge-v2", creatorResult },
+      }),
+    ).toEqual(creatorResult);
+    expect(friendSide(duel("legacy", 2))).toEqual({ result: "win", mistakesUsed: 2 });
+    expect(friendSide(duel("legacy", 4))).toEqual({ result: "loss", mistakesUsed: 4 });
+    expect(friendSide(duel("challenge-v2", 0))).toBeNull();
+  });
+
+  it("recognises a duel in the address and nothing else", () => {
+    const at = (search: string, hash = "") => hasDuelLink({ search, hash });
+    expect(at("", "#c=abc")).toBe(true);
+    expect(at("?m=1&vs=puzzle-1")).toBe(true);
+    expect(at("?utm_source=vs", "#p=abc")).toBe(false);
+    expect(at("")).toBe(false);
   });
 });

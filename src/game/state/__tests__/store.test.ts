@@ -1017,4 +1017,25 @@ describe("store — duel mode", () => {
     store.getState().startDaily();
     expect(store.getState().duel).toBeNull();
   });
+
+  it("keeps the friend's result when a lost duel is played again", () => {
+    const store = createStore(makeDeps([mkPuzzle("duel-puzzle-4")]));
+    const creatorResult = { result: "win" as const, mistakesUsed: 1, winkUsed: false };
+    store
+      .getState()
+      .startDuel("duel-puzzle-4", 1, 0, { source: "challenge-v2", creatorResult });
+    store.setState({ active: { ...store.getState().active!, result: "loss" } });
+    store.getState().retryCurrent();
+    expect(store.getState().active?.challenge).toEqual(creatorResult);
+  });
+
+  it("leads a newcomer from a hard duel to an easy puzzle", () => {
+    const easy = mkPuzzle("easy-1");
+    const medium = mkPuzzle("medium-1", { difficulty: "medium" });
+    const store = createStore(makeDeps([easy, medium]));
+    store.getState().startDuel("medium-1", 1, 0);
+    winCurrentPuzzle(store);
+    store.getState().startNextSame();
+    expect(store.getState().puzzle?.id).toBe("easy-1");
+  });
 });

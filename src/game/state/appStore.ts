@@ -32,6 +32,7 @@ import {
   ensurePuzzleLoaded,
 } from "../../puzzles/byLang";
 import { getLangSync, useLangStore } from "../../i18n/useLanguage";
+import { ownLanguage } from "../../i18n/languageLoan";
 import { todayLocal } from "../../utils/date";
 import { setPlayerSeed } from "../../puzzles/progression";
 import { initStorageAdapter } from "../../utils/storageAdapter";
@@ -169,9 +170,15 @@ try {
   );
 }
 
-const aggregateTodayRecord = aggregate
-  ? (aggregate.dailyHistory[getDailySlotKey(getLangSync(), todayLocal())] ?? null)
-  : null;
+// A reload inside a friend's duel boots in its language; today's Daily was
+// solved in the player's own one and must not open as a new game afterwards.
+const aggregateTodayRecord =
+  [getLangSync(), ownLanguage()]
+    .map(
+      (language) =>
+        language && aggregate?.dailyHistory[getDailySlotKey(language, todayLocal())],
+    )
+    .find(Boolean) || null;
 // A snapshot is authoritative and requires no network. Older compact
 // sessions retain only an id, so load exactly its selected-language archive
 // asset before the strict resume lookup. Failure leaves the stored session
@@ -393,7 +400,9 @@ useLangStore.subscribe((state) => {
   if (state.lang === prevLang) return;
   prevLang = state.lang;
   const game = useGameStore.getState();
-  if (game.active || game.screen === "game" || game.screen === "result") {
+  // A finished duel gives the language back on the way to the next puzzle.
+  const duelDone = game.active?.context === "duel" && game.active.result;
+  if (!duelDone && (game.active || game.screen === "game" || game.screen === "result")) {
     game.goToMenu();
   }
   clearActiveSession();
