@@ -1,5 +1,20 @@
 import { type ReactNode, useCallback, useLayoutEffect, useRef } from "react";
 import { MOTION_CLASS } from "../styles/motion";
+import { cellAt, type Cell } from "../utils/gridHit";
+
+/** Half the gap between cards, with a little to spare. */
+const TAP_REACH_PX = 6;
+
+/** Where a card lies on the mat. Unlike its client rect this ignores the deal,
+ *  tilt and lift transforms and the page scroll. */
+function cellOf(node: HTMLElement): Cell {
+  return {
+    left: node.offsetLeft,
+    top: node.offsetTop,
+    width: node.offsetWidth,
+    height: node.offsetHeight,
+  };
+}
 
 interface Props {
   children: ReactNode;
@@ -17,7 +32,7 @@ interface Props {
  */
 export function Grid({ children, shake, label, flashClass = "" }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const prevRectsRef = useRef<Map<string, DOMRect>>(new Map());
+  const prevRectsRef = useRef<Map<string, Cell>>(new Map());
 
   // Reduced-motion-safe FLIP glide via Web Animations API so card reorder on
   // solve/shuffle moves smoothly without mutating Card.tsx tilt transforms.
@@ -26,10 +41,10 @@ export function Grid({ children, shake, label, flashClass = "" }: Props) {
     if (!grid) return;
 
     const nodes = Array.from(grid.querySelectorAll<HTMLElement>("[data-key]"));
-    const nextRects = new Map<string, DOMRect>();
+    const nextRects = new Map<string, Cell>();
     for (const node of nodes) {
       const key = node.getAttribute("data-key");
-      if (key) nextRects.set(key, node.getBoundingClientRect());
+      if (key) nextRects.set(key, cellOf(node));
     }
 
     const reducedMotion =
@@ -93,6 +108,26 @@ export function Grid({ children, shake, label, flashClass = "" }: Props) {
     }
   }, []);
 
+  // A press near a card's rim can tilt the rim away before the finger lifts, and
+  // the browser then sends the click to the mat. Hand it to the card it was for.
+  const pressedAt = useRef<number>(-1);
+  const cardAt = (e: React.MouseEvent<HTMLDivElement>): [HTMLElement[], number] => {
+    const grid = e.currentTarget;
+    const rect = grid.getBoundingClientRect();
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>("[data-key]"));
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    return [cards, cellAt(cards.map(cellOf), x, y, TAP_REACH_PX)];
+  };
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    pressedAt.current = cardAt(e)[1];
+  };
+  const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return;
+    const [cards, index] = cardAt(e);
+    if (index !== -1 && index === pressedAt.current) cards[index].click();
+  };
+
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
@@ -120,6 +155,8 @@ export function Grid({ children, shake, label, flashClass = "" }: Props) {
         role="grid"
         aria-label={label}
         onKeyDown={handleKeyDown}
+        onPointerDown={handlePointerDown}
+        onClick={handleClick}
         onMouseMove={handleMouseMove}
       >
         {children}
