@@ -11,6 +11,8 @@
  * gets sleepier.
  */
 import { useEffect, useRef, useState } from "react";
+import { PARTS } from "../../audio/melody";
+import { useTune } from "../../audio/useSound";
 import { useFeedback } from "../../feedback/useFeedback";
 import { completeOwlResume, loadOwlResume, saveOwlResume } from "../../game/state/appStore";
 import { MAX_MISTAKES } from "../../game/types/game";
@@ -42,6 +44,9 @@ export function OwlBoss({ onClose }: Props) {
   const feedback = useFeedback();
   const night = OWL_NIGHTS[lang];
   const [restored] = useState(() => loadOwlResume(lang, night.id));
+  const tune = useTune(night.id);
+  const [fight] = useState(() => Date.now());
+  useEffect(() => tune.quiet, [tune]);
   const [foldsBefore] = useState(() => loadArchivistProfile().xp);
 
   const [round, setRound] = useState(restored?.round ?? 0);
@@ -53,6 +58,7 @@ export function OwlBoss({ onClose }: Props) {
   const [turning, setTurning] = useState(false);
   const [ended, setEnded] = useState(false);
   const [rewarded, setRewarded] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const completed = useRef(false);
 
   const board = night.boards[round];
@@ -151,10 +157,18 @@ export function OwlBoss({ onClose }: Props) {
       (id) => board.groups.find((group) => group.id === id)?.items ?? [],
     );
     setOrder([...settled, ...order.filter((word) => !settled.includes(word))]);
-    feedback(nextSolved.length === 4 && round === lastRound ? "win" : "correct");
+    const over = nextSolved.length === 4 && round === lastRound;
+    feedback(over ? "win" : "correct");
+    // The night plays one tune; each board adds its voices to it.
+    tune.play({
+      parts: over ? PARTS.length : nextSolved.length,
+      whole: over,
+      eventKey: `owl:${fight}:${attempt}:${round}:${nextSolved.length}`,
+    });
   };
 
   const retry = () => {
+    setAttempt(attempt + 1);
     setRound(0);
     setMistakes(0);
     setSelection([]);

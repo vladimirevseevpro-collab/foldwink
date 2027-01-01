@@ -4,6 +4,8 @@ import {
   getPalimpsestPuzzle,
   isPalimpsestOneAway,
 } from "../../puzzles/palimpsest";
+
+import { useTune } from "../../audio/useSound";
 import { useFeedback } from "../../feedback/useFeedback";
 import {
   completePalimpsestResume,
@@ -45,6 +47,9 @@ export function FoxBoss({ onClose }: Props) {
   const feedback = useFeedback();
   const [puzzle] = useState(() => getPalimpsestPuzzle(lang));
   const [restored] = useState(() => loadPalimpsestResume(lang, puzzle.id));
+  const tune = useTune(puzzle.id);
+  const [fight] = useState(() => Date.now());
+  useEffect(() => tune.quiet, [tune]);
   const [foldsBefore] = useState(() => loadArchivistProfile().xp);
 
   const [stage, setStage] = useState<Stage>(restored?.stage ?? "obverse");
@@ -56,6 +61,7 @@ export function FoxBoss({ onClose }: Props) {
   const [turning, setTurning] = useState(false);
   const [ended, setEnded] = useState(false);
   const [rewarded, setRewarded] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const completed = useRef(false);
 
   const layer = stage === "reverse" || stage === "completed" ? puzzle.reverse : puzzle.obverse;
@@ -150,6 +156,12 @@ export function FoxBoss({ onClose }: Props) {
       (id) => layer.groups.find((group) => group.id === id)?.items ?? [],
     );
     setOrder([...settled, ...order.filter((word) => !settled.includes(word))]);
+    const over = nextSolved.length === 4 && stage === "reverse";
+    tune.play({
+      parts: nextSolved.length,
+      whole: over,
+      eventKey: `fox:${fight}:${attempt}:${layer.name}:${nextSolved.length}`,
+    });
     if (nextSolved.length < 4) {
       feedback("correct");
     } else {
@@ -159,6 +171,7 @@ export function FoxBoss({ onClose }: Props) {
   };
 
   const retry = () => {
+    setAttempt(attempt + 1);
     setMistakes(0);
     setSelection([]);
     setSolvedIds([]);

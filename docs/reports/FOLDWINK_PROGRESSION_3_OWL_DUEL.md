@@ -26,4 +26,4 @@
 
 - Difficulty of the three boards and of four shared mistakes is not tested on players.
 - The seam cue was checked only as a generated file, not by ear.
-- The Owl is drawn flat until the pop-up book has its figure.
+- The Owl in the pop-up book and in the fight was seen with software WebGL only, not on a phone.

@@ -6,6 +6,7 @@ import {
   solvedClassForGroup,
   solvedDepthClassForGroup,
 } from "../game/solvedColors";
+import { FigureParade } from "./FigureParade";
 import { VictoryConfetti } from "./VictoryConfetti";
 import { useLang, useT } from "../i18n/useLanguage";
 import { localizeResultLabel } from "../i18n/resultLabels";
@@ -31,6 +32,7 @@ export function ResultSummary({ summary, puzzle, currentStreak, winkedGroupId }:
       {isWin && <VictoryConfetti />}
       <div className="relative z-10 space-y-3 fw-result-pop">
         <div className="relative z-10 text-center">
+          {isWin && <FigureParade puzzle={puzzle} />}
           <div className={`fw-kicker mb-1.5 ${isWin ? "text-accent" : "text-muted"}`}>
             {isWin ? t.resultSummary.cleared : t.resultSummary.closeCall}
           </div>

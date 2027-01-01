@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "./Button";
 import { BrandMark } from "./BrandMark";
 import { Card } from "./Card";
+import { motifForGroup } from "../figures/motifs";
 import { FoldCrane } from "./FoldCrane";
 import { Grid } from "./Grid";
 import { LanguageToggle } from "./LanguageToggle";
@@ -232,6 +233,7 @@ export function Onboarding({ onDismiss, presentation = "dialog", onComplete, onS
             selection={selected}
             triggerKey={solved.length}
             colorIndex={lastSolved ? groups.indexOf(lastSolved) : 0}
+            motif={lastSolved ? motifForGroup(lastSolved) : "crane"}
           />
           <Grid label={t.onboarding.demoGroupAria} shake={shake}>
             {solved.map((group) => (

@@ -1,4 +1,4 @@
-import { drawAtlas, type Rect, type Rects } from "./art";
+import { drawAtlas, type Print, type Rect, type Rects } from "./art";
 import { FLOATS, Mesh } from "./mesh";
 import { DEG, lookAt, multiply, orthographic, perspective, type Vec } from "./vec";
 
@@ -19,7 +19,7 @@ const FRAGMENT = `#version 300 es
 precision highp float;precision highp sampler2DShadow;
 in vec3 P,N;in vec2 U,Q;in vec4 C,L,S;
 uniform sampler2D art,grain;uniform sampler2DShadow lampMap,skyMap;
-uniform vec3 eye,lamp;uniform vec4 creases;uniform float twoSided;
+uniform vec3 eye,lamp,key0,roomLow,roomHigh;uniform vec4 lights[2];uniform vec4 creases;uniform float twoSided;
 out vec4 color;
 float hash(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 float soft(sampler2DShadow map,vec3 at,float radius,int taps,float bias){
@@ -40,7 +40,7 @@ void main(){
   float gr=texture(grain,Q*1.9).r,fine=texture(grain,Q*4.6+.3).g;
   if(m<.5&&back)col=vec3(.93,.86,.72);
   if(m>.5&&m<1.5)col=vec3(.965,.92,.82);
-  if(folded&&!back)col=mix(texture(art,creases.xy+creases.zw*(.01+.98*Q/.7)).rgb,mix(col,vec3(1.,.95,.85),.22),twoSided);
+  if(folded&&m<4.5&&!back)col=mix(texture(art,creases.xy+creases.zw*(.01+.98*Q/.7)).rgb,mix(col,vec3(1.,.95,.85),.22),twoSided);
   if(back)n=-n;
   // Paper tooth: tilt the normal along the grain.
   float height=gr*.7+fine*.5;vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,n),r2=cross(n,dx);
@@ -49,11 +49,13 @@ void main(){
   col*=.87+.17*gr+.09*fine;col=mix(col,vec3(.98,.94,.85),smoothstep(.76,.9,fine)*.13);
   col=pow(col,vec3(2.2));
   vec3 l=normalize(lamp-P);float facing=dot(n,l),fall=1./(1.+.3*dot(P,P));
-  vec3 warm=vec3(1.,.8,.56)*1.75*fall;
-  vec3 room=mix(vec3(.26,.17,.12),vec3(.33,.32,.36),n.y*.5+.5)*(.16+.5*open+.38*close);
+  vec3 warm=key0*fall;
+  vec3 room=mix(roomLow,roomHigh,n.y*.5+.5)*(.16+.5*open+.38*close);
   vec3 lit=col*(max(facing,0.)*key*warm+room);
-  lit+=col*col*vec3(1.,.72,.42)*max(-facing,0.)*.42*fall*mix(.35,1.,key);
-  if(folded)lit+=col*vec3(1.,.66,.3)*(m-3.)*1.5;
+  lit+=col*col*key0*max(-facing,0.)*.24*fall*mix(.35,1.,key);
+  for(int i=0;i<2;i++){vec3 d=lights[i].xyz-P;float q=dot(d,d);
+    lit+=col*vec3(1.,.56,.22)*lights[i].w*(1.-step(5.01,m))*(.3+.7*max(dot(n,d)/sqrt(q+.0001),0.))*(.35+.65*open)/(1.+42.*q);}
+  float glow=m>4.5?m-5.:m-3.;if(folded)lit+=col*vec3(1.,.66,.3)*glow*1.5;
   lit=lit*(2.51*lit+.03)/(lit*(2.43*lit+.59)+.14);
   color=vec4(pow(lit,vec3(1./2.2))*a,a);
 }`;
@@ -67,9 +69,30 @@ precision mediump float;in vec2 U;in float M;uniform sampler2D art;
 void main(){if(M<1.5&&texture(art,U).a<.5)discard;}`;
 
 const LAMP: Vec = [-2.7, 3.1, 2.5];
+/** Lamp light by day, moonlight at night: [by day, at night]. */
+const LIGHT: Record<"key0" | "roomLow" | "roomHigh", readonly [Vec, Vec]> = {
+  key0: [
+    [1.75, 1.4, 0.98],
+    [0.24, 0.34, 0.58],
+  ],
+  roomLow: [
+    [0.26, 0.17, 0.12],
+    [0.06, 0.07, 0.14],
+  ],
+  roomHigh: [
+    [0.33, 0.32, 0.36],
+    [0.09, 0.13, 0.25],
+  ],
+};
 const FOV = 30 * DEG;
 /** The transparent floor that only catches shadows. */
 const GROUND_VERTICES = 6;
+
+/** Night and the lanterns that burn in it. */
+export interface Mood {
+  night: number;
+  lanterns: readonly Vec[];
+}
 
 export interface Camera {
   eye: Vec;
@@ -176,7 +199,7 @@ export class PaperRenderer {
   readonly mesh: Mesh;
   readonly rects: Rects;
   lost = false;
-  private accent: string;
+  private print: Print;
   private art: WebGLTexture;
   private gl: WebGL2RenderingContext;
   private paper;
@@ -193,7 +216,7 @@ export class PaperRenderer {
   );
 
   /** Throws where WebGL 2 is missing or only emulated; callers then draw flat figures. */
-  constructor(accent: string) {
+  constructor(print: Print) {
     const gl = this.canvas.getContext("webgl2", {
       antialias: true,
       alpha: true,
@@ -204,10 +227,10 @@ export class PaperRenderer {
     this.canvas.addEventListener("webglcontextlost", () => (this.lost = true));
     this.paper = program(gl, VERTEX, FRAGMENT);
     this.depth = program(gl, DEPTH_VERTEX, DEPTH_FRAGMENT);
-    const { canvas, rects } = drawAtlas(accent);
+    const { canvas, rects } = drawAtlas(print);
     this.rects = rects;
     this.mesh = new Mesh(rects);
-    this.accent = accent;
+    this.print = print;
     this.art = this.texture(0, canvas, false);
     this.texture(1, paperGrain(), true);
     this.lampMap = this.shadowMap(2, 1536);
@@ -221,12 +244,13 @@ export class PaperRenderer {
     });
   }
 
-  /** Prints the sheet again when another desk brings another ink. */
-  setAccent(accent: string) {
-    if (accent === this.accent) return;
-    this.accent = accent;
+  /** Prints the sheet again for another desk, another season or the moon. */
+  setPrint(print: Print) {
+    const { accent, season, moon } = this.print;
+    if (print.accent === accent && print.season === season && print.moon === moon) return;
+    this.print = print;
     this.gl.deleteTexture(this.art);
-    this.art = this.texture(0, drawAtlas(accent).canvas, false);
+    this.art = this.texture(0, drawAtlas(print).canvas, false);
   }
 
   private texture(unit: number, source: HTMLCanvasElement, repeat: boolean) {
@@ -296,7 +320,14 @@ export class PaperRenderer {
   }
 
   /** Renders the mesh into the lower left w × h pixels of `canvas`. */
-  render(w: number, h: number, camera: Camera, creases: Rect, twoSided: number) {
+  render(
+    w: number,
+    h: number,
+    camera: Camera,
+    creases: Rect,
+    twoSided: number,
+    { night, lanterns }: Mood,
+  ) {
     const { gl, mesh, canvas, paper, depth } = this;
     if (canvas.width < w || canvas.height < h) {
       canvas.width = Math.max(canvas.width, w);
@@ -338,6 +369,17 @@ export class PaperRenderer {
     gl.uniformMatrix4fv(paper.at("skyView"), false, this.skyView);
     gl.uniform3fv(paper.at("eye"), [...camera.eye]);
     gl.uniform3fv(paper.at("lamp"), [...LAMP]);
+    for (const name of ["key0", "roomLow", "roomHigh"] as const) {
+      const [day, dark] = LIGHT[name];
+      gl.uniform3fv(
+        paper.at(name),
+        day.map((c, i) => c + (dark[i] - c) * night),
+      );
+    }
+    gl.uniform4fv(
+      paper.at("lights"),
+      [0, 1].flatMap((i) => (lanterns[i] ? [...lanterns[i], 3.8 * night] : [0, 0, 0, 0])),
+    );
     gl.uniform4f(paper.at("creases"), creases.x, creases.y, creases.w, creases.h);
     gl.uniform1f(paper.at("twoSided"), twoSided);
     ["art", "grain", "lampMap", "skyMap"].forEach((name, unit) =>

@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { useLivingFigures } from "../../figures/bookFigures";
+import { useGameStore } from "../../game/state/appStore";
 import { useFeedback } from "../../feedback/useFeedback";
 import { useProgressionStrings } from "../../i18n/progressionStrings";
 import type { View } from "../../popup/stage";
@@ -49,6 +51,7 @@ export function MenuCompanion({
   const [numberShown, setNumberShown] = useState(false);
   const [startled, setStartled] = useState<"fox" | "owl" | null>(null);
   const paper = usePaper();
+  const figures = useLivingFigures(useGameStore((state) => state.stats.solvedPuzzleIds));
   const flutterAt = useRef(-Infinity);
   const wokenAt = useRef(0);
   const [seen] = useState(() => foldsLastSeen ?? folds);
@@ -116,6 +119,7 @@ export function MenuCompanion({
       zoom: 0.86,
       smooth: opening < 1 || grown < 1,
       joy: flutter,
+      figures,
       bird: grown < 1 ? growthPose(seen, folds, grown) : birdPose(folds),
       fox:
         foxApproach > 0
@@ -125,27 +129,16 @@ export function MenuCompanion({
               startled: startled === "fox" ? 1 : 0,
             }
           : undefined,
+      owl:
+        owlApproach > 0
+          ? {
+              near: owlIsHere ? 1 : owlApproach * 0.45,
+              asleep: owlBeaten || (owlIsHere && dozing),
+              startled: startled === "owl" ? 1 : 0,
+            }
+          : undefined,
     };
   };
-
-  const owlHidden = (1 - owlApproach) * 74 + (startled === "owl" ? 16 : 0);
-  const owl = owlApproach > 0 && (
-    <button
-      type="button"
-      onClick={() => touchBeast("owl")}
-      aria-label={owlIsHere ? s.owl : s.owlHoots}
-      className="absolute left-0 top-0 z-10 rounded-2xl transition-transform duration-500 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none"
-      style={{ transform: `translateX(${-owlHidden}%)` }}
-      data-testid="menu-owl"
-      data-arrived={owlIsHere}
-    >
-      <FlatOwl
-        size={92}
-        shadow={owlIsHere ? 0 : 1 - owlApproach * 0.35}
-        sleep={owlBeaten ? 1 : 0}
-      />
-    </button>
-  );
 
   if (paper)
     return (
@@ -177,11 +170,25 @@ export function MenuCompanion({
             data-arrived={foxIsHere}
           />
         )}
-        {owl}
+        {owlApproach > 0 && (
+          <button
+            type="button"
+            onClick={() => touchBeast("owl")}
+            aria-label={owlIsHere ? s.owl : s.owlHoots}
+            className={`absolute rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+              owlIsHere
+                ? "left-[68%] top-0 h-[34%] w-[21%]"
+                : "left-[45%] top-[2%] h-[26%] w-[28%]"
+            }`}
+            data-testid="menu-owl"
+            data-arrived={owlIsHere}
+          />
+        )}
         {label}
       </div>
     );
 
+  const owlHidden = (1 - owlApproach) * 74 + (startled === "owl" ? 16 : 0);
   const hidden = (1 - foxApproach) * 78 + (startled === "fox" ? 16 : 0);
 
   return (
@@ -199,7 +206,23 @@ export function MenuCompanion({
         <FlatCrane folds={folds} size={148} flutterKey={taps} />
       </button>
       {label}
-      {owl}
+      {owlApproach > 0 && (
+        <button
+          type="button"
+          onClick={() => touchBeast("owl")}
+          aria-label={owlIsHere ? s.owl : s.owlHoots}
+          className="absolute left-0 top-0 z-10 rounded-2xl transition-transform duration-500 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none"
+          style={{ transform: `translateX(${-owlHidden}%)` }}
+          data-testid="menu-owl"
+          data-arrived={owlIsHere}
+        >
+          <FlatOwl
+            size={92}
+            shadow={owlIsHere ? 0 : 1 - owlApproach * 0.35}
+            sleep={owlBeaten ? 1 : 0}
+          />
+        </button>
+      )}
       {foxApproach > 0 && (
         <button
           type="button"

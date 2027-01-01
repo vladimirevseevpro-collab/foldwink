@@ -1,3 +1,4 @@
+import type { Season } from "./hours";
 import origami from "./origami.json";
 
 /**
@@ -22,6 +23,11 @@ export type PieceName =
   | "head"
   | "headShut"
   | "headWink"
+  | "owlBody"
+  | "owlWing"
+  | "owlHead"
+  | "owlShut"
+  | "perch"
   | "plainPaper"
   | "wavePaper"
   | "goldPaper"
@@ -44,11 +50,109 @@ const random = (seed: number) => {
   return () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) + 0x6d2b79f5) >>> 0) / 4294967296;
 };
 
-export function drawAtlas(accent: string): { canvas: HTMLCanvasElement; rects: Rects } {
+/** What changes when the book is printed again. */
+export interface Print {
+  accent: string;
+  season: Season;
+  /** The moon instead of the sun. */
+  moon: boolean;
+}
+
+interface Ink {
+  pine: string[];
+  /** Three kinds of round trees: crown, its shaded half, veins. */
+  trees: [string[], string[], string[]];
+  hill: string;
+  bank: string;
+  strip: string;
+  meadow: string;
+  rise: string;
+  path: string;
+  fallen: string[];
+  grass: string;
+  fern: string;
+}
+
+const INKS: Record<Season, Ink> = {
+  autumn: {
+    pine: ["#2f5b57", "#3a6d64", "#45796c"],
+    trees: [
+      ["#c5532e", "#ab4024", "#f0b07a"],
+      ["#e08e35", "#c97422", "#fbdd9e"],
+      ["#e8b44c", "#d09a35", "#fff0c0"],
+    ],
+    hill: "#8a7a3c",
+    bank: "#6f7a3a",
+    strip: "#40613f",
+    meadow: "#a9a45a",
+    rise: "#8d8c48",
+    path: "#e3cd98",
+    fallen: ["#c5532e", "#e08e35", "#eebf5b", "#6f7a3a"],
+    grass: "#8c9a4a",
+    fern: "#4b6a3a",
+  },
+  winter: {
+    pine: ["#2f5b57", "#dfe9e8", "#3a6d64", "#eef4f2"],
+    trees: [
+      ["#dbe6e8", "#bccdd4", "#8fa7b1"],
+      ["#f0f4f2", "#cfdcdf", "#9cb2bb"],
+      ["#c9d9de", "#a9bfc8", "#f4f8f8"],
+    ],
+    hill: "#d5dfdf",
+    bank: "#e4ebe8",
+    strip: "#f1f4ef",
+    meadow: "#e3eae6",
+    rise: "#cfdbdb",
+    path: "#f8f3e4",
+    fallen: ["#ffffff", "#c6d5da", "#f6faf8", "#b7c9cf"],
+    grass: "#8ea59d",
+    fern: "#5f827a",
+  },
+  spring: {
+    pine: ["#3d7562", "#4b8a6f", "#5b9a79"],
+    trees: [
+      ["#eda5b2", "#da8496", "#fbdfe2"],
+      ["#f6d2d3", "#e7b2b8", "#fff4f2"],
+      ["#a8c466", "#8bab4e", "#e6f0bd"],
+    ],
+    hill: "#9bb35a",
+    bank: "#86a54c",
+    strip: "#5b8a4c",
+    meadow: "#b2c76c",
+    rise: "#94b055",
+    path: "#ecdcae",
+    fallen: ["#f3b9c3", "#fbe3e4", "#f6e07f", "#ffffff"],
+    grass: "#7da349",
+    fern: "#4f7f42",
+  },
+  summer: {
+    pine: ["#2c6250", "#37755c", "#438566"],
+    trees: [
+      ["#5f9a57", "#4a8146", "#c3e0a6"],
+      ["#83ad4e", "#68913c", "#dcecb0"],
+      ["#e8b44c", "#d09a35", "#fff0c0"],
+    ],
+    hill: "#7f9c4a",
+    bank: "#6b8c40",
+    strip: "#3f6d3f",
+    meadow: "#98b557",
+    rise: "#7b9c47",
+    path: "#e8d49c",
+    fallen: ["#e2574c", "#f4d35e", "#ffffff", "#7b6fc2"],
+    grass: "#6f9a44",
+    fern: "#3f7040",
+  },
+};
+
+export function drawAtlas({ accent, season, moon }: Print): {
+  canvas: HTMLCanvasElement;
+  rects: Rects;
+} {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = ATLAS;
   const g = canvas.getContext("2d")!;
   const rects = {} as Rects;
+  const ink = INKS[season];
   let shelfX = 4,
     shelfY = 4,
     shelfH = 0;
@@ -324,8 +428,15 @@ export function drawAtlas(accent: string): { canvas: HTMLCanvasElement; rects: R
 
   // ---- Backdrop: moon, clouds, far hills
   cell("back", 1.72, 1.02, 560, (_, w) => {
-    piece(circle(0.3, 0.66, 0.275, 5), "#f0b552");
-    piece(circle(0.3, 0.66, 0.225, 9), "#f7cf78", { s: 0.006 });
+    piece(circle(0.3, 0.66, 0.275, 5), moon ? "#c9cfd8" : "#f0b552");
+    piece(circle(0.3, 0.66, 0.225, 9), moon ? "#fbf4dc" : "#f7cf78", { s: 0.006 });
+    if (moon)
+      for (const [x, y, r] of [
+        [0.22, 0.73, 0.045],
+        [0.37, 0.76, 0.03],
+        [0.33, 0.64, 0.055],
+      ])
+        piece(circle(x, y, r, 3), "#e6dfc6", { s: 0.004, edge: 0.2 });
     const cloud = (x: number, y: number, k: number, c: string) =>
       piece(
         blob(
@@ -352,10 +463,8 @@ export function drawAtlas(accent: string): { canvas: HTMLCanvasElement; rects: R
   });
   // ---- Autumn wood with a clearing in the middle
   cell("wood", 1.7, 0.84, 600, (_, w) => {
-    const G = ["#2f5b57", "#3a6d64", "#45796c"],
-      R = ["#c5532e", "#ab4024", "#f0b07a"],
-      O = ["#e08e35", "#c97422", "#fbdd9e"],
-      Y = ["#e8b44c", "#d09a35", "#fff0c0"];
+    const G = ink.pine,
+      [R, O, Y] = ink.trees;
     pine(-0.66, 0.74, 0.3, G, 3);
     pine(0.7, 0.8, 0.3, G, 8);
     pine(-0.29, 0.5, 0.2, G, 6);
@@ -363,32 +472,31 @@ export function drawAtlas(accent: string): { canvas: HTMLCanvasElement; rects: R
     lollipop(-0.47, 0.3, 0.165, R, 4);
     lollipop(0.5, 0.28, 0.16, O, 7);
     lollipop(-0.79, 0.2, 0.1, Y, 9);
-    piece(ridge(w / 2, 0.06, [0.1, 0.08, 0.05, 0.02, 0.02, 0.04, 0.09, 0.11]), "#8a7a3c");
+    piece(ridge(w / 2, 0.06, [0.1, 0.08, 0.05, 0.02, 0.02, 0.04, 0.09, 0.11]), ink.hill);
   });
   cell("bush", 1.66, 0.42, 640, (_, w) => {
-    const O = ["#d9772e", "#bd5f1f", "#f8cf92"],
-      Y = ["#eebf5b", "#d8a340", "#fff2cc"];
+    const [R, O, Y] = ink.trees;
     lollipop(-0.68, 0.16, 0.1, Y, 14);
-    lollipop(0.72, 0.17, 0.105, ["#b9472b", "#9c361f", "#f0a883"], 15);
+    lollipop(0.72, 0.17, 0.105, R, 15);
     lollipop(-0.52, 0.1, 0.07, O, 17);
-    piece(ridge(w / 2, 0.03, [0.12, 0.1, 0.05, 0.015, 0.01, 0.015, 0.06, 0.13]), "#6f7a3a");
-    fern(-0.36, 0.03, 0.2, 1.95, "#4b6a3a");
-    fern(0.42, 0.05, 0.19, 1.15, "#4b6a3a");
-    grass(-0.6, 0.1, 0.12, "#8c9a4a", 2);
-    grass(0.6, 0.09, 0.12, "#8c9a4a", 5);
+    piece(ridge(w / 2, 0.03, [0.12, 0.1, 0.05, 0.015, 0.01, 0.015, 0.06, 0.13]), ink.bank);
+    fern(-0.36, 0.03, 0.2, 1.95, ink.fern);
+    fern(0.42, 0.05, 0.19, 1.15, ink.fern);
+    grass(-0.6, 0.1, 0.12, ink.grass, 2);
+    grass(0.6, 0.09, 0.12, ink.grass, 5);
   });
   // ---- Foreground strip
   cell("front", 1.6, 0.3, 700, (_, w) => {
-    fern(-0.62, 0.02, 0.23, 1.35, "#2f5148");
-    fern(0.63, 0.02, 0.22, 1.8, "#2f5148");
+    fern(-0.62, 0.02, 0.23, 1.35, ink.fern);
+    fern(0.63, 0.02, 0.22, 1.8, ink.fern);
     mushroom(-0.45, 0.05, 0.06, "#c23f2c");
     mushroom(-0.355, 0.03, 0.038, "#c23f2c");
     mushroom(0.47, 0.035, 0.045, "#d9822e");
-    grass(-0.73, 0.04, 0.16, "#5a7a45", 3);
-    grass(0.74, 0.04, 0.17, "#5a7a45", 7);
-    grass(-0.22, 0.01, 0.08, "#6d8a4c", 4);
-    grass(0.27, 0.01, 0.08, "#6d8a4c", 9);
-    piece(ridge(w / 2, 0.012, [0.05, 0.05, 0.04, 0.02, 0.012, 0.02, 0.04, 0.05]), "#40613f");
+    grass(-0.73, 0.04, 0.16, ink.grass, 3);
+    grass(0.74, 0.04, 0.17, ink.grass, 7);
+    grass(-0.22, 0.01, 0.08, ink.grass, 4);
+    grass(0.27, 0.01, 0.08, ink.grass, 9);
+    piece(ridge(w / 2, 0.012, [0.05, 0.05, 0.04, 0.02, 0.012, 0.02, 0.04, 0.05]), ink.strip);
   });
   // ---- Printed pages: paper meadow, a path, fallen leaves
   cell("page", 2.06, 1.44, 480, (g, w, h) => {
@@ -410,7 +518,7 @@ export function drawAtlas(accent: string): { canvas: HTMLCanvasElement; rects: R
       0.06,
       4,
     );
-    piece(m, "#a9a45a", { s: 0, edge: 0 });
+    piece(m, ink.meadow, { s: 0, edge: 0 });
     g.save();
     g.clip(m);
     piece(
@@ -426,7 +534,7 @@ export function drawAtlas(accent: string): { canvas: HTMLCanvasElement; rects: R
         0,
         2,
       ),
-      "#8d8c48",
+      ink.rise,
       { s: 0, edge: 0 },
     );
     piece(
@@ -446,18 +554,17 @@ export function drawAtlas(accent: string): { canvas: HTMLCanvasElement; rects: R
         0,
         3,
       ),
-      "#e3cd98",
+      ink.path,
       { s: 0, edge: 0.4 },
     );
     const r = random(21);
     for (let i = 0; i < 60; i++) {
       const x = (r() - 0.5) * 1.85,
         y = 0.12 + r() * 1.1;
-      piece(
-        leaf(x, y, 0.035 + r() * 0.03, 0.012, r() * 6.3),
-        ["#c5532e", "#e08e35", "#eebf5b", "#6f7a3a"][i % 4],
-        { s: 0, edge: 0 },
-      );
+      piece(leaf(x, y, 0.035 + r() * 0.03, 0.012, r() * 6.3), ink.fallen[i % 4], {
+        s: 0,
+        edge: 0,
+      });
     }
     g.restore();
     g.strokeStyle = "rgba(120,80,40,.5)";
@@ -739,6 +846,198 @@ export function drawAtlas(accent: string): { canvas: HTMLCanvasElement; rects: R
   cell("head", 0.5, 0.47, 950, head(true, true));
   cell("headShut", 0.5, 0.47, 950, head(false, false));
   cell("headWink", 0.5, 0.47, 950, head(true, false));
+  // ---- The owl: pale wings and a face like a cut apple. About .5 tall.
+  const OW = "#e3c08a",
+    OD = "#c0935a",
+    OC = "#fbf3e0";
+  const speckles = (spots: Point[]) => {
+    for (const [x, y] of spots)
+      piece(leaf(x, y, 0.018, 0.006, -1.4), "#a57a48", { s: 0, edge: 0 });
+  };
+  cell("owlBody", 0.4, 0.44, 900, () => {
+    piece(
+      poly([
+        [-0.06, 0.06],
+        [0.06, 0.06],
+        [0.085, -0.02],
+        [0, 0.0],
+        [-0.085, -0.02],
+      ]),
+      OD,
+    );
+    const b = blob(
+      [
+        [-0.1, 0.03],
+        [-0.155, 0.16],
+        [-0.14, 0.32],
+        [0, 0.43],
+        [0.14, 0.32],
+        [0.155, 0.16],
+        [0.1, 0.03],
+        [0, 0.0],
+      ],
+      0,
+      1,
+    );
+    piece(b, OC);
+    speckles([
+      [-0.05, 0.2],
+      [0.03, 0.17],
+      [-0.01, 0.25],
+      [0.06, 0.24],
+      [-0.06, 0.12],
+      [0.03, 0.09],
+      [-0.08, 0.27],
+    ]);
+    for (const x of [-0.045, 0.045])
+      piece(
+        blob(
+          [
+            [x - 0.03, 0.035],
+            [x, 0.05],
+            [x + 0.03, 0.035],
+            [x + 0.025, 0.0],
+            [x - 0.025, 0.0],
+          ],
+          0,
+          1,
+        ),
+        "#d9963e",
+        { s: 0.004 },
+      );
+  });
+  cell("owlWing", 0.24, 0.4, 900, () => {
+    for (const [y, l, c] of [
+      [0.16, 0.16, OD],
+      [0.2, 0.15, "#cfa56c"],
+      [0.25, 0.15, OD],
+    ] as const)
+      for (const x of [-0.045, 0.005, 0.05])
+        piece(leaf(x, y, l, 0.036, -1.57), c, { s: 0.006 });
+    const top = blob(
+      [
+        [-0.08, 0.2],
+        [-0.07, 0.34],
+        [0, 0.39],
+        [0.075, 0.33],
+        [0.085, 0.2],
+        [0, 0.16],
+      ],
+      0,
+      1,
+    );
+    piece(top, OW);
+    speckles([
+      [-0.03, 0.32],
+      [0.03, 0.3],
+      [0, 0.25],
+      [-0.045, 0.25],
+      [0.05, 0.24],
+    ]);
+  });
+  const owlHead = (open: boolean) => () => {
+    const skull = blob(
+      [
+        [0, 0.3],
+        [0.13, 0.28],
+        [0.19, 0.17],
+        [0.13, 0.05],
+        [0, 0.015],
+        [-0.13, 0.05],
+        [-0.19, 0.17],
+        [-0.13, 0.28],
+      ],
+      0,
+      1,
+    );
+    piece(skull, OW);
+    speckles([
+      [-0.06, 0.29],
+      [0.05, 0.29],
+      [0, 0.275],
+    ]);
+    const face = new Path2D();
+    face.moveTo(0, 0.235);
+    face.bezierCurveTo(0.06, 0.3, 0.175, 0.26, 0.155, 0.15);
+    face.bezierCurveTo(0.14, 0.08, 0.06, 0.05, 0, 0.022);
+    face.bezierCurveTo(-0.06, 0.05, -0.14, 0.08, -0.155, 0.15);
+    face.bezierCurveTo(-0.175, 0.26, -0.06, 0.3, 0, 0.235);
+    piece(face, OC, { s: 0.008 });
+    piece(
+      poly([
+        [-0.016, 0.135],
+        [0.016, 0.135],
+        [0, 0.08],
+      ]),
+      "#d9963e",
+      { s: 0.004 },
+    );
+    for (const s of [-1, 1])
+      if (open) {
+        piece(circle(s * 0.075, 0.165, 0.034), "#2c1712", { s: 0, edge: 0 });
+        g.fillStyle = "#fff6e2";
+        g.beginPath();
+        g.arc(s * 0.075 - 0.01, 0.177, 0.0095, 0, 7);
+        g.fill();
+      } else {
+        g.strokeStyle = "#2c1712";
+        g.lineWidth = 0.009;
+        g.lineCap = "round";
+        g.beginPath();
+        g.arc(s * 0.075, 0.178, 0.032, Math.PI * 1.1, Math.PI * 1.9);
+        g.stroke();
+      }
+    g.fillStyle = "rgba(226,130,90,.3)";
+    for (const s of [-1, 1]) {
+      g.beginPath();
+      g.arc(s * 0.115, 0.118, 0.022, 0, 7);
+      g.fill();
+    }
+  };
+  cell("owlHead", 0.42, 0.33, 950, owlHead(true));
+  cell("owlShut", 0.42, 0.33, 950, owlHead(false));
+  // An old bare tree: its foot stands on the page, its branch ends at the centre.
+  cell("perch", 0.8, 0.9, 560, () => {
+    const wood = blob(
+      [
+        [0.14, -0.03],
+        [0.17, 0.2],
+        [0.15, 0.42],
+        [0.06, 0.5],
+        [-0.14, 0.505],
+        [-0.34, 0.47],
+        [-0.33, 0.51],
+        [-0.12, 0.56],
+        [0.08, 0.565],
+        [0.15, 0.62],
+        [0.17, 0.82],
+        [0.2, 0.84],
+        [0.225, 0.66],
+        [0.3, 0.72],
+        [0.32, 0.7],
+        [0.25, 0.6],
+        [0.245, 0.4],
+        [0.25, 0.2],
+        [0.29, -0.03],
+      ],
+      0,
+      1,
+    );
+    piece(leaf(-0.28, 0.49, 0.1, 0.032, 2.6), ink.trees[0][0]);
+    piece(leaf(-0.3, 0.48, 0.09, 0.03, -2.3), ink.trees[1][0]);
+    piece(leaf(0.3, 0.7, 0.1, 0.034, 0.6), ink.trees[1][0]);
+    piece(wood, "#6b4631");
+    piece(leaf(0.18, 0.82, 0.1, 0.034, 1.9), ink.trees[2][0]);
+    piece(leaf(0.18, 0.82, 0.1, 0.034, 0.9), ink.trees[0][0]);
+    g.strokeStyle = "rgba(40,20,10,.35)";
+    g.lineWidth = 0.006;
+    for (const x of [0.19, 0.215]) {
+      g.beginPath();
+      g.moveTo(x, 0.04);
+      g.quadraticCurveTo(x - 0.012, 0.25, x + 0.006, 0.5);
+      g.stroke();
+    }
+  });
   // ---- Papers the crane is folded from
   const waves = (base: string, light: string, line: string) => (g: Pen) => {
     g.fillStyle = base;

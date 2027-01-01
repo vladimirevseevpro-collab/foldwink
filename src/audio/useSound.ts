@@ -1,7 +1,10 @@
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 import {
   getSoundSettings,
   playSound,
+  playTuneNote,
+  playTuneSoFar,
+  quietTune,
   setAmbienceEnabled,
   setSoundMuted,
   setSoundVolume,
@@ -85,4 +88,20 @@ export function useSound(): (event: SoundEvent, options?: PlaySoundOptions) => v
   return useCallback((event: SoundEvent, options?: PlaySoundOptions) => {
     playSound(event, options);
   }, []);
+}
+
+/** The tune of one puzzle. Like every sound, it is silent while muted. */
+export function useTune(seed: string): {
+  pluck: (index: number) => void;
+  play: (options: { parts: number; whole: boolean; eventKey: string }) => void;
+  quiet: () => void;
+} {
+  return useMemo(
+    () => ({
+      pluck: (index) => playTuneNote(seed, index),
+      play: (options) => playTuneSoFar(seed, options),
+      quiet: quietTune,
+    }),
+    [seed],
+  );
 }

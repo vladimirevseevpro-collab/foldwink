@@ -7,12 +7,15 @@ import { Button } from "../components/Button";
 import { MistakesDots } from "../components/MistakesDots";
 import { FoldwinkTabs } from "../components/FoldwinkTabs";
 import { OrigamiFoldLockRow } from "../components/OrigamiFoldLockRow";
+import { motifForGroup, type Motif } from "../figures/motifs";
 import { FoldCrane } from "../components/FoldCrane";
 import { OrigamiConfetti } from "../components/OrigamiConfetti";
 import { SELECTION_SIZE } from "../game/types/game";
 import { canSubmit } from "../game/engine/submit";
 import { colorIndexForGroup } from "../game/solvedColors";
 import { useFeedback } from "../feedback/useFeedback";
+import { useTune } from "../audio/useSound";
+import { PARTS } from "../audio/melody";
 import { GameTimer } from "../components/GameTimer";
 import { useLang, useT } from "../i18n/useLanguage";
 import { FoldwinkIcon } from "../components/FoldwinkIcon";
@@ -62,10 +65,14 @@ export function GameScreen() {
   const quitArmTimer = useRef<number | null>(null);
 
   const [confettiTrigger, setConfettiTrigger] = useState(0);
+  const [latestMotif, setLatestMotif] = useState<Motif>("crane");
   const [latestSolvedColor, setLatestSolvedColor] = useState(0);
   const [newlySolvedGroupId, setNewlySolvedGroupId] = useState<string | null>(null);
   const attemptFeedbackKey =
     active?.attemptId ?? `${active?.puzzleId ?? "none"}:${active?.startedAt ?? 0}`;
+
+  const tune = useTune(puzzle?.id ?? "");
+  useEffect(() => tune.quiet(), [tune, attemptFeedbackKey]);
 
   useEffect(() => {
     return () => {
@@ -137,6 +144,11 @@ export function GameScreen() {
       feedback("fold", {
         eventKey: `${attemptFeedbackKey}:revision:${active?.revision ?? 0}:fold`,
       });
+      tune.play({
+        parts: solvedCount,
+        whole: false,
+        eventKey: `${attemptFeedbackKey}:tune:${solvedCount}`,
+      });
     }
     if (flash === "one-away" && !terminal) {
       feedback("oneAway", {
@@ -152,7 +164,7 @@ export function GameScreen() {
       flash === "one-away" || flash === "repeat" ? 1400 : 450,
     );
     return () => clearTimeout(id);
-  }, [flash, active, attemptFeedbackKey, clearFlash, feedback]);
+  }, [flash, active, attemptFeedbackKey, clearFlash, feedback, tune]);
 
   // Terminal cue — the store now holds the board visible for ~520 ms
   // after a win/loss before flipping to ResultScreen (see RESULT_HOLD_MS
@@ -171,7 +183,14 @@ export function GameScreen() {
     feedback(active.result === "win" ? "win" : "loss", {
       eventKey: `${attemptFeedbackKey}:terminal:${active.result}`,
     });
-  }, [active, attemptFeedbackKey, feedback]);
+    if (active.result === "win") {
+      tune.play({
+        parts: PARTS.length,
+        whole: true,
+        eventKey: `${attemptFeedbackKey}:tune:whole`,
+      });
+    }
+  }, [active, attemptFeedbackKey, feedback, tune]);
 
   useEffect(() => {
     if (!active || !puzzle) {
@@ -184,6 +203,8 @@ export function GameScreen() {
       if (latestId) {
         setNewlySolvedGroupId(latestId);
         setLatestSolvedColor(colorIndexForGroup(puzzle, latestId));
+        const group = puzzle.groups.find(({ id }) => id === latestId);
+        if (group) setLatestMotif(motifForGroup(group));
         setConfettiTrigger((prev) => prev + 1);
       }
     }
@@ -252,6 +273,7 @@ export function GameScreen() {
     feedback(already ? "deselect" : "select", {
       playbackRate: basePitch * (0.98 + Math.random() * 0.04),
     });
+    if (!already) tune.pluck(active.selection.length);
     toggleSelection(value);
   };
 
@@ -352,6 +374,7 @@ export function GameScreen() {
             selection={active.selection}
             triggerKey={confettiTrigger}
             colorIndex={latestSolvedColor}
+            motif={latestMotif}
           />
           <OrigamiConfetti triggerKey={confettiTrigger} colorIndex={latestSolvedColor} />
           <Grid
