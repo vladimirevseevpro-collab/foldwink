@@ -4,7 +4,7 @@ import { MenuScreen } from "../screens/MenuScreen";
 import { GameScreen } from "../screens/GameScreen";
 import { ResultScreen } from "../screens/ResultScreen";
 import { Onboarding } from "../components/Onboarding";
-import { EmbeddedMobileLaunch } from "../components/EmbeddedMobileLaunch";
+import { EmbeddedMobileLaunch, shouldAskForFullSize } from "../components/EmbeddedMobileLaunch";
 import { DeskScene } from "../components/DeskScene";
 import { Intro, introToPlay } from "../components/Intro";
 import { isSupporter } from "../monetization/supporter";
@@ -50,6 +50,7 @@ export function App() {
   const startCustomPuzzle = useGameStore((s) => s.startCustomPuzzle);
   const lang = useLang();
 
+  const [askFullSize, setAskFullSize] = useState(shouldAskForFullSize);
   const [intro, setIntro] = useState(introToPlay);
   const initialLang = useRef(lang);
   const customPuzzleLoaded = useRef(false);
@@ -276,8 +277,12 @@ export function App() {
   return (
     <div className="w-full flex justify-center" data-fw-host={hostPresentation}>
       <DeskScene />
-      <EmbeddedMobileLaunch />
-      {intro && <Intro kind={intro} onDone={() => setIntro(null)} />}
+      {/* The opening waits for the answer instead of playing over the question. */}
+      {askFullSize ? (
+        <EmbeddedMobileLaunch onContinue={() => setAskFullSize(false)} />
+      ) : (
+        intro && <Intro kind={intro} onDone={() => setIntro(null)} />
+      )}
       <main
         className={`w-full ${shellClass} fw-safe-pb transition-opacity duration-500 ${intro ? "invisible opacity-0" : ""}`}
         data-fw-screen={onboarded ? screen : "onboarding"}

@@ -13,7 +13,7 @@ interface Props {
 export function FoxFigure({ size, sleep }: Props) {
   const paper = usePaper();
   const shown = useRef(sleep);
-  if (!paper) return <FlatFox size={size} unfold={sleep} />;
+  if (!paper) return <FlatFox size={size} sleep={sleep} />;
   return (
     <PopupCanvas
       width={size}

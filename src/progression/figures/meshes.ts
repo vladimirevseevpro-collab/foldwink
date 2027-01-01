@@ -90,32 +90,82 @@ const FOX: readonly FoxFacet[] = [
   [1, [-0.02, -0.7, 0.14], [0.38, -0.5, 0.02], [-0.14, -0.06, 0.46]],
 ];
 
-/**
- * The fox at rest (0) up to a smoothed-out sheet (1). The flat sheet keeps the
- * fox's creases: that is the trace a beaten beast leaves on the desk.
- */
-export function foxMesh(unfold: number): Facet[] {
-  const facets: Facet[] = [];
-  if (unfold > 0) {
-    const half = mix(0.35, 1.05, unfold);
-    const corners: Vec3[] = [
-      [-half, -half, -0.5],
-      [half, -half, -0.5],
-      [half, half, -0.5],
-      [-half, half, -0.5],
-    ];
-    facets.push(
-      { points: [corners[0], corners[1], corners[2]], pale: 0.75 },
-      { points: [corners[0], corners[2], corners[3]], pale: 0.75 },
-    );
-  }
-  for (const [pale, ...points] of FOX) {
-    facets.push({
-      points: points.map((v) =>
-        mixVec(v, [v[0] * 0.92, v[1] * 0.92, -0.45], unfold),
-      ) as unknown as Facet["points"],
-      pale: mix(pale, pale > 0 ? 0.88 : 0.55, unfold),
-    });
-  }
-  return facets;
+/** The same facets curled up: chin on the desk, the tail around the nose. */
+const FOX_ASLEEP: readonly (readonly [Vec3, Vec3, Vec3])[] = [
+  // Tail, now in front.
+  [
+    [0.36, 0.56, 0.55],
+    [0.98, 0.5, 0.5],
+    [0.94, 0.97, 0.5],
+  ],
+  [
+    [0.94, 0.97, 0.5],
+    [0.08, 0.97, 0.55],
+    [0.36, 0.56, 0.55],
+  ],
+  [
+    [0.36, 0.56, 0.55],
+    [0.08, 0.97, 0.55],
+    [-0.36, 0.86, 0.6],
+  ],
+  // Body, a low mound.
+  [
+    [0.3, 0.2, -0.12],
+    [-0.5, 0.95, -0.02],
+    [0.1, 0.95, 0.1],
+  ],
+  [
+    [0.3, 0.2, -0.1],
+    [0.1, 0.95, 0.1],
+    [0.2, 0.95, 0.08],
+  ],
+  [
+    [0.3, 0.2, -0.12],
+    [0.2, 0.95, 0.08],
+    [0.98, 0.95, -0.12],
+  ],
+  // Ears.
+  [
+    [-0.74, -0.24, 0],
+    [-0.8, 0.28, 0.02],
+    [-0.4, 0.07, 0.14],
+  ],
+  [
+    [0.14, -0.24, 0],
+    [0.24, 0.28, 0.02],
+    [-0.16, 0.07, 0.14],
+  ],
+  // Face.
+  [
+    [-0.8, 0.28, 0.02],
+    [-0.4, 0.07, 0.14],
+    [-0.28, 0.84, 0.46],
+  ],
+  [
+    [-0.4, 0.07, 0.14],
+    [-0.28, 0.13, 0.24],
+    [-0.28, 0.84, 0.46],
+  ],
+  [
+    [-0.28, 0.13, 0.24],
+    [-0.16, 0.07, 0.14],
+    [-0.28, 0.84, 0.46],
+  ],
+  [
+    [-0.16, 0.07, 0.14],
+    [0.24, 0.28, 0.02],
+    [-0.28, 0.84, 0.46],
+  ],
+];
+
+const TAIL_FACETS = 3;
+
+/** The fox sitting up (0) and curled up asleep (1). The tail comes round last. */
+export function foxMesh(sleep: number): Facet[] {
+  return FOX.map(([pale, ...awake], facet) => ({
+    points: awake.map((v, i) =>
+      mixVec(v, FOX_ASLEEP[facet][i], facet < TAIL_FACETS ? Math.max(0, sleep * 4 - 3) : sleep),
+    ) as unknown as Facet["points"],
+    pale,
+  }));
 }
