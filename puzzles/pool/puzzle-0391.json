@@ -28,8 +28,8 @@
       "id": "g2",
       "label": "GEOMETRIC REPEATS",
       "items": [
-        "Houndstooth",
-        "Paisley",
+        "Polka Dot",
+        "Greek Key",
         "Chevron",
         "Herringbone"
       ]
@@ -46,12 +46,12 @@
     },
     {
       "id": "g4",
-      "label": "PICTORIAL PRINTS",
+      "label": "RESIST-DYED PATTERNS",
       "items": [
-        "Camouflage",
+        "Tie-Dye",
         "Ikat",
         "Batik",
-        "Animal Print"
+        "Shibori"
       ]
     }
   ]

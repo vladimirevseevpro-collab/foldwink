@@ -26,7 +26,7 @@
       "items": [
         "Tray Table",
         "Overhead Bin",
-        "Reading Light",
+        "Window Shade",
         "Armrest"
       ]
     },
@@ -35,7 +35,7 @@
       "label": "In-flight service items",
       "revealHint": "Service",
       "items": [
-        "Meal Cart",
+        "Snack Box",
         "Pillow",
         "Headphones",
         "Blanket"

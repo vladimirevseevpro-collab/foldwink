@@ -15,17 +15,17 @@
       "id": "group_a",
       "label": "Gier",
       "items": [
-        "Voll, trotzdem mehr",
+        "Teller übervoll",
         "Hamstern ohne Not",
-        "Zweiter Vertrag auch",
-        "Gut genug nie"
+        "Jeden Cent gehortet",
+        "Nie genug bekommen"
       ]
     },
     {
       "id": "group_b",
       "label": "Faulheit",
       "items": [
-        "Morgen erledigt",
+        "Lieber erst morgen",
         "Bett als bester Freund",
         "Aufgabe weitergegeben",
         "Hängematte im Büro"
@@ -38,7 +38,7 @@
         "Blinker gespart",
         "Laut im Zug am Handy",
         "Schlange übersprungen",
-        "Anderen im Weg"
+        "Radweg zugeparkt"
       ]
     },
     {
@@ -46,8 +46,8 @@
       "label": "Eitelkeit",
       "items": [
         "Dreimal im Spiegel",
-        "Neustes Modell sofort",
-        "Foto vor Mona Lisa",
+        "Frisur sitzt immer",
+        "Ständig Selfies",
         "Bewunderung erwartet"
       ]
     }

@@ -23,7 +23,7 @@
         "Atbash",
         "Playfair Cipher"
       ],
-      "revealHint": "CLASSI"
+      "revealHint": "CLASSICAL"
     },
     {
       "id": "g2",
@@ -34,7 +34,7 @@
         "Blowfish",
         "RC4"
       ],
-      "revealHint": "SYMMET"
+      "revealHint": "SYMMETRIC"
     },
     {
       "id": "g3",
@@ -45,7 +45,7 @@
         "Elliptic Curve",
         "ElGamal"
       ],
-      "revealHint": "PUBLIC"
+      "revealHint": "PUBLIC KEY"
     },
     {
       "id": "g4",

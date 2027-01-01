@@ -35,10 +35,10 @@
     },
     {
       "id": "group_c",
-      "label": "Eisberg-Modell",
-      "revealHint": "Oben & verdeckt",
+      "label": "Eisberg-Modell: verdeckter Teil",
+      "revealHint": "Meist unter Wasser",
       "items": [
-        "Sachinhalt",
+        "Ängste",
         "Gefühle",
         "Bedürfnisse",
         "Werte"

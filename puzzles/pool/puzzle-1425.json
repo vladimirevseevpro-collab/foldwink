@@ -19,22 +19,22 @@
     },
     {
       "id": "g2",
-      "label": "Vegetables grown underground",
+      "label": "Root and tuber vegetables",
       "items": [
         "Parsnip",
-        "Turnip",
+        "Carrot",
         "Beetroot",
-        "Swede"
+        "Potato"
       ]
     },
     {
       "id": "g3",
-      "label": "Edible roots of plants",
+      "label": "Roots used as spices",
       "items": [
         "Ginger",
         "Turmeric",
         "Galangal",
-        "Horseradish"
+        "Liquorice"
       ]
     },
     {

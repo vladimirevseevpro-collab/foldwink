@@ -32,7 +32,7 @@
       "revealHint": "METAL",
       "items": [
         "Bronze",
-        "Nickel Alloy",
+        "Copper",
         "Silver",
         "Gold"
       ]
@@ -40,7 +40,7 @@
     {
       "id": "actions",
       "label": "Coin Actions",
-      "revealHint": "FLIP",
+      "revealHint": "ACTION",
       "items": [
         "Flip",
         "Toss",

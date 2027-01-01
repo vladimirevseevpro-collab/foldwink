@@ -31,7 +31,7 @@
       "id": "car_body",
       "label": "Parts of a car body",
       "items": [
-        "Tire",
+        "Fender",
         "Hood",
         "Trunk",
         "Windshield"

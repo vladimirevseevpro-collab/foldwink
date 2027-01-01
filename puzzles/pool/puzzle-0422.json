@@ -23,7 +23,7 @@
         "Schönbrunn Palace",
         "Zwinger Palace"
       ],
-      "revealHint": "BAROQU"
+      "revealHint": "BAROQUE"
     },
     {
       "id": "g2",
@@ -34,7 +34,7 @@
         "Brandenburg Gate",
         "British Museum"
       ],
-      "revealHint": "NEOCLA"
+      "revealHint": "NEOCLASSICAL"
     },
     {
       "id": "g3",
@@ -45,7 +45,7 @@
         "Hôtel Tassel",
         "Empire State Building"
       ],
-      "revealHint": "ART"
+      "revealHint": "NOUVEAU & DECO"
     },
     {
       "id": "g4",
@@ -56,7 +56,7 @@
         "Unité d'Habitation",
         "Seagram Building"
       ],
-      "revealHint": "MODERN"
+      "revealHint": "MODERNIST"
     }
   ]
 }

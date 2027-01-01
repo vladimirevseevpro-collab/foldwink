@@ -38,12 +38,12 @@
         "Rheinradweg",
         "Elberadweg",
         "Donauradweg",
-        "ADFC-Sterne"
+        "Mainradweg"
       ]
     },
     {
       "id": "group_d",
-      "label": "Verkehrsregeln",
+      "label": "Sicher im Verkehr",
       "items": [
         "Fahrradweg",
         "Helm",

@@ -1,6 +1,6 @@
 {
   "id": "de-0250",
-  "title": "Theater Deutschland",
+  "title": "Theater in Deutschland",
   "difficulty": "easy",
   "meta": {
     "theme": "theater",
@@ -16,7 +16,7 @@
       "label": "Berühmte Theater",
       "items": [
         "Berliner Ensemble",
-        "Burgtheater",
+        "Volksbühne",
         "Schaubühne",
         "Thalia Theater"
       ]

@@ -17,7 +17,7 @@
       "revealHint": "Stressreduktion",
       "items": [
         "Bodyscan",
-        "Atemübung",
+        "Acht-Wochen-Kurs",
         "Achtsames Gehen",
         "Kabat-Zinn"
       ]
@@ -25,9 +25,9 @@
     {
       "id": "group_b",
       "label": "Vipassana-Merkmale",
-      "revealHint": "Einsichtsmeditatn.",
+      "revealHint": "Einsicht gewinnen",
       "items": [
-        "Empfindung beobacht.",
+        "Theravada",
         "10-Tage-Schweigen",
         "Anicca",
         "Goenka"
@@ -47,11 +47,11 @@
     {
       "id": "group_d",
       "label": "TM-Merkmale",
-      "revealHint": "Transzendentale M.",
+      "revealHint": "Mit einem Laut",
       "items": [
         "Mantra",
         "Maharishi",
-        "20 Min. 2x tägl.",
+        "Zweimal täglich",
         "Stilles Wiederholen"
       ]
     }

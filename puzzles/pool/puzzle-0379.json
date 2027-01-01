@@ -22,23 +22,23 @@
         "Maillard Reaction",
         "Caramelization",
         "Pyrolysis",
-        "Rendering"
+        "Toasting"
       ]
     },
     {
       "id": "g2",
-      "label": "Fermentation Processes",
+      "label": "Fermented Foods",
       "revealHint": "Ferment",
       "items": [
-        "Yeast Fermentation",
-        "Lactic Acid",
-        "Acetic Acid",
-        "Alcoholic Ferment"
+        "Sourdough",
+        "Kimchi",
+        "Kefir",
+        "Tempeh"
       ]
     },
     {
       "id": "g3",
-      "label": "Emulsification",
+      "label": "Emulsified Sauces",
       "revealHint": "Mix",
       "items": [
         "Aioli",

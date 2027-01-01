@@ -44,7 +44,7 @@
     {
       "id": "triggers",
       "label": "Tethering and triggers",
-      "revealHint": "Fires camera",
+      "revealHint": "Links and syncs",
       "items": [
         "Sync cable",
         "Radio trigger",

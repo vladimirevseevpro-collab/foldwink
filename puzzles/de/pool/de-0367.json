@@ -18,7 +18,7 @@
       "items": [
         "Pilsner Malz",
         "Münchner Malz",
-        "Caramalz",
+        "Karamellmalz",
         "Röstmalz"
       ]
     },
@@ -38,8 +38,8 @@
       "label": "Hefetypen",
       "revealHint": "Gärungsorganismus",
       "items": [
-        "Obergärige",
-        "Untergärige",
+        "Bierhefe",
+        "Weinhefe",
         "Wildhefe",
         "Trockenhefe"
       ]
@@ -52,7 +52,7 @@
         "Maischen",
         "Läutern",
         "Kochen",
-        "Vergärung"
+        "Vergären"
       ]
     }
   ]

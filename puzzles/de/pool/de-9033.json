@@ -17,7 +17,7 @@
       "items": [
         "Geht zum Hühnerstall",
         "Bellt heiser nachts",
-        "Dreht sich im Kreis",
+        "Buschiger Schwanz",
         "Hört Mäuse im Schnee"
       ]
     },
@@ -25,7 +25,7 @@
       "id": "group_b",
       "label": "Biber",
       "items": [
-        "Fällt Bäume mit Zahn",
+        "Fällt Bäume",
         "Baut Damm im Bach",
         "Nagespuren am Stamm",
         "Burg aus Ästen"
@@ -35,18 +35,18 @@
       "id": "group_c",
       "label": "Eule",
       "items": [
-        "Kopf dreht fast rum",
+        "Dreht den Kopf weit",
         "Jagt lautlos bei Nacht",
-        "Schläft mit Augen auf",
-        "Kugelt Knochen aus"
+        "Große runde Augen",
+        "Würgt Gewölle aus"
       ]
     },
     {
       "id": "group_d",
       "label": "Ameise",
       "items": [
-        "Trägt das Fünffache",
-        "Folgt Duftpfad",
+        "Trägt riesige Lasten",
+        "Folgt der Duftspur",
         "Baut unterirdisch",
         "Melkt Blattläuse"
       ]

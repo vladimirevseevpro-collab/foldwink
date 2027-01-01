@@ -27,7 +27,7 @@
       "id": "renaissance",
       "label": "Renaissance Figures",
       "items": [
-        "Dante",
+        "Machiavelli",
         "Galileo",
         "Medici",
         "Columbus"
@@ -37,7 +37,7 @@
       "id": "modern-events",
       "label": "Modern Events",
       "items": [
-        "Moonlanding",
+        "Moon Landing",
         "Cold War",
         "Berlin Wall",
         "Space Race"

@@ -16,7 +16,7 @@
   "groups": [
     {
       "id": "g1",
-      "label": "European Romanticism Writers",
+      "label": "English Romantic Poets",
       "revealHint": "Feeling",
       "items": [
         "Wordsworth",
@@ -44,7 +44,7 @@
         "Baudelaire",
         "Verlaine",
         "Rimbaud",
-        "Mallarme"
+        "Mallarmé"
       ]
     },
     {
@@ -52,10 +52,10 @@
       "label": "Modernist Novelists",
       "revealHint": "Stream",
       "items": [
-        "Virginia Woolf",
-        "James Joyce",
-        "William Faulkner",
-        "Dorothy Richardson"
+        "Woolf",
+        "Joyce",
+        "Faulkner",
+        "Richardson"
       ]
     }
   ]

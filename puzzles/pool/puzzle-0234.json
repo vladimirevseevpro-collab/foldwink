@@ -47,8 +47,8 @@
       "id": "logic-puzzles",
       "label": "Logic Puzzles",
       "items": [
-        "Riddle",
-        "Maze",
+        "River Crossing",
+        "Knights & Knaves",
         "Logic Grid",
         "Syllogism"
       ]

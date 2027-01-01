@@ -52,8 +52,8 @@
     },
     {
       "id": "g4",
-      "label": "Verb Forms",
-      "revealHint": "Morphology",
+      "label": "Non-Finite Verb Forms",
+      "revealHint": "Non-Finite",
       "items": [
         "Gerund",
         "Infinitive",

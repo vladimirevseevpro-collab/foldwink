@@ -13,7 +13,7 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Eichendorff-Bilder",
+      "label": "Gedichte von Eichendorff",
       "revealHint": "Sehnsucht & Wald",
       "items": [
         "Mondnacht",
@@ -24,29 +24,29 @@
     },
     {
       "id": "group_b",
-      "label": "Heine-Bilder",
+      "label": "Gedichte von Heine",
       "revealHint": "Ironie & Romantik",
       "items": [
         "Lorelei",
-        "Du bist wie eine Blume",
+        "Belsazar",
         "Fichtenbaum",
         "Im wunderschönen Mai"
       ]
     },
     {
       "id": "group_c",
-      "label": "Storm-Bilder",
-      "revealHint": "Nordsee Lyrik",
+      "label": "Gedichte von Storm",
+      "revealHint": "Dichter aus Husum",
       "items": [
         "Meeresstrand",
-        "Herbst",
+        "Die Stadt",
         "Abseits",
-        "Lied Harfenmädchen"
+        "Oktoberlied"
       ]
     },
     {
       "id": "group_d",
-      "label": "Rilke-Bilder",
+      "label": "Gedichte von Rilke",
       "revealHint": "Dinggedicht",
       "items": [
         "Der Panther",

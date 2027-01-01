@@ -24,10 +24,10 @@
     },
     {
       "id": "group_b",
-      "label": "Gehirn-Computer-Iface",
+      "label": "Gehirn-Computer-Schnittstelle",
       "revealHint": "Neuralink & BCI",
       "items": [
-        "BCI-Implantat",
+        "Gehirnchip",
         "Elektroden-Array",
         "Neurales Implantat",
         "Gedankensteuerung"
@@ -49,7 +49,7 @@
       "label": "Neue Raumfahrt",
       "revealHint": "Weltraum 2.0",
       "items": [
-        "Raketen-Wiederverw.",
+        "Landende Rakete",
         "Mondstation",
         "Starship",
         "Satelliteninternet"

@@ -25,10 +25,10 @@
     {
       "id": "group_b",
       "label": "Gerechtigkeit",
-      "revealHint": "FAIR IST ALLES",
+      "revealHint": "GLEICHES FÜR ALLE",
       "items": [
         "Gleich große Stücke",
-        "Er fing an nicht ich",
+        "Er hat angefangen",
         "Ich war zuerst da",
         "Das ist nicht fair"
       ]
@@ -39,9 +39,9 @@
       "revealHint": "ICH KANN ALLES SCHAFFEN",
       "items": [
         "Papa hebt alles",
-        "Mit Anlauf über Mond",
-        "Einatmen stoppt Regen",
-        "Augen zu macht blind"
+        "Sprung bis zum Mond",
+        "Ich stoppe den Regen",
+        "Sonne, geh unter!"
       ]
     },
     {
@@ -51,7 +51,7 @@
       "items": [
         "Baum weint",
         "Stein ist traurig",
-        "Wolke schaut böse rein",
+        "Wolke guckt böse",
         "Auto schläft nachts"
       ]
     }

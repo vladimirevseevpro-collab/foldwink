@@ -1,6 +1,6 @@
 {
   "id": "puzzle-0426",
-  "title": "Roman Numerals",
+  "title": "Ways to count",
   "difficulty": "medium",
   "editorialSummary": "Items are numbers expressed in Roman numerals, grouped by magnitude range: 1–9, 10–49, 50–99, 100+. Players must decode the numeral and place it in the right band. False trail: XIV=14 and XL=40 both start with X but land in different groups.",
   "meta": {
@@ -16,47 +16,47 @@
   "groups": [
     {
       "id": "g1",
-      "label": "ROMAN NUMERALS: 1–9",
+      "label": "ROMAN NUMERALS",
       "items": [
-        "III",
-        "[V]",
-        "VII",
-        "IX"
+        "VIII",
+        "XIV",
+        "XXIX",
+        "XLI"
       ],
-      "revealHint": "Single"
+      "revealHint": "Roman"
     },
     {
       "id": "g2",
-      "label": "ROMAN NUMERALS: 10–49",
+      "label": "BINARY NUMBERS",
       "items": [
-        "XIV",
-        "XXI",
-        "XXXIX",
-        "XLII"
+        "101",
+        "110",
+        "1001",
+        "1110"
       ],
-      "revealHint": "Tens"
+      "revealHint": "Binary"
     },
     {
       "id": "g3",
-      "label": "ROMAN NUMERALS: 50–99",
+      "label": "SPANISH NUMBERS",
       "items": [
-        "[L]",
-        "LXVI",
-        "LXXXVIII",
-        "XCIX"
+        "Dos",
+        "Tres",
+        "Cuatro",
+        "Ocho"
       ],
-      "revealHint": "Fifties"
+      "revealHint": "Spanish"
     },
     {
       "id": "g4",
-      "label": "ROMAN NUMERALS: 100+",
+      "label": "ORDINAL NUMBERS",
       "items": [
-        "[C]",
-        "CDXLIV",
-        "MCM",
-        "MMXXIV"
+        "First",
+        "Third",
+        "Fifth",
+        "Tenth"
       ],
-      "revealHint": "Hundreds"
+      "revealHint": "Order"
     }
   ]
 }

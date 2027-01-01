@@ -30,7 +30,7 @@
       "label": "Plants With Chemical Defences",
       "revealHint": "Toxin",
       "items": [
-        "Stinging Nettle",
+        "Foxglove",
         "Poison Ivy",
         "Deadly Nightshade",
         "Giant Hogweed"
@@ -49,12 +49,12 @@
     },
     {
       "id": "g4",
-      "label": "Plants With Mimicry Defences",
+      "label": "Plants That Use Mimicry",
       "revealHint": "Disguise",
       "items": [
         "Living Stone",
         "Passionflower",
-        "Wild Ginger",
+        "White Dead-Nettle",
         "Bee Orchid"
       ]
     }

@@ -23,18 +23,18 @@
         "Collatz Conjecture",
         "Twin Prime Conjecture"
       ],
-      "revealHint": "UNSOLV"
+      "revealHint": "MATHEMATICS"
     },
     {
       "id": "g2",
       "label": "UNSOLVED PHYSICS",
       "items": [
-        "Dark Matter Identity",
-        "Quantum Gravity",
-        "Matter-Antimatter Asymmetry",
+        "Proton Decay",
+        "Strong CP Problem",
+        "Ball Lightning",
         "Turbulence"
       ],
-      "revealHint": "UNSOLV"
+      "revealHint": "PHYSICS"
     },
     {
       "id": "g3",
@@ -45,7 +45,7 @@
         "Ageing Mechanism",
         "Why We Sleep"
       ],
-      "revealHint": "UNSOLV"
+      "revealHint": "LIFE SCIENCE"
     },
     {
       "id": "g4",
@@ -56,7 +56,7 @@
         "Hubble Tension",
         "Cosmic Inflation"
       ],
-      "revealHint": "UNSOLV"
+      "revealHint": "COSMOLOGY"
     }
   ]
 }

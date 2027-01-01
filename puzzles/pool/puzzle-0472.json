@@ -23,7 +23,7 @@
         "Arson",
         "Robbery"
       ],
-      "revealHint": "CRIMIN"
+      "revealHint": "CRIMINAL"
     },
     {
       "id": "g2",
@@ -45,7 +45,7 @@
         "Free Speech",
         "Habeas Corpus"
       ],
-      "revealHint": "CONSTI"
+      "revealHint": "CONSTITUTIONAL"
     },
     {
       "id": "g4",
@@ -56,7 +56,7 @@
         "Consideration",
         "Breach"
       ],
-      "revealHint": "CONTRA"
+      "revealHint": "CONTRACT"
     }
   ]
 }

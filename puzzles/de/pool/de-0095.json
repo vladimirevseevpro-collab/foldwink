@@ -1,6 +1,6 @@
 {
   "id": "de-0095",
-  "title": "Deutsche Erfinder",
+  "title": "Erfinder und Dichter",
   "difficulty": "easy",
   "meta": {
     "theme": "Deutsche Erfinder und Entdecker",
@@ -13,42 +13,42 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Erfinder 17-18. Jh.",
+      "label": "Deutsche Physiker",
       "items": [
-        "Leibniz",
-        "Fahrenheit",
-        "Gutenberg",
-        "Guericke"
+        "Planck",
+        "Röntgen",
+        "Heisenberg",
+        "Hertz"
       ]
     },
     {
       "id": "group_b",
-      "label": "Erfinder 19. Jh.",
+      "label": "Autopioniere",
       "items": [
         "Benz",
-        "Siemens",
-        "Bunsen",
-        "Röntgen"
+        "Daimler",
+        "Maybach",
+        "Diesel"
       ]
     },
     {
       "id": "group_c",
-      "label": "Erfinder 20. Jh.",
+      "label": "Weimarer Klassik",
       "items": [
-        "Einstein",
-        "Zuse",
-        "Hahn",
-        "Ruska"
+        "Goethe",
+        "Schiller",
+        "Herder",
+        "Wieland"
       ]
     },
     {
       "id": "group_d",
-      "label": "Nobelpreisträger",
+      "label": "Literaturnobelpreis",
       "items": [
-        "Planck",
-        "Heisenberg",
-        "Koch",
-        "Mayer"
+        "Hesse",
+        "Böll",
+        "Grass",
+        "Mann"
       ]
     }
   ]

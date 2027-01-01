@@ -1,6 +1,6 @@
 {
   "id": "puzzle-0403",
-  "title": "Constellations by Hemisphere",
+  "title": "Northern and Southern Skies",
   "difficulty": "medium",
   "editorialSummary": "Constellations by sky position and type. False trail: Orion is prominent in the northern winter sky but is not a zodiac constellation — correctly placed with zodiac (it borders the ecliptic). Crux is the Southern Cross, firmly southern.",
   "meta": {
@@ -41,7 +41,7 @@
       "label": "ZODIAC CONSTELLATIONS",
       "revealHint": "Zodiac",
       "items": [
-        "Orion",
+        "Leo",
         "Gemini",
         "Scorpius",
         "Sagittarius"
@@ -49,13 +49,13 @@
     },
     {
       "id": "g4",
-      "label": "PROMINENT SEASONAL (NORTHERN)",
-      "revealHint": "Seasonal",
+      "label": "BRIGHT STARS",
+      "revealHint": "Stars",
       "items": [
-        "Cygnus",
-        "Lyra",
-        "Aquila",
-        "Hercules"
+        "Sirius",
+        "Vega",
+        "Betelgeuse",
+        "Polaris"
       ]
     }
   ]

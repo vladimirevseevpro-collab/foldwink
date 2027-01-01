@@ -26,11 +26,11 @@
     },
     {
       "id": "g2",
-      "label": "WIND EVENTS",
+      "label": "WINDS",
       "items": [
         "Gust",
-        "Squall",
-        "Gale",
+        "Breeze",
+        "Mistral",
         "Sirocco"
       ]
     },

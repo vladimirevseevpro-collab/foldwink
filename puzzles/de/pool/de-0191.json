@@ -33,7 +33,7 @@
     },
     {
       "id": "group_c",
-      "label": "Gesundheitschemie",
+      "label": "Medizin",
       "items": [
         "Aspirin",
         "Antibiotika",
@@ -48,7 +48,7 @@
         "Zement",
         "Beton",
         "Gips",
-        "Silikonfuge"
+        "Mörtel"
       ]
     }
   ]

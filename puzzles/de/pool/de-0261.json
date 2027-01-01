@@ -15,12 +15,12 @@
       "id": "group_a",
       "label": "Mode 19. Jahrhundert",
       "items": [
-        "Biedermeier",
+        "Gehrock",
         "Krinoline",
         "Korsett",
         "Zylinder"
       ],
-      "revealHint": "JAHRHUNDERT"
+      "revealHint": "19. JAHRHUNDERT"
     },
     {
       "id": "group_b",
@@ -31,26 +31,26 @@
         "Schulterpolster",
         "Leggings"
       ],
-      "revealHint": "JAHRHUNDERT"
+      "revealHint": "20. JAHRHUNDERT"
     },
     {
       "id": "group_c",
-      "label": "Heutige Mode",
+      "label": "Mode der Antike",
       "items": [
-        "Streetwear",
-        "Athleisure",
-        "Nachhaltigkeit",
-        "Capsule Wardrobe"
+        "Toga",
+        "Tunika",
+        "Chiton",
+        "Peplos"
       ],
-      "revealHint": "HEUTIGE"
+      "revealHint": "ANTIKE"
     },
     {
       "id": "group_d",
       "label": "Zukunft der Mode",
       "items": [
         "3D-Druck",
-        "Smartfabric",
-        "Recycelfiber",
+        "Smarte Stoffe",
+        "Recyclinggarn",
         "Digitale Mode"
       ],
       "revealHint": "ZUKUNFT"

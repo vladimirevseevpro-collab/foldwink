@@ -19,7 +19,7 @@
         "Elbflorenz",
         "Barockstadt",
         "Zwinger-Stadt",
-        "Frauenkirchen-Stadt"
+        "Stollenstadt"
       ]
     },
     {
@@ -28,8 +28,8 @@
       "revealHint": "Bayerns Hauptstadt",
       "items": [
         "Isar-Athen",
-        "Weltstadt Herz",
-        "Lederhosen-Hptst.",
+        "Millionendorf",
+        "Minga",
         "Oktoberfest-Stadt"
       ]
     },
@@ -51,7 +51,7 @@
       "items": [
         "Domstadt",
         "Rheinmetropole",
-        "Kölsche Metropole",
+        "Colonia",
         "Karnevalsstadt"
       ]
     }

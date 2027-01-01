@@ -9,7 +9,7 @@
   "groups": [
     {
       "id": "g1",
-      "label": "Vessels for people or cargo",
+      "label": "Working boats and ships",
       "items": [
         "Ferry",
         "Tanker",

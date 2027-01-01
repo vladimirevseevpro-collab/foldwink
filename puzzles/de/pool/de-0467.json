@@ -13,7 +13,7 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Alternativmed. Methoden",
+      "label": "Alternative Heilmethoden",
       "revealHint": "Heilungsansätze",
       "items": [
         "Akupunktur",
@@ -24,7 +24,7 @@
     },
     {
       "id": "group_b",
-      "label": "Alternativmed. Mittel",
+      "label": "Alternative Heilmittel",
       "revealHint": "Kräuter & Mittel",
       "items": [
         "Kamille",
@@ -35,19 +35,19 @@
     },
     {
       "id": "group_c",
-      "label": "Grundsätze Alt.med.",
+      "label": "Grundsätze der Alternativmedizin",
       "revealHint": "Prinzipien",
       "items": [
-        "Vis medicatrix",
+        "Selbstheilung",
         "Ganzheitlichkeit",
-        "Ähnliches heilt ähnl.",
+        "Sanfte Heilung",
         "Lebensenergie"
       ]
     },
     {
       "id": "group_d",
-      "label": "Kritik an Alt.med.",
-      "revealHint": "Wiss. Bedenken",
+      "label": "Kritik an der Alternativmedizin",
+      "revealHint": "Einwände",
       "items": [
         "Placebo-Effekt",
         "Fehlende Evidenz",

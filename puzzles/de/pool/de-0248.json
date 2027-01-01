@@ -1,6 +1,6 @@
 {
   "id": "de-0248",
-  "title": "Oper und Operette",
+  "title": "Oper",
   "difficulty": "easy",
   "meta": {
     "theme": "oper-operette",
@@ -35,10 +35,10 @@
       "id": "group_c",
       "label": "Opern-Figuren",
       "items": [
-        "Siegfried",
+        "Papageno",
         "Wotan",
         "Isolde",
-        "Lohengrin"
+        "Brünnhilde"
       ]
     },
     {

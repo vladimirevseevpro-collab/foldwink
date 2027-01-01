@@ -1,6 +1,6 @@
 {
   "id": "puzzle-0528",
-  "title": "Things that Click & Things that Can 'Run'",
+  "title": "Press and Go",
   "difficulty": "medium",
   "meta": {
     "theme": "wave2_puzzle",
@@ -40,8 +40,8 @@
       "items": [
         "Monarch",
         "Tooth",
-        "Tree Top",
-        "Watch Stem"
+        "Tree",
+        "Wristwatch"
       ]
     },
     {

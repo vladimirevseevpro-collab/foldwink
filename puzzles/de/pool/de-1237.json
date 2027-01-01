@@ -8,14 +8,14 @@
   "groups": [
     {
       "id": "bienenstock",
-      "label": "Im Bienenstock",
+      "label": "Erzeugnisse aus dem Bienenstock",
       "items": [
-        "Wabe",
+        "Propolis",
         "Honig",
         "Pollen",
         "Wachs"
       ],
-      "revealHint": "BIENENSTOCK"
+      "revealHint": "ERZEUGNISSE"
     },
     {
       "id": "werkzeug",

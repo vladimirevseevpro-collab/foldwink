@@ -15,12 +15,12 @@
   "groups": [
     {
       "id": "soft",
-      "label": "Soft Cheeses",
+      "label": "Soft Ripened Cheeses",
       "items": [
         "Brie",
         "Camembert",
-        "Ricotta",
-        "Mozzarella"
+        "Taleggio",
+        "Limburger"
       ]
     },
     {
@@ -47,7 +47,7 @@
       "id": "fresh",
       "label": "Fresh Cheeses",
       "items": [
-        "Feta",
+        "Ricotta",
         "Cottage",
         "Queso Fresco",
         "Paneer"

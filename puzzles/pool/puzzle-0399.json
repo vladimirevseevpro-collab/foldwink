@@ -41,10 +41,10 @@
       "label": "PRINTING PRESS TYPES",
       "revealHint": "Press",
       "items": [
-        "Letterpress",
-        "Lithography",
-        "Offset Printing",
-        "Gravure"
+        "Hand Press",
+        "Platen Press",
+        "Cylinder Press",
+        "Rotary Press"
       ]
     },
     {

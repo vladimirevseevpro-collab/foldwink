@@ -14,7 +14,7 @@
     {
       "id": "group_a",
       "label": "Bodentypen",
-      "revealHint": "Bodenarten",
+      "revealHint": "Klassen von Böden",
       "items": [
         "Schwarzerde",
         "Podsol",
@@ -30,7 +30,7 @@
         "Regenwurm",
         "Maulwurf",
         "Collembolen",
-        "Bodenbakterien"
+        "Engerling"
       ]
     },
     {
@@ -46,7 +46,7 @@
     },
     {
       "id": "group_d",
-      "label": "Landwirtschaft Boden",
+      "label": "Ackerbau und Bodenpflege",
       "revealHint": "Acker und Ernte",
       "items": [
         "Düngung",

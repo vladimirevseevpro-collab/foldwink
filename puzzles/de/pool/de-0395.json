@@ -28,7 +28,7 @@
       "revealHint": "Rote-Liste-Status",
       "items": [
         "Ausgestorben",
-        "Vom Aussterben",
+        "Stark gefährdet",
         "Gefährdet",
         "Vorwarnliste"
       ]
@@ -36,7 +36,7 @@
     {
       "id": "group_c",
       "label": "Artenschutzorganisationen",
-      "revealHint": "Schutzorganis.",
+      "revealHint": "Vereine & Verbände",
       "items": [
         "WWF",
         "IUCN",
@@ -46,13 +46,13 @@
     },
     {
       "id": "group_d",
-      "label": "Artenschutz-Methoden",
-      "revealHint": "Wie geschützt wird",
+      "label": "Bedrohte Tierarten",
+      "revealHint": "Seltene Tiere",
       "items": [
-        "Monitoring",
-        "Kryokonservierung",
-        "Ex-situ-Schutz",
-        "Legislation"
+        "Berggorilla",
+        "Schneeleopard",
+        "Sumatra-Tiger",
+        "Feldhamster"
       ]
     }
   ]

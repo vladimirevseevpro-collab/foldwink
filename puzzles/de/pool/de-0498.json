@@ -13,7 +13,7 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Interkult. Konzepte",
+      "label": "Interkulturelle Konzepte",
       "revealHint": "Grundlegendes",
       "items": [
         "Kulturdimensionen",
@@ -30,12 +30,12 @@
         "Machtdistanz",
         "Individualismus",
         "Maskulinität",
-        "Unsicherheitsvermeid."
+        "Zeitorientierung"
       ]
     },
     {
       "id": "group_c",
-      "label": "Kulturelle Missverst.",
+      "label": "Kulturelle Missverständnisse",
       "revealHint": "Typische Fallen",
       "items": [
         "Augenkontakt-Tabu",
@@ -46,13 +46,13 @@
     },
     {
       "id": "group_d",
-      "label": "Interkult. Training",
+      "label": "Interkulturelles Training",
       "revealHint": "Lernen miteinander",
       "items": [
         "Kulturvorbereitung",
         "Rollenspiel",
         "Critical Incidents",
-        "Tandem-Learning"
+        "Sprachtandem"
       ]
     }
   ]

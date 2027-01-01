@@ -27,28 +27,28 @@
       "items": [
         "Sizilianisch",
         "Königsgambit",
-        "Franzosen",
+        "Französisch",
         "Spanisch"
       ]
     },
     {
       "id": "group_c",
-      "label": "Spielbegriffe",
+      "label": "Besondere Züge",
       "items": [
-        "Schach",
+        "Umwandlung",
         "Rochade",
         "En passant",
-        "Patt"
+        "Doppelschritt"
       ]
     },
     {
       "id": "group_d",
-      "label": "Spielregeln",
+      "label": "So endet eine Partie",
       "items": [
-        "Zugzwang",
+        "Patt",
         "Remis",
         "Aufgabe",
-        "Umwandlung"
+        "Matt"
       ]
     }
   ]

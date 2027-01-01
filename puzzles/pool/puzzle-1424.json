@@ -19,7 +19,7 @@
     },
     {
       "id": "g2",
-      "label": "Wetsuit thickness",
+      "label": "Wetsuit types",
       "items": [
         "Shorty",
         "Steamer",
@@ -39,7 +39,7 @@
     },
     {
       "id": "g4",
-      "label": "Surf fins",
+      "label": "Surfboard fin setups",
       "items": [
         "Thruster",
         "Quad",

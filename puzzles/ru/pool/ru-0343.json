@@ -27,7 +27,7 @@
       "label": "Системные",
       "revealHint": "СИСТЕМНЫЕ",
       "items": [
-        "[C]",
+        "Ассемблер",
         "C++",
         "Rust",
         "Go"
@@ -39,7 +39,7 @@
       "revealHint": "ДАННЫЕ",
       "items": [
         "Python",
-        "[R]",
+        "MATLAB",
         "Julia",
         "Scala"
       ]

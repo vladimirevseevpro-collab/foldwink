@@ -39,7 +39,7 @@
       "revealHint": "Forschungsdesigns",
       "items": [
         "Kohortenstudie",
-        "Fall-Kontroll",
+        "Feldstudie",
         "RCT",
         "Meta-Analyse"
       ]
@@ -47,7 +47,7 @@
     {
       "id": "group_d",
       "label": "Bekannte Seuchen",
-      "revealHint": "Bekannte Seuchen",
+      "revealHint": "Große Ausbrüche",
       "items": [
         "Spanische Grippe",
         "Cholera 1831",

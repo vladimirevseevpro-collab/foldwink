@@ -19,7 +19,7 @@
         "ISO 9001",
         "Zertifizierung",
         "Audit",
-        "Prozessorientierung"
+        "ISO 14001"
       ]
     },
     {
@@ -28,8 +28,8 @@
       "revealHint": "Total Quality Mgmt",
       "items": [
         "Kundenorientierung",
-        "Mitarbeiterbeteilig.",
-        "Kontinuierl. Verb.",
+        "Qualitätszirkel",
+        "EFQM-Modell",
         "Qualitätskultur"
       ]
     },
@@ -50,7 +50,7 @@
       "revealHint": "Verschwendung weg",
       "items": [
         "Muda",
-        "Kaizen",
+        "Kanban",
         "5S-Methode",
         "Just in Time"
       ]

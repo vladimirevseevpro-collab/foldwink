@@ -15,7 +15,7 @@
       "items": [
         "Screen panel",
         "Webcam",
-        "Microphone",
+        "Screen bezel",
         "Hinge"
       ]
     },
@@ -26,7 +26,7 @@
       "items": [
         "Keyboard",
         "Touchpad",
-        "Palm rest",
+        "Space bar",
         "Power button"
       ]
     },

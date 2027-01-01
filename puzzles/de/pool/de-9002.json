@@ -1,6 +1,6 @@
 {
   "id": "de-9002",
-  "title": "Geiz in Sprichwörtern",
+  "title": "Allzu menschlich",
   "difficulty": "easy",
   "meta": {
     "theme": "Charaktereigenschaften durch Redewendungen",
@@ -15,18 +15,18 @@
       "id": "group_a",
       "label": "Geiz",
       "items": [
-        "Pfennig dreimal dreht",
+        "Dreht jeden Cent um",
         "Sitzt auf seinem Geld",
         "Rückt nichts raus",
-        "Kein Trinkgeld je"
+        "Gibt nie Trinkgeld"
       ]
     },
     {
       "id": "group_b",
       "label": "Freigiebigkeit",
       "items": [
-        "Mit vollen Händen gibt",
-        "Das Hemd vom Leib",
+        "Gibt gern und viel",
+        "Teilt alles",
         "Sagt nie nein",
         "Tür steht immer offen"
       ]
@@ -37,8 +37,8 @@
       "items": [
         "Gönnt keinem was",
         "Schielt auf andere",
-        "Bleich beim Lob andrer",
-        "Immer vergleichend"
+        "Hasst fremdes Lob",
+        "Vergleicht ständig"
       ]
     },
     {
@@ -46,9 +46,9 @@
       "label": "Hochmut",
       "items": [
         "Schaut von oben herab",
-        "Trägt Nase hoch",
+        "Trägt die Nase hoch",
         "Grüßt kaum zurück",
-        "Fühlt sich über alle"
+        "Hält sich für besser"
       ]
     }
   ]

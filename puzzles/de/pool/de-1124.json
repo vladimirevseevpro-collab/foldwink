@@ -8,10 +8,10 @@
   "groups": [
     {
       "id": "feuermachen",
-      "label": "Zum Feuer machen",
+      "label": "Zum Feuermachen",
       "items": [
         "Holz",
-        "Anzündhütchen",
+        "Anzündwürfel",
         "Streichhölzer",
         "Feuerzeug"
       ]

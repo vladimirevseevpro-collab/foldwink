@@ -28,13 +28,13 @@
     },
     {
       "id": "articles",
-      "label": "Articles",
-      "revealHint": "ARTICLE",
+      "label": "Conjunctions",
+      "revealHint": "CONJUNCTION",
       "items": [
-        "Type A",
-        "An",
-        "The",
-        "Some"
+        "And",
+        "But",
+        "Or",
+        "Yet"
       ]
     },
     {
@@ -42,7 +42,7 @@
       "label": "Pronouns",
       "revealHint": "PRONOUN",
       "items": [
-        "Letter I",
+        "He",
         "You",
         "They",
         "We"

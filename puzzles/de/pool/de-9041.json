@@ -15,9 +15,9 @@
       "id": "group_a",
       "label": "Rabe",
       "items": [
-        "Nuss auf Straße legen",
-        "Beerdigt Gefährten",
-        "Erkennt Spiegel",
+        "Nutzt Stöckchen",
+        "Plant für morgen",
+        "Versteckt Futter",
         "Merkt sich Gesichter"
       ]
     },
@@ -28,26 +28,26 @@
         "Ruft sich beim Namen",
         "Lehrt Jungen Tricks",
         "Werkzeug aus Schwamm",
-        "Trauert um Tote"
+        "Ortet per Echo"
       ]
     },
     {
       "id": "group_c",
       "label": "Elefant",
       "items": [
-        "Vergisst nie Weg",
-        "Hilft Verletzten",
+        "Vergisst keinen Weg",
+        "Wedelt mit Ohren",
         "Malt mit Rüssel",
-        "Findet alte Knochen"
+        "Folgt der Leitkuh"
       ]
     },
     {
       "id": "group_d",
       "label": "Oktopus",
       "items": [
-        "Öffnet Verschluss",
+        "Öffnet Schraubgläser",
         "Schläft träumend",
-        "Tarnt blitzschnell",
+        "Tarnt sich sofort",
         "Baut Muschelfestung"
       ]
     }

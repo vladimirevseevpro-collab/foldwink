@@ -9,7 +9,7 @@
   "groups": [
     {
       "id": "g1",
-      "label": "Energy sources",
+      "label": "Renewable energy sources",
       "items": [
         "Solar",
         "Wind",
@@ -29,12 +29,12 @@
     },
     {
       "id": "g3",
-      "label": "Power plant types",
+      "label": "Fuels you burn",
       "items": [
         "Coal",
-        "Nuclear",
-        "Hydro",
-        "Biomass"
+        "Natural Gas",
+        "Diesel",
+        "Firewood"
       ]
     },
     {
@@ -43,8 +43,8 @@
       "items": [
         "Lithium-ion",
         "Lead-acid",
-        "Nickel-metal",
-        "Sodium"
+        "Nickel-cadmium",
+        "Sodium-ion"
       ]
     }
   ]

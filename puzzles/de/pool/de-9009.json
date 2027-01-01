@@ -1,6 +1,6 @@
 {
   "id": "de-9009",
-  "title": "Wissenschaft verändert Welt",
+  "title": "Wissenschaft verändert die Welt",
   "difficulty": "easy",
   "meta": {
     "theme": "Wissenschaftliche Umbrüche",
@@ -25,7 +25,7 @@
       "id": "group_b",
       "label": "Genetik",
       "items": [
-        "Erbsengarten Mendel",
+        "Mendels Erbsen",
         "Doppelhelix entdeckt",
         "Erbgut sequenziert",
         "Klonschaf Dolly"

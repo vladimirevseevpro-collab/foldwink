@@ -1,6 +1,6 @@
 {
   "id": "de-0500",
-  "title": "Was kommt nach der KI?",
+  "title": "KI und ihre Zukunft",
   "difficulty": "medium",
   "meta": {
     "theme": "ki",
@@ -13,46 +13,46 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Superintelligenz",
-      "revealHint": "Übermenschl. KI",
+      "label": "KI-Vordenker",
+      "revealHint": "Kluge Köpfe",
       "items": [
         "Bostrom",
-        "Paperclip-Problem",
-        "Intelligenzexplosion",
-        "Kontrollproblem"
+        "Kurzweil",
+        "Turing",
+        "Hinton"
       ]
     },
     {
       "id": "group_b",
-      "label": "AGI-Konzepte",
-      "revealHint": "Allgemeine KI",
+      "label": "KI-Assistenten",
+      "revealHint": "Chatten mit KI",
       "items": [
-        "Allgemeine KI",
-        "Transfer Learning",
-        "Common Sense",
-        "World Model"
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "Copilot"
       ]
     },
     {
       "id": "group_c",
-      "label": "Singularitäts-Ideen",
-      "revealHint": "KI-Singularität",
+      "label": "KI und Roboter im Film",
+      "revealHint": "Im Kino",
       "items": [
-        "Ray Kurzweil",
-        "Techn. Singularität",
-        "Hirn-Upload",
-        "Posthumanismus"
+        "HAL 9000",
+        "Terminator",
+        "WALL-E",
+        "R2-D2"
       ]
     },
     {
       "id": "group_d",
-      "label": "KI-Ethik-Konzepte",
-      "revealHint": "Moral & Kontrolle",
+      "label": "Ängste rund um KI",
+      "revealHint": "Sorgen & Risiken",
       "items": [
-        "Alignment",
-        "AI Safety",
-        "Werteproblem",
-        "Transparenzgebot"
+        "Jobverlust",
+        "Kontrollverlust",
+        "Deepfakes",
+        "Überwachung"
       ]
     }
   ]

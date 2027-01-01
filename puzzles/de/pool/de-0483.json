@@ -35,13 +35,13 @@
     },
     {
       "id": "group_c",
-      "label": "Sicherheits-Begriffe",
-      "revealHint": "Fachvokabular",
+      "label": "Hacker-Typen",
+      "revealHint": "Wer dahintersteckt",
       "items": [
-        "Zero-Day-Exploit",
-        "Payload",
-        "Vulnerability",
-        "Penetrationstest"
+        "White Hat",
+        "Black Hat",
+        "Script Kiddie",
+        "Hacktivist"
       ]
     },
     {

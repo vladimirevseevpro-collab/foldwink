@@ -33,7 +33,7 @@
     },
     {
       "id": "group_c",
-      "label": "Spieler-Begriffe",
+      "label": "Schläge im Tennis",
       "items": [
         "Aufschlag",
         "Return",
@@ -43,7 +43,7 @@
     },
     {
       "id": "group_d",
-      "label": "Spielbegriffe",
+      "label": "Begriffe beim Zählen",
       "items": [
         "Vorteil",
         "Einstand",

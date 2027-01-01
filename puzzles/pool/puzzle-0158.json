@@ -17,7 +17,7 @@
     {
       "id": "illumin",
       "label": "Light (illumination)",
-      "revealHint": "Illumin",
+      "revealHint": "Glow",
       "items": [
         "Lantern",
         "Candle",

@@ -33,17 +33,17 @@
     },
     {
       "id": "g3_wax_seals",
-      "label": "Wax Seal Motifs",
+      "label": "Parts of a Castle",
       "items": [
-        "Laurel",
-        "Raven",
-        "Keyhole",
-        "Compass"
+        "Moat",
+        "Drawbridge",
+        "Turret",
+        "Battlement"
       ]
     },
     {
       "id": "g4_ocean_zones",
-      "label": "Deep Ocean Zones",
+      "label": "Ocean Zones",
       "items": [
         "Sunlight",
         "Twilight",

@@ -17,7 +17,7 @@
       "items": [
         "Haydn beim Fürsten",
         "Sonatensatzform",
-        "Klaviertrio im Salon",
+        "Mozart in Wien",
         "Thema mit Variationen"
       ]
     },
@@ -27,8 +27,8 @@
       "items": [
         "Fehlfarben singen",
         "Synthesizer vorn",
-        "Nena '99 Luftballons'",
-        "Deutsch als Pop"
+        "99 Luftballons",
+        "Pop auf Deutsch"
       ]
     },
     {
@@ -45,8 +45,8 @@
       "id": "group_d",
       "label": "Kammermusik",
       "items": [
-        "Streichquartett op. 18",
-        "Vier Spieler ein Raum",
+        "Streichquartett",
+        "Nur vier Musiker",
         "Ohne Dirigent",
         "Intimes Konzert"
       ]

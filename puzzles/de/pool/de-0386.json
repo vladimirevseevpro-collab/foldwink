@@ -19,7 +19,7 @@
         "Homo erectus",
         "Neandertaler",
         "Homo habilis",
-        "Denisova"
+        "Denisova-Mensch"
       ]
     },
     {
@@ -38,9 +38,9 @@
       "label": "Gesellschaftsformen",
       "revealHint": "Soziale Strukturen",
       "items": [
-        "Nomaden",
-        "Sesshaft",
-        "Stammesgesell.",
+        "Horde",
+        "Staat",
+        "Stamm",
         "Häuptlingstum"
       ]
     },
@@ -51,7 +51,7 @@
       "items": [
         "Kulturrelativismus",
         "Ethnozentrismus",
-        "Participant Obs.",
+        "Ethnografie",
         "Feldarbeit"
       ]
     }

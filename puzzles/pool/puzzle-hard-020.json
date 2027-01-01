@@ -32,7 +32,7 @@
       "revealHint": "Market",
       "items": [
         "Contraband",
-        "Smuggle",
+        "Smuggling",
         "Underground",
         "Counterfeit"
       ]
@@ -53,7 +53,7 @@
       "label": "Black box (flight)",
       "revealHint": "Flight",
       "items": [
-        "Cockpit Voice",
+        "Cockpit Audio",
         "Data Recorder",
         "Crash",
         "Investigation"

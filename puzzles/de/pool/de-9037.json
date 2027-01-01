@@ -27,7 +27,7 @@
       "items": [
         "Kabine buchen",
         "Auto unter Deck",
-        "Seekrank am Reling",
+        "Möwen an der Reling",
         "Leinen loswerfen"
       ]
     },
@@ -35,10 +35,10 @@
       "id": "group_c",
       "label": "Reisebus",
       "items": [
-        "Koffer im Bauch",
-        "Kissen am Nacken",
-        "Pause auf Rastplatz",
-        "Reiseführer gibt Mikro"
+        "Koffer im Laderaum",
+        "Busfahrer begrüßen",
+        "Pause am Rastplatz",
+        "Reiseleiter am Mikro"
       ]
     },
     {
@@ -47,7 +47,7 @@
       "items": [
         "Packtaschen beidseitig",
         "Reifen pumpen morgens",
-        "Karte ans Lenker",
+        "Karte am Lenker",
         "Hosenbein einrollen"
       ]
     }

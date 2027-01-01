@@ -43,7 +43,7 @@
     },
     {
       "id": "notices",
-      "label": "Published corrections notices",
+      "label": "Published correction notices",
       "revealHint": "Notices",
       "items": [
         "Erratum",

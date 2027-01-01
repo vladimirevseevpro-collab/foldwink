@@ -43,10 +43,10 @@
     },
     {
       "id": "group_d",
-      "label": "Wahrzeichen",
+      "label": "Museen",
       "items": [
-        "Stadtmusikanten",
-        "Schüttinghaus",
+        "Übersee-Museum",
+        "Focke-Museum",
         "Kunsthalle",
         "Universum"
       ]

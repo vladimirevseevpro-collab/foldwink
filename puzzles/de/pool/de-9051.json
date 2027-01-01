@@ -17,7 +17,7 @@
       "revealHint": "KURS HALTEN AUF SEE",
       "items": [
         "Kompass ablesen",
-        "Sextant an Horizont",
+        "Sextant ansetzen",
         "Seekarte falten",
         "Strömung einrechnen"
       ]
@@ -28,9 +28,9 @@
       "revealHint": "SCHIFF MACHT FEST",
       "items": [
         "Kette rasselt runter",
-        "Tiefe lotsen zuerst",
-        "Schaukelbucht wählen",
-        "Wache halten nachts"
+        "Tiefe ausloten",
+        "Ruhige Bucht suchen",
+        "Nachts Wache halten"
       ]
     },
     {
@@ -39,9 +39,9 @@
       "revealHint": "WIND IM TUCH NUTZEN",
       "items": [
         "Fall hochziehen",
-        "Schot dichtziehen",
-        "Baum ausschießen",
-        "Fock anluvend einholen"
+        "Schot dichtholen",
+        "Großsegel hissen",
+        "Fock ausrollen"
       ]
     },
     {
@@ -50,8 +50,8 @@
       "revealHint": "HILFERUF AUF WASSER",
       "items": [
         "Rakete abfeuern",
-        "Epirb aktivieren",
-        "Pumpe im Kielraum",
+        "Rettungsinsel lösen",
+        "Wasser abpumpen",
         "Mayday dreimal rufen"
       ]
     }

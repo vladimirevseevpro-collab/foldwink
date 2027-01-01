@@ -28,14 +28,14 @@
       "revealHint": "Gesamtwirtschaft",
       "items": [
         "BIP",
-        "Inflation",
+        "Konjunktur",
         "Arbeitslosigkeit",
         "Handelsbilanz"
       ]
     },
     {
       "id": "group_c",
-      "label": "Verhaltensökon. Begriffe",
+      "label": "Verhaltensökonomie",
       "revealHint": "Irrational handeln",
       "items": [
         "Nudging",
@@ -51,7 +51,7 @@
       "items": [
         "Leitzins",
         "Geldmenge",
-        "Quantitative Lockr.",
+        "Notenbank",
         "Liquidität"
       ]
     }

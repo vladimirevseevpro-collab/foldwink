@@ -37,9 +37,9 @@
       "id": "cargo-goods",
       "label": "Cargo Goods",
       "items": [
-        "Spices",
+        "Silk",
         "Timber",
-        "Sugar",
+        "Cotton",
         "Gunpowder"
       ]
     }

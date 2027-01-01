@@ -14,11 +14,11 @@
     {
       "id": "group_a",
       "label": "HACCP-Konzept",
-      "revealHint": "Gefahrenanalyse",
+      "revealHint": "Hygiene im Betrieb",
       "items": [
         "Gefahrenanalyse",
-        "Krit. Kontrollpunkte",
-        "Überwachung CCP",
+        "Kontrollpunkte",
+        "Grenzwerte",
         "Korrekturmaßnahmen"
       ]
     },
@@ -50,9 +50,9 @@
       "revealHint": "Wo kommt es her?",
       "items": [
         "Losnummer",
-        "QR-Code Lebensmittel",
+        "QR-Code",
         "Lieferschein",
-        "Chargennummer"
+        "Strichcode"
       ]
     }
   ]

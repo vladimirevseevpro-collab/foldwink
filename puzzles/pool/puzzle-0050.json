@@ -27,10 +27,10 @@
       "id": "moves",
       "label": "Special Moves",
       "items": [
-        "Castle",
-        "Promote",
+        "Castling",
+        "Promotion",
         "En Passant",
-        "Kingside Castle"
+        "Double Step"
       ]
     },
     {

@@ -1,6 +1,6 @@
 {
   "id": "de-9043",
-  "title": "Hafen und Abfahrt",
+  "title": "Reisende unterwegs",
   "difficulty": "easy",
   "meta": {
     "theme": "Reisemuster verschiedener Passagiere",
@@ -25,8 +25,8 @@
       "id": "group_b",
       "label": "Geschäftsreisender",
       "items": [
-        "Handgepäck nur",
-        "Lounge vor Gate",
+        "Nur mit Handgepäck",
+        "Wartet in der Lounge",
         "Handy nie weg",
         "Rechnung für Firma"
       ]
@@ -37,8 +37,8 @@
       "items": [
         "Bus wartet pünktlich",
         "Reiseleiter vorneweg",
-        "Mittagessen im Paket",
-        "Koffer trägt Träger"
+        "Lunchpaket für alle",
+        "Koffer wird getragen"
       ]
     },
     {
@@ -47,7 +47,7 @@
       "items": [
         "Wickelraum gesucht",
         "Snacks für Weg dabei",
-        "Flug in der Nacht",
+        "Kuscheltier dabei",
         "Kindersitz im Mietauto"
       ]
     }

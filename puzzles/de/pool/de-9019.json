@@ -16,7 +16,7 @@
       "label": "Neid",
       "revealHint": "FREMDES GLÜCK SCHMERZT",
       "items": [
-        "Gönnt Preis nicht",
+        "Gönnt keinen Preis",
         "Fremder Erfolg bitter",
         "Neuwagen des Nachbarn",
         "Lob für andere stört"
@@ -41,7 +41,7 @@
         "Schultern gezuckt",
         "Gut oder schlecht egal",
         "Liest nicht zu Ende",
-        "Fragt danach nie"
+        "Fragt nie danach"
       ]
     },
     {
@@ -50,8 +50,8 @@
       "revealHint": "ANDERER SCHMERZ BERÜHRT",
       "items": [
         "Weint bei Unglück mit",
-        "Stunde zugehört",
-        "Tut was möglich ist",
+        "Stundenlang zugehört",
+        "Hilft, wo es geht",
         "Fühlt Verlust mit"
       ]
     }

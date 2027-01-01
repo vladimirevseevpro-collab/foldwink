@@ -39,13 +39,13 @@
     },
     {
       "id": "shared_room_items",
-      "label": "Items for a shelter's shared room",
-      "revealHint": "SHARED ROOM",
+      "label": "Items in a shelter's shared kitchen",
+      "revealHint": "KITCHEN",
       "items": [
         "Kettle",
         "Cup",
-        "Chair",
-        "Charger"
+        "Fridge",
+        "Microwave"
       ]
     }
   ],

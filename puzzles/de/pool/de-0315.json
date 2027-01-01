@@ -1,6 +1,6 @@
 {
   "id": "de-0315",
-  "title": "Nietzsche-Konzepte",
+  "title": "Rund um Nietzsche",
   "difficulty": "medium",
   "meta": {
     "theme": "Nietzsche",
@@ -16,9 +16,9 @@
       "label": "Nietzsche Hauptwerke",
       "revealHint": "Bekannte Bücher",
       "items": [
-        "Also sprach Zarathus.",
-        "Jenseits von Gut",
-        "Geburt Tragödie",
+        "Morgenröte",
+        "Der Antichrist",
+        "Götzendämmerung",
         "Ecce Homo"
       ]
     },
@@ -41,18 +41,18 @@
         "Zarathustra",
         "Dionysos",
         "Apollon",
-        "Letzte Mensch"
+        "Letzter Mensch"
       ]
     },
     {
       "id": "group_d",
-      "label": "Nietzsche Aphorismenthemen",
-      "revealHint": "Kurze Gedanken",
+      "label": "Nietzsches Freunde und Vorbilder",
+      "revealHint": "Echte Menschen",
       "items": [
-        "Moral",
-        "Wahrheit",
-        "Kunst",
-        "Religion"
+        "Richard Wagner",
+        "Lou Salomé",
+        "Paul Rée",
+        "Schopenhauer"
       ]
     }
   ]

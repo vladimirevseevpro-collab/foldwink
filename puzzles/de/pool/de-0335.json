@@ -24,13 +24,13 @@
     },
     {
       "id": "group_b",
-      "label": "Chirurgie behandelt",
+      "label": "Chirurgische Eingriffe",
       "revealHint": "Mit Operation",
       "items": [
         "Appendektomie",
         "Bypass",
         "Transplantation",
-        "Fraktur"
+        "Amputation"
       ]
     },
     {

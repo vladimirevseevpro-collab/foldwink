@@ -18,7 +18,7 @@
       "items": [
         "Zeitdilatation",
         "Längenkontraktion",
-        "Relativität Gleichz.",
+        "E=mc²",
         "Lichtgeschwindigkeit"
       ]
     },
@@ -41,18 +41,18 @@
         "Michelson-Morley",
         "Eddington 1919",
         "Hafele-Keating",
-        "Perihelverschiebung"
+        "Pound-Rebka"
       ]
     },
     {
       "id": "group_d",
-      "label": "Relativitäts-Folgerungen",
-      "revealHint": "Konsequenzen",
+      "label": "Einsteins Leben",
+      "revealHint": "Seine Biografie",
       "items": [
-        "E=mc²",
-        "GPS-Korrektur",
-        "Gravit.rotverschieb.",
-        "Zwillingsparadoxon"
+        "Geburt in Ulm",
+        "Patentamt Bern",
+        "Princeton",
+        "Nobelpreis 1921"
       ]
     }
   ]

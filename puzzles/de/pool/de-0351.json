@@ -30,7 +30,7 @@
         "Vogelperspektive",
         "Froschperspektive",
         "Augenhöhe",
-        "Schräge"
+        "Obersicht"
       ]
     },
     {
@@ -41,13 +41,13 @@
         "Parallelmontage",
         "Match Cut",
         "Jump Cut",
-        "Cross-Cutting"
+        "Überblendung"
       ]
     },
     {
       "id": "group_d",
-      "label": "Filmbewegungen",
-      "revealHint": "Kamerabewegung",
+      "label": "Kamerabewegungen",
+      "revealHint": "Bewegtes Bild",
       "items": [
         "Schwenk",
         "Fahrt",

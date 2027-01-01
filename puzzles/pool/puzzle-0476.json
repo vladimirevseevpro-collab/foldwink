@@ -21,8 +21,8 @@
       "items": [
         "Youngest Son",
         "Cinderella",
-        "Jack",
-        "Little Tailor"
+        "Red Riding Hood",
+        "Snow White"
       ]
     },
     {
@@ -42,7 +42,7 @@
       "revealHint": "Helper",
       "items": [
         "Fairy Godmother",
-        "Talking Animal",
+        "Kind Huntsman",
         "Wise Old Man",
         "Magic Fish"
       ]
@@ -52,10 +52,10 @@
       "label": "THE TRICKSTER",
       "revealHint": "Trick",
       "items": [
-        "Tom Thumb",
+        "Br'er Rabbit",
         "Puss in Boots",
-        "Rumpelstiltskin",
-        "Clever Gretel"
+        "Anansi",
+        "Reynard the Fox"
       ]
     }
   ]

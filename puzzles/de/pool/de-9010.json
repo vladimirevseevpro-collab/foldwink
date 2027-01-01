@@ -16,7 +16,7 @@
       "label": "Täuschung",
       "items": [
         "Sand in die Augen",
-        "Blauen Dunst gemacht",
+        "Blauer Dunst",
         "Schöner Schein außen",
         "Falsches Lächeln"
       ]
@@ -38,17 +38,17 @@
         "Messer in den Rücken",
         "Freunde ausgeliefert",
         "Seite gewechselt",
-        "Vertrauen gebrochen"
+        "Geheimnis verkauft"
       ]
     },
     {
       "id": "group_d",
       "label": "Loyalität",
       "items": [
-        "Hält was er verspricht",
-        "Steht zu seinem Wort",
+        "Hält zur Familie",
+        "Steht zum Freund",
         "Bleibt in der Not",
-        "Kein Wackeln bei Druck"
+        "Geht mit durch Feuer"
       ]
     }
   ]

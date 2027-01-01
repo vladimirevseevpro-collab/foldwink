@@ -33,17 +33,17 @@
     },
     {
       "id": "group_c",
-      "label": "Über 200.000 Einwohner",
+      "label": "Kleinstädte",
       "items": [
-        "Dresden",
-        "Hannover",
-        "Nürnberg",
-        "Bremen"
+        "Füssen",
+        "Cochem",
+        "Monschau",
+        "Rüdesheim"
       ]
     },
     {
       "id": "group_d",
-      "label": "Große Mittelstädte",
+      "label": "Rund 300.000 Einwohner",
       "items": [
         "Augsburg",
         "Wiesbaden",

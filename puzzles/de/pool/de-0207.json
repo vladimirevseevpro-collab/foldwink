@@ -33,12 +33,12 @@
     },
     {
       "id": "group_c",
-      "label": "Wendepunkte",
+      "label": "Alliierte Konferenzen",
       "items": [
-        "Kriegseintritt USA",
-        "Normandie",
-        "Midway",
-        "Atombombe"
+        "Jalta",
+        "Teheran",
+        "Casablanca",
+        "Potsdam"
       ]
     },
     {

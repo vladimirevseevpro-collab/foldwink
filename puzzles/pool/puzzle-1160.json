@@ -7,7 +7,7 @@
       "id": "aerial-acts",
       "label": "Aerial Acts",
       "items": [
-        "Trapeze Artist",
+        "Trapeze",
         "Aerial Silks",
         "Aerial Hoop",
         "Cloud Swing"
@@ -35,9 +35,9 @@
     },
     {
       "id": "circus-lights-music",
-      "label": "Circus Lights and Music",
+      "label": "Circus Music",
       "items": [
-        "Spotlight",
+        "Trombone",
         "Calliope",
         "Drum Roll",
         "Fanfare"

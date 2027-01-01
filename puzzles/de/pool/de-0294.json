@@ -28,7 +28,7 @@
         "Eigenheim",
         "Eigentumswohnung",
         "Grundbuch",
-        "Grundschuld"
+        "Grundsteuer"
       ]
     },
     {
@@ -43,12 +43,12 @@
     },
     {
       "id": "group_d",
-      "label": "Mieterrechte",
+      "label": "Räume der Wohnung",
       "items": [
-        "Mietvertrag",
-        "Kündigung",
-        "Schönheitsreparatur",
-        "Mietminderung"
+        "Küche",
+        "Badezimmer",
+        "Schlafzimmer",
+        "Flur"
       ]
     }
   ]

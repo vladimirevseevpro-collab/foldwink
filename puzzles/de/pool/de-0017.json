@@ -17,8 +17,8 @@
       "items": [
         "Herd",
         "Backofen",
-        "Mikrowelle",
-        "Fritteuse"
+        "Kochfeld",
+        "Dampfgarer"
       ]
     },
     {
@@ -48,7 +48,7 @@
         "Messer",
         "Brotmesser",
         "Gemüsehobel",
-        "Dosenöffner"
+        "Küchenschere"
       ]
     }
   ]

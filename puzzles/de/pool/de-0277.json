@@ -16,7 +16,7 @@
       "label": "Anbauregionen",
       "items": [
         "Rheinhessen",
-        "Franken",
+        "Niedersachsen",
         "Bayern",
         "Brandenburg"
       ]
@@ -35,8 +35,8 @@
       "id": "group_c",
       "label": "Landwirtschaftsmethoden",
       "items": [
-        "Ökologisch",
-        "Konventionell",
+        "Ökolandbau",
+        "Fruchtfolge",
         "Bewässerung",
         "Pflanzenschutz"
       ]

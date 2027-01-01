@@ -20,7 +20,7 @@
         "Euro",
         "Pound",
         "Krona",
-        "Franc"
+        "Zloty"
       ]
     },
     {
@@ -49,7 +49,7 @@
       "items": [
         "Drachma",
         "Guilder",
-        "Lira",
+        "Ducat",
         "Mark"
       ]
     }

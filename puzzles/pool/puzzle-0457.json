@@ -26,7 +26,7 @@
     },
     {
       "id": "g2",
-      "label": "PROOFING",
+      "label": "SHAPING & PROOFING",
       "items": [
         "Bulk Proof",
         "Fold",
@@ -39,18 +39,18 @@
       "label": "BAKING",
       "items": [
         "Score",
-        "Steam Inject",
-        "Bloom",
+        "Steam",
+        "Oven Spring",
         "Crust"
       ]
     },
     {
       "id": "g4",
-      "label": "COOLING",
+      "label": "AFTER BAKING",
       "items": [
-        "Rest",
+        "Cool Down",
         "Slice",
-        "Cool Rack",
+        "Wire Rack",
         "Store"
       ]
     }

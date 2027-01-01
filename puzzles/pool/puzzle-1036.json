@@ -10,7 +10,7 @@
   "groups": [
     {
       "id": "roots",
-      "label": "Tubers and taproots",
+      "label": "Root vegetables",
       "revealHint": "Underground",
       "items": [
         "Carrot",
@@ -49,7 +49,7 @@
         "Tomato",
         "Cucumber",
         "Zucchini",
-        "Aubergine"
+        "Eggplant"
       ]
     }
   ]

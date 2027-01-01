@@ -38,17 +38,17 @@
         "Orchidee",
         "Anthurie",
         "Usambaraveilchen",
-        "Kalanchoe"
+        "Begonie"
       ]
     },
     {
       "id": "group_d",
-      "label": "Luftpflanzen",
+      "label": "Fleischfressende Pflanzen",
       "items": [
-        "Tillandsia",
-        "Bromelien",
-        "Spanisches Moos",
-        "Luftwurzel"
+        "Venusfliegenfalle",
+        "Sonnentau",
+        "Kannenpflanze",
+        "Fettkraut"
       ]
     }
   ]

@@ -9,7 +9,7 @@
   "groups": [
     {
       "id": "g1",
-      "label": "Pool depth markers",
+      "label": "Areas of a pool",
       "items": [
         "Shallow End",
         "Deep End",

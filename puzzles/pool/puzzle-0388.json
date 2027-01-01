@@ -29,16 +29,16 @@
       "label": "GROUND COVERS",
       "items": [
         "Ajuga",
-        "Creeping Thyme",
+        "Moss",
         "Sedum",
-        "Vinca"
+        "Pachysandra"
       ]
     },
     {
       "id": "g3",
       "label": "FLOWERING SHRUBS",
       "items": [
-        "Lavender",
+        "Azalea",
         "Forsythia",
         "Weigela",
         "Buddleia"

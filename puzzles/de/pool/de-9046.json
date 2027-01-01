@@ -17,9 +17,9 @@
       "revealHint": "STAB GIBT DEN TAKT",
       "items": [
         "Taktstock heben",
-        "Orchester mit Blick",
+        "Orchester im Blick",
         "Partitur auswendig",
-        "Einsatz geben stumm"
+        "Stumm Einsatz geben"
       ]
     },
     {
@@ -27,10 +27,10 @@
       "label": "Hebamme",
       "revealHint": "ERSTE HÄNDE BEI GEBURT",
       "items": [
-        "Nacht um drei Uhr wach",
+        "Herztöne abhören",
         "Atemübung anleiten",
         "Neugeborenes halten",
-        "Maß und Gewicht"
+        "Säugling wiegen"
       ]
     },
     {

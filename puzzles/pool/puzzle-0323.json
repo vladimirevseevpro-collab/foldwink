@@ -27,13 +27,13 @@
     },
     {
       "id": "g2",
-      "label": "Convection Cooking Techniques",
+      "label": "Hot-Air Cooking Techniques",
       "revealHint": "Airflow",
       "items": [
         "Baking",
         "Roasting",
-        "Steaming",
-        "Deep-Frying"
+        "Air-Frying",
+        "Dehydrating"
       ]
     },
     {

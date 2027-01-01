@@ -17,10 +17,10 @@
       "items": [
         "Lancelot",
         "Gawain",
-        "Percival",
+        "Parzival",
         "Tristan"
       ],
-      "revealHint": "TAFELRUNDE"
+      "revealHint": "RITTER"
     },
     {
       "id": "group_b",
@@ -31,7 +31,7 @@
         "Tintagel",
         "Glastonbury"
       ],
-      "revealHint": "ARTUS"
+      "revealHint": "ORTE"
     },
     {
       "id": "group_c",

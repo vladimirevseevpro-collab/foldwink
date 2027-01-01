@@ -43,11 +43,11 @@
     },
     {
       "id": "group_d",
-      "label": "Käse- und Wurststand",
+      "label": "Käsestand",
       "items": [
         "Bergkäse",
-        "Salami",
-        "Schinken",
+        "Camembert",
+        "Ziegenkäse",
         "Gouda"
       ]
     }

@@ -13,13 +13,13 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "PKW steht für …",
-      "revealHint": "Kraftfahrzeug",
+      "label": "Verkehrs-Kürzel",
+      "revealHint": "Auto und Straße",
       "items": [
-        "Personenkraft",
-        "Wagen",
-        "Privat",
-        "Kraftwagen"
+        "PKW",
+        "LKW",
+        "TÜV",
+        "StVO"
       ]
     },
     {

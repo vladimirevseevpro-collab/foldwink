@@ -13,46 +13,46 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Bedeutung von Rot",
-      "revealHint": "Viele Bedeutungen",
+      "label": "Rottöne",
+      "revealHint": "Farbe der Liebe",
       "items": [
-        "Liebe (Westen)",
-        "Glück (China)",
-        "Gefahr (Straße)",
-        "Revolution"
+        "Zinnober",
+        "Karmin",
+        "Purpur",
+        "Scharlach"
       ]
     },
     {
       "id": "group_b",
-      "label": "Bedeutung von Blau",
+      "label": "Blautöne",
       "revealHint": "Himmel & Tiefe",
       "items": [
-        "Treue (Deutschland)",
-        "Trauer (Iran)",
-        "Frieden",
-        "Göttlichkeit"
+        "Ultramarin",
+        "Kobalt",
+        "Indigo",
+        "Azur"
       ]
     },
     {
       "id": "group_c",
-      "label": "Bedeutung von Gelb",
-      "revealHint": "Sonne & Warnung",
+      "label": "Gelbtöne",
+      "revealHint": "Sonne & Licht",
       "items": [
-        "Freude (westl.)",
-        "Neid (Frz.)",
-        "Heiligkeit (Indien)",
-        "Warnung (Verkehr)"
+        "Ocker",
+        "Safran",
+        "Vanille",
+        "Senf"
       ]
     },
     {
       "id": "group_d",
-      "label": "Bedeutung von Schwarz",
-      "revealHint": "Dunkel & Würde",
+      "label": "Schwarz wie …",
+      "revealHint": "Ganz dunkel",
       "items": [
-        "Trauer (Europa)",
-        "Eleganz (Mode)",
-        "Böses (Märchen)",
-        "Würde (Japan)"
+        "Pech",
+        "Ruß",
+        "Ebenholz",
+        "Kohle"
       ]
     }
   ]

@@ -28,12 +28,12 @@
     },
     {
       "id": "craft",
-      "label": "Craft Supplies",
+      "label": "Sewing Supplies",
       "items": [
-        "Scissors",
-        "Glue",
-        "Tape",
-        "Ribbon"
+        "Needle",
+        "Thread",
+        "Thimble",
+        "Pincushion"
       ]
     },
     {

@@ -39,7 +39,7 @@
     },
     {
       "id": "cooking",
-      "label": "Cooking times",
+      "label": "Timed cooking steps",
       "revealHint": "Cooking",
       "items": [
         "Simmer",

@@ -31,7 +31,7 @@
         "Waldrapp",
         "Spix-Ara"
       ],
-      "revealHint": "BEDROHTE"
+      "revealHint": "VÖGEL"
     },
     {
       "id": "group_c",
@@ -39,7 +39,7 @@
       "items": [
         "Lederschildkröte",
         "Komodo-Waran",
-        "Galapagos-Riesensch.",
+        "Nashornleguan",
         "Gharial"
       ],
       "revealHint": "REPTILIEN"
@@ -53,7 +53,7 @@
         "Weißer Stör",
         "Hammerkopfhai"
       ],
-      "revealHint": "BEDROHTE"
+      "revealHint": "FISCHE"
     }
   ]
 }

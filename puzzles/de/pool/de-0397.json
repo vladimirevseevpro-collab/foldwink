@@ -14,7 +14,7 @@
     {
       "id": "group_a",
       "label": "Wirkstoffklassen",
-      "revealHint": "Arzneimittelgrupp.",
+      "revealHint": "Arten von Arznei",
       "items": [
         "Analgetikum",
         "Antihypertensivum",
@@ -29,18 +29,18 @@
       "items": [
         "Rezeptorblockade",
         "Enzymhemmung",
-        "Ionenkanal",
+        "Kanalblockade",
         "Agonismus"
       ]
     },
     {
       "id": "group_c",
       "label": "Häufige Nebenwirkungen",
-      "revealHint": "Unerw. Folgen",
+      "revealHint": "Unerwünscht",
       "items": [
         "Übelkeit",
         "Schwindel",
-        "Allergische Reakt.",
+        "Hautausschlag",
         "Leberschaden"
       ]
     },

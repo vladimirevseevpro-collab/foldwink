@@ -24,7 +24,7 @@
         "Twig",
         "Shell"
       ],
-      "revealHint": "PHYSIC"
+      "revealHint": "FRAGILE"
     },
     {
       "id": "commit",
@@ -46,7 +46,7 @@
         "Seal",
         "Safe"
       ],
-      "revealHint": "BREAK"
+      "revealHint": "SECURITY"
     },
     {
       "id": "idiom",
@@ -57,7 +57,7 @@
         "Sabbath",
         "Spell"
       ],
-      "revealHint": "BREAK"
+      "revealHint": "RITUAL"
     }
   ]
 }

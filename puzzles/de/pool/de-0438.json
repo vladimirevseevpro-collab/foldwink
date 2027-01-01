@@ -14,12 +14,12 @@
     {
       "id": "group_a",
       "label": "Kantische Ethik",
-      "revealHint": "Kategorischer Imp.",
+      "revealHint": "Königsberger Ethik",
       "items": [
         "Pflichtethik",
         "Universalisierbarkeit",
         "Guter Wille",
-        "Menschheit Zweck"
+        "Maxime"
       ]
     },
     {
@@ -30,7 +30,7 @@
         "Nützlichkeitsprinzip",
         "Folgenethik",
         "Bentham",
-        "Präferenzutilism."
+        "John Stuart Mill"
       ]
     },
     {
@@ -50,7 +50,7 @@
       "revealHint": "Dialog & Vernunft",
       "items": [
         "Habermas",
-        "Herrschaftsfr. Dialog",
+        "Konsens",
         "Argumentationsregeln",
         "Apel"
       ]

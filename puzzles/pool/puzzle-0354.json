@@ -29,7 +29,7 @@
     {
       "id": "g2",
       "label": "Kantian Deontology Terms",
-      "revealHint": "KANTIA",
+      "revealHint": "KANT",
       "items": [
         "Categorical Imperative",
         "Duty",
@@ -41,7 +41,7 @@
     {
       "id": "g3",
       "label": "Phenomenology Terms",
-      "revealHint": "PHENOM",
+      "revealHint": "PHENOMENA",
       "items": [
         "Dasein",
         "Being-in-the-World",
@@ -53,7 +53,7 @@
     {
       "id": "g4",
       "label": "Hegelian Idealism Terms",
-      "revealHint": "HEGELI",
+      "revealHint": "HEGEL",
       "items": [
         "Dialectic",
         "Geist",

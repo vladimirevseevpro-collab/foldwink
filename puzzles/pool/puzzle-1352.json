@@ -10,7 +10,7 @@
       "revealHint": "MAIL",
       "items": [
         "Envelope",
-        "Stamp",
+        "Postage stamp",
         "Parcel",
         "Label"
       ]
@@ -21,7 +21,7 @@
       "revealHint": "COUNTER",
       "items": [
         "Scale",
-        "Tape",
+        "Barcode scanner",
         "Scissors",
         "Pen"
       ]

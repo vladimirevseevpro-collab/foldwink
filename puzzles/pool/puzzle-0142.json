@@ -30,7 +30,7 @@
         "Aperture",
         "Shutter Speed",
         "ISO",
-        "White Balance"
+        "Focus Mode"
       ]
     },
     {
@@ -48,7 +48,7 @@
       "label": "Editing Terms",
       "items": [
         "Crop",
-        "Exposure",
+        "Retouch",
         "Saturation",
         "Contrast"
       ]

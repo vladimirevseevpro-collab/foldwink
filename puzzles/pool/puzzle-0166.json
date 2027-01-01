@@ -16,13 +16,13 @@
   "groups": [
     {
       "id": "furniture",
-      "label": "Table (furniture)",
+      "label": "___ table (furniture)",
       "revealHint": "Furniture",
       "items": [
         "Dining",
-        "Coffee Table",
+        "Coffee",
         "Console",
-        "Nightstand"
+        "Bedside"
       ]
     },
     {

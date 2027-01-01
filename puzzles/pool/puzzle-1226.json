@@ -11,7 +11,7 @@
     {
       "id": "guitars",
       "label": "Studio guitars",
-      "revealHint": "Six strings",
+      "revealHint": "Plucked strings",
       "items": [
         "Electric guitar",
         "Bass guitar",
@@ -44,7 +44,7 @@
     {
       "id": "percussion",
       "label": "Hand percussion",
-      "revealHint": "Shake it",
+      "revealHint": "Played by hand",
       "items": [
         "Congas",
         "Tambourine",

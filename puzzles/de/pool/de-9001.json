@@ -25,7 +25,7 @@
       "id": "group_b",
       "label": "Freude",
       "items": [
-        "Konfetti regen",
+        "Konfettiregen",
         "Sektkorken knallt",
         "Böllerschuss",
         "Umarmung beim Tor"
@@ -35,8 +35,8 @@
       "id": "group_c",
       "label": "Zorn",
       "items": [
-        "Tisch hauen",
-        "Tür schlagen",
+        "Auf den Tisch hauen",
+        "Türen knallen",
         "Faust ballen",
         "Schrei in den Wald"
       ]
@@ -48,7 +48,7 @@
         "Gesicht verbergen",
         "Erröten vor allen",
         "Augen senken",
-        "Unter Tisch wünschen"
+        "Im Boden versinken"
       ]
     }
   ]

@@ -13,35 +13,35 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Bullish = Steigernd",
+      "label": "Steigende Kurse",
       "revealHint": "Aufwärtstrend",
       "items": [
         "Hausse",
         "Rally",
-        "Ausbruch oben",
-        "Kaufsignal"
+        "Höhenflug",
+        "Bullenmarkt"
       ]
     },
     {
       "id": "group_b",
-      "label": "Bearish = Fallend",
+      "label": "Fallende Kurse",
       "revealHint": "Abwärtstrend",
       "items": [
         "Baisse",
         "Crash",
-        "Ausbruch unten",
-        "Verkaufssignal"
+        "Talfahrt",
+        "Bärenmarkt"
       ]
     },
     {
       "id": "group_c",
-      "label": "Hedge-Strategien",
-      "revealHint": "Absicherung",
+      "label": "Marktteilnehmer",
+      "revealHint": "Wer handelt?",
       "items": [
-        "Put-Option",
-        "Leerverkauf",
-        "Futures",
-        "Collar"
+        "Broker",
+        "Market Maker",
+        "Privatanleger",
+        "Hedgefonds"
       ]
     },
     {

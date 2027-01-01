@@ -15,7 +15,7 @@
   "groups": [
     {
       "id": "arm",
-      "label": "Arm Bones",
+      "label": "Shoulder and Arm Bones",
       "items": [
         "Humerus",
         "Radius",

@@ -1,13 +1,13 @@
 {
   "id": "puzzle-0087",
-  "title": "Empire closing",
+  "title": "Ancient worlds",
   "difficulty": "easy",
   "groups": [
     {
       "id": "egyptian",
       "label": "Egyptian Kingdom",
       "items": [
-        "Pyramid",
+        "Mummy",
         "Sphinx",
         "Pharaoh",
         "Scarab"

@@ -15,7 +15,7 @@
   "groups": [
     {
       "id": "terrain",
-      "label": "Terrain Types",
+      "label": "Landforms",
       "items": [
         "Canyon",
         "Valley",

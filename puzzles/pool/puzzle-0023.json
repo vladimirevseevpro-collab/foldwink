@@ -40,7 +40,7 @@
     {
       "id": "fix",
       "label": "Meaning FIX",
-      "revealHint": "MEND",
+      "revealHint": "FIX",
       "items": [
         "Repair",
         "Mend",

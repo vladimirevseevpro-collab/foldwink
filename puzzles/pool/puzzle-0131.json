@@ -45,10 +45,10 @@
     },
     {
       "id": "mountain",
-      "label": "Mountain Sports",
+      "label": "Alpine Skiing Races",
       "items": [
-        "Alpine Skiing",
-        "Moguls",
+        "Super-G",
+        "Giant Slalom",
         "Slalom",
         "Downhill"
       ]

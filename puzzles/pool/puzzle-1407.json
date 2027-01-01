@@ -19,12 +19,12 @@
     },
     {
       "id": "g2",
-      "label": "Orchestra pit parts",
+      "label": "Found in the orchestra pit",
       "items": [
         "Podium",
-        "Stand",
+        "Music Stand",
         "Conductor's Desk",
-        "Harp Case"
+        "Timpani"
       ]
     },
     {

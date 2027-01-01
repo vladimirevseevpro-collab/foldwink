@@ -16,47 +16,47 @@
   "groups": [
     {
       "id": "g1",
-      "label": "SELECTED GREEK LETTERS 1–6",
+      "label": "GREEK LETTERS 1–6",
       "items": [
         "Alpha",
         "Beta",
         "Gamma",
         "Delta"
       ],
-      "revealHint": "SELECT"
+      "revealHint": "Letters 1–6"
     },
     {
       "id": "g2",
-      "label": "SELECTED GREEK LETTERS 7–12",
+      "label": "GREEK LETTERS 7–12",
       "items": [
         "Eta",
         "Theta",
         "Iota",
         "Kappa"
       ],
-      "revealHint": "SELECT"
+      "revealHint": "Letters 7–12"
     },
     {
       "id": "g3",
-      "label": "SELECTED GREEK LETTERS 13–18",
+      "label": "GREEK LETTERS 13–18",
       "items": [
         "Nu",
         "Xi",
         "Omicron",
         "Pi"
       ],
-      "revealHint": "SELECT"
+      "revealHint": "Letters 13–18"
     },
     {
       "id": "g4",
-      "label": "SELECTED GREEK LETTERS 19–24",
+      "label": "GREEK LETTERS 19–24",
       "items": [
         "Tau",
         "Upsilon",
         "Phi",
         "Omega"
       ],
-      "revealHint": "SELECT"
+      "revealHint": "Letters 19–24"
     }
   ]
 }

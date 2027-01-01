@@ -13,18 +13,18 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Kriegsgott verschiedener",
+      "label": "Kriegsgötter",
       "revealHint": "Götter des Kampfes",
       "items": [
         "Ares",
         "Mars",
-        "Thor",
+        "Bellona",
         "Tyr"
       ]
     },
     {
       "id": "group_b",
-      "label": "Weisheitsgott verschiedener",
+      "label": "Weisheitsgötter",
       "revealHint": "Götter des Wissens",
       "items": [
         "Athene",
@@ -35,7 +35,7 @@
     },
     {
       "id": "group_c",
-      "label": "Fruchtbarkeitsgott",
+      "label": "Fruchtbarkeitsgötter",
       "revealHint": "Götter der Ernte",
       "items": [
         "Demeter",
@@ -46,7 +46,7 @@
     },
     {
       "id": "group_d",
-      "label": "Todesgott verschiedener",
+      "label": "Todesgötter",
       "revealHint": "Götter des Todes",
       "items": [
         "Hades",

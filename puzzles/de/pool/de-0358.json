@@ -18,8 +18,8 @@
       "items": [
         "120–150 BPM",
         "Detroit",
-        "Four-on-Floor",
-        "Puls-Bass"
+        "Berghain",
+        "Loveparade"
       ]
     },
     {
@@ -27,10 +27,10 @@
       "label": "House-Merkmale",
       "revealHint": "Chicago-Sound",
       "items": [
-        "Hi-Hat",
+        "Frankie Knuckles",
         "Chicago",
         "Piano-Riff",
-        "Offbeat-Bass"
+        "Disco-Wurzeln"
       ]
     },
     {
@@ -40,13 +40,13 @@
       "items": [
         "Brian Eno",
         "Texturen",
-        "Slow Tempo",
+        "Langsames Tempo",
         "Raumklang"
       ]
     },
     {
       "id": "group_d",
-      "label": "Drum and Bass Merkmale",
+      "label": "Drum-and-Bass-Merkmale",
       "revealHint": "Schnelle Drums",
       "items": [
         "160–180 BPM",

@@ -23,7 +23,7 @@
     },
     {
       "id": "group_b",
-      "label": "Vegetarisch",
+      "label": "Vegetarisch, nicht vegan",
       "items": [
         "Käse",
         "Ei",
@@ -38,17 +38,17 @@
         "Olivenöl",
         "Fisch",
         "Tomaten",
-        "Hülsenfrüchte"
+        "Artischocken"
       ]
     },
     {
       "id": "group_d",
-      "label": "Paleo",
+      "label": "Glutenfreie Körner",
       "items": [
-        "Wildfleisch",
-        "Nüsse",
-        "Beeren",
-        "Süßkartoffel"
+        "Reis",
+        "Mais",
+        "Hirse",
+        "Buchweizen"
       ]
     }
   ]

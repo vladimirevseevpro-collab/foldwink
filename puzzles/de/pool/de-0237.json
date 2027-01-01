@@ -13,17 +13,17 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Deutsche Biografien",
+      "label": "Historische Persönlichkeiten",
       "items": [
         "Goethe",
-        "Bismarck",
+        "Beethoven",
         "Einstein",
         "Sophie Scholl"
       ]
     },
     {
       "id": "group_b",
-      "label": "Historische Lebensberichte",
+      "label": "Formen des Lebensberichts",
       "items": [
         "Memoiren",
         "Tagebuch",
@@ -33,11 +33,11 @@
     },
     {
       "id": "group_c",
-      "label": "Zeitgenössische Autobios",
+      "label": "Autobiografien von Politikern",
       "items": [
         "Helmut Schmidt",
         "Egon Bahr",
-        "Ursula von der Leyen",
+        "Gerhard Schröder",
         "Angela Merkel"
       ]
     },

@@ -21,7 +21,7 @@
       "items": [
         "Ares",
         "Mars",
-        "Tyr",
+        "Bellona",
         "Sekhmet"
       ]
     },
@@ -33,7 +33,7 @@
         "Aphrodite",
         "Venus",
         "Freya",
-        "Hathor"
+        "Ishtar"
       ]
     },
     {
@@ -42,7 +42,7 @@
       "revealHint": "Wisdom",
       "items": [
         "Athena",
-        "Minerva",
+        "Ganesha",
         "Mimir",
         "Thoth"
       ]
@@ -53,7 +53,7 @@
       "revealHint": "Death",
       "items": [
         "Hades",
-        "Pluto",
+        "Thanatos",
         "Hel",
         "Anubis"
       ]

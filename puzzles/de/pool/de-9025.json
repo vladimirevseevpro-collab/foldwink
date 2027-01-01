@@ -19,15 +19,15 @@
         "Plakat an jeder Ecke",
         "Rundfunk einseitig",
         "Feind stets gleich",
-        "Mythos zur Pflicht"
+        "Jubel auf Befehl"
       ]
     },
     {
       "id": "group_b",
       "label": "Zensur",
-      "revealHint": "VERBOTENES SCHWEIGEN",
+      "revealHint": "STIMMEN VERSTUMMT",
       "items": [
-        "Buch still weg",
+        "Buch verboten",
         "Journalist verhört",
         "Index verbotener Werke",
         "Strich im Manuskript"
@@ -38,10 +38,10 @@
       "label": "Widerstand",
       "revealHint": "TROTZ GEFAHR NEIN",
       "items": [
-        "Flugblatt nachts raus",
-        "Stauffenberg Juli",
+        "Nachts Flugblätter",
+        "Attentat am 20. Juli",
         "Sophie Scholl gefasst",
-        "Weiße Rose gedruckt"
+        "Die Weiße Rose"
       ]
     },
     {
@@ -50,9 +50,9 @@
       "revealHint": "MITGEMACHT OHNE FRAGE",
       "items": [
         "Amt unter neuem Herrn",
-        "Karriere per Schweigen",
-        "Denunziation hilft",
-        "Mitläufer stumm"
+        "Dienst beim Besatzer",
+        "Nachbarn denunziert",
+        "Stumm mitgelaufen"
       ]
     }
   ]

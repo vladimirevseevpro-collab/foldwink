@@ -23,7 +23,7 @@
     },
     {
       "id": "group_b",
-      "label": "Rheinschlösser",
+      "label": "Burgen und Schlösser am Rhein",
       "items": [
         "Rheinfels",
         "Marksburg",
@@ -46,7 +46,7 @@
       "label": "Thüringische Schlösser",
       "items": [
         "Wartburg",
-        "Weimar Residenz",
+        "Residenz Weimar",
         "Heidecksburg",
         "Friedenstein"
       ]

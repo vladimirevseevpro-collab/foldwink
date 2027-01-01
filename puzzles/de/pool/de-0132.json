@@ -33,7 +33,7 @@
     },
     {
       "id": "group_c",
-      "label": "Bergtypen",
+      "label": "Geländeformen am Berg",
       "items": [
         "Gipfel",
         "Sattel",
@@ -43,12 +43,12 @@
     },
     {
       "id": "group_d",
-      "label": "Sicherheit",
+      "label": "Gefahren am Berg",
       "items": [
-        "Erste-Hilfe-Set",
-        "Biwaksack",
-        "Pfeife",
-        "Bergrettung"
+        "Steinschlag",
+        "Lawine",
+        "Gewitter",
+        "Absturz"
       ]
     }
   ]

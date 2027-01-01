@@ -9,14 +9,14 @@
   "groups": [
     {
       "id": "g1",
-      "label": "Rolled and pressed sushi",
+      "label": "Types of sushi",
       "items": [
         "Nigiri",
         "Maki",
         "Uramaki",
         "Chirashi"
       ],
-      "revealHint": "PRESSED"
+      "revealHint": "SUSHI"
     },
     {
       "id": "g2",
@@ -27,7 +27,7 @@
         "Ramen",
         "Somen"
       ],
-      "revealHint": "JAPANESE"
+      "revealHint": "NOODLES"
     },
     {
       "id": "g3",
@@ -38,7 +38,7 @@
         "Fried",
         "Smoked"
       ],
-      "revealHint": "STYLES"
+      "revealHint": "TOFU"
     },
     {
       "id": "g4",

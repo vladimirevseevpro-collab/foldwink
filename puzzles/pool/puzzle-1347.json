@@ -39,7 +39,7 @@
     },
     {
       "id": "garden_bulbs",
-      "label": "Flowers that bloom in early spring",
+      "label": "Flowers that bloom in spring",
       "revealHint": "FLOWERS",
       "items": [
         "Snowdrop",

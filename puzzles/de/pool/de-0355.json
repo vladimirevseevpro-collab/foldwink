@@ -13,10 +13,10 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Merkmale der Sonate",
-      "revealHint": "Kammermusiksatz",
+      "label": "Teile der Sonatenform",
+      "revealHint": "Form eines Satzes",
       "items": [
-        "Sonatensatz",
+        "Coda",
         "Exposition",
         "Durchführung",
         "Reprise"

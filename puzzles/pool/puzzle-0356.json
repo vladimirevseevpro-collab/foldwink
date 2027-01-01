@@ -1,6 +1,6 @@
 {
   "id": "puzzle-0356",
-  "title": "Thinking Errors",
+  "title": "Tricks of the Mind",
   "difficulty": "easy",
   "meta": {
     "theme": "psychology",
@@ -45,12 +45,12 @@
     },
     {
       "id": "g4",
-      "label": "Behavioural Economics Biases",
+      "label": "Optical Illusions",
       "items": [
-        "Sunk Cost",
-        "Loss Aversion",
-        "Status Quo Bias",
-        "Endowment Effect"
+        "Necker Cube",
+        "Rubin's Vase",
+        "Penrose Triangle",
+        "Ames Room"
       ]
     }
   ]

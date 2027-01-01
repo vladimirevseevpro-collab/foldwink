@@ -1,6 +1,6 @@
 {
   "id": "de-0464",
-  "title": "Symbole und ihre Bedeutung",
+  "title": "Wo man Symbole sieht",
   "difficulty": "medium",
   "meta": {
     "theme": "symbole",
@@ -13,46 +13,46 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Kreuz-Bedeutungen",
-      "revealHint": "Kreuz als Symbol",
+      "label": "Hier sieht man ein Kreuz",
+      "revealHint": "Zwei Balken",
       "items": [
-        "Christentum",
-        "Gesundheitswesen",
-        "Orientierung",
-        "Verbot"
+        "Kirchturm",
+        "Apotheke",
+        "Schweizer Flagge",
+        "Rettungswagen"
       ]
     },
     {
       "id": "group_b",
-      "label": "Anker-Bedeutungen",
-      "revealHint": "Halt & Hoffnung",
+      "label": "Hier sieht man einen Anker",
+      "revealHint": "Maritimes Zeichen",
       "items": [
-        "Hoffnung",
-        "Stabilität",
-        "Marine",
-        "Treue"
+        "Matrosenmütze",
+        "Hafenkneipe",
+        "Seemannstattoo",
+        "Reederei"
       ]
     },
     {
       "id": "group_c",
-      "label": "Herz-Bedeutungen",
-      "revealHint": "Mehr als Liebe",
+      "label": "Hier sieht man ein Herz",
+      "revealHint": "Zeichen der Liebe",
       "items": [
-        "Romantische Liebe",
-        "Mitgefühl",
-        "Lebenskraft",
-        "Kartenspiel"
+        "Valentinstag",
+        "Lebkuchen",
+        "Like-Button",
+        "Liebesbrief"
       ]
     },
     {
       "id": "group_d",
-      "label": "Krone-Bedeutungen",
+      "label": "Hier sieht man eine Krone",
       "revealHint": "Macht & Ehre",
       "items": [
-        "Herrschaft",
-        "Sieg",
-        "Heiligkeit",
-        "Bestes Produkt"
+        "Königswappen",
+        "Schachkönig",
+        "Froschkönig",
+        "Rolex-Logo"
       ]
     }
   ]

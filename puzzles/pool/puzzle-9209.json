@@ -1,6 +1,6 @@
 {
   "id": "puzzle-9209",
-  "title": "Ancient Worlds",
+  "title": "Rulers and Thinkers",
   "difficulty": "medium",
   "editorialSummary": "Roman emperors, Greek philosophers, Tudor monarchs and Egyptian rulers.",
   "meta": {
@@ -28,7 +28,7 @@
         "Aristotle",
         "Pythagoras"
       ],
-      "revealHint": "ATHENS"
+      "revealHint": "GREECE"
     },
     {
       "id": "g3",

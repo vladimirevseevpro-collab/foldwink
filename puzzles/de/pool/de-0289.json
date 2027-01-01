@@ -13,22 +13,22 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Wahlsysteme",
+      "label": "Arten von Wahlen",
       "items": [
-        "Erststimme",
-        "Zweitstimme",
-        "Verhältniswahlrecht",
-        "Mehrheitswahlrecht"
+        "Bundestagswahl",
+        "Landtagswahl",
+        "Europawahl",
+        "Kommunalwahl"
       ]
     },
     {
       "id": "group_b",
-      "label": "Wahlbehörden",
+      "label": "Wahlorgane",
       "items": [
         "Bundeswahlleiter",
         "Landeswahlleiter",
         "Wahlausschuss",
-        "Wahlbüro"
+        "Wahlvorstand"
       ]
     },
     {
@@ -48,7 +48,7 @@
         "Direktmandat",
         "Überhangmandat",
         "Fünf-Prozent-Hürde",
-        "Koalitionsverhandlung"
+        "Sitzverteilung"
       ]
     }
   ]

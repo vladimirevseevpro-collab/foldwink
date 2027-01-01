@@ -27,8 +27,8 @@
       "items": [
         "Telefon",
         "MP3",
-        "Röntgen",
-        "Transistor"
+        "Buchdruck",
+        "Computer"
       ]
     },
     {
@@ -36,19 +36,19 @@
       "label": "Medizin-Erfindungen",
       "items": [
         "Aspirin",
-        "Insulin",
-        "Narkose",
-        "Impfung"
+        "Röntgen",
+        "Kontaktlinse",
+        "Endoskop"
       ]
     },
     {
       "id": "group_d",
-      "label": "Wissenschafts-Erf.",
+      "label": "Theorien und Gesetze",
       "items": [
         "Relativitätstheorie",
         "Quantenmechanik",
         "Kepler-Gesetze",
-        "Buchdruck"
+        "Ohmsches Gesetz"
       ]
     }
   ]

@@ -17,7 +17,7 @@
   "groups": [
     {
       "id": "optical",
-      "label": "Eye pair terms",
+      "label": "Parts of the eye",
       "revealHint": "Eye",
       "items": [
         "Pupil",
@@ -28,7 +28,7 @@
     },
     {
       "id": "shoe",
-      "label": "Shoe pair terms",
+      "label": "Parts of a shoe",
       "revealHint": "Shoe",
       "items": [
         "Sole",
@@ -39,7 +39,7 @@
     },
     {
       "id": "hand",
-      "label": "Hand pair terms",
+      "label": "Parts of a hand",
       "revealHint": "Hand",
       "items": [
         "Palm",
@@ -50,12 +50,12 @@
     },
     {
       "id": "wing",
-      "label": "Wing pair terms",
+      "label": "Parts of a wing",
       "revealHint": "Wing",
       "items": [
         "Feather",
         "Aileron",
-        "Span",
+        "Flap",
         "Tip"
       ]
     }

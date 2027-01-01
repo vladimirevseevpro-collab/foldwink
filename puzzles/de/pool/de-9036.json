@@ -13,12 +13,12 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Aufregung",
+      "label": "Vor dem Aufbruch",
       "items": [
-        "Kaum geschlafen nachts",
+        "Kleidung rausgelegt",
         "Ranzen schon gepackt",
         "Früh aufgewacht",
-        "Herzklopfen, klingelt"
+        "Wecker gestellt"
       ]
     },
     {
@@ -28,7 +28,7 @@
         "Zuckertüte in der Hand",
         "Foto vor der Haustür",
         "Alle schauen hin",
-        "Geschwister beneiden"
+        "Geschwister neidisch"
       ]
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "id": "group_d",
-      "label": "Neugier",
+      "label": "In der ersten Stunde",
       "items": [
         "Fibel aufgeschlagen",
         "Tafel mit Kreide",

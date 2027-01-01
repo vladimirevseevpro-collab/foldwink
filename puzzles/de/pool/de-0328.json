@@ -35,13 +35,13 @@
     },
     {
       "id": "group_c",
-      "label": "Ränge: Luftwaffe",
-      "revealHint": "Luftstreitkräfte",
+      "label": "Ränge: Römisches Heer",
+      "revealHint": "Römische Armee",
       "items": [
-        "Flieger",
-        "Unteroffizier",
-        "Major",
-        "Oberst"
+        "Legionär",
+        "Zenturio",
+        "Tribun",
+        "Legat"
       ]
     },
     {

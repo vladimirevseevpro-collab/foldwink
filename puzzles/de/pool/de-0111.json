@@ -1,6 +1,6 @@
 {
   "id": "de-0111",
-  "title": "Jahreszeiten Aktivitäten",
+  "title": "Aktivitäten im Jahr",
   "difficulty": "easy",
   "meta": {
     "theme": "Freizeit",
@@ -16,9 +16,9 @@
       "label": "Frühling",
       "items": [
         "Ostereier suchen",
-        "Gärtnern",
-        "Drachen steigen",
-        "Fahrrad fahren"
+        "Frühjahrsputz",
+        "Maibaum aufstellen",
+        "Spargel stechen"
       ]
     },
     {
@@ -27,7 +27,7 @@
       "items": [
         "Schwimmen",
         "Grillen",
-        "Wandern",
+        "Sonnenbaden",
         "Camping"
       ]
     },
@@ -37,7 +37,7 @@
       "items": [
         "Pilze sammeln",
         "Kastanien sammeln",
-        "Laubhaufen springen",
+        "Laub harken",
         "Erntedankfest"
       ]
     },

@@ -9,7 +9,7 @@
   "groups": [
     {
       "id": "g1",
-      "label": "Ways medicine is taken",
+      "label": "Forms of medicine",
       "items": [
         "Tablet",
         "Capsule",
@@ -34,7 +34,7 @@
         "Eye Drops",
         "Contact Lens Solution",
         "Eye Wash",
-        "Ointment"
+        "Reading Glasses"
       ]
     },
     {

@@ -9,12 +9,12 @@
   "groups": [
     {
       "id": "g1",
-      "label": "Seed starting trays",
+      "label": "Seed starting containers",
       "items": [
         "Plug Tray",
         "Cell Pack",
         "Seed Flat",
-        "Pot Liner"
+        "Peat Pot"
       ]
     },
     {
@@ -29,7 +29,7 @@
     },
     {
       "id": "g3",
-      "label": "Succulent family",
+      "label": "Succulent plants",
       "items": [
         "Aloe",
         "Agave",

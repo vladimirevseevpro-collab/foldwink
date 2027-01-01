@@ -10,7 +10,7 @@
       "revealHint": "OPTIC",
       "items": [
         "Refraction",
-        "Prism",
+        "Halo",
         "Rainbow",
         "Mirage"
       ]
@@ -28,7 +28,7 @@
     },
     {
       "id": "heat",
-      "label": "Heat Transfer",
+      "label": "Heat Terms",
       "revealHint": "HEAT",
       "items": [
         "Conduction",
@@ -39,7 +39,7 @@
     },
     {
       "id": "electricity",
-      "label": "Electric Phenomena",
+      "label": "Electricity Terms",
       "revealHint": "CURRENT",
       "items": [
         "Voltage",

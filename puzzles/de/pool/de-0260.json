@@ -20,7 +20,7 @@
         "Villa Stuck",
         "Majolikahaus"
       ],
-      "revealHint": "JUGENDSTIL"
+      "revealHint": "BAUTEN"
     },
     {
       "id": "group_b",
@@ -42,7 +42,7 @@
         "Franz von Stuck",
         "Jan Toorop"
       ],
-      "revealHint": "JUGENDSTIL"
+      "revealHint": "MALER"
     },
     {
       "id": "group_d",
@@ -53,7 +53,7 @@
         "Schwunglinien",
         "Frauenfiguren"
       ],
-      "revealHint": "JUGENDSTIL"
+      "revealHint": "MERKMALE"
     }
   ]
 }

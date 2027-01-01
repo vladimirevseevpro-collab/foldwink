@@ -13,7 +13,7 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Brühwurst",
+      "label": "Würstchen zum Heißmachen",
       "items": [
         "Frankfurter",
         "Wiener",
@@ -43,7 +43,7 @@
     },
     {
       "id": "group_d",
-      "label": "Aufschnitt",
+      "label": "Brühwurst als Aufschnitt",
       "items": [
         "Bierschinken",
         "Jagdwurst",

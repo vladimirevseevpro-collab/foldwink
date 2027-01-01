@@ -13,11 +13,11 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Ostseeküste MV",
+      "label": "Ostseebäder",
       "items": [
-        "Rügen",
-        "Stralsund",
-        "Greifswald",
+        "Binz",
+        "Ahlbeck",
+        "Kühlungsborn",
         "Warnemünde"
       ]
     },
@@ -48,7 +48,7 @@
         "Bodden",
         "Kreideküste",
         "Fischräucherei",
-        "Hansestädte"
+        "Backsteingotik"
       ]
     }
   ]

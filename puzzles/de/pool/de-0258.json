@@ -1,6 +1,6 @@
 {
   "id": "de-0258",
-  "title": "Berliner Architektur",
+  "title": "Berlin und Potsdam",
   "difficulty": "easy",
   "meta": {
     "theme": "berliner-architektur",
@@ -18,7 +18,7 @@
         "Reichstag",
         "Berliner Dom",
         "Siegessäule",
-        "Schloss Charlottenburg"
+        "KaDeWe"
       ]
     },
     {
@@ -33,7 +33,7 @@
     },
     {
       "id": "group_c",
-      "label": "Moderne Berlin",
+      "label": "Berlin nach 1990",
       "items": [
         "Potsdamer Platz",
         "Jüdisches Museum",
@@ -43,12 +43,12 @@
     },
     {
       "id": "group_d",
-      "label": "Historisches Berlin",
+      "label": "Bauten in Potsdam",
       "items": [
-        "Brandenburger Tor",
-        "Museumsinsel",
-        "Checkpoint Charlie",
-        "Nikolaiviertel"
+        "Sanssouci",
+        "Cecilienhof",
+        "Neues Palais",
+        "Einsteinturm"
       ]
     }
   ]

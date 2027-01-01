@@ -17,7 +17,7 @@
       "items": [
         "Adidas",
         "Puma",
-        "Bogner",
+        "Erima",
         "Jack Wolfskin"
       ]
     },
@@ -36,19 +36,19 @@
       "label": "Bekleidungsmarken",
       "items": [
         "Trigema",
-        "Armedangels",
-        "Recolution",
-        "Dedicated"
+        "s.Oliver",
+        "Tom Tailor",
+        "Seidensticker"
       ]
     },
     {
       "id": "group_d",
-      "label": "Lifestyle-Marken",
+      "label": "Schuhmarken",
       "items": [
-        "Braun Büffel",
-        "Steiff",
+        "Gabor",
+        "Salamander",
         "Birkenstock",
-        "MCM"
+        "Deichmann"
       ]
     }
   ]

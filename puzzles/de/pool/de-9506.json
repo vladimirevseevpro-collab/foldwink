@@ -12,9 +12,9 @@
       "label": "Sendungen",
       "items": [
         "Sendung mit der Maus",
-        "Sandmännchen",
+        "Wissen macht Ah!",
         "Löwenzahn",
-        "Benjamin Blümchen"
+        "Sesamstraße"
       ],
       "revealHint": "SENDUNG"
     },
@@ -22,9 +22,9 @@
       "id": "g2",
       "label": "Zeichentrickfiguren",
       "items": [
-        "Biene Maja",
+        "SpongeBob",
         "Calimero",
-        "Wickie",
+        "Paulchen Panther",
         "Tabaluga"
       ],
       "revealHint": "FIGUREN"

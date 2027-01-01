@@ -39,9 +39,9 @@
     },
     {
       "id": "g4",
-      "label": "Clay body textures",
+      "label": "Types of clay",
       "items": [
-        "Grog",
+        "Terracotta",
         "Stoneware",
         "Earthenware",
         "Porcelain"

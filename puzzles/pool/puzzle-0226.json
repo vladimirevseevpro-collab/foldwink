@@ -49,8 +49,8 @@
     },
     {
       "id": "commands",
-      "label": "Sailing Commands",
-      "revealHint": "Orders",
+      "label": "Sailors' Calls",
+      "revealHint": "Calls",
       "items": [
         "Heave Ho",
         "Ahoy",
