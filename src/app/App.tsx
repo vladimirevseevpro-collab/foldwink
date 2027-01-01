@@ -22,10 +22,15 @@ import {
 import { decodeChallengeToken } from "../share/challengeLink";
 import { ensurePuzzleLoaded, langGetPuzzleByIdStrict } from "../puzzles/byLang";
 import { getEditorialRecord } from "../puzzles/catalog";
+import type { DuelSide } from "../game/engine/duel";
+import type { Puzzle } from "../game/types/puzzle";
 import { getHostPresentation } from "../utils/platform";
 
 const StatsScreen = lazy(() =>
   import("../screens/StatsScreen").then((module) => ({ default: module.StatsScreen })),
+);
+const DuelAnswer = lazy(() =>
+  import("../components/duel/DuelAnswer").then((module) => ({ default: module.DuelAnswer })),
 );
 const PwaUpdateNotice = lazy(() =>
   import("../components/PwaUpdateNotice").then((module) => ({
@@ -52,6 +57,11 @@ export function App() {
 
   const [askFullSize, setAskFullSize] = useState(shouldAskForFullSize);
   const [intro, setIntro] = useState(introToPlay);
+  const [duelAnswer, setDuelAnswer] = useState<{
+    puzzle: Puzzle;
+    mine: DuelSide;
+    friend: DuelSide;
+  } | null>(null);
   const initialLang = useRef(lang);
   const customPuzzleLoaded = useRef(false);
   const inboundChallengeHandled = useRef(false);
@@ -114,7 +124,7 @@ export function App() {
           return;
         }
 
-        const { puzzle: ref, creatorResult } = decoded.payload;
+        const { puzzle: ref, creatorResult, answered } = decoded.payload;
         useLangStore.getState().setLang(ref.language);
         try {
           await ensurePuzzleLoaded(ref.language, ref.puzzleId);
@@ -133,11 +143,15 @@ export function App() {
           setSharedLinkError("unavailable");
           return;
         }
-        if (!onboarded) completeOnboarding();
-        startDuel(ref.puzzleId, creatorResult?.mistakesUsed ?? 0, 0, {
-          source: "challenge-v2",
-          creatorResult,
-        });
+        if (answered && creatorResult) {
+          setDuelAnswer({ puzzle, mine: answered, friend: creatorResult });
+        } else {
+          if (!onboarded) completeOnboarding();
+          startDuel(ref.puzzleId, creatorResult?.mistakesUsed ?? 0, 0, {
+            source: "challenge-v2",
+            creatorResult,
+          });
+        }
         window.history.replaceState(
           {},
           "",
@@ -282,6 +296,11 @@ export function App() {
         <EmbeddedMobileLaunch onContinue={() => setAskFullSize(false)} />
       ) : (
         intro && <Intro kind={intro} onDone={() => setIntro(null)} />
+      )}
+      {duelAnswer && !askFullSize && !intro && (
+        <Suspense fallback={null}>
+          <DuelAnswer {...duelAnswer} onClose={() => setDuelAnswer(null)} />
+        </Suspense>
       )}
       <main
         className={`w-full ${shellClass} fw-safe-pb transition-opacity duration-500 ${intro ? "invisible opacity-0" : ""}`}

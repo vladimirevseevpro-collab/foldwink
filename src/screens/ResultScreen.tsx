@@ -1,13 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useGameStore } from "../game/state/appStore";
 import { useT, useLang } from "../i18n/useLanguage";
 import { localizeResultLabel } from "../i18n/resultLabels";
-import { useFeedback } from "../feedback/useFeedback";
 import { Button } from "../components/Button";
 import { ResultSummary } from "../components/ResultSummary";
 import { ShareButton } from "../components/ShareButton";
-import { DuelVerdictBanner } from "../components/DuelVerdictBanner";
-import { formatDuelResponse } from "../game/engine/duelResponse";
 import { DailyCountdown } from "../components/DailyCountdown";
 import { TipJarLink } from "../components/TipJarLink";
 import { SupporterUnlockCta } from "../components/SupporterUnlockCta";
@@ -15,6 +12,8 @@ import { SoundToggle } from "../components/SoundToggle";
 import { SEALS } from "../progression/stamps";
 import { loadArchivistProfile } from "../progression/archivistProfile";
 import { buildShareString } from "../game/engine/share";
+import type { DuelSide } from "../game/engine/duel";
+import { MAX_MISTAKES } from "../game/types/game";
 import { helpUsed } from "../game/engine/warmth";
 import { useProgressionStrings } from "../i18n/progressionStrings";
 import { gradeResult } from "../game/engine/grading";
@@ -26,7 +25,11 @@ import { isSupporter } from "../monetization/supporter";
 import { loadDailyHistory } from "../stats/persistence";
 import { derivePersonalMoment, mergeDailyHistory, addLocalDays } from "../stats/dailyRitual";
 import { formatDuration, computePlayerArchetype } from "../game/engine/result";
-import { bucketDuration, createChallengeUrl } from "../share/challengeLink";
+import {
+  bucketDuration,
+  createChallengeUrl,
+  type ChallengeCreatorResult,
+} from "../share/challengeLink";
 import { newlyEarnedCollectionMilestone } from "../progression/milestones";
 import { FoldsEarned } from "../components/progression/FoldsEarned";
 import { PostageStamp } from "../components/passport/PostageStamp";
@@ -47,6 +50,10 @@ function pickVariant(variants: readonly string[], seed: string): string {
   return variants[h % variants.length];
 }
 
+const DuelSheet = lazy(() =>
+  import("../components/duel/DuelSheet").then((module) => ({ default: module.DuelSheet })),
+);
+
 export function ResultScreen() {
   const summary = useGameStore((s) => s.summary);
   const rewardReceipt = useGameStore((s) => s.rewardReceipt);
@@ -66,9 +73,7 @@ export function ResultScreen() {
   const t = useT();
   const lang = useLang();
   const progression = useProgressionStrings();
-  const feedback = useFeedback();
   const focusRef = useRef<HTMLDivElement>(null);
-  const [duelResponseSent, setDuelResponseSent] = useState(false);
   const [feedbackRecorded, setFeedbackRecorded] = useState<"yes" | "no" | null>(null);
   useEffect(() => {
     if (!active?.attemptId || !active.puzzleId) return;
@@ -81,51 +86,6 @@ export function ResultScreen() {
   useEffect(() => {
     focusRef.current?.focus();
   }, []);
-
-  const handleSendDuelResponse = async () => {
-    if (!puzzle || !summary || !duel) return;
-    const text = formatDuelResponse({
-      puzzleId: puzzle.id,
-      challengerMistakes: duel.challengerMistakes,
-      challengerTimeSec: duel.challengerTimeSec,
-      playerResult: summary.result,
-      playerMistakes: summary.mistakesUsed,
-      playerDurationMs: summary.durationMs,
-      lang,
-    });
-
-    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-      try {
-        await navigator.share({
-          title: lang === "ru" ? "Дуэль Foldwink" : "Foldwink Duel",
-          text,
-        });
-        setDuelResponseSent(true);
-        feedback("submit");
-        setTimeout(() => setDuelResponseSent(false), 2400);
-        return;
-      } catch (error) {
-        const cancelled =
-          !!error &&
-          typeof error === "object" &&
-          ((error as { name?: unknown }).name === "AbortError" ||
-            (typeof (error as { message?: unknown }).message === "string" &&
-              /cancel|abort/i.test((error as { message: string }).message)));
-        if (cancelled) return;
-      }
-    }
-
-    try {
-      if (typeof navigator !== "undefined" && navigator.clipboard) {
-        await navigator.clipboard.writeText(text);
-        setDuelResponseSent(true);
-        feedback("submit");
-        setTimeout(() => setDuelResponseSent(false), 2400);
-      }
-    } catch {
-      /* ignore */
-    }
-  };
 
   // The terminal win/loss sound used to play from this screen's mount.
   // After v0.7's 600 ms board-hold (store.ts RESULT_HOLD_MS), it plays
@@ -157,26 +117,30 @@ export function ResultScreen() {
     strings: t,
     grade,
   });
-  const challengeUrl = active?.puzzleRef
-    ? createChallengeUrl(
-        active.puzzleRef,
-        {
-          result: summary.result,
-          mistakesUsed: summary.mistakesUsed,
-          winkUsed: helpUsed(active),
-          durationBucket: bucketDuration(summary.durationMs),
-        },
-        typeof window === "undefined"
-          ? ""
-          : `${window.location.origin}${window.location.pathname}`,
-      )
-    : null;
-  const officialChallengeUrl = challengeUrl?.ok ? challengeUrl.url : undefined;
+  const ownResult: ChallengeCreatorResult = {
+    result: summary.result,
+    mistakesUsed: summary.mistakesUsed,
+    winkUsed: active !== null && helpUsed(active),
+    durationBucket: bucketDuration(summary.durationMs),
+    moves: active?.moves,
+  };
+  const linkWithResult = (answered?: ChallengeCreatorResult): string | undefined => {
+    if (!active?.puzzleRef) return undefined;
+    const link = createChallengeUrl(active.puzzleRef, ownResult, "", answered);
+    return link.ok ? link.url : undefined;
+  };
+  // Links from before 2027 carry only the number of mistakes.
+  const friendResult: DuelSide | null = duel && {
+    result: duel.challengerMistakes >= MAX_MISTAKES ? "loss" : "win",
+    mistakesUsed: duel.challengerMistakes,
+    ...duel.challenge.creatorResult,
+  };
 
   const mergedDailyHistory = mergeDailyHistory(loadDailyHistory(), todayDailyRecord);
   const dailyMoment = isDaily ? derivePersonalMoment(mergedDailyHistory, today) : null;
 
-  const helpMarker = active?.winkedGroupId ?? active?.warmth?.from;
+  const helpMarker =
+    active?.winkedGroupId ?? active?.warmth?.from ?? (active?.seam ? "seam" : undefined);
   const archetype = computePlayerArchetype(summary, puzzle.difficulty, helpMarker);
 
   const profile = ENABLE_ARCHIVIST_LAYER ? loadArchivistProfile() : null;
@@ -209,7 +173,11 @@ export function ResultScreen() {
       closeCall: t.resultSummary.outOfMistakes,
       time: t.resultSummary.time,
       mistakes: t.resultSummary.mistakes,
-      winkUsed: active?.warmth ? progression.warmth : t.tabs.winkUsed,
+      winkUsed: active?.warmth
+        ? progression.warmth
+        : active?.seam
+          ? progression.seamShort
+          : t.tabs.winkUsed,
       noWink: t.tabs.winkShort,
       supporter: t.monetization.badgeLabel,
       invite: INVITE[lang],
@@ -231,19 +199,15 @@ export function ResultScreen() {
       aria-labelledby="result-heading"
       tabIndex={-1}
     >
-      {duel && (
-        <div className="mb-3">
-          <DuelVerdictBanner
-            puzzleId={puzzle.id}
-            challengerMistakes={duel.challengerMistakes}
-            challengerTimeSec={duel.challengerTimeSec}
-            playerResult={summary.result}
-            playerMistakes={summary.mistakesUsed}
-            playerDurationMs={summary.durationMs}
-            lang={lang}
-            challenge={duel.challenge}
+      {friendResult && (
+        <Suspense fallback={null}>
+          <DuelSheet
+            puzzle={puzzle}
+            mine={ownResult}
+            friend={friendResult}
+            answerUrl={linkWithResult({ winkUsed: false, ...friendResult })}
           />
-        </div>
+        </Suspense>
       )}
 
       <ResultSummary
@@ -284,17 +248,15 @@ export function ResultScreen() {
               {t.result.tryMedium}
             </Button>
           )}
-        <ShareButton text={shareText} card={cardOptions} challengeUrl={officialChallengeUrl} />
-        {duel?.challenge.source === "legacy" && (
-          <button
-            type="button"
-            onClick={handleSendDuelResponse}
-            className="w-full py-2.5 px-4 rounded-xl border border-amber-400/70 bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm"
-            data-testid="result-send-duel-response"
-          >
-            <span>{duelResponseSent ? t.duel.responseSent : t.duel.sendResponse}</span>
-          </button>
-        )}
+        <ShareButton
+          text={shareText}
+          card={cardOptions}
+          challengeUrl={linkWithResult()}
+          challengeText={progression.duelInvite(
+            puzzle.title,
+            isWin ? summary.mistakesUsed : null,
+          )}
+        />
       </div>
 
       {isDaily && (

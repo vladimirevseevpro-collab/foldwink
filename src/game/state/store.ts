@@ -36,7 +36,9 @@ import { canSubmit, findMatchingGroup, guessSignature, isOneAway } from "../engi
 import { applyCorrectGroup, applyIncorrectGuess, isLoss, isWin } from "../engine/progress";
 import { calculateResultSummary, type ResultSummary } from "../engine/result";
 import { canWinkGroup } from "../engine/foldwinkTabs";
-import { helpUsed, warmPartner, warmthAllowed } from "../engine/warmth";
+import { encodeMove } from "../engine/moves";
+import { canMend, mendMistake } from "../engine/seam";
+import { helpUsed, warmPartner, abilityAllowed } from "../engine/warmth";
 import { addForegroundDelta, foregroundDelta } from "../timing/foreground";
 import { applyGameResult } from "../../stats/stats";
 import { todayLocal } from "../../utils/date";
@@ -130,6 +132,7 @@ export interface StoreState {
   closeHowToPlay: () => void;
   winkTab: (groupId: string) => void;
   warmWord: (item: string) => void;
+  mendLastMistake: () => void;
   /** Lifecycle seam: flushes only a live monotonic foreground interval. */
   pauseActiveTiming: () => void;
   /** Starts a new non-persisted monotonic interval after visibility/focus. */
@@ -407,6 +410,7 @@ function initialActive(
     countsToStats,
     incorrectGuessSignatures: [],
     winkedGroupId: null,
+    moves: "",
   };
 }
 
@@ -467,7 +471,18 @@ export function createStore(deps: StoreDeps = defaultDeps) {
     newBest: false,
     onboarded: deps.initialOnboarded,
     howToPlayOpen: false,
-    duel: null,
+    // A duel survives a reload together with its unfinished game.
+    duel: deps.initialActive?.challenge
+      ? {
+          puzzleId: deps.initialActive.puzzleId,
+          challengerMistakes: deps.initialActive.challenge.mistakesUsed,
+          challengerTimeSec: 0,
+          challenge: {
+            source: "challenge-v2",
+            creatorResult: deps.initialActive.challenge,
+          },
+        }
+      : null,
 
     startStandard: () => {
       const state = get();
@@ -948,6 +963,7 @@ export function createStore(deps: StoreDeps = defaultDeps) {
         (deps.createAttemptId ?? createAttemptId)(),
         puzzleRef,
       );
+      if (challenge.creatorResult) active.challenge = challenge.creatorResult;
       set({
         screen: "game",
         puzzle,
@@ -1122,6 +1138,8 @@ export function createStore(deps: StoreDeps = defaultDeps) {
           lang: getLangSync(),
         },
       });
+      if (active.moves !== undefined)
+        next = { ...next, moves: active.moves + encodeMove(puzzle, active.selection) };
       const finalized = finalizeIfEnded(next, puzzle, deps.now());
       if (!finalized.ended || !finalized.active.result) {
         set({ active: finalized.active, flash });
@@ -1496,7 +1514,7 @@ export function createStore(deps: StoreDeps = defaultDeps) {
     warmWord: (item: string) => {
       const { active, puzzle } = get();
       if (!active || !puzzle || active.result) return;
-      if (helpUsed(active) || !warmthAllowed(active, puzzle)) return;
+      if (helpUsed(active) || !abilityAllowed(active, puzzle)) return;
       const partner = warmPartner(puzzle, active.solvedGroupIds, active.selection, item);
       if (partner === null) return;
       set({
@@ -1506,6 +1524,13 @@ export function createStore(deps: StoreDeps = defaultDeps) {
           warmth: { from: item, to: partner },
         },
       });
+    },
+
+    // Ownership is decided by the screen here too.
+    mendLastMistake: () => {
+      const { active, puzzle } = get();
+      if (!active || !puzzle || !canMend(active, puzzle)) return;
+      set({ active: mendMistake(active) });
     },
   }));
 }

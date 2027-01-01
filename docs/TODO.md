@@ -17,7 +17,8 @@
 
 - [x] Folds instead of XP, the paper crane, the Fox boss and the new result block: `docs/reports/FOLDWINK_PROGRESSION_1_FOX.md`.
 - [x] Step 2: the first ability (Warmth) won from the Fox; one special move per game, chosen on the board.
-- [ ] Step 3: chapter 2, the Owl boss and Golden Seam.
+- [x] Step 3: chapter 2, the Owl boss and the Golden Seam; friend duel with both games side by side and an answer link: `docs/reports/FOLDWINK_PROGRESSION_3_OWL_DUEL.md`.
+- [ ] The Owl as a paper figure in the pop-up book (drawn flat for now).
 - [ ] Reviewed themed puzzle sets for chapters 1-6 (36 per language; 30 per language are editorially ready today, almost all easy).
 - [ ] Check fold values and growth pace with real players.
 

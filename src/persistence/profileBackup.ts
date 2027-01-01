@@ -115,6 +115,7 @@ function portableAggregate(aggregate: PersistedAggregateV2): PersistedAggregateV
     ...aggregate,
     activeSession: null,
     palimpsestSession: null,
+    owlSession: null,
     pendingResultAttemptId: null,
     archivistProfile: portableProfile,
   };
@@ -287,6 +288,7 @@ export function mergeProfile(
     profileRevision: current.profileRevision,
     activeSession: current.activeSession,
     palimpsestSession: current.palimpsestSession ?? null,
+    owlSession: current.owlSession ?? null,
     pendingResultAttemptId: current.pendingResultAttemptId,
     terminalAttempts: mergeTerminalAttempts(
       current.terminalAttempts,

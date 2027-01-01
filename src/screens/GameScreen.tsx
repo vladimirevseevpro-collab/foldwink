@@ -16,15 +16,22 @@ import { useFeedback } from "../feedback/useFeedback";
 import { GameTimer } from "../components/GameTimer";
 import { useLang, useT } from "../i18n/useLanguage";
 import { FoldwinkIcon } from "../components/FoldwinkIcon";
-import { helpUsed, warmthAllowed } from "../game/engine/warmth";
+import { canMend } from "../game/engine/seam";
+import { helpUsed, abilityAllowed } from "../game/engine/warmth";
 import { useProgressionStrings } from "../i18n/progressionStrings";
 import { loadArchivistProfile } from "../progression/archivistProfile";
-import { FOX_BOSS, isBossDefeated } from "../progression/bosses";
+import { FOX_BOSS, isBossDefeated, OWL_BOSS } from "../progression/bosses";
 
 // Only players who beat the Fox need it, so it stays out of the first load.
 const EmberButton = lazy(() =>
   import("../components/progression/Ember").then((module) => ({
     default: module.EmberButton,
+  })),
+);
+
+const SeamButton = lazy(() =>
+  import("../components/progression/Seam").then((module) => ({
+    default: module.SeamButton,
   })),
 );
 
@@ -41,6 +48,8 @@ export function GameScreen() {
   const winkTab = useGameStore((s) => s.winkTab);
   const warmWord = useGameStore((s) => s.warmWord);
   const [ownsWarmth] = useState(() => isBossDefeated(loadArchivistProfile(), FOX_BOSS));
+  const mendLastMistake = useGameStore((s) => s.mendLastMistake);
+  const [ownsSeam] = useState(() => isBossDefeated(loadArchivistProfile(), OWL_BOSS));
   const [emberArmed, setEmberArmed] = useState(false);
   const progression = useProgressionStrings();
   const feedback = useFeedback();
@@ -209,13 +218,22 @@ export function GameScreen() {
 
   const selectedSet = new Set(active.selection);
   const emberState =
-    !ownsWarmth || !warmthAllowed(active, puzzle)
+    !ownsWarmth || !abilityAllowed(active, puzzle)
       ? null
       : helpUsed(active) || active.result
         ? "spent"
         : emberArmed
           ? "armed"
           : "ready";
+
+  const seamState =
+    !ownsSeam || !abilityAllowed(active, puzzle)
+      ? null
+      : helpUsed(active) || active.result
+        ? "spent"
+        : canMend(active, puzzle)
+          ? "ready"
+          : "resting";
 
   const handleToggle = (value: string): void => {
     if (active.result) return;
@@ -300,7 +318,9 @@ export function GameScreen() {
                     : lang === "de"
                       ? "ZEN-SERIE"
                       : "ZEN STREAK"
-                  : t.mode.standard
+                  : active.context === "duel"
+                    ? progression.duel
+                    : t.mode.standard
             }` + (active.mode === "daily" && !active.countsToStats ? ` · ${t.mode.replay}` : "")
           }
           right={
@@ -311,7 +331,11 @@ export function GameScreen() {
                 elapsedActiveMs={active.elapsedActiveMs}
                 ariaLabel={t.game.elapsedAria}
               />
-              <MistakesDots used={active.mistakesUsed} oneAwayLast={flash === "one-away"} />
+              <MistakesDots
+                used={active.mistakesUsed}
+                oneAwayLast={flash === "one-away"}
+                mended={active.seam}
+              />
             </div>
           }
         />
@@ -321,7 +345,7 @@ export function GameScreen() {
           winkedGroupId={active.winkedGroupId}
           onWink={winkTab}
           gameEnded={!!active.result}
-          moveSpent={Boolean(active.warmth)}
+          moveSpent={Boolean(active.warmth || active.seam)}
         />
         <div className="relative">
           <FoldCrane
@@ -406,16 +430,28 @@ export function GameScreen() {
             <span className="text-sm font-semibold text-text tabular-nums">
               {active.selection.length}/{SELECTION_SIZE}
             </span>
-            {emberState && (
-              <div className="ml-auto">
+            {(emberState || seamState) && (
+              <div className="ml-auto flex gap-1">
                 <Suspense fallback={<span className="block h-11 w-11" />}>
-                  <EmberButton
-                    state={emberState}
-                    onToggle={() => {
-                      feedback(emberArmed ? "deselect" : "tabReveal");
-                      setEmberArmed(!emberArmed);
-                    }}
-                  />
+                  {seamState && (
+                    <SeamButton
+                      state={seamState}
+                      onMend={() => {
+                        setEmberArmed(false);
+                        feedback("seam");
+                        mendLastMistake();
+                      }}
+                    />
+                  )}
+                  {emberState && (
+                    <EmberButton
+                      state={emberState}
+                      onToggle={() => {
+                        feedback(emberArmed ? "deselect" : "tabReveal");
+                        setEmberArmed(!emberArmed);
+                      }}
+                    />
+                  )}
                 </Suspense>
               </div>
             )}

@@ -255,19 +255,6 @@ export interface Strings {
     badgeLabel: string;
     badgeTitle: string;
   };
-  duel: {
-    bannerTitle: string;
-    youWon: string;
-    challengerWon: string;
-    tie: string;
-    yourResult: string;
-    challengerResult: string;
-    sendResponse: string;
-    responseSent: string;
-    challengeFriend: string;
-    challengeCopied: string;
-    mistakesWord: (n: number) => string;
-  };
   passport: {
     diffTitle: string;
     currentProfile: string;
@@ -547,19 +534,6 @@ export const strings: Record<Lang, Strings> = {
       unlockFor: (price) => `Unlock for ${price}`,
       badgeLabel: "Supporter",
       badgeTitle: "Thanks for supporting Foldwink",
-    },
-    duel: {
-      bannerTitle: "Shared Seal Duel",
-      youWon: "You Won the Duel!",
-      challengerWon: "Challenger Victorious",
-      tie: "Honorable Tie!",
-      yourResult: "Your Result",
-      challengerResult: "Challenger",
-      sendResponse: "Send Response",
-      responseSent: "✓ Response Copied!",
-      challengeFriend: "Challenge a Friend (Link Duel)",
-      challengeCopied: "Duel Link Copied!",
-      mistakesWord: (n) => (n === 1 ? "mistake" : "mistakes"),
     },
     passport: {
       diffTitle: "Wax Seal Passport Transfer",
@@ -845,19 +819,6 @@ export const strings: Record<Lang, Strings> = {
       badgeLabel: "Supporter",
       badgeTitle: "Danke, dass du Foldwink unterstützt",
     },
-    duel: {
-      bannerTitle: "Siegel-Duell",
-      youWon: "Duell gewonnen!",
-      challengerWon: "Herausforderer siegt",
-      tie: "Unentschieden!",
-      yourResult: "Dein Ergebnis",
-      challengerResult: "Herausforderer",
-      sendResponse: "Antwort senden",
-      responseSent: "✓ Antwort kopiert!",
-      challengeFriend: "Freund herausfordern (Duell)",
-      challengeCopied: "Duell-Link kopiert!",
-      mistakesWord: (n) => (n === 1 ? "Fehler" : "Fehler"),
-    },
     passport: {
       diffTitle: "Pass übertragen",
       currentProfile: "Aktuelles Profil",
@@ -1141,19 +1102,6 @@ export const strings: Record<Lang, Strings> = {
       unlockFor: (price) => `Открыть за ${price}`,
       badgeLabel: "Supporter",
       badgeTitle: "Спасибо за поддержку Foldwink",
-    },
-    duel: {
-      bannerTitle: "Дуэль печатей",
-      youWon: "Победа в дуэли!",
-      challengerWon: "Соперник оказался сильнее",
-      tie: "Ничья!",
-      yourResult: "Твой результат",
-      challengerResult: "Соперник",
-      sendResponse: "Отправить ответ на дуэль",
-      responseSent: "✓ Ответ скопирован!",
-      challengeFriend: "Бросить вызов другу (Дуэль)",
-      challengeCopied: "Ссылка на дуэль скопирована!",
-      mistakesWord: (n) => (n === 1 ? "ошибка" : n >= 2 && n <= 4 ? "ошибки" : "ошибок"),
     },
     passport: {
       diffTitle: "Перенос паспорта архивариуса",

@@ -54,6 +54,7 @@ function challengeUrl(overrides = {}) {
       mistakesUsed: 1,
       winkUsed: false,
       durationBucket: "1-3m",
+      moves: "01244567cdef012389ab",
     },
     ...overrides,
   };
@@ -154,19 +155,48 @@ await runCases("w5-collection-share-transfer", [
     },
   },
   {
-    name: "versioned official challenge resolves the exact catalogue ref and labels sent data unverified",
+    name: "a challenge plays the exact puzzle, compares both games and sends an answer back",
     viewport: { width: 1024, height: 768 },
     fn: async ({ page }) => {
       await seedDismissedOnboarding(page);
       await page.goto(challengeUrl());
       await page.locator('[data-fw-screen="game"]').waitFor({ timeout: 20_000 });
       if (page.url().includes("#c=")) throw new Error("successful challenge URL was not cleaned");
+      // The friend's game has to survive a reload in the middle.
+      await page.reload();
+      await page.getByTestId("menu-continue-card").getByRole("button").click();
       await solvePuzzle0004(page);
-      const banner = page.getByTestId("duel-verdict-banner");
-      await banner.waitFor();
-      if (!(await banner.textContent()).includes("not server-verified")) {
-        throw new Error("creator result was presented as verified or without disclosure");
+      const sheet = page.getByTestId("duel-verdict-banner");
+      await sheet.waitFor();
+      const friend = sheet.getByTestId("duel-side-friend").locator("[data-correct]");
+      const own = sheet.getByTestId("duel-side-me").locator("[data-correct]");
+      if ((await friend.count()) !== 5 || (await own.count()) !== 4) {
+        throw new Error("the moves of both games are not shown");
       }
+      if ((await friend.first().getAttribute("data-correct")) !== "false") {
+        throw new Error("the friend's mistake is not shown first");
+      }
+
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, "share", { configurable: true, value: undefined });
+        Object.defineProperty(navigator, "clipboard", {
+          configurable: true,
+          value: { writeText: async (text) => void (window.__fwAnswer = text) },
+        });
+      });
+      await sheet.getByTestId("result-send-duel-response").click();
+      await page.waitForFunction(() => Boolean(window.__fwAnswer));
+      const answerUrl = (await page.evaluate(() => window.__fwAnswer)).split("\n").pop();
+      await page.goto("about:blank");
+      await page.goto(answerUrl);
+      const answer = page.getByTestId("duel-answer");
+      await answer.waitFor({ timeout: 20_000 });
+      // The sender sees their own game on their own side now.
+      if ((await answer.getByTestId("duel-side-me").locator("[data-correct]").count()) !== 5) {
+        throw new Error("the answer does not show the sender their own game");
+      }
+      await answer.getByRole("button", { name: "Back to the desk" }).click();
+      await answer.waitFor({ state: "detached" });
     },
   },
   {

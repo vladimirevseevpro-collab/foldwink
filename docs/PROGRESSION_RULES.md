@@ -270,6 +270,13 @@ over and the same 16 words regroup. Four mistakes wake the fox and restart
 the current side; nothing else is lost. The first victory pays 300 folds once
 per profile (receipt `boss:fox`); from then on the fox sleeps in the pop-up book on the menu.
 
+**The Owl** (chapter 2) is heard of once the fox sleeps, comes closer from the
+6th different puzzle and sits on the desk after the 12th. Its rule: one night
+has three boards (`src/puzzles/owlNight.ts`), and the four mistakes have to last
+for all of them. Losing starts the night over; nothing else is lost. The
+unfinished night is stored in `owlSession`. The first victory pays 300 folds
+once per profile (receipt `boss:owl`).
+
 ## Abilities
 
 Added 2026-12-24. Code: `src/game/engine/warmth.ts`,
@@ -284,3 +291,19 @@ a word, and that word and one more of its group stay warm until the group is
 found. It prefers a word that is not selected yet. It is absent from Easy,
 Hard, Daily, duel and Mastery games. Ownership follows the `boss:fox` receipt,
 so nothing extra is stored in the profile.
+
+**The Golden Seam** comes from the Owl (`src/game/engine/seam.ts`). A bowl lies
+by the board and cracks with the first mistake; touching it mends that mistake.
+It no longer counts towards the loss, but the result and the folds still count
+it. `mistakesUsed` always means steps towards the loss, `mistakesMade` is the
+number shown in the result, at most four. It works in the same games as Warmth.
+
+## Friend duel
+
+A challenge link carries the puzzle, the sender's result and the moves as a
+short text (`src/game/engine/moves.ts`). After their own game the friend sees
+both games side by side and can send an answer. The answer link opens the
+comparison only, with no game to play. Solving wins over not solving, then
+fewer mistakes, then playing without help; otherwise it is a tie. Speed never
+counts. Nothing goes through a server: the link itself is the message, so a
+result can be forged, which is why there is no table of winners.

@@ -468,6 +468,23 @@ function buildCues(raw) {
         })),
       ],
     }),
+    // Porcelain touched by a brush: one small tick, then the gold runs along the crack.
+    seam: makeCue({
+      durationMs: 1_100,
+      targetPeak: 0.38,
+      tracks: [
+        { source: source.woodA.slice(0, Math.round(0.05 * SAMPLE_RATE)), gain: 0.5, rate: 2.6, highPassHz: 900, fadeOutMs: 25 },
+        { source: source.paperA, atMs: 60, gain: 0.45, rate: 0.8, highPassHz: 1_400, lowPassHz: 5_200, fadeInMs: 120, fadeOutMs: 300 },
+        ...[200, 340, 500, 700].map((atMs, drop) => ({
+          source: source.woodA.slice(0, Math.round(0.12 * SAMPLE_RATE)),
+          atMs,
+          gain: [0.3, 0.26, 0.22, 0.2][drop],
+          rate: [3, 3.37, 4, 4.5][drop],
+          highPassHz: 700,
+          fadeOutMs: 70,
+        })),
+      ],
+    }),
   };
 }
 

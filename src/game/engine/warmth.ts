@@ -11,15 +11,17 @@ export interface Warmth {
  * A game has one special move. The player decides during play whether to spend
  * it on Wink or on an ability won from a boss.
  */
-export function helpUsed(active: Pick<ActiveGame, "winkedGroupId" | "warmth">): boolean {
-  return active.winkedGroupId !== null || Boolean(active.warmth);
+export function helpUsed(
+  active: Pick<ActiveGame, "winkedGroupId" | "warmth" | "seam">,
+): boolean {
+  return active.winkedGroupId !== null || Boolean(active.warmth) || Boolean(active.seam);
 }
 
 /**
- * Warmth is offered wherever Wink is, except in games that have to be equal
+ * Abilities are offered wherever Wink is, except in games that have to be equal
  * for everyone: the Daily, duels and the Mastery trial.
  */
-export function warmthAllowed(active: ActiveGame, puzzle: Puzzle): boolean {
+export function abilityAllowed(active: ActiveGame, puzzle: Puzzle): boolean {
   if (puzzle.difficulty !== "medium" || active.mode === "daily") return false;
   return !["daily", "duel", "mastery"].includes(active.context ?? "practice");
 }

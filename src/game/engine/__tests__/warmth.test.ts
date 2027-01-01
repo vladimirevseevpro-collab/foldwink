@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ActiveGame } from "../../types/game";
 import type { Puzzle } from "../../types/puzzle";
-import { helpUsed, warmPartner, warmthAllowed } from "../warmth";
+import { helpUsed, warmPartner, abilityAllowed } from "../warmth";
 
 const puzzle = {
   id: "p",
@@ -25,12 +25,12 @@ describe("warmth", () => {
   });
 
   it("stays out of easy and hard puzzles and of games that must be equal", () => {
-    expect(warmthAllowed(game, puzzle)).toBe(true);
-    expect(warmthAllowed(game, { ...puzzle, difficulty: "easy" })).toBe(false);
-    expect(warmthAllowed(game, { ...puzzle, difficulty: "hard" })).toBe(false);
-    expect(warmthAllowed({ ...game, mode: "daily", context: "daily" }, puzzle)).toBe(false);
-    expect(warmthAllowed({ ...game, context: "duel" }, puzzle)).toBe(false);
-    expect(warmthAllowed({ ...game, context: "mastery" }, puzzle)).toBe(false);
+    expect(abilityAllowed(game, puzzle)).toBe(true);
+    expect(abilityAllowed(game, { ...puzzle, difficulty: "easy" })).toBe(false);
+    expect(abilityAllowed(game, { ...puzzle, difficulty: "hard" })).toBe(false);
+    expect(abilityAllowed({ ...game, mode: "daily", context: "daily" }, puzzle)).toBe(false);
+    expect(abilityAllowed({ ...game, context: "duel" }, puzzle)).toBe(false);
+    expect(abilityAllowed({ ...game, context: "mastery" }, puzzle)).toBe(false);
   });
 
   it("counts either ability as the one move of the game", () => {

@@ -21,6 +21,34 @@ export interface ProgressionStrings {
   warmthSpent: string;
   touchWord: string;
   warmthStays: string;
+  owl: string;
+  owlHoots: string;
+  owlNightGoesOn: string;
+  owlRemembers: string;
+  owlWakes: string;
+  owlBeaten: string;
+  owlBeatenDetail: string;
+  owlHealth: (done: number, total: number) => string;
+  seam: string;
+  seamSpent: string;
+  seamShort: string;
+  seamStays: string;
+  duel: string;
+  duelYou: string;
+  duelFriend: string;
+  duelWon: string;
+  duelLost: string;
+  duelTie: string;
+  duelHelped: string;
+  duelAnswer: string;
+  duelAnswerTitle: string;
+  duelMistakes: (n: number) => string;
+  duelUnsolved: string;
+  duelCopied: string;
+  duelNoMoves: string;
+  duelInvite: (title: string, mistakes: number | null) => string;
+  duelReply: (title: string) => string;
+  duelMove: (words: string, correct: boolean) => string;
   toDesk: string;
   close: string;
 }
@@ -62,6 +90,37 @@ export const PROGRESSION_STRINGS: Record<Lang, ProgressionStrings> = {
     warmthSpent: "Warmth, already used",
     touchWord: "Touch a word",
     warmthStays: "It leaves you its warmth.",
+    owl: "Owl",
+    owlHoots: "Something hoots",
+    owlNightGoesOn: "The night goes on.",
+    owlRemembers: "The night goes on. So do the mistakes.",
+    owlWakes: "The owl is wide awake. The night starts over.",
+    owlBeaten: "The owl is asleep",
+    owlBeatenDetail: "Dawn has come to your book.",
+    owlHealth: (done, total) => `Owl: ${done} of ${total} steps to dawn`,
+    seam: "Golden seam: mend the last mistake",
+    seamSpent: "Golden seam, already used",
+    seamShort: "Golden seam",
+    seamStays: "It leaves you its golden seam.",
+    duel: "Friend's challenge",
+    duelYou: "You",
+    duelFriend: "Friend",
+    duelWon: "This one is yours",
+    duelLost: "This one goes to your friend",
+    duelTie: "Even",
+    duelHelped: "with help",
+    duelAnswer: "Answer your friend",
+    duelAnswerTitle: "Your friend answered",
+    duelMistakes: (n) => (n === 0 ? "no mistakes" : n === 1 ? "1 mistake" : `${n} mistakes`),
+    duelUnsolved: "not solved",
+    duelCopied: "Link copied",
+    duelNoMoves: "No moves in this link",
+    duelInvite: (title, mistakes) =>
+      mistakes === null
+        ? `“${title}” beat me. Can you solve it?`
+        : `I solved “${title}” with ${mistakes === 0 ? "no mistakes" : mistakes === 1 ? "1 mistake" : `${mistakes} mistakes`}. Your turn.`,
+    duelReply: (title) => `I played your “${title}”. Look how it went.`,
+    duelMove: (words, correct) => `${words}: ${correct ? "correct" : "mistake"}`,
     toDesk: "Back to the desk",
     close: "Close",
   },
@@ -92,6 +151,40 @@ export const PROGRESSION_STRINGS: Record<Lang, ProgressionStrings> = {
     warmthSpent: "Тепло, уже потрачено",
     touchWord: "Коснись слова",
     warmthStays: "Она оставляет тебе своё тепло.",
+    owl: "Сова",
+    owlHoots: "Кто-то ухает",
+    owlNightGoesOn: "Ночь продолжается.",
+    owlRemembers: "Ночь продолжается. Ошибки тоже.",
+    owlWakes: "Сова снова бодра. Ночь начинается сначала.",
+    owlBeaten: "Сова уснула",
+    owlBeatenDetail: "В твоей книжке рассвело.",
+    owlHealth: (done, total) => `Сова, до рассвета: ${done} из ${total}`,
+    seam: "Золотой шов: заклеить последнюю ошибку",
+    seamSpent: "Золотой шов, уже потрачен",
+    seamShort: "Золотой шов",
+    seamStays: "Она оставляет тебе золотой шов.",
+    duel: "Вызов друга",
+    duelYou: "Ты",
+    duelFriend: "Друг",
+    duelWon: "Эта партия твоя",
+    duelLost: "Эта партия за другом",
+    duelTie: "Поровну",
+    duelHelped: "с помощью",
+    duelAnswer: "Ответить другу",
+    duelAnswerTitle: "Друг ответил",
+    duelMistakes: (n) =>
+      n === 0 ? "без ошибок" : `${n} ${ruPlural(n, "ошибка", "ошибки", "ошибок")}`,
+    duelUnsolved: "не решено",
+    duelCopied: "Ссылка скопирована",
+    duelNoMoves: "В этой ссылке нет ходов",
+    duelInvite: (title, mistakes) =>
+      mistakes === null
+        ? `«${title}» мне не поддался. А тебе?`
+        : mistakes === 0
+          ? `У меня «${title}» без единой ошибки. Твой ход.`
+          : `У меня «${title}» и ${mistakes} ${ruPlural(mistakes, "ошибка", "ошибки", "ошибок")}. Твой ход.`,
+    duelReply: (title) => `Твой вызов «${title}» принят. Смотри, как вышло.`,
+    duelMove: (words, correct) => `${words}: ${correct ? "верно" : "ошибка"}`,
     toDesk: "К столу",
     close: "Закрыть",
   },
@@ -122,6 +215,37 @@ export const PROGRESSION_STRINGS: Record<Lang, ProgressionStrings> = {
     warmthSpent: "Wärme, schon verbraucht",
     touchWord: "Berühre ein Wort",
     warmthStays: "Er lässt dir seine Wärme.",
+    owl: "Eule",
+    owlHoots: "Etwas ruft",
+    owlNightGoesOn: "Die Nacht geht weiter.",
+    owlRemembers: "Die Nacht geht weiter. Die Fehler auch.",
+    owlWakes: "Die Eule ist hellwach. Die Nacht beginnt von vorn.",
+    owlBeaten: "Die Eule schläft",
+    owlBeatenDetail: "In deinem Buch wird es hell.",
+    owlHealth: (done, total) => `Eule, bis zur Dämmerung: ${done} von ${total}`,
+    seam: "Goldnaht: den letzten Fehler kitten",
+    seamSpent: "Goldnaht, schon verbraucht",
+    seamShort: "Goldnaht",
+    seamStays: "Sie lässt dir ihre Goldnaht.",
+    duel: "Herausforderung",
+    duelYou: "Du",
+    duelFriend: "Freund",
+    duelWon: "Dieses Spiel gehört dir",
+    duelLost: "Dieses Spiel geht an deinen Freund",
+    duelTie: "Gleichstand",
+    duelHelped: "mit Hilfe",
+    duelAnswer: "Antworten",
+    duelAnswerTitle: "Dein Freund hat geantwortet",
+    duelMistakes: (n) => (n === 0 ? "fehlerfrei" : `${n} Fehler`),
+    duelUnsolved: "nicht gelöst",
+    duelCopied: "Link kopiert",
+    duelNoMoves: "Keine Züge in diesem Link",
+    duelInvite: (title, mistakes) =>
+      mistakes === null
+        ? `„${title}“ hat mich geschafft. Und dich?`
+        : `„${title}“ gelöst, ${mistakes === 0 ? "fehlerfrei" : `mit ${mistakes} Fehler${mistakes === 1 ? "" : "n"}`}. Du bist dran.`,
+    duelReply: (title) => `Ich habe dein „${title}“ gespielt. Schau, wie es lief.`,
+    duelMove: (words, correct) => `${words}: ${correct ? "richtig" : "Fehler"}`,
     toDesk: "Zum Tisch",
     close: "Schließen",
   },

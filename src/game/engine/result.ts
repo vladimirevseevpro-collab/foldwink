@@ -1,4 +1,5 @@
 import type { ActiveGame, GameResult } from "../types/game";
+import { mistakesMade } from "./seam";
 import { nonNegativeFinite, rawElapsedMs } from "../timing/foreground";
 
 export interface ResultSummary {
@@ -20,7 +21,7 @@ export function calculateResultSummary(game: ActiveGame, endedAt: number): Resul
     game.elapsedActiveMs === undefined ? rawElapsed : nonNegativeFinite(game.elapsedActiveMs);
   return {
     result: game.result,
-    mistakesUsed: game.mistakesUsed,
+    mistakesUsed: mistakesMade(game),
     durationMs: activeElapsed,
     rawElapsedMs: rawElapsed,
     solvedGroupIds: game.solvedGroupIds.slice(),

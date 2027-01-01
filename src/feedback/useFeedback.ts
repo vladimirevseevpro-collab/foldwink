@@ -15,6 +15,7 @@ export type FeedbackEvent =
   | "correct"
   | "wink"
   | "ember"
+  | "seam"
   | "win"
   | "loss"
   | "tabReveal"
@@ -31,6 +32,7 @@ const ROUTES: Record<FeedbackEvent, { sound: SoundEvent; haptic: HapticEvent | n
   correct: { sound: "correct", haptic: "correct" },
   wink: { sound: "wink", haptic: "wink" },
   ember: { sound: "ember", haptic: "wink" },
+  seam: { sound: "seam", haptic: "wink" },
   win: { sound: "win", haptic: "win" },
   loss: { sound: "loss", haptic: "loss" },
   tabReveal: { sound: "tabReveal", haptic: null },

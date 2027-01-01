@@ -43,6 +43,7 @@ import {
   type PersistedActiveSession,
   type PersistedAggregateV2,
   type PersistedLanguage,
+  type PersistedOwlSession,
   type PersistedPalimpsestSession,
 } from "../../persistence/gameRepository";
 import { migrateLegacySnapshot } from "../../persistence/legacyMigration";
@@ -291,6 +292,21 @@ export function completePalimpsestResume(
   puzzleId: string,
 ): boolean {
   return coordinator?.completePalimpsest(language, puzzleId) ?? false;
+}
+
+export function loadOwlResume(
+  language: PersistedLanguage,
+  nightId: string,
+): PersistedOwlSession | null {
+  return coordinator?.owlSession(language, nightId) ?? null;
+}
+
+export function saveOwlResume(session: PersistedOwlSession): boolean {
+  return coordinator?.saveOwl(session) ?? false;
+}
+
+export function completeOwlResume(language: PersistedLanguage, nightId: string): boolean {
+  return coordinator?.completeOwl(language, nightId) ?? false;
 }
 
 /**

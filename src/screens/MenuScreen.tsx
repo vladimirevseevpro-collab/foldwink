@@ -35,7 +35,7 @@ import { DeskObject } from "../components/menu/DeskObject";
 import { PracticeDecks, type Deck } from "../components/menu/PracticeDecks";
 import { MenuCompanion } from "../components/progression/MenuCompanion";
 import { loadArchivistProfile } from "../progression/archivistProfile";
-import { bossApproach, FOX_BOSS, isBossDefeated } from "../progression/bosses";
+import { bossApproach, FOX_BOSS, isBossDefeated, OWL_BOSS } from "../progression/bosses";
 import { uniqueSolvedCount } from "../progression/milestones";
 
 const Passport = lazy(() =>
@@ -49,6 +49,12 @@ const IronContractModal = lazy(() =>
 const FoxBoss = lazy(() =>
   import("../components/progression/FoxBoss").then((module) => ({
     default: module.FoxBoss,
+  })),
+);
+
+const OwlBoss = lazy(() =>
+  import("../components/progression/OwlBoss").then((module) => ({
+    default: module.OwlBoss,
   })),
 );
 
@@ -95,6 +101,7 @@ export function MenuScreen() {
   const [isPassportOpen, setIsPassportOpen] = useState(false);
   const [isContractOpen, setIsContractOpen] = useState(false);
   const [isFoxOpen, setIsFoxOpen] = useState(false);
+  const [isOwlOpen, setIsOwlOpen] = useState(false);
   const [graceWaxNotice, setGraceWaxNotice] = useState<string | null>(null);
   const [isTransferOpen, setIsTransferOpen] = useState(false);
   const [retryingContent, setRetryingContent] = useState(false);
@@ -134,6 +141,12 @@ export function MenuScreen() {
   const dailyDone = !!todayDailyRecord;
   const profile = loadArchivistProfile();
   const foxBeaten = isBossDefeated(profile, FOX_BOSS);
+  const owlBeaten = isBossDefeated(profile, OWL_BOSS);
+  const owlApproach = owlBeaten
+    ? 1
+    : foxBeaten
+      ? bossApproach(uniqueSolvedCount(stats), OWL_BOSS)
+      : 0;
   const dailyAvailable = Boolean(getDailyEntry(lang, todayLocal()));
   const mReadiness = mediumReadiness(stats);
   const mDisplay = mediumReadinessDisplay(mReadiness, t);
@@ -273,6 +286,9 @@ export function MenuScreen() {
                 foxApproach={foxBeaten ? 1 : bossApproach(uniqueSolvedCount(stats), FOX_BOSS)}
                 foxBeaten={foxBeaten}
                 onOpenFox={() => setIsFoxOpen(true)}
+                owlApproach={owlApproach}
+                owlBeaten={owlBeaten}
+                onOpenOwl={() => setIsOwlOpen(true)}
               />
             )}
 
@@ -360,6 +376,10 @@ export function MenuScreen() {
 
             {ENABLE_ARCHIVIST_LAYER && isFoxOpen && (
               <FoxBoss onClose={() => setIsFoxOpen(false)} />
+            )}
+
+            {ENABLE_ARCHIVIST_LAYER && isOwlOpen && (
+              <OwlBoss onClose={() => setIsOwlOpen(false)} />
             )}
 
             {isTransferOpen && (
