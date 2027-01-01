@@ -46,6 +46,7 @@ import { getLangSync } from "../../i18n/useLanguage";
 import { isSupporter } from "../../monetization/supporter";
 import { trackEvent } from "../../analytics/eventLog";
 import { getResearchAcquisition, recordQualifiedDay } from "../../analytics/researchCohort";
+import { mediumReadiness } from "../engine/readiness";
 import { bucketDuration } from "../../share/challengeLink";
 import type { RewardReceipt } from "../application/rewardPolicy";
 import type { LegacyPassportDetails } from "../../persistence/gameRepository";
@@ -1400,7 +1401,11 @@ export function createStore(deps: StoreDeps = defaultDeps) {
         get().startZen();
         return;
       }
-      if (active.starterEntryId) {
+      // A friend's board may be far above a newcomer's level: go on with the starters.
+      if (
+        active.starterEntryId ||
+        (active.context === "duel" && !mediumReadiness(get().stats).unlocked)
+      ) {
         get().startStandard();
         return;
       }
@@ -1438,6 +1443,7 @@ export function createStore(deps: StoreDeps = defaultDeps) {
       active.parentAttemptId = previous.attemptId;
       // A retry keeps the rules of the lost game: the Master trial allows two mistakes.
       if (previous.rules) active.rules = { ...previous.rules };
+      if (previous.challenge) active.challenge = previous.challenge;
       active.starterEntryId = previous.starterEntryId;
       set({
         screen: "game",

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLangStore, useT } from "../i18n/useLanguage";
 import { SUPPORTED_LANGS, type Lang } from "../i18n/strings";
 import { ensureLangLoaded } from "../puzzles/byLang";
+import { forgetLanguageLoan } from "../i18n/languageLoan";
 
 const LABELS: Record<Lang, string> = { en: "EN", de: "DE", ru: "RU" };
 
@@ -20,6 +21,7 @@ export function LanguageToggle() {
       // path switched first, then temporarily fell back to English cards
       // without a render after the lazy RU/DE pool arrived.
       await ensureLangLoaded(nextLang);
+      forgetLanguageLoan();
       setLang(nextLang);
     } catch (error) {
       console.warn(`[lang] failed to load ${nextLang} pool:`, error);

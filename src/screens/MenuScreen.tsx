@@ -66,6 +66,12 @@ const ProfileTransferDialog = lazy(() =>
 
 const ZEN_LABEL = { en: "Zen", ru: "Дзен", de: "Zen" };
 const MASTERY_LABEL = { en: "Challenge", ru: "Испытание", de: "Prüfung" };
+/** Nothing can be done about it, so it is a quiet line and not an alarm. */
+const STORAGE_NOTE = {
+  en: "Your progress lasts here until you close the game.",
+  ru: "Здесь прогресс хранится, пока игра открыта.",
+  de: "Dein Fortschritt bleibt hier, bis du das Spiel schließt.",
+};
 const TRANSFER_LABEL = {
   en: "Move progress",
   ru: "Перенести прогресс",
@@ -85,6 +91,7 @@ export function MenuScreen() {
   const openHowToPlay = useGameStore((s) => s.openHowToPlay);
   const lang = useLang();
   const contentIssue = useGameStore((s) => s.contentIssue);
+  const nothingIsSaved = useGameStore((s) => s.persistenceIssue === "unavailable");
 
   // Subscribe to `lang` so that a language switch re-renders the menu with
   // the matching pool. The bundle itself is read each render via currentBundle().
@@ -154,6 +161,9 @@ export function MenuScreen() {
   const hReadiness = hardReadiness(stats, langHardPool.length);
   const hDisplay = hardReadinessDisplay(hReadiness, t);
 
+  // A newcomer's desk holds only what can be opened soon.
+  const pastBeginning = mReadiness.unlocked || hReadiness.unlocked;
+
   const easyWins = Math.max(0, stats.wins - (stats.mediumWins ?? 0) - (stats.hardWins ?? 0));
   const decks: Deck[] = [
     { id: "easy", label: t.difficulty.easy, locked: false, onOpen: startEasy },
@@ -166,7 +176,7 @@ export function MenuScreen() {
       onOpen: startMedium,
     },
   ];
-  if (hReadiness.hasContent) {
+  if (hReadiness.hasContent && pastBeginning) {
     decks.push({
       id: "hard",
       label: t.difficulty.hard,
@@ -326,10 +336,7 @@ export function MenuScreen() {
               )}
             </section>
 
-            <nav
-              className="fw-objects mt-2 w-full max-w-[24rem]"
-              data-count={ENABLE_ARCHIVIST_LAYER ? 4 : 2}
-            >
+            <nav className="fw-objects mt-2 w-full max-w-[24rem]">
               <DeskObject name="ledger" label={t.menu.stats} onClick={showStats} />
               {ENABLE_ARCHIVIST_LAYER && (
                 <DeskObject
@@ -345,7 +352,7 @@ export function MenuScreen() {
                 onClick={startZen}
                 testId="menu-zen-button"
               />
-              {ENABLE_ARCHIVIST_LAYER && (
+              {ENABLE_ARCHIVIST_LAYER && pastBeginning && (
                 <DeskObject
                   name="letter"
                   label={MASTERY_LABEL[lang]}
@@ -390,6 +397,11 @@ export function MenuScreen() {
       )}
 
       <div className="fw-footer flex w-full max-w-sm flex-col items-center gap-3 text-[13px] text-muted">
+        {nothingIsSaved && (
+          <p className="text-center" role="status" data-testid="menu-storage-note">
+            {STORAGE_NOTE[lang]}
+          </p>
+        )}
         <ThemeSelector />
         <div className="flex flex-wrap items-center justify-center gap-2">
           <SoundToggle />

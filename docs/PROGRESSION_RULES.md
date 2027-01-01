@@ -198,7 +198,9 @@ just more demanding and the support thinner.
 
 ### Hard progression
 
-- **Visibility:** Master Challenge button is visible from the start.
+- **Visibility:** the Master deck and the Challenge letter appear together with
+  the unlocked Medium (2027-01-01, before that they were visible from the start).
+  A newcomer's desk shows only what can be opened soon; Medium stays visible.
 - **Unlock:** `HARD_UNLOCK_AT = 3` medium wins.
 - **Recommendation:** `mediumWins >= 5 AND mediumWinRate >= 60%`.
 - **Fallback:** 2 consecutive hard losses → gentle hint:
@@ -299,6 +301,13 @@ it. `mistakesUsed` always means steps towards the loss, `mistakesMade` is the
 number shown in the result, at most four. It works in the same games as Warmth.
 
 ## Friend duel
+
+The link opens the board at once: no tutorial, no opening scene, no "full size"
+question. Under the title stands what the friend did. Who has never finished a
+game also reads one line under the board until the first group or mistake. The
+duel is played in the language of its puzzle and the player's own language
+returns afterwards (`src/i18n/languageLoan.ts`). After the duel a player without
+Medium goes on with the starter puzzles, not with a board of the friend's level.
 
 A challenge link carries the puzzle, the sender's result and the moves as a
 short text (`src/game/engine/moves.ts`). After their own game the friend sees

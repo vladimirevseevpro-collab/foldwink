@@ -10,6 +10,8 @@
  * fall back without throwing or interrupting gameplay.
  */
 
+import "./temporaryStorage";
+
 // Chrome extension storage interface definition without requiring heavy devDependencies
 interface ChromeStorageArea {
   get(

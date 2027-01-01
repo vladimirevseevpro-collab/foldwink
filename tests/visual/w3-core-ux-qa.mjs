@@ -244,6 +244,10 @@ for (const viewport of viewports) {
   const context = await browser.newContext({ viewport: { width: 1024, height: 768 } });
   const page = await context.newPage();
   await seed(page, "en");
+  // The Challenge letter comes to the desk together with Medium.
+  await page.addInitScript(() =>
+    localStorage.setItem("foldwink:stats", JSON.stringify({ gamesPlayed: 5, wins: 5 })),
+  );
   await page.goto(baseUrl, { waitUntil: "networkidle", timeout: 20_000 });
   await page.waitForSelector('[data-testid="menu-today-card"]');
   const trigger = page.getByTestId("menu-mastery-button");

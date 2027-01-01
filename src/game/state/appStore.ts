@@ -32,6 +32,7 @@ import {
   ensurePuzzleLoaded,
 } from "../../puzzles/byLang";
 import { getLangSync, useLangStore } from "../../i18n/useLanguage";
+import { ownLanguage } from "../../i18n/languageLoan";
 import { todayLocal } from "../../utils/date";
 import { setPlayerSeed } from "../../puzzles/progression";
 import { initStorageAdapter } from "../../utils/storageAdapter";
@@ -48,7 +49,11 @@ import {
 } from "../../persistence/gameRepository";
 import { migrateLegacySnapshot } from "../../persistence/legacyMigration";
 import { saveLegacyMigrationBackupOnce } from "../../persistence/legacyBackup";
-import { GamePersistenceCoordinator } from "../../persistence/gamePersistenceCoordinator";
+import {
+  GamePersistenceCoordinator,
+  type CoordinatorCallbacks,
+} from "../../persistence/gamePersistenceCoordinator";
+import { MemoryGameRepository } from "../../persistence/memoryRepository";
 import { preserveCorruptAggregate } from "../../persistence/corruptRecovery";
 import { restorePendingResult } from "../../persistence/restorePendingResult";
 import { installGameLifecycle } from "./lifecycle";
@@ -116,19 +121,35 @@ let aggregate: PersistedAggregateV2 | null = null;
 let coordinator: GamePersistenceCoordinator | null = null;
 let initialPersistenceIssue: PersistenceIssue = null;
 
+const compatibilitySnapshot = (): Parameters<typeof migrateLegacySnapshot>[0] => ({
+  language: getLangSync(),
+  stats: loadStats(),
+  standardProgress: loadProgress(),
+  dailyHistory: loadDailyHistory(),
+  onboarded: loadOnboarded(),
+  archivistProfile: loadArchivistProfile(),
+  activeSession: loadActiveSession(),
+  getPuzzleDifficulty: (puzzleId) => langGetPuzzleByIdStrict(puzzleId)?.difficulty,
+});
+
+const coordinatorCallbacks: CoordinatorCallbacks = {
+  // LocalStorage/chrome.storage remain a compatibility mirror while the
+  // Passport UI is moved to the aggregate in the next W1 slice.
+  onCommitted: (state) => saveArchivistProfile(state.archivistProfile),
+  onConflict: (conflict) => {
+    console.warn(`[persistence] cross-tab conflict: ${conflict.code}`);
+    useGameStore.setState({ persistenceIssue: "conflict" });
+  },
+  onError: (error) => {
+    console.warn(`[persistence] ${error.code}: ${error.message}`);
+    useGameStore.setState({ persistenceIssue: "storage-error" });
+  },
+};
+
 try {
   aggregate = await repository.load();
   if (!aggregate) {
-    const legacySnapshot = {
-      language: getLangSync(),
-      stats: loadStats(),
-      standardProgress: loadProgress(),
-      dailyHistory: loadDailyHistory(),
-      onboarded: loadOnboarded(),
-      archivistProfile: loadArchivistProfile(),
-      activeSession: loadActiveSession(),
-      getPuzzleDifficulty: (puzzleId) => langGetPuzzleByIdStrict(puzzleId)?.difficulty,
-    } satisfies Parameters<typeof migrateLegacySnapshot>[0];
+    const legacySnapshot = compatibilitySnapshot();
     saveLegacyMigrationBackupOnce(legacySnapshot);
     const replacement = migrateLegacySnapshot(legacySnapshot);
     const imported = await repository.commit({
@@ -141,19 +162,7 @@ try {
     if (!imported.ok) throw new Error(`Initial IndexedDB import failed: ${imported.code}`);
     aggregate = imported.state;
   }
-  coordinator = new GamePersistenceCoordinator(repository, aggregate, {
-    // LocalStorage/chrome.storage remain a compatibility mirror while the
-    // Passport UI is moved to the aggregate in the next W1 slice.
-    onCommitted: (state) => saveArchivistProfile(state.archivistProfile),
-    onConflict: (conflict) => {
-      console.warn(`[persistence] cross-tab conflict: ${conflict.code}`);
-      useGameStore.setState({ persistenceIssue: "conflict" });
-    },
-    onError: (error) => {
-      console.warn(`[persistence] ${error.code}: ${error.message}`);
-      useGameStore.setState({ persistenceIssue: "storage-error" });
-    },
-  });
+  coordinator = new GamePersistenceCoordinator(repository, aggregate, coordinatorCallbacks);
 } catch (error) {
   repository.close();
   if (error instanceof CorruptAggregateError) {
@@ -161,6 +170,13 @@ try {
     initialPersistenceIssue = "corrupt";
   } else {
     initialPersistenceIssue = "unavailable";
+    // Without a database the same rules run in memory until the game is closed.
+    aggregate = migrateLegacySnapshot(compatibilitySnapshot());
+    coordinator = new GamePersistenceCoordinator(
+      new MemoryGameRepository(aggregate),
+      aggregate,
+      coordinatorCallbacks,
+    );
   }
   console.warn(
     `[persistence] IndexedDB ${initialPersistenceIssue}; using compatibility storage: ${
@@ -169,9 +185,15 @@ try {
   );
 }
 
-const aggregateTodayRecord = aggregate
-  ? (aggregate.dailyHistory[getDailySlotKey(getLangSync(), todayLocal())] ?? null)
-  : null;
+// A reload inside a friend's duel boots in its language; today's Daily was
+// solved in the player's own one and must not open as a new game afterwards.
+const aggregateTodayRecord =
+  [getLangSync(), ownLanguage()]
+    .map(
+      (language) =>
+        language && aggregate?.dailyHistory[getDailySlotKey(language, todayLocal())],
+    )
+    .find(Boolean) || null;
 // A snapshot is authoritative and requires no network. Older compact
 // sessions retain only an id, so load exactly its selected-language archive
 // asset before the strict resume lookup. Failure leaves the stored session
@@ -314,7 +336,8 @@ export function completeOwlResume(language: PersistedLanguage, nightId: string):
  * Without IndexedDB coordination we cannot honestly promise a safe update.
  */
 export async function flushGamePersistence(): Promise<boolean> {
-  return coordinator ? coordinator.flush() : false;
+  if (!coordinator || initialPersistenceIssue === "unavailable") return false;
+  return coordinator.flush();
 }
 
 // Persistence is split into two narrow observers so tests can exercise
@@ -393,7 +416,9 @@ useLangStore.subscribe((state) => {
   if (state.lang === prevLang) return;
   prevLang = state.lang;
   const game = useGameStore.getState();
-  if (game.active || game.screen === "game" || game.screen === "result") {
+  // A finished duel gives the language back on the way to the next puzzle.
+  const duelDone = game.active?.context === "duel" && game.active.result;
+  if (!duelDone && (game.active || game.screen === "game" || game.screen === "result")) {
     game.goToMenu();
   }
   clearActiveSession();

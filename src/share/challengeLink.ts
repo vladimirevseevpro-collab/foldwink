@@ -6,6 +6,11 @@ export const CHALLENGE_RULES_VERSION = 1 as const;
 export const CHALLENGE_URL_MAX_BYTES = 1_800;
 const CHALLENGE_TOKEN_MAX_CHARS = 2_400;
 
+/** A friend's duel in the address, in the current or the pre-2027 form. */
+export function hasDuelLink({ hash, search }: { hash: string; search: string }): boolean {
+  return /(?:^#|[&#])c=/u.test(hash) || /[?&]vs=/u.test(search);
+}
+
 export type DurationBucket = "under-1m" | "1-3m" | "3-5m" | "over-5m";
 
 export interface ChallengeCreatorResult {

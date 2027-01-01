@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useGameStore } from "../game/state/appStore";
 import { useT, useLang } from "../i18n/useLanguage";
+import { returnLanguage } from "../i18n/languageLoan";
 import { localizeResultLabel } from "../i18n/resultLabels";
 import { useTune } from "../audio/useSound";
 import { Button } from "../components/Button";
@@ -13,8 +14,7 @@ import { SoundToggle } from "../components/SoundToggle";
 import { SEALS } from "../progression/stamps";
 import { loadArchivistProfile } from "../progression/archivistProfile";
 import { buildShareString } from "../game/engine/share";
-import type { DuelSide } from "../game/engine/duel";
-import { MAX_MISTAKES } from "../game/types/game";
+import { friendSide } from "../game/engine/duel";
 import { helpUsed } from "../game/engine/warmth";
 import { useProgressionStrings } from "../i18n/progressionStrings";
 import { gradeResult } from "../game/engine/grading";
@@ -133,12 +133,12 @@ export function ResultScreen() {
     const link = createChallengeUrl(active.puzzleRef, ownResult, "", answered);
     return link.ok ? link.url : undefined;
   };
-  // Links from before 2027 carry only the number of mistakes.
-  const friendResult: DuelSide | null = duel && {
-    result: duel.challengerMistakes >= MAX_MISTAKES ? "loss" : "win",
-    mistakesUsed: duel.challengerMistakes,
-    ...duel.challenge.creatorResult,
+  // The next puzzle is already in the player's own language.
+  const goOn = (): void => {
+    if (duel) void returnLanguage().then(startNextSame);
+    else startNextSame();
   };
+  const friendResult = friendSide(duel);
 
   const mergedDailyHistory = mergeDailyHistory(loadDailyHistory(), todayDailyRecord);
   const dailyMoment = isDaily ? derivePersonalMoment(mergedDailyHistory, today) : null;
@@ -230,7 +230,11 @@ export function ResultScreen() {
           <Button onClick={goToMenu}>{t.result.backToMenu}</Button>
         ) : (
           <>
-            <Button onClick={startNextSame} data-testid="result-next-puzzle">
+            <Button
+              variant={friendResult ? "secondary" : "primary"}
+              onClick={goOn}
+              data-testid="result-next-puzzle"
+            >
               {t.result.nextPuzzle}
             </Button>
             {!isWin && (

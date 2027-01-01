@@ -34,6 +34,10 @@ export interface ProgressionStrings {
   seamShort: string;
   seamStays: string;
   duel: string;
+  /** Under the title of a duel; null when the friend did not solve it. */
+  duelTease: (mistakes: number | null) => string;
+  /** One line for a friend who has never played. */
+  duelRule: string;
   duelYou: string;
   duelFriend: string;
   duelWon: string;
@@ -103,13 +107,18 @@ export const PROGRESSION_STRINGS: Record<Lang, ProgressionStrings> = {
     seamShort: "Golden seam",
     seamStays: "It leaves you its golden seam.",
     duel: "Friend's challenge",
+    duelTease: (mistakes) =>
+      mistakes === null
+        ? "Your friend didn’t solve it. Will you?"
+        : `Your friend solved it with ${mistakes === 0 ? "no mistakes" : mistakes === 1 ? "1 mistake" : `${mistakes} mistakes`}. You?`,
+    duelRule: "4 groups of 4. The 4th mistake ends it.",
     duelYou: "You",
     duelFriend: "Friend",
     duelWon: "This one is yours",
     duelLost: "This one goes to your friend",
     duelTie: "Even",
     duelHelped: "with help",
-    duelAnswer: "Answer your friend",
+    duelAnswer: "Send your result to your friend",
     duelAnswerTitle: "Your friend answered",
     duelMistakes: (n) => (n === 0 ? "no mistakes" : n === 1 ? "1 mistake" : `${n} mistakes`),
     duelUnsolved: "not solved",
@@ -164,13 +173,20 @@ export const PROGRESSION_STRINGS: Record<Lang, ProgressionStrings> = {
     seamShort: "Золотой шов",
     seamStays: "Она оставляет тебе золотой шов.",
     duel: "Вызов друга",
+    duelTease: (mistakes) =>
+      mistakes === null
+        ? "Друг не справился. А ты?"
+        : mistakes === 0
+          ? "Друг решил без ошибок. А ты?"
+          : `Друг решил, ${mistakes} ${ruPlural(mistakes, "ошибка", "ошибки", "ошибок")}. А ты?`,
+    duelRule: "4 группы по 4 слова. 4-я ошибка последняя.",
     duelYou: "Ты",
     duelFriend: "Друг",
     duelWon: "Эта партия твоя",
     duelLost: "Эта партия за другом",
     duelTie: "Поровну",
     duelHelped: "с помощью",
-    duelAnswer: "Ответить другу",
+    duelAnswer: "Отправить результат другу",
     duelAnswerTitle: "Друг ответил",
     duelMistakes: (n) =>
       n === 0 ? "без ошибок" : `${n} ${ruPlural(n, "ошибка", "ошибки", "ошибок")}`,
@@ -228,13 +244,18 @@ export const PROGRESSION_STRINGS: Record<Lang, ProgressionStrings> = {
     seamShort: "Goldnaht",
     seamStays: "Sie lässt dir ihre Goldnaht.",
     duel: "Herausforderung",
+    duelTease: (mistakes) =>
+      mistakes === null
+        ? "Dein Freund hat es nicht geschafft. Und du?"
+        : `Dein Freund: ${mistakes === 0 ? "fehlerfrei" : `${mistakes} Fehler`}. Und du?`,
+    duelRule: "4 mal 4 Wörter. Beim 4. Fehler ist Schluss.",
     duelYou: "Du",
     duelFriend: "Freund",
     duelWon: "Dieses Spiel gehört dir",
     duelLost: "Dieses Spiel geht an deinen Freund",
     duelTie: "Gleichstand",
     duelHelped: "mit Hilfe",
-    duelAnswer: "Antworten",
+    duelAnswer: "Ergebnis an den Freund senden",
     duelAnswerTitle: "Dein Freund hat geantwortet",
     duelMistakes: (n) => (n === 0 ? "fehlerfrei" : `${n} Fehler`),
     duelUnsolved: "nicht gelöst",

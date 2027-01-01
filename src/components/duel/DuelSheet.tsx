@@ -47,7 +47,6 @@ export function DuelSheet({ puzzle, mine, friend, answerUrl }: Props) {
       <DuelComparison puzzle={puzzle} mine={mine} friend={friend} />
       {answerUrl && (
         <Button
-          variant="secondary"
           className="w-full"
           onClick={() => void answer()}
           data-testid="result-send-duel-response"

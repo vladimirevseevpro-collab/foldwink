@@ -11,6 +11,7 @@ import { motifForGroup, type Motif } from "../figures/motifs";
 import { FoldCrane } from "../components/FoldCrane";
 import { OrigamiConfetti } from "../components/OrigamiConfetti";
 import { SELECTION_SIZE } from "../game/types/game";
+import { friendSide } from "../game/engine/duel";
 import { canSubmit } from "../game/engine/submit";
 import { colorIndexForGroup } from "../game/solvedColors";
 import { useFeedback } from "../feedback/useFeedback";
@@ -48,6 +49,9 @@ export function GameScreen() {
   const submit = useGameStore((s) => s.submit);
   const goToMenu = useGameStore((s) => s.goToMenu);
   const clearFlash = useGameStore((s) => s.clearFlash);
+  const duel = useGameStore((s) => s.duel);
+  // Kept for the whole game: the last move already counts it.
+  const [firstGame] = useState(() => useGameStore.getState().stats.gamesPlayed === 0);
   const winkTab = useGameStore((s) => s.winkTab);
   const warmWord = useGameStore((s) => s.warmWord);
   const [ownsWarmth] = useState(() => isBossDefeated(loadArchivistProfile(), FOX_BOSS));
@@ -294,6 +298,32 @@ export function GameScreen() {
     submit();
   };
 
+  const isDuel = active.context === "duel";
+  const friend = friendSide(duel);
+  const duelLine = friend
+    ? progression.duelTease(friend.result === "win" ? friend.mistakesUsed : null)
+    : progression.duel;
+  const untouched =
+    active.solvedGroupIds.length === 0 && active.mistakesUsed === 0 && !active.result;
+
+  const modeLabel =
+    active.mode === "daily"
+      ? t.mode.daily
+      : active.mode === "zen"
+        ? lang === "ru"
+          ? "СЕРИЯ ДЗЕН"
+          : lang === "de"
+            ? "ZEN-SERIE"
+            : "ZEN STREAK"
+        : t.mode.standard;
+  // The very first game shows its title and the cards, a duel what the friend did.
+  const subtitle = isDuel
+    ? duelLine
+    : active.context === "onboarding" && firstGame
+      ? undefined
+      : `${t.difficulty[puzzle.difficulty].toUpperCase()} · ${modeLabel}` +
+        (active.mode === "daily" && !active.countsToStats ? ` · ${t.mode.replay}` : "");
+
   const flashRingClass =
     flash === "correct"
       ? "ring-2 ring-solved2"
@@ -330,21 +360,7 @@ export function GameScreen() {
         </div>
         <Header
           title={puzzle.title}
-          subtitle={
-            `${t.difficulty[puzzle.difficulty].toUpperCase()} · ${
-              active.mode === "daily"
-                ? t.mode.daily
-                : active.mode === "zen"
-                  ? lang === "ru"
-                    ? "СЕРИЯ ДЗЕН"
-                    : lang === "de"
-                      ? "ZEN-SERIE"
-                      : "ZEN STREAK"
-                  : active.context === "duel"
-                    ? progression.duel
-                    : t.mode.standard
-            }` + (active.mode === "daily" && !active.countsToStats ? ` · ${t.mode.replay}` : "")
-          }
+          subtitle={subtitle}
           right={
             <div className="flex items-center gap-3">
               <GameTimer
@@ -368,6 +384,7 @@ export function GameScreen() {
           onWink={winkTab}
           gameEnded={!!active.result}
           moveSpent={Boolean(active.warmth || active.seam)}
+          quiet={isDuel && firstGame}
         />
         <div className="relative">
           <FoldCrane
@@ -429,6 +446,14 @@ export function GameScreen() {
           )}
           {emberArmed && !flash && (
             <span className="font-semibold text-[#e0b25e]">{progression.touchWord}</span>
+          )}
+          {isDuel && firstGame && untouched && !flash && (
+            <span
+              className="text-center text-[13px] normal-case tracking-normal text-text"
+              data-testid="duel-rule"
+            >
+              {progression.duelRule}
+            </span>
           )}
           {flash === "repeat" && (
             <span className="text-accent font-semibold">{t.game.alreadyTried}</span>

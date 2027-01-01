@@ -6,6 +6,7 @@ import {
   shouldOfferEmbeddedFullSize,
 } from "../utils/platform";
 import { useT } from "../i18n/useLanguage";
+import { hasDuelLink } from "../share/challengeLink";
 
 const DISMISS_KEY = "foldwink:embedded-full-size-dismissed";
 
@@ -18,10 +19,14 @@ function wasDismissed(): boolean {
   }
 }
 
-/** True while a phone player inside another page still has to choose where to play. */
+/**
+ * True while a phone player inside another page still has to choose where to play.
+ * A friend who followed a duel link goes straight to the board.
+ */
 export function shouldAskForFullSize(): boolean {
   return (
     embeddedPlayUrl() !== null &&
+    !hasDuelLink(window.location) &&
     shouldOfferEmbeddedFullSize({
       embedded: isEmbedded(),
       coarsePointer: isCoarsePointer(),
