@@ -1,0 +1,67 @@
+{
+  "id": "de-9909",
+  "title": "Fernweh",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Trompete": [
+        "g3"
+      ],
+      "Klima": [
+        "g4"
+      ],
+      "Bernstein": [
+        "g2"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Eine Stadt steckt darin",
+      "items": [
+        "Trompete",
+        "Klima",
+        "Bernstein",
+        "Abonnent"
+      ],
+      "note": "Rom in der Trompete, Lima im Klima, Bern im Bernstein, Bonn im Abonnent."
+    },
+    {
+      "id": "g2",
+      "label": "Schmucksteine",
+      "items": [
+        "Jade",
+        "Opal",
+        "Türkis",
+        "Topas"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Haben ein Mundstück",
+      "items": [
+        "Tuba",
+        "Saxofon",
+        "Pfeife",
+        "Schnorchel"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "___anlage",
+      "items": [
+        "Stereo",
+        "Grün",
+        "Geld",
+        "Park"
+      ]
+    }
+  ]
+}

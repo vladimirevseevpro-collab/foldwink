@@ -1,0 +1,74 @@
+{
+  "id": "puzzle-9906",
+  "title": "To Have and to Hold",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Jailer": [
+        "g1"
+      ],
+      "Tattooist": [
+        "g1"
+      ],
+      "Map": [
+        "g2"
+      ],
+      "Dragon": [
+        "g1"
+      ],
+      "Trout": [
+        "g1"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "They have teeth",
+      "items": [
+        "Comb",
+        "Saw",
+        "Zip",
+        "Cog"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "They have keys",
+      "items": [
+        "Florida",
+        "Laptop",
+        "Jailer",
+        "Typewriter"
+      ],
+      "note": "The Florida Keys are islands."
+    },
+    {
+      "id": "g3",
+      "label": "They have needles",
+      "items": [
+        "Compass",
+        "Pine Tree",
+        "Record Player",
+        "Tattooist"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "They have scales",
+      "items": [
+        "Map",
+        "Dragon",
+        "Trout",
+        "Justice"
+      ],
+      "note": "Justice holds a pair of scales."
+    }
+  ]
+}

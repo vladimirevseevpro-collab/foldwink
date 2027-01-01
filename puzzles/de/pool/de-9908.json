@@ -1,0 +1,67 @@
+{
+  "id": "de-9908",
+  "title": "Stille Reserve",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Schwein": [
+        "g2"
+      ],
+      "Trumpf": [
+        "g3"
+      ],
+      "Beginn": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Enthält Alkohol",
+      "items": [
+        "Schwein",
+        "Insekt",
+        "Trumpf",
+        "Beginn"
+      ],
+      "note": "Schwein mit Wein, Insekt mit Sekt, Trumpf mit Rum, Beginn mit Gin."
+    },
+    {
+      "id": "g2",
+      "label": "Bringt Glück",
+      "items": [
+        "Kleeblatt",
+        "Hufeisen",
+        "Schornsteinfeger",
+        "Marienkäfer"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Beim Kartenspiel",
+      "items": [
+        "Stich",
+        "Ass",
+        "Blatt",
+        "Bube"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "So geht es los",
+      "items": [
+        "Auftakt",
+        "Startschuss",
+        "Anstoß",
+        "Eröffnung"
+      ]
+    }
+  ]
+}

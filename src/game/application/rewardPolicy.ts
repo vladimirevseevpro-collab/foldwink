@@ -4,7 +4,7 @@
  */
 export const REWARD_POLICY_SCHEMA_VERSION = 2;
 
-export type RewardDifficulty = "easy" | "medium" | "hard";
+export type RewardDifficulty = "easy" | "medium" | "hard" | "champion";
 
 /**
  * Folds (stored as `xp`) for a win, indexed by mistakes used: 0, 1, 2, 3+.
@@ -14,12 +14,14 @@ export const WIN_FOLDS: Readonly<Record<RewardDifficulty, readonly number[]>> = 
   easy: [100, 75, 55, 40],
   medium: [150, 110, 80, 60],
   hard: [250, 190, 140, 100],
+  champion: [400, 300, 220, 160],
 });
 /** Folds per group found in a lost game. */
 export const LOSS_GROUP_FOLDS: Readonly<Record<RewardDifficulty, number>> = Object.freeze({
   easy: 10,
   medium: 15,
   hard: 25,
+  champion: 40,
 });
 /** Bonus for a win where help was on offer and stayed unused. */
 export const UNAIDED_BONUS = 20;

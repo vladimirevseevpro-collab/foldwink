@@ -192,6 +192,9 @@ export const HARD_RECOMMEND_MEDIUM_WINS = 5;
 export const HARD_RECOMMEND_MEDIUM_WIN_RATE = 0.6;
 export const HARD_FALLBACK_LOSS_STREAK = 2;
 
+/** Master wins that open the Champion deck. */
+export const CHAMPION_UNLOCK_AT = 3;
+
 export type HardReadinessLevel =
   | "hidden" // hard pool empty — no content to show
   | "locked" // not enough medium wins

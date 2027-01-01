@@ -1,0 +1,67 @@
+{
+  "id": "de-9903",
+  "title": "Alle Hände voll zu tun",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Wort": [
+        "g1"
+      ],
+      "Diät": [
+        "g1"
+      ],
+      "Wurzel": [
+        "g3"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Das bricht man",
+      "items": [
+        "Eis",
+        "Herz",
+        "Schweigen",
+        "Tabu"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Das hält man",
+      "items": [
+        "Rede",
+        "Wort",
+        "Abstand",
+        "Diät"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Das schlägt man",
+      "items": [
+        "Rad",
+        "Alarm",
+        "Brücke",
+        "Sahne"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Das zieht man",
+      "items": [
+        "Bilanz",
+        "Zahn",
+        "Grenze",
+        "Wurzel"
+      ],
+      "note": "Die Wurzel zieht man beim Rechnen."
+    }
+  ]
+}

@@ -18,6 +18,7 @@ import { friendSide } from "../game/engine/duel";
 import { helpUsed } from "../game/engine/warmth";
 import { useProgressionStrings } from "../i18n/progressionStrings";
 import { gradeResult } from "../game/engine/grading";
+import { puzzleTier } from "../puzzles/champion";
 import { mediumReadiness } from "../game/engine/readiness";
 import { ENABLE_ARCHIVIST_LAYER } from "../game/config/features";
 import { seedFromString } from "../game/engine/shuffle";
@@ -163,7 +164,7 @@ export function ResultScreen() {
     winkUsed: helpMarker !== undefined,
     winkAvailable: puzzle.difficulty === "medium",
     winkedGroupId: active?.winkedGroupId,
-    difficultyLabel: t.difficulty[puzzle.difficulty],
+    difficultyLabel: t.difficulty[puzzleTier(puzzle)],
     supporter: isSupporter(),
     archetype: localizeResultLabel(archetype.title, lang),
     sealId: activeSeal?.id,

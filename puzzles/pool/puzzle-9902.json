@@ -1,0 +1,67 @@
+{
+  "id": "puzzle-9902",
+  "title": "Bottoms Up",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Lager": [
+        "g2"
+      ],
+      "Straw": [
+        "g3"
+      ],
+      "Stressed": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Backwards, another word",
+      "items": [
+        "Lager",
+        "Drawer",
+        "Straw",
+        "Stressed"
+      ],
+      "note": "Regal, reward, warts and desserts."
+    },
+    {
+      "id": "g2",
+      "label": "Beers",
+      "items": [
+        "Bitter",
+        "Mild",
+        "Bock",
+        "Pilsner"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Last ___",
+      "items": [
+        "Laugh",
+        "Hurrah",
+        "Chance",
+        "Call"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Nervous",
+      "items": [
+        "Edgy",
+        "Uptight",
+        "Jumpy",
+        "Jittery"
+      ]
+    }
+  ]
+}

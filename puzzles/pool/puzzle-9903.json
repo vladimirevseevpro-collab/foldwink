@@ -1,0 +1,65 @@
+{
+  "id": "puzzle-9903",
+  "title": "It Takes Two",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "phantom": {
+      "label": "Tennis",
+      "items": [
+        "Love",
+        "Set",
+        "Match",
+        "Court"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Zero",
+      "items": [
+        "Love",
+        "Nil",
+        "Duck",
+        "Zip"
+      ],
+      "note": "Love in tennis, nil in football, a duck in cricket, zip in slang."
+    },
+    {
+      "id": "g2",
+      "label": "Turn solid",
+      "items": [
+        "Set",
+        "Freeze",
+        "Congeal",
+        "Clot"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Starts a fire",
+      "items": [
+        "Match",
+        "Lighter",
+        "Tinder",
+        "Flint"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Pursue a sweetheart",
+      "items": [
+        "Court",
+        "Romance",
+        "Date",
+        "Woo"
+      ]
+    }
+  ]
+}

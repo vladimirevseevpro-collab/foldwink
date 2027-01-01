@@ -1,0 +1,71 @@
+{
+  "id": "de-9905",
+  "title": "Zug um Zug",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Bauer": [
+        "g3"
+      ]
+    },
+    "phantom": {
+      "label": "Schach",
+      "items": [
+        "Läufer",
+        "Dame",
+        "Springer",
+        "Bauer"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Teppiche",
+      "items": [
+        "Läufer",
+        "Perser",
+        "Kelim",
+        "Flokati"
+      ],
+      "note": "Ein Läufer ist ein langer, schmaler Teppich."
+    },
+    {
+      "id": "g2",
+      "label": "Brettspiele",
+      "items": [
+        "Dame",
+        "Mühle",
+        "Halma",
+        "Go"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Deutsche Verlage",
+      "items": [
+        "Springer",
+        "Reclam",
+        "Ullstein",
+        "Suhrkamp"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Hier wohnen Vögel",
+      "items": [
+        "Bauer",
+        "Voliere",
+        "Horst",
+        "Nistkasten"
+      ],
+      "note": "Bauer heißt auch der Vogelkäfig."
+    }
+  ]
+}

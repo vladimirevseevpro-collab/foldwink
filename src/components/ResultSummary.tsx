@@ -68,6 +68,11 @@ export function ResultSummary({ summary, puzzle, currentStreak, winkedGroupId }:
             >
               <div className="text-[11px] uppercase font-bold opacity-80">{g.label}</div>
               <div className="font-semibold mt-0.5 text-sm">{g.items.join(" · ")}</div>
+              {g.note && (
+                <p className="mt-1 text-[13px] leading-snug" data-testid="result-group-note">
+                  {g.note}
+                </p>
+              )}
             </div>
           ))}
         </div>

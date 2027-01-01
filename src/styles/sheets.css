@@ -353,6 +353,24 @@
 .fw-deck[data-deck="hard"] {
   --deck: #cfbdf5;
 }
+.fw-deck[data-deck="champion"] {
+  --deck: #f4ab8e;
+}
+.fw-deck-label small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+/* Four stacks share the width that three have on a phone. */
+.fw-decks[data-count="4"] .fw-deck-cards {
+  width: min(92px, 100% - 14px);
+  height: auto;
+  aspect-ratio: 92 / 108;
+}
+.fw-decks[data-count="4"] .fw-deck-band {
+  top: 36%;
+}
 .fw-deck[data-locked="true"] .fw-deck-cards {
   filter: saturate(0.35) brightness(0.72);
 }

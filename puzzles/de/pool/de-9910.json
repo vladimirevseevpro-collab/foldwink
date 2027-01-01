@@ -1,0 +1,67 @@
+{
+  "id": "de-9910",
+  "title": "Kopflos",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Keule": [
+        "g3"
+      ],
+      "Flachs": [
+        "g4"
+      ],
+      "Wesel": [
+        "g2"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Ohne ersten Buchstaben ein Tier",
+      "items": [
+        "Waffe",
+        "Keule",
+        "Flachs",
+        "Wesel"
+      ],
+      "note": "Affe, Eule, Lachs und Esel stecken darin."
+    },
+    {
+      "id": "g2",
+      "label": "Städte am Rhein",
+      "items": [
+        "Speyer",
+        "Worms",
+        "Bingen",
+        "Neuss"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Teile vom Huhn",
+      "items": [
+        "Flügel",
+        "Brust",
+        "Hals",
+        "Magen"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Nicht ernst gemeint",
+      "items": [
+        "Jux",
+        "Ulk",
+        "Scherz",
+        "Schabernack"
+      ]
+    }
+  ]
+}

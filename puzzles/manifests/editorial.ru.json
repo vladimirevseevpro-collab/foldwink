@@ -6087,6 +6087,326 @@
       "independentReview": null,
       "playtest": null,
       "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "ru",
+        "puzzleId": "ru-9901",
+        "lineageId": "ru-9901",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Тише воды"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "ru",
+        "puzzleId": "ru-9902",
+        "lineageId": "ru-9902",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Долгая партия"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "ru",
+        "puzzleId": "ru-9903",
+        "lineageId": "ru-9903",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Наглядное пособие"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "ru",
+        "puzzleId": "ru-9904",
+        "lineageId": "ru-9904",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Смена обстановки"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "ru",
+        "puzzleId": "ru-9905",
+        "lineageId": "ru-9905",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "С миру по нитке"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "ru",
+        "puzzleId": "ru-9906",
+        "lineageId": "ru-9906",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "На любой вкус"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "ru",
+        "puzzleId": "ru-9907",
+        "lineageId": "ru-9907",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Мягкая посадка"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "ru",
+        "puzzleId": "ru-9908",
+        "lineageId": "ru-9908",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "От перемены мест"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "ru",
+        "puzzleId": "ru-9909",
+        "lineageId": "ru-9909",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Дело техники"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "ru",
+        "puzzleId": "ru-9910",
+        "lineageId": "ru-9910",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Посторонним вход воспрещён"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
     }
   ]
 }

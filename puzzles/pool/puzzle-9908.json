@@ -1,0 +1,71 @@
+{
+  "id": "puzzle-9908",
+  "title": "A Bad Lot",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Howl": [
+        "g4"
+      ],
+      "Brat": [
+        "g3"
+      ],
+      "Heel": [
+        "g2"
+      ],
+      "Crook": [
+        "g2"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Lose the first letter, find a creature",
+      "items": [
+        "Howl",
+        "Brat",
+        "Heel",
+        "Crook"
+      ],
+      "note": "Owl, rat, eel and rook were hiding."
+    },
+    {
+      "id": "g2",
+      "label": "Scoundrels",
+      "items": [
+        "Cad",
+        "Bounder",
+        "Blackguard",
+        "Stinker"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Naughty children",
+      "items": [
+        "Imp",
+        "Urchin",
+        "Tearaway",
+        "Terror"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Cry",
+      "items": [
+        "Wail",
+        "Bawl",
+        "Keen",
+        "Blub"
+      ],
+      "note": "Keening is mourning aloud."
+    }
+  ]
+}

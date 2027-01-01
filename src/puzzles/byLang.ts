@@ -1,6 +1,7 @@
 import type { Puzzle } from "../game/types/puzzle";
 import { getLangSync } from "../i18n/useLanguage";
 import type { Lang } from "../i18n/strings";
+import { isChampionId } from "./champion";
 import { RuntimeContentCatalog } from "./runtimeContent";
 
 // Runtime content is deliberately outside the JavaScript module graph. The
@@ -13,6 +14,8 @@ export interface LangBundle {
   easy: readonly Puzzle[];
   medium: readonly Puzzle[];
   hard: readonly Puzzle[];
+  /** Champion boards fetched so far, in playing order. No other pool holds them. */
+  champion: readonly Puzzle[];
   easyRamped: readonly Puzzle[];
   mediumRamped: readonly Puzzle[];
   hardRamped: readonly Puzzle[];
@@ -40,7 +43,9 @@ function ramped(pool: readonly Puzzle[]): readonly Puzzle[] {
 }
 
 function bundleFor(language: Lang): LangBundle {
-  const pool = runtimeCatalog.getPool(language);
+  const everything = runtimeCatalog.getPool(language);
+  const pool = everything.filter((puzzle) => !isChampionId(puzzle.id));
+  const champion = everything.filter((puzzle) => isChampionId(puzzle.id));
   const easy = pool.filter((puzzle) => puzzle.difficulty === "easy");
   const medium = pool.filter((puzzle) => puzzle.difficulty === "medium");
   const hard = pool.filter((puzzle) => puzzle.difficulty === "hard");
@@ -52,6 +57,7 @@ function bundleFor(language: Lang): LangBundle {
     easy,
     medium,
     hard,
+    champion,
     easyRamped,
     mediumRamped,
     hardRamped,
@@ -79,6 +85,20 @@ export function ensurePuzzleLoaded(language: Lang, puzzleId: string): Promise<vo
 /** Bounded one-chunk prefetch used after a real practice/Zen progression step. */
 export function ensureNextArchiveChunk(language: Lang): Promise<boolean> {
   return runtimeCatalog.ensureNextArchiveChunk(language);
+}
+
+/** Champion ids in playing order, known from the manifest before the boards are fetched. */
+export function championIds(language: Lang): string[] {
+  return runtimeCatalog.getPuzzleIds(language).filter(isChampionId).sort();
+}
+
+export async function ensureChampionLoaded(language: Lang): Promise<void> {
+  const ids = championIds(language);
+  await Promise.all(ids.map((id) => runtimeCatalog.ensurePuzzle(language, id)));
+}
+
+export function langGetChampionPool(): readonly Puzzle[] {
+  return currentBundle().champion;
 }
 
 export function isLangLoaded(language: Lang): boolean {
