@@ -1,0 +1,65 @@
+{
+  "id": "de-9906",
+  "title": "Was das wieder kostet",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "phantom": {
+      "label": "Währungen",
+      "items": [
+        "Krone",
+        "Franken",
+        "Mark",
+        "Pfund"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Beim Zahnarzt",
+      "items": [
+        "Krone",
+        "Brücke",
+        "Füllung",
+        "Inlay"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Deutsche Weinbaugebiete",
+      "items": [
+        "Franken",
+        "Nahe",
+        "Baden",
+        "Mosel"
+      ],
+      "note": "Die Nahe ist ein Fluss und ein Weinbaugebiet."
+    },
+    {
+      "id": "g3",
+      "label": "Tomaten___",
+      "items": [
+        "Mark",
+        "Suppe",
+        "Salat",
+        "Saft"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Das wiegt etwas",
+      "items": [
+        "Pfund",
+        "Zentner",
+        "Unze",
+        "Karat"
+      ]
+    }
+  ]
+}

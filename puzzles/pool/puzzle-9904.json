@@ -1,0 +1,64 @@
+{
+  "id": "puzzle-9904",
+  "title": "Handle With Care",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Promise": [
+        "g1"
+      ],
+      "Bath": [
+        "g3"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "You break it",
+      "items": [
+        "Ice",
+        "News",
+        "Ranks",
+        "Wind"
+      ],
+      "note": "Soldiers break ranks."
+    },
+    {
+      "id": "g2",
+      "label": "You keep it",
+      "items": [
+        "Secret",
+        "Promise",
+        "Bees",
+        "Diary"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "You draw it",
+      "items": [
+        "Curtains",
+        "Lots",
+        "Blood",
+        "Breath"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "You run it",
+      "items": [
+        "Bath",
+        "Errand",
+        "Risk",
+        "Temperature"
+      ]
+    }
+  ]
+}

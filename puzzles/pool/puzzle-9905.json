@@ -1,0 +1,67 @@
+{
+  "id": "puzzle-9905",
+  "title": "Within Earshot",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Tea": [
+        "g3"
+      ],
+      "Jay": [
+        "g2"
+      ],
+      "Eye": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Sound like a letter",
+      "items": [
+        "Tea",
+        "Queue",
+        "Eye",
+        "Jay"
+      ],
+      "note": "T, Q, I and J."
+    },
+    {
+      "id": "g2",
+      "label": "___walk",
+      "items": [
+        "Cat",
+        "Moon",
+        "Cake",
+        "Space"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "High ___",
+      "items": [
+        "Noon",
+        "Chair",
+        "Street",
+        "Court"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "___ball",
+      "items": [
+        "Snow",
+        "Basket",
+        "Meat",
+        "Odd"
+      ]
+    }
+  ]
+}

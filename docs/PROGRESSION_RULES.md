@@ -228,6 +228,23 @@ First real Hard content should go through the batch pipeline in
 - at least 2 plausible false trails per Hard puzzle
 - constraint reasoning > trivia
 
+## Champion
+
+Added 2027-01-01 at the product owner's request. Code: `src/puzzles/champion.ts`.
+
+- A fourth deck after Master. It appears once Master is open and unlocks after
+  `CHAMPION_UNLOCK_AT = 3` Master wins.
+- Same rules as Master: 16 words, four mistakes, no Tabs, no Wink. Only the
+  word sets are harder.
+- The boards are stored as `hard` with the ids `99xx`. The id decides, so saves
+  need no new field. They ship in an archive chunk of their own and never appear
+  in Master practice, Zen or the Daily.
+- Order: new boards first, then missed ones, then the deck starts over.
+- After the game a group may explain itself (`note`).
+- Every board has one provable solution. `meta.alsoFits` and `meta.phantom`
+  (a tempting category that is no group) feed `champion.test.ts`, and every
+  board is solved blind by someone who has not seen the answers.
+
 ## Library context
 
 These progression rules operate on the **current library of 98 curated
@@ -251,6 +268,7 @@ shown; ink, wax and prestige stay in storage but have left the interface.
 | Easy       | 100        | 75  | 55  | 40  | 10                    |
 | Medium     | 150        | 110 | 80  | 60  | 15                    |
 | Hard       | 250        | 190 | 140 | 100 | 25                    |
+| Champion   | 400        | 300 | 220 | 160 | 40                    |
 
 - A win with Wink on offer and unused adds 20.
 - Speed never counts.

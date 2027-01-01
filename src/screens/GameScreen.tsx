@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { puzzleTier } from "../puzzles/champion";
 import { useGameStore } from "../game/state/appStore";
 import { Header } from "../components/Header";
 import { Grid } from "../components/Grid";
@@ -321,7 +322,7 @@ export function GameScreen() {
     ? duelLine
     : active.context === "onboarding" && firstGame
       ? undefined
-      : `${t.difficulty[puzzle.difficulty].toUpperCase()} · ${modeLabel}` +
+      : `${t.difficulty[puzzleTier(puzzle)].toUpperCase()} · ${modeLabel}` +
         (active.mode === "daily" && !active.countsToStats ? ` · ${t.mode.replay}` : "");
 
   const flashRingClass =

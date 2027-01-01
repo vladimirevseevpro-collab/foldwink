@@ -6075,6 +6075,326 @@
       "independentReview": null,
       "playtest": null,
       "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9901",
+        "lineageId": "puzzle-9901",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B3",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Well Spoken"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9902",
+        "lineageId": "puzzle-9902",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Early Risers"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9903",
+        "lineageId": "puzzle-9903",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "It Takes Two"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9904",
+        "lineageId": "puzzle-9904",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Handle With Care"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9905",
+        "lineageId": "puzzle-9905",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Within Earshot"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9906",
+        "lineageId": "puzzle-9906",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "To Have and to Hold"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9907",
+        "lineageId": "puzzle-9907",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Capital Idea"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9908",
+        "lineageId": "puzzle-9908",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "A Bad Lot"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9909",
+        "lineageId": "puzzle-9909",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Out of Joint"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9910",
+        "lineageId": "puzzle-9910",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Last Orders"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
     }
   ]
 }

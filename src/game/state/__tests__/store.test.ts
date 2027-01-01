@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { createStore, type StoreDeps } from "../store";
+import { createStore, defaultDeps, type StoreDeps } from "../store";
 import type { Puzzle } from "../../types/puzzle";
 import { INITIAL_STATS } from "../../types/stats";
 import type { EditorialRecord } from "../../../puzzles/catalog";
@@ -1037,5 +1037,59 @@ describe("store — duel mode", () => {
     winCurrentPuzzle(store);
     store.getState().startNextSame();
     expect(store.getState().puzzle?.id).toBe("easy-1");
+  });
+});
+
+describe("store — Champion deck", () => {
+  const easy = mkPuzzle("easy-1");
+  const deck = ["puzzle-9901", "puzzle-9902"].map((id) => mkPuzzle(id, { difficulty: "hard" }));
+
+  it("deals on from the deck, pays Champion folds and leaves the Master cursor alone", () => {
+    const paid: string[] = [];
+    const store = createStore(
+      makeDeps([easy], {
+        getChampionPool: () => deck,
+        commitReward: (input) => {
+          paid.push(input.run.difficulty);
+          return defaultDeps.commitReward!(input);
+        },
+      }),
+    );
+    store.getState().startChampion();
+    expect(store.getState().puzzle?.id).toBe("puzzle-9901");
+    expect(store.getState().active?.rules).toMatchObject({ tabsEnabled: false, maxWinks: 0 });
+    winCurrentPuzzle(store);
+    expect(paid).toEqual(["champion"]);
+    expect(store.getState().stats.hardWins).toBe(1);
+    expect(store.getState().progress.hardCursor).toBe(0);
+    store.getState().startNextSame();
+    expect(store.getState().puzzle?.id).toBe("puzzle-9902");
+  });
+
+  it("does not replace a game begun while the deck was still loading", async () => {
+    let loaded = false;
+    let arrive = () => {};
+    const store = createStore(
+      makeDeps([easy], {
+        getChampionPool: () => (loaded ? deck : []),
+        ensureChampionLoaded: () =>
+          new Promise<void>((done) => {
+            arrive = () => {
+              loaded = true;
+              done();
+            };
+          }),
+      }),
+    );
+    store.getState().startChampion();
+    store.getState().startEasy();
+    arrive();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(store.getState().puzzle?.id).toBe("easy-1");
+
+    store.getState().goToMenu();
+    store.getState().startChampion();
+    expect(store.getState().puzzle?.id).toBe("puzzle-9901");
   });
 });

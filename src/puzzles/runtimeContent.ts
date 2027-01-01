@@ -462,6 +462,16 @@ export class RuntimeContentCatalog {
     return this.loaded.get(language)?.manifest.contentVersion;
   }
 
+  /** Every published id, whether or not its asset is fetched yet. */
+  getPuzzleIds(language: PuzzleLanguage): string[] {
+    const manifest = this.loaded.get(language)?.manifest;
+    return manifest
+      ? [manifest.boot, ...manifest.archive].flatMap((asset) =>
+          asset.puzzleRefs.map((ref) => ref.puzzleId),
+        )
+      : [];
+  }
+
   /** Total playable boards described by the verified manifest, not just loaded chunks. */
   getCatalogSize(language: PuzzleLanguage): number | undefined {
     const manifest = this.loaded.get(language)?.manifest;

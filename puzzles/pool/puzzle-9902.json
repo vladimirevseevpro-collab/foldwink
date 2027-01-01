@@ -1,0 +1,66 @@
+{
+  "id": "puzzle-9902",
+  "title": "Early Risers",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "phantom": {
+      "label": "Birds",
+      "items": [
+        "Duck",
+        "Swallow",
+        "Swift",
+        "Lark"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Avoid being hit",
+      "items": [
+        "Duck",
+        "Weave",
+        "Sidestep",
+        "Swerve"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Get food down",
+      "items": [
+        "Swallow",
+        "Wolf",
+        "Bolt",
+        "Scoff"
+      ],
+      "note": "To wolf or bolt a meal is to eat it fast."
+    },
+    {
+      "id": "g3",
+      "label": "Irish writers",
+      "items": [
+        "Swift",
+        "Wilde",
+        "Shaw",
+        "Stoker"
+      ],
+      "note": "Jonathan Swift, Oscar Wilde, George Bernard Shaw, Bram Stoker."
+    },
+    {
+      "id": "g4",
+      "label": "A bit of fun",
+      "items": [
+        "Lark",
+        "Caper",
+        "Romp",
+        "Jape"
+      ]
+    }
+  ]
+}

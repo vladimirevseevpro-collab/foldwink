@@ -1,0 +1,71 @@
+{
+  "id": "de-9907",
+  "title": "Ansichtssache",
+  "difficulty": "hard",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "champion-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Leiter": [
+        "g3"
+      ],
+      "Gehalt": [
+        "g4"
+      ],
+      "Tau": [
+        "g2"
+      ],
+      "Kapitän": [
+        "g2"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Anderer Artikel, anderer Sinn",
+      "items": [
+        "Leiter",
+        "Gehalt",
+        "Tau",
+        "Kiefer"
+      ],
+      "note": "Der und die Leiter, der und das Gehalt, der und das Tau, der und die Kiefer."
+    },
+    {
+      "id": "g2",
+      "label": "An Bord",
+      "items": [
+        "Reling",
+        "Anker",
+        "Kajüte",
+        "Kombüse"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "An der Spitze",
+      "items": [
+        "Kopf",
+        "Kapitän",
+        "Häuptling",
+        "Vorstand"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Bezahlung",
+      "items": [
+        "Lohn",
+        "Sold",
+        "Gage",
+        "Heuer"
+      ],
+      "note": "Heuer bekommen Seeleute."
+    }
+  ]
+}

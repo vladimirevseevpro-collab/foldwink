@@ -1,5 +1,10 @@
 # TODO - Foldwink
 
+## Champion level (2027-01-01, branch `claude/champion`)
+
+- [x] Fourth deck with 30 boards, 10 per language, each solved blind: `docs/reports/FOLDWINK_CHAMPION_2027-01-01.md`.
+- [ ] Watch real players on these boards; the difficulty is an estimate.
+
 ## ASMR redesign (2026-12-24, branch `claude/visual-richness`)
 
 - [x] Paper materials, live desk light, fold-into-crane, room tones, themes "By the Fire" and "Chalkboard". Report: `docs/reports/FOLDWINK_MATERIAL_REDESIGN_2026-12-24.md`.

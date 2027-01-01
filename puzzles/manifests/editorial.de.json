@@ -6071,6 +6071,326 @@
       "independentReview": null,
       "playtest": null,
       "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9901",
+        "lineageId": "de-9901",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Tierisch gut"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9902",
+        "lineageId": "de-9902",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Große Pause"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9903",
+        "lineageId": "de-9903",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Alle Hände voll zu tun"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9904",
+        "lineageId": "de-9904",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Viel Lärm um nichts"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9905",
+        "lineageId": "de-9905",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Zug um Zug"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9906",
+        "lineageId": "de-9906",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Was das wieder kostet"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9907",
+        "lineageId": "de-9907",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Ansichtssache"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9908",
+        "lineageId": "de-9908",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Stille Reserve"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9909",
+        "lineageId": "de-9909",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Fernweh"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9910",
+        "lineageId": "de-9910",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Kopflos"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-champion",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-champion",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
     }
   ]
 }

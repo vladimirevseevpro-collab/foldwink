@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isChampionId } from "../src/puzzles/champion.ts";
 import { MOTIF_CODES, motifForGroup } from "../src/figures/motifs.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -56,6 +57,7 @@ function stripPuzzle(source) {
       assert(Array.isArray(group.items) && group.items.length === 4, `Puzzle ${source.id} group needs 4 items`);
       const result = { id: group.id, label: group.label, items: group.items };
       if (typeof group.revealHint === "string" && group.revealHint) result.revealHint = group.revealHint;
+      if (typeof group.note === "string" && group.note) result.note = group.note;
       return result;
     }),
     ...(source.meta
@@ -199,7 +201,11 @@ async function makeLanguage(language) {
   const releasedIds = new Set(releaseRefs.map((ref) => ref.puzzleId));
   // Practice prefers reviewed boards, but only among chunks already fetched.
   // Put the reviewed ones first so players meet them before the wider archive.
-  const archiveEntries = allPuzzles.filter((entry) => !releasedIds.has(entry.puzzle.id));
+  // Champion boards get chunks of their own: only the Champion deck fetches them.
+  const archiveEntries = allPuzzles.filter(
+    (entry) => !releasedIds.has(entry.puzzle.id) && !isChampionId(entry.puzzle.id),
+  );
+  const championPuzzles = allPuzzles.filter((entry) => isChampionId(entry.puzzle.id));
   const isReady = (entry) => readyById.has(entry.puzzle.id);
   const archivePuzzles = [
     ...interleaveByDifficulty(archiveEntries.filter(isReady)),
@@ -207,7 +213,7 @@ async function makeLanguage(language) {
   ];
   assert(bootPuzzles.length === 30, `${language} boot payload must contain the 30 released boards`);
   assert(
-    archivePuzzles.length === allPuzzles.length - bootPuzzles.length,
+    archivePuzzles.length + championPuzzles.length === allPuzzles.length - bootPuzzles.length,
     `${language} archive must contain every non-boot board`,
   );
 
@@ -230,13 +236,13 @@ async function makeLanguage(language) {
     puzzles: bootPuzzles,
   });
   const chunks = [];
-  for (let start = 0; start < archivePuzzles.length; start += chunkSize) {
+  for (const entries of [archivePuzzles, championPuzzles]) for (let start = 0; start < entries.length; start += chunkSize) {
     const index = String(chunks.length + 1).padStart(3, "0");
     chunks.push(writeAsset(`archive.${language}.${index}`, {
       schemaVersion: 1,
       language,
       contentVersion,
-      puzzles: archivePuzzles.slice(start, start + chunkSize),
+      puzzles: entries.slice(start, start + chunkSize),
     }));
   }
   const manifest = {

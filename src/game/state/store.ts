@@ -46,6 +46,7 @@ import { getLangSync } from "../../i18n/useLanguage";
 import { isSupporter } from "../../monetization/supporter";
 import { trackEvent } from "../../analytics/eventLog";
 import { getResearchAcquisition, recordQualifiedDay } from "../../analytics/researchCohort";
+import { isChampionId, nextChampionPuzzle, puzzleTier } from "../../puzzles/champion";
 import { mediumReadiness } from "../engine/readiness";
 import { bucketDuration } from "../../share/challengeLink";
 import type { RewardReceipt } from "../application/rewardPolicy";
@@ -104,6 +105,7 @@ export interface StoreState {
   startMedium: () => void;
   startMastery: () => void;
   startHard: () => void;
+  startChampion: () => void;
   startDaily: () => void;
   startZen: () => void;
   startCustomPuzzle: (puzzle: Puzzle) => void;
@@ -153,6 +155,9 @@ export interface StoreDeps {
   getEasyPool?: () => readonly Puzzle[];
   getMediumPool?: () => readonly Puzzle[];
   getHardPool?: () => readonly Puzzle[];
+  /** The Champion deck in playing order; empty until `ensureChampionLoaded` is done. */
+  getChampionPool?: () => readonly Puzzle[];
+  ensureChampionLoaded?: () => Promise<void>;
   getPuzzleById: (id: string) => Puzzle | undefined;
   getPuzzleByIndex: (i: number) => Puzzle | undefined;
   getEasyByIndex: (i: number) => Puzzle | undefined;
@@ -779,6 +784,69 @@ export function createStore(deps: StoreDeps = defaultDeps) {
       });
     },
 
+    startChampion: () => {
+      const before = get();
+      const deck = deps.getChampionPool?.() ?? [];
+      if (deck.length === 0) {
+        // The deck is a payload of its own. Start once it is here, unless the
+        // player has gone on to something else in the meantime.
+        void deps
+          .ensureChampionLoaded?.()
+          .then(() => {
+            const now = get();
+            const waiting = now.screen === before.screen && now.active === before.active;
+            if (waiting && deps.getChampionPool?.().length) now.startChampion();
+          })
+          .catch(() => {
+            // A failed fetch leaves the screen as it was, so the player can retry.
+          });
+        return;
+      }
+      const { progress, stats } = before;
+      const puzzle = nextChampionPuzzle(
+        deck,
+        stats.solvedPuzzleIds,
+        progress.seenLineageIds ?? [],
+        before.puzzle?.id,
+      );
+      if (!puzzle) return;
+      const editorial = deps.getEditorialRecord?.(getLangSync(), puzzle.id);
+      const now = deps.now();
+      const active = initialActive(
+        puzzle,
+        "standard",
+        String(now),
+        true,
+        now,
+        deps.todayLocal(),
+        "practice",
+        (deps.createAttemptId ?? createAttemptId)(),
+        editorial?.puzzleRef,
+      );
+      set({
+        screen: "game",
+        puzzle,
+        active,
+        progress: recordNewSelection(progress, active.puzzleRef!, puzzle, editorial),
+        summary: null,
+        rewardReceipt: null,
+        flash: null,
+        streakDelta: 0,
+        newBest: false,
+        duel: null,
+      });
+      resetForegroundInterval(active);
+      trackEvent({
+        name: "mode_start",
+        props: {
+          surface: "menu",
+          mode: "standard",
+          difficulty: puzzle.difficulty,
+          lang: getLangSync(),
+        },
+      });
+    },
+
     startDaily: () => {
       const date = deps.todayLocal();
       const language = getLangSync();
@@ -1159,7 +1227,7 @@ export function createStore(deps: StoreDeps = defaultDeps) {
             context: active.context ?? (active.mode === "daily" ? "daily" : "practice"),
             result,
             run: {
-              difficulty: puzzle.difficulty,
+              difficulty: puzzleTier(puzzle),
               mistakesUsed: summary.mistakesUsed,
               groupsFound: finalized.active.solvedGroupIds.length,
               unaided:
@@ -1240,7 +1308,7 @@ export function createStore(deps: StoreDeps = defaultDeps) {
           } else if (puzzle.difficulty === "medium") {
             const nextMedium = (progress.mediumCursor ?? 0) + 1;
             nextProgress = { ...nextProgress, mediumCursor: nextMedium };
-          } else {
+          } else if (!isChampionId(puzzle.id)) {
             const nextHard = (progress.hardCursor ?? 0) + 1;
             nextProgress = { ...nextProgress, hardCursor: nextHard };
           }
@@ -1407,6 +1475,10 @@ export function createStore(deps: StoreDeps = defaultDeps) {
         (active.context === "duel" && !mediumReadiness(get().stats).unlocked)
       ) {
         get().startStandard();
+        return;
+      }
+      if (puzzle && isChampionId(puzzle.id) && active.context !== "duel") {
+        get().startChampion();
         return;
       }
       // Preserve difficulty across "next puzzle" in standard flow.
