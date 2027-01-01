@@ -1290,6 +1290,15 @@ export class CorruptAggregateError extends Error {
   }
 }
 
+/** In a sandboxed frame even looking at `indexedDB` may throw. */
+function browserFactory(): IDBFactory | undefined {
+  try {
+    return typeof indexedDB === "undefined" ? undefined : indexedDB;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * Native browser IndexedDB adapter. Each commit reads, CAS-checks and writes
  * the aggregate through one readwrite transaction and one object-store key.
@@ -1300,8 +1309,7 @@ export class IndexedDbGameRepository {
   private db: IDBDatabase | null = null;
 
   constructor(options: IndexedDbGameRepositoryOptions = {}) {
-    this.factory =
-      options.indexedDb ?? (typeof indexedDB === "undefined" ? undefined : indexedDB);
+    this.factory = options.indexedDb ?? browserFactory();
     this.dbName = options.dbName ?? DEFAULT_DB_NAME;
   }
 

@@ -66,3 +66,20 @@ result, menu before and after Medium opens.
 ## Go / No-Go
 
 Go for a phone check. A public release needs the owner's own word.
+
+## Follow-up: where nothing may be saved
+
+Found by the owner on an iPhone, in the game embedded in another app: Russian
+menu, German daily puzzle. The browser refused to save there. The screen kept
+the chosen language, the puzzles asked the storage, found nothing and fell back
+to the language of the phone. Older than the duel change.
+
+- The language on the screen is now the only source, for the puzzles too.
+- Blocked browser storage is replaced by memory, so settings last until the game
+  is closed. A storage that throws on access no longer stops the game at start.
+- Without a database the same saving rules run in memory. Before, a finished
+  game waited for a tap on the warning instead of opening its result.
+- The warning on every screen became one quiet line at the foot of the menu. The
+  alarm stays for a save that fails in the middle and for a second tab.
+
+`tests/e2e/no-storage-qa.mjs` covers all of it; it fails on the earlier build.

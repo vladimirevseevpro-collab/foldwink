@@ -1,3 +1,4 @@
+import "../utils/temporaryStorage";
 import { create } from "zustand";
 import { strings, type Lang, type Strings } from "./strings";
 
@@ -16,7 +17,17 @@ function detectSystemLang(): Lang {
   return "en";
 }
 
+/**
+ * The language on the screen. Puzzles follow it too, even if it could not be
+ * saved or another tab has saved a different one in the meantime.
+ */
+let current: Lang | null = null;
+
 export function getLangSync(): Lang {
+  return current ?? savedLang();
+}
+
+function savedLang(): Lang {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (isLang(saved)) return saved;
@@ -36,20 +47,21 @@ interface LangStore {
   setLang: (l: Lang) => void;
 }
 
-function applyDocumentLang(lang: Lang): void {
+function applyLang(lang: Lang): void {
+  current = lang;
   if (typeof document === "undefined") return;
   document.documentElement.lang = lang;
 }
 
 export const useLangStore = create<LangStore>((set) => {
   const lang = getLangSync();
-  applyDocumentLang(lang);
+  applyLang(lang);
   return {
     lang,
     t: strings[lang],
     setLang: (lang) => {
       saveLang(lang);
-      applyDocumentLang(lang);
+      applyLang(lang);
       set({ lang, t: strings[lang] });
     },
   };

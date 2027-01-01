@@ -322,7 +322,7 @@ export function App() {
       >
         <SupporterThankYou />
         {persistenceIssue === "corrupt" && <PersistenceRecoveryBanner />}
-        {persistenceIssue && persistenceIssue !== "corrupt" && (
+        {(persistenceIssue === "conflict" || persistenceIssue === "storage-error") && (
           <div
             className="mb-3 rounded-lg border border-warning/70 bg-surface px-3 py-2 text-xs text-text"
             role="alert"
@@ -351,21 +351,19 @@ export function App() {
                   {lang === "ru" ? "Обновить" : lang === "de" ? "Neu laden" : "Reload"}
                 </button>
               )}
-              {(persistenceIssue === "unavailable" || persistenceIssue === "storage-error") &&
-                active?.result &&
-                screen === "game" && (
-                  <button
-                    type="button"
-                    className="shrink-0 rounded-md border border-line px-2 py-1 font-semibold hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                    onClick={openUnsavedResult}
-                  >
-                    {lang === "ru"
-                      ? "Показать несохранённый итог"
-                      : lang === "de"
-                        ? "Ungespeichertes Ergebnis"
-                        : "View unsaved result"}
-                  </button>
-                )}
+              {persistenceIssue === "storage-error" && active?.result && screen === "game" && (
+                <button
+                  type="button"
+                  className="shrink-0 rounded-md border border-line px-2 py-1 font-semibold hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  onClick={openUnsavedResult}
+                >
+                  {lang === "ru"
+                    ? "Показать несохранённый итог"
+                    : lang === "de"
+                      ? "Ungespeichertes Ergebnis"
+                      : "View unsaved result"}
+                </button>
+              )}
             </div>
           </div>
         )}
