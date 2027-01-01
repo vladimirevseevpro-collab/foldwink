@@ -36,6 +36,21 @@ export function DeskScene() {
 
   useEffect(() => (lightRef.current ? startDeskLight(lightRef.current) : undefined), []);
 
+  // Sparks, leaves and dust are decoration, so they arrive after the game.
+  useEffect(() => {
+    let stop: (() => void) | undefined;
+    let gone = false;
+    void import("../fx/deskLife")
+      .then(({ startDeskLife }) => {
+        if (!gone && ref.current) stop = startDeskLife(ref.current);
+      })
+      .catch(() => undefined);
+    return () => {
+      gone = true;
+      stop?.();
+    };
+  }, []);
+
   useEffect(() => {
     if (typeof window === "undefined" || !ref.current) return;
     const el = document.documentElement;

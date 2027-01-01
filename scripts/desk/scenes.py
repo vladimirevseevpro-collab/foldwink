@@ -81,13 +81,19 @@ def heat_color(t: np.ndarray) -> np.ndarray:
 
 def embers(w: int = 1600, h: int = 400) -> None:
     # Coals grow towards the viewer; work in a stretched space per row of coals.
+    # Higher at the sides, lower in the middle where the buttons are. The edge
+    # of the heap is the edge of whole coals.
+    def crest(at):
+        turns = np.asarray(at) / w * 2 * math.pi
+        return -30 * np.cos(turns) + 13 * np.sin(turns * 2.6 + 2) + 9 * np.sin(turns * 6.3)
+
     seeds = []
-    base = 60.0
+    base = 104.0
     y0 = base
     while y0 < h + 60:
         size = 22 + 40 * (y0 / h)
         for x0 in np.arange(-size, w + size, size * 1.55):
-            seeds.append((x0 + rng.uniform(-0.45, 0.45) * size, y0 + rng.uniform(-0.4, 0.4) * size,
+            seeds.append((x0 + rng.uniform(-0.45, 0.45) * size, y0 + crest(x0) + rng.uniform(-0.4, 0.4) * size,
                           size * rng.uniform(0.8, 1.35), rng.uniform(0, 1), rng.uniform(0, math.pi)))
         y0 += size * 0.72
     y, x = np.mgrid[0:h, 0:w].astype("float32")
@@ -120,12 +126,16 @@ def embers(w: int = 1600, h: int = 400) -> None:
     # Heat lives in the gaps between coals; only a few coals glow right through.
     region = step(-0.5, 0.8, noise(h, w, 0.006))
     hot = np.exp(-np.maximum(gap, 0) / 4.2) * 0.8 + 0.5 * seed**5
-    hot *= (0.12 + 0.95 * region) * (0.8 + 0.3 * noise(h, w, 0.09)) * step(6, 60, y)
+    hot *= (0.12 + 0.95 * region) * (0.8 + 0.3 * noise(h, w, 0.09)) * step(40, 100, y - crest(x))
     hot = np.clip(hot, 0, 1)
     rgb = coal * (1 - 0.8 * np.clip(hot, 0, 1)[..., None]) + heat_color(hot * 0.74)
     alpha = np.asarray(Image.fromarray((solid * 255).astype("uint8")).filter(
         ImageFilter.GaussianBlur(1.4)), dtype=float) / 255
-    save("hearth/embers.webp", rgb, alpha, 60)
+    # The heap stands in front of the wall: a close shadow behind its edge.
+    lifted = np.roll((solid * 255).astype("uint8"), -3, axis=0)
+    shadow = np.asarray(Image.fromarray(lifted).filter(ImageFilter.GaussianBlur(4)), dtype=float) / 255 * 0.7
+    shown = alpha + shadow * (1 - alpha)
+    save("hearth/embers.webp", rgb * (alpha / np.maximum(shown, 1e-3))[..., None], shown, 60)
     # Two breathing layers, half size and soft: each brightens other coals.
     patches = noise(h, w, 0.007)
     for name, mask in (("glow-1", step(-0.1, 0.6, patches)), ("glow-2", step(-0.1, 0.6, -patches))):
