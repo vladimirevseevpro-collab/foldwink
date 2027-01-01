@@ -46,10 +46,10 @@
     },
     {
       "id": "g4",
-      "label": "RULES / PENALTY",
+      "label": "RULES AND PENALTIES",
       "items": [
-        "Mulligan",
-        "Stroke Play",
+        "Penalty Stroke",
+        "Out of Bounds",
         "Drop",
         "Hazard"
       ]

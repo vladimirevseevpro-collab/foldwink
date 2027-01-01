@@ -23,7 +23,7 @@
         "Olympus Mons",
         "Mauna Kea"
       ],
-      "revealHint": "VOLCANOES"
+      "revealHint": "SHIELD"
     },
     {
       "id": "g2",
@@ -34,7 +34,7 @@
         "Krakatoa",
         "Mount St. Helens"
       ],
-      "revealHint": "STRATOVOLCANOES"
+      "revealHint": "STRATO"
     },
     {
       "id": "g3",
@@ -45,18 +45,18 @@
         "Sunset Crater",
         "Capulin"
       ],
-      "revealHint": "VOLCANOES"
+      "revealHint": "CINDER"
     },
     {
       "id": "g4",
       "label": "LAVA DOME VOLCANOES",
       "items": [
         "Lassen Peak",
-        "Soufriere Hills",
+        "Novarupta",
         "Chaiten",
-        "Mount Pelee"
+        "Puy de Dome"
       ],
-      "revealHint": "VOLCANOES"
+      "revealHint": "DOME"
     }
   ]
 }

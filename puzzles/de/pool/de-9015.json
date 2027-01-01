@@ -15,7 +15,7 @@
       "id": "group_a",
       "label": "Vertrauen",
       "items": [
-        "Augen zu, Hand geben",
+        "Auto verliehen",
         "Schlüssel übergeben",
         "Geheimnis geteilt",
         "Ohne Vertrag besiegelt"
@@ -33,22 +33,22 @@
     },
     {
       "id": "group_c",
-      "label": "Naivität",
+      "label": "Geduld",
       "items": [
-        "Alles geglaubt",
-        "Warnung überhört",
-        "Fremdem gefolgt",
-        "Blind unterschrieben"
+        "Ruhig abgewartet",
+        "Noch mal erklärt",
+        "Nicht gedrängelt",
+        "Stundenlang geangelt"
       ]
     },
     {
       "id": "group_d",
-      "label": "Skepsis",
+      "label": "Dankbarkeit",
       "items": [
-        "Zeig mir den Beweis",
-        "Zweimal hingehört",
-        "Quelle gefragt",
-        "Nichts für bare Münze"
+        "Blumen überreicht",
+        "Gefallen erwidert",
+        "Hilfe nie vergessen",
+        "Grußkarte geschickt"
       ]
     }
   ]

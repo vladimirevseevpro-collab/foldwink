@@ -23,12 +23,12 @@
     },
     {
       "id": "group_b",
-      "label": "Freundschaft",
+      "label": "Freunde und Bekannte",
       "items": [
-        "Bestfreund",
+        "Bester Freund",
         "Bekannter",
-        "Nachbar",
-        "Kollege"
+        "Kumpel",
+        "Brieffreund"
       ]
     },
     {

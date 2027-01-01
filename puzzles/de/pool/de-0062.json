@@ -18,7 +18,7 @@
         "Anbraten",
         "Schmoren",
         "Frittieren",
-        "Dünsten"
+        "Sautieren"
       ]
     },
     {
@@ -33,12 +33,12 @@
     },
     {
       "id": "group_c",
-      "label": "Backmethoden",
+      "label": "Schritte beim Backen",
       "items": [
-        "Überbacken",
-        "Braten im Ofen",
-        "Garen",
-        "Gratinieren"
+        "Kneten",
+        "Ausrollen",
+        "Glasieren",
+        "Bestäuben"
       ]
     },
     {

@@ -9,17 +9,17 @@
   "groups": [
     {
       "id": "g1",
-      "label": "Early modern art styles",
+      "label": "Early 20th-century art styles",
       "items": [
         "Cubism",
         "Dada",
         "Fauvism",
-        "Baroque"
+        "Futurism"
       ]
     },
     {
       "id": "g2",
-      "label": "Paint binders and mediums",
+      "label": "Painting techniques",
       "items": [
         "Fresco",
         "Tempera",

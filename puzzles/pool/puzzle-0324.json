@@ -33,7 +33,7 @@
         "Firefly",
         "Deep-Sea Anglerfish",
         "Ostracod",
-        "Dinoflagellate"
+        "Lanternfish"
       ]
     },
     {
@@ -42,8 +42,8 @@
       "revealHint": "Scent",
       "items": [
         "Red Fox",
-        "Bombardier Beetle",
-        "Sea Slug",
+        "Silk Moth",
+        "Skunk",
         "Leafcutter Ant"
       ]
     },
@@ -53,7 +53,7 @@
       "revealHint": "Electric",
       "items": [
         "Electric Eel",
-        "Weakly Electric Fish",
+        "Elephantnose Fish",
         "Black Ghost Knifefish",
         "Electric Catfish"
       ]

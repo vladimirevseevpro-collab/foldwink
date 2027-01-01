@@ -16,10 +16,10 @@
       "label": "Marx-Engels Werke",
       "revealHint": "Marxistische Texte",
       "items": [
-        "Kommunistisches Man.",
-        "Kapital",
+        "Das Manifest",
+        "Das Kapital",
         "Deutsche Ideologie",
-        "Kritik Gothaer Pr."
+        "Anti-Dühring"
       ]
     },
     {
@@ -35,13 +35,13 @@
     },
     {
       "id": "group_c",
-      "label": "Marxistische Begriffe",
-      "revealHint": "Schlüsselwörter",
+      "label": "Gesellschaftsklassen",
+      "revealHint": "Soziale Klassen",
       "items": [
         "Proletariat",
         "Bourgeoisie",
-        "Klassenkampf",
-        "Dialektik"
+        "Kleinbürgertum",
+        "Adel"
       ]
     },
     {

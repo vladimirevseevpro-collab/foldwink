@@ -38,14 +38,14 @@
     },
     {
       "id": "g3",
-      "label": "CORN-BASED DISHES",
+      "label": "DRINKS",
       "items": [
-        "Tlayuda",
-        "Huarache",
-        "Sope",
-        "Tostada"
+        "Horchata",
+        "Margarita",
+        "Agua Fresca",
+        "Michelada"
       ],
-      "revealHint": "Corn"
+      "revealHint": "Drink"
     },
     {
       "id": "g4",

@@ -13,9 +13,9 @@
       "label": "Wesen der griechischen Sage",
       "items": [
         "Zentaur",
-        "Sphinx",
+        "Satyr",
         "Minotaurus",
-        "Chimäre"
+        "Zyklop"
       ],
       "revealHint": "SAGE"
     },
@@ -26,7 +26,7 @@
         "Elf",
         "Zwerg",
         "Troll",
-        "Nixe"
+        "Kobold"
       ],
       "revealHint": "MÄRCHEN"
     },

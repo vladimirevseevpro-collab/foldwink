@@ -16,46 +16,46 @@
   "groups": [
     {
       "id": "g1",
-      "label": "Nobel Prize in Literature: 1950s",
-      "revealHint": "Fifties",
+      "label": "Nobel Prize in Physics",
+      "revealHint": "Physics",
       "items": [
-        "Bertrand Russell",
-        "Pär Lagerkvist",
-        "François Mauriac",
-        "Winston Churchill"
+        "Niels Bohr",
+        "Max Planck",
+        "Enrico Fermi",
+        "Richard Feynman"
       ]
     },
     {
       "id": "g2",
-      "label": "Nobel Prize in Literature: 1970s",
-      "revealHint": "Seventies",
+      "label": "Nobel Prize in Chemistry",
+      "revealHint": "Chemistry",
       "items": [
-        "Pablo Neruda",
-        "Saul Bellow",
-        "Isaac Bashevis Singer",
-        "Odysseas Elytis"
+        "Linus Pauling",
+        "Dorothy Hodgkin",
+        "Fritz Haber",
+        "Otto Hahn"
       ]
     },
     {
       "id": "g3",
-      "label": "Nobel Prize in Literature: 1990s",
-      "revealHint": "Nineties",
+      "label": "Nobel Prize in Medicine",
+      "revealHint": "Medicine",
       "items": [
-        "Toni Morrison",
-        "Seamus Heaney",
-        "Wisława Szymborska",
-        "José Saramago"
+        "Alexander Fleming",
+        "Robert Koch",
+        "Ivan Pavlov",
+        "Frederick Banting"
       ]
     },
     {
       "id": "g4",
-      "label": "Nobel Prize in Literature: 2010s",
-      "revealHint": "Tens",
+      "label": "Nobel Prize in Literature",
+      "revealHint": "Literature",
       "items": [
-        "Mo Yan",
-        "Alice Munro",
-        "Patrick Modiano",
-        "Svetlana Alexievich"
+        "Toni Morrison",
+        "Albert Camus",
+        "Rudyard Kipling",
+        "Alice Munro"
       ]
     }
   ]

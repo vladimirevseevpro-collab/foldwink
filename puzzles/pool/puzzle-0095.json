@@ -29,7 +29,7 @@
     {
       "id": "argentine",
       "label": "Argentine Origin",
-      "revealHint": "TANGO",
+      "revealHint": "ARGENTINA",
       "items": [
         "Milonga",
         "Zamba",
@@ -40,7 +40,7 @@
     {
       "id": "european",
       "label": "European Origin",
-      "revealHint": "VIENNA",
+      "revealHint": "EUROPE",
       "items": [
         "Waltz",
         "Polka",

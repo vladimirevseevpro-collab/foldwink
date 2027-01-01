@@ -16,9 +16,9 @@
       "label": "Vogelzug-Routen",
       "revealHint": "Große Flugwege",
       "items": [
-        "Ostatlantischer Zug",
-        "Westatlant. Zug",
-        "Zentralasiat. Zug",
+        "Ostatlantik-Route",
+        "Westatlantik-Route",
+        "Zentralasien-Route",
         "Mittelmeer-Route"
       ]
     },

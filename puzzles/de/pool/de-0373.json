@@ -19,18 +19,18 @@
         "Sicherheitsrat",
         "Generalversammlung",
         "Sekretariat",
-        "ICJ"
+        "IGH"
       ]
     },
     {
       "id": "group_b",
       "label": "NATO-Strukturen",
-      "revealHint": "Verteidigungs-B.",
+      "revealHint": "Verteidigungsbund",
       "items": [
         "NAC",
         "SACEUR",
         "ACO",
-        "Parlamentarische Vers."
+        "SHAPE"
       ]
     },
     {
@@ -46,13 +46,13 @@
     },
     {
       "id": "group_d",
-      "label": "G7-Gremien",
+      "label": "G7-Begriffe",
       "revealHint": "Sieben Nationen",
       "items": [
         "Gipfeltreffen",
         "Sherpas",
         "Kommuniqué",
-        "Troika"
+        "Schloss Elmau"
       ]
     }
   ]

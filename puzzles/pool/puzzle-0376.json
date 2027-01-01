@@ -23,7 +23,7 @@
         "Thales' Theorem",
         "Midpoint Theorem"
       ],
-      "revealHint": "GEOMET"
+      "revealHint": "GEOMETRY"
     },
     {
       "id": "g2",
@@ -34,7 +34,7 @@
         "Wilson's Theorem",
         "Prime Number Theorem"
       ],
-      "revealHint": "NUMBER"
+      "revealHint": "NUMBERS"
     },
     {
       "id": "g3",
@@ -45,7 +45,7 @@
         "Rolle's Theorem",
         "Squeeze Theorem"
       ],
-      "revealHint": "CALCUL"
+      "revealHint": "CALCULUS"
     },
     {
       "id": "g4",
@@ -56,7 +56,7 @@
         "Cayley-Hamilton",
         "Abel-Ruffini"
       ],
-      "revealHint": "ALGEBR"
+      "revealHint": "ALGEBRA"
     }
   ]
 }

@@ -17,10 +17,10 @@
       "items": [
         "Panzerbrigade",
         "Gebirgsjäger",
-        "Fallschirmjäger",
+        "Panzergrenadiere",
         "Pioniere"
       ],
-      "revealHint": "EINHEITEN"
+      "revealHint": "HEER"
     },
     {
       "id": "group_b",
@@ -31,7 +31,7 @@
         "Minengeschwader",
         "Seebataillon"
       ],
-      "revealHint": "EINHEITEN"
+      "revealHint": "MARINE"
     },
     {
       "id": "group_c",
@@ -39,10 +39,10 @@
       "items": [
         "Jagdgeschwader",
         "Transportgeschwader",
-        "Hubschrauberregiment",
+        "Flugbereitschaft",
         "Fernmeldegruppe"
       ],
-      "revealHint": "EINHEITEN"
+      "revealHint": "LUFTWAFFE"
     },
     {
       "id": "group_d",
@@ -50,8 +50,8 @@
       "items": [
         "KSK",
         "KSM",
-        "Fernspäher",
-        "ABC-Abwehr"
+        "Kampfschwimmer",
+        "Kampfretter"
       ],
       "revealHint": "SPEZIALKRÄFTE"
     }

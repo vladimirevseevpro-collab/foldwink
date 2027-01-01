@@ -35,9 +35,9 @@
       "id": "group_c",
       "label": "Lerntheorien",
       "items": [
-        "Klass. Konditionieren",
-        "Operat. Konditionieren",
-        "Beobachtendes Lernen",
+        "Konditionierung",
+        "Versuch und Irrtum",
+        "Modelllernen",
         "Einsichtslernen"
       ]
     },

@@ -35,13 +35,13 @@
     },
     {
       "id": "group_c",
-      "label": "Genetik-Fachbegriffe",
-      "revealHint": "Wissenschaft Gene",
+      "label": "Genetik-Pioniere",
+      "revealHint": "Große Namen",
       "items": [
-        "Allel",
-        "Locus",
-        "Haplotyp",
-        "Epigenetik"
+        "Mendel",
+        "Watson",
+        "Crick",
+        "McClintock"
       ]
     },
     {
@@ -52,7 +52,7 @@
         "Vaterschaftstest",
         "Züchtung",
         "Forensik",
-        "Erbkrankheiten"
+        "Gentherapie"
       ]
     }
   ]

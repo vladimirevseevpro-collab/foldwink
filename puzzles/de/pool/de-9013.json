@@ -15,10 +15,10 @@
       "id": "group_a",
       "label": "Beharrlichkeit",
       "items": [
-        "Tausendste Übung noch",
+        "Zum tausendsten Mal",
         "Brief erneut versandt",
-        "Nein heißt vielleicht",
-        "Kein Abkürzungsweg"
+        "Trotz Absagen weiter",
+        "Keine Abkürzung"
       ]
     },
     {
@@ -26,9 +26,9 @@
       "label": "Ungeduld",
       "items": [
         "Knopf dreimal gedrückt",
-        "Satz zu Ende gesagt",
+        "Ins Wort gefallen",
         "Zehn Tabs auf einmal",
-        "Gestern wär besser"
+        "Am liebsten gestern"
       ]
     },
     {
@@ -37,7 +37,7 @@
       "items": [
         "Sturm lässt ihn kalt",
         "Kritik fließt ab",
-        "Schritt bleibt gleich",
+        "Puls bleibt ruhig",
         "Lächeln beim Chaos"
       ]
     },
@@ -45,8 +45,8 @@
       "id": "group_d",
       "label": "Launenhaftigkeit",
       "items": [
-        "Morgens anders abends",
-        "Plan vergessen früh",
+        "Jede Stunde anders",
+        "Täglich neue Pläne",
         "Begeisterung bricht ab",
         "Stimmung wechselt"
       ]

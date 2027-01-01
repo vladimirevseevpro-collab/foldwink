@@ -19,7 +19,7 @@
         "Tafel vollgeschrieben",
         "Alle schauen nach vorn",
         "Hand hoch",
-        "Mitschreiben diktiert"
+        "Diktat schreiben"
       ]
     },
     {
@@ -39,19 +39,19 @@
       "revealHint": "EIGENES TEMPO WÄHLEN",
       "items": [
         "Material wählen",
-        "Stille im Klassenraum",
+        "Wochenplan abhaken",
         "Lehrer geht nur herum",
-        "Aufgabe selbst"
+        "Selbst kontrollieren"
       ]
     },
     {
       "id": "group_d",
       "label": "Projektarbeit",
-      "revealHint": "WOCHEN THEMA FORSCHEN",
+      "revealHint": "LANGES VORHABEN",
       "items": [
         "Recherche außer Haus",
         "Experte zu Besuch",
-        "Abschlusspräsentation",
+        "Über Wochen planen",
         "Eltern eingeladen"
       ]
     }

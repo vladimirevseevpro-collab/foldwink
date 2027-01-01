@@ -17,7 +17,7 @@
       "items": [
         "Feinstaub",
         "Stickoxide",
-        "Ozonloch",
+        "Abgase",
         "Smog"
       ]
     },
@@ -25,15 +25,15 @@
       "id": "group_b",
       "label": "Wasserverschmutzung",
       "items": [
-        "Plastik",
-        "Düngemittel",
+        "Abwasser",
+        "Algenblüte",
         "Ölteppich",
-        "Mikroplastik"
+        "Fischsterben"
       ]
     },
     {
       "id": "group_c",
-      "label": "Bodenverschmutzung",
+      "label": "Bodenschäden",
       "items": [
         "Pestizide",
         "Schwermetalle",
@@ -45,7 +45,7 @@
       "id": "group_d",
       "label": "Klimawandel",
       "items": [
-        "CO2",
+        "Erderwärmung",
         "Treibhauseffekt",
         "Gletscherschmelze",
         "Meeresanstieg"

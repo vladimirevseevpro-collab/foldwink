@@ -17,9 +17,9 @@
       "revealHint": "Lernverfahren",
       "items": [
         "Überwachtes Lernen",
-        "Reinforcement",
+        "Bestärkendes Lernen",
         "Clustering",
-        "Neuronales Netz"
+        "Regression"
       ]
     },
     {
@@ -36,7 +36,7 @@
     {
       "id": "group_c",
       "label": "KI-Anwendungsfelder",
-      "revealHint": "Wo KI eingesetzt",
+      "revealHint": "KI im Einsatz",
       "items": [
         "Spracherkennung",
         "Bilderkennung",

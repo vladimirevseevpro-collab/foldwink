@@ -13,7 +13,7 @@
         "Espressomaschine",
         "Vollautomat",
         "Filtermaschine",
-        "Pressstempelkanne"
+        "Kapselmaschine"
       ]
     },
     {
@@ -21,7 +21,7 @@
       "label": "Zubehör für den Kaffee",
       "items": [
         "Kaffeemühle",
-        "Siebträger",
+        "Kaffeelöffel",
         "Milchkännchen",
         "Kaffeefilter"
       ]

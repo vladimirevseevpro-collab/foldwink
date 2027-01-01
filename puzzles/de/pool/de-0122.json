@@ -43,12 +43,12 @@
     },
     {
       "id": "group_d",
-      "label": "Berufe",
+      "label": "Teile des Zirkuszelts",
       "items": [
-        "Clown",
-        "Zauberer",
-        "Dompteur",
-        "Conférencier"
+        "Manege",
+        "Tribüne",
+        "Vorhang",
+        "Kuppel"
       ]
     }
   ]

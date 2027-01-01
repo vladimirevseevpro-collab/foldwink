@@ -25,12 +25,12 @@
     {
       "id": "group_b",
       "label": "Galaxientypen",
-      "revealHint": "Galaxienformen",
+      "revealHint": "Sternsysteme",
       "items": [
         "Spiralgalaxie",
-        "Elliptisch",
-        "Irreguläre",
-        "Linsenförmig"
+        "Radiogalaxie",
+        "Zwerggalaxie",
+        "Linsengalaxie"
       ]
     },
     {
@@ -40,7 +40,7 @@
       "items": [
         "Emissionsnebel",
         "Reflexionsnebel",
-        "Planetarisch",
+        "Dunkelnebel",
         "Supernova-Rest"
       ]
     },

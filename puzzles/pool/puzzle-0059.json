@@ -18,8 +18,8 @@
       "label": "Masonry",
       "items": [
         "Trowel",
-        "Level",
-        "Plumb Bob",
+        "Mortar",
+        "Brick",
         "Float"
       ]
     },
@@ -40,7 +40,7 @@
         "Fuse",
         "Breaker",
         "Socket",
-        "Conduit"
+        "Wire"
       ]
     }
   ],

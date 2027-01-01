@@ -16,42 +16,42 @@
   "groups": [
     {
       "id": "g1",
-      "label": "MEANS ALLOW AND PROHIBIT",
+      "label": "READ THE SAME BACKWARDS",
       "items": [
-        "Sanction",
-        "Enjoin",
-        "Screen",
-        "Table"
+        "Level",
+        "Radar",
+        "Kayak",
+        "Civic"
       ]
     },
     {
       "id": "g2",
-      "label": "MEANS SEPARATE AND JOIN",
+      "label": "ANOTHER WORD BACKWARDS",
       "items": [
-        "Cleave",
-        "Ravel",
-        "Buckle",
-        "Fix"
+        "Stressed",
+        "Drawer",
+        "Diaper",
+        "Stop"
       ]
     },
     {
       "id": "g3",
-      "label": "MEANS ADD AND REMOVE",
+      "label": "GO UP AND DOWN",
       "items": [
-        "Dust",
-        "Seed",
-        "Stone",
-        "Trim"
+        "Elevator",
+        "Yo-yo",
+        "Escalator",
+        "Drawbridge"
       ]
     },
     {
       "id": "g4",
-      "label": "MEANS SECURED AND FREE",
+      "label": "GO BACK AND FORTH",
       "items": [
-        "Bolt",
-        "Bound",
-        "Fast",
-        "Left"
+        "Pendulum",
+        "Swing",
+        "Metronome",
+        "Shuttle"
       ]
     }
   ]

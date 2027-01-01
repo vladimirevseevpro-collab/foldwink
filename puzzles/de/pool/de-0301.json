@@ -13,46 +13,46 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Tier UND Sitzgelegenheit",
-      "revealHint": "Sitz oder Tier?",
+      "label": "Tier UND Auto",
+      "revealHint": "Auto oder Tier?",
       "items": [
-        "Bank",
-        "Sessel",
-        "Bock",
-        "Hocker"
+        "Käfer",
+        "Ente",
+        "Jaguar",
+        "Panda"
       ]
     },
     {
       "id": "group_b",
-      "label": "Tier UND Haushaltsgerät",
+      "label": "Tier UND Gerät",
       "revealHint": "Gerät oder Tier?",
       "items": [
         "Maus",
         "Hahn",
-        "Hammer",
-        "Falke"
+        "Wolf",
+        "Pferd"
       ]
     },
     {
       "id": "group_c",
-      "label": "Tier UND schlaue Person",
-      "revealHint": "Tier oder Mensch?",
+      "label": "Tier UND Schimpfwort",
+      "revealHint": "Nicht nett gemeint",
       "items": [
-        "Fuchs",
-        "Adler",
-        "Luchs",
-        "Rabe"
+        "Esel",
+        "Schwein",
+        "Affe",
+        "Kamel"
       ]
     },
     {
       "id": "group_d",
-      "label": "Tier UND Fluss",
-      "revealHint": "Wasser oder Tier?",
+      "label": "Tier UND Sternzeichen",
+      "revealHint": "Am Himmel",
       "items": [
-        "Otter",
-        "Hecht",
-        "Lachs",
-        "Elster"
+        "Stier",
+        "Widder",
+        "Krebs",
+        "Skorpion"
       ]
     }
   ]

@@ -35,11 +35,11 @@
     },
     {
       "id": "measure",
-      "label": "Planning Tools",
+      "label": "Math Tools",
       "items": [
         "Ruler",
-        "Calendar",
-        "Planner",
+        "Calculator",
+        "Compass",
         "Protractor"
       ]
     },
@@ -48,7 +48,7 @@
       "label": "Organization Tools",
       "items": [
         "Folder",
-        "Envelope",
+        "Desk Tray",
         "Label Maker",
         "File Box"
       ]

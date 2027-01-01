@@ -24,12 +24,12 @@
         "Oilskin",
         "Gore-Tex",
         "Waxed Cotton",
-        "Neoprene"
+        "PVC"
       ]
     },
     {
       "id": "g3",
-      "label": "Coat lengths",
+      "label": "Coat and jacket styles",
       "items": [
         "Bolero",
         "Car Coat",

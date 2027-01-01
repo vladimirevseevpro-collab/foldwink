@@ -18,8 +18,8 @@
       "items": [
         "Seil am Pylon",
         "Fahrbahn hängt frei",
-        "Wind schwingt sie",
-        "Pylone ragen hoch"
+        "Schwingt im Wind",
+        "Dicke Stahlkabel"
       ]
     },
     {
@@ -49,10 +49,10 @@
       "label": "Pontonbrücke",
       "revealHint": "SCHWIMMT AUF WASSER",
       "items": [
-        "Schiffe als Brücke",
+        "Liegt auf Booten",
         "Feldbrücke im Krieg",
         "Wackelt beim Gehen",
-        "Abrüstbar schnell"
+        "Schnell abgebaut"
       ]
     }
   ]

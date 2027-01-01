@@ -29,19 +29,19 @@
       "items": [
         "Doppelspaltversuch",
         "Stern-Gerlach",
-        "EPR-Paradoxon",
+        "Franck-Hertz",
         "Bell-Test"
       ]
     },
     {
       "id": "group_c",
-      "label": "Quantentheorien",
-      "revealHint": "Theoret. Modelle",
+      "label": "Quantentheorien und Deutungen",
+      "revealHint": "Deutungsmodelle",
       "items": [
         "Kopenhagener Deutung",
         "Viele Welten",
-        "Bohmsche Mech.",
-        "QFT"
+        "Bohm-Mechanik",
+        "Kollapstheorie"
       ]
     },
     {

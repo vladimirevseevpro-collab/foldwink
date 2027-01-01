@@ -13,11 +13,11 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Logistik-Begriffe",
+      "label": "Logistik-Tätigkeiten",
       "revealHint": "Transport & Lager",
       "items": [
-        "Umschlagspunkt",
-        "Lagerumschlag",
+        "Verladung",
+        "Verpackung",
         "Kommissionierung",
         "Routenplanung"
       ]

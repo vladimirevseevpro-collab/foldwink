@@ -1,6 +1,6 @@
 {
   "id": "de-0411",
-  "title": "Sprichwörter vervollständigen",
+  "title": "Redewendungen mit Lücke",
   "difficulty": "medium",
   "meta": {
     "theme": "sprichwörter",
@@ -13,46 +13,46 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Ende gut …",
-      "revealHint": "Alles gut",
+      "label": "In der Lücke fehlt ein Tier",
+      "revealHint": "Lücke: Tier",
       "items": [
-        "… alles gut",
-        "… Ende gut",
-        "… wohl bedacht",
-        "… Glück gehabt"
+        "Der frühe …",
+        "Schlafende … wecken",
+        "Die … im Sack",
+        "Einen … aufbinden"
       ]
     },
     {
       "id": "group_b",
-      "label": "Der frühe Vogel …",
-      "revealHint": "Fleißig sein",
+      "label": "In der Lücke fehlt Essen",
+      "revealHint": "Lücke: Essen",
       "items": [
-        "… fängt den Wurm",
-        "… singt am besten",
-        "… fliegt am weit",
-        "… kennt den Tag"
+        "Seinen … dazugeben",
+        "Das Gelbe vom …",
+        "… um den Bart",
+        "Kleine … backen"
       ]
     },
     {
       "id": "group_c",
-      "label": "Viele Köche …",
-      "revealHint": "Zuviel schadet",
+      "label": "In der Lücke fehlt ein Körperteil",
+      "revealHint": "Lücke: Körper",
       "items": [
-        "… verderben den Brei",
-        "… brauchen viel Salz",
-        "… streiten sich",
-        "… essen zuviel"
+        "Die … voll haben",
+        "Auf großem … leben",
+        "Unter vier …",
+        "Die … drücken"
       ]
     },
     {
       "id": "group_d",
-      "label": "Wer zuletzt lacht …",
-      "revealHint": "Geduld lohnt",
+      "label": "In der Lücke fehlt ein Metall",
+      "revealHint": "Lücke: Metall",
       "items": [
-        "… lacht am besten",
-        "… hat lang gewartet",
-        "… hat Recht gehabt",
-        "… gewinnt immer"
+        "Reden ist …",
+        "Schweigen ist …",
+        "Das … schmieden",
+        "Schwer wie …"
       ]
     }
   ]

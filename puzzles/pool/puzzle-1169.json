@@ -10,8 +10,8 @@
   "groups": [
     {
       "id": "lobby",
-      "label": "Theatre lobby features",
-      "revealHint": "Lobby",
+      "label": "Front of house areas",
+      "revealHint": "Front of house",
       "items": [
         "Box Office",
         "Cloakroom",

@@ -5,9 +5,9 @@
   "groups": [
     {
       "id": "drills",
-      "label": "Drill Exercises",
+      "label": "Firefighting Drills",
       "items": [
-        "Ladder Climb",
+        "Mock Rescue",
         "Hose Drill",
         "Casualty Carry",
         "Door Breach"

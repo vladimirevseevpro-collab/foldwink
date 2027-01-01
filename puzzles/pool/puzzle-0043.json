@@ -37,10 +37,10 @@
       "id": "colors",
       "label": "Sky Colors",
       "items": [
-        "Dusk",
+        "Azure",
         "Golden",
-        "Overcast",
-        "Twilight"
+        "Crimson",
+        "Violet"
       ]
     }
   ],

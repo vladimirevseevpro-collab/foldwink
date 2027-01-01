@@ -35,7 +35,7 @@
     },
     {
       "id": "buyer_steps",
-      "label": "Steps for buying from a machine",
+      "label": "Things a buyer can do",
       "items": [
         "Select",
         "Pay",

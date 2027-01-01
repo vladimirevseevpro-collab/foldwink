@@ -13,10 +13,10 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Weichkäse",
+      "label": "Frischkäse",
       "items": [
-        "Brie",
-        "Camembert",
+        "Mascarpone",
+        "Hüttenkäse",
         "Mozzarella",
         "Ricotta"
       ]
@@ -26,19 +26,19 @@
       "label": "Hartkäse",
       "items": [
         "Parmesan",
-        "Gouda",
+        "Pecorino",
         "Emmentaler",
         "Cheddar"
       ]
     },
     {
       "id": "group_c",
-      "label": "Schimmelkäse",
+      "label": "Blauschimmelkäse",
       "items": [
         "Gorgonzola",
         "Roquefort",
         "Stilton",
-        "Fourme"
+        "Danablu"
       ]
     },
     {
@@ -47,8 +47,8 @@
       "items": [
         "Tilsiter",
         "Limburger",
-        "Allgäuer",
-        "Obatzda"
+        "Harzer",
+        "Butterkäse"
       ]
     }
   ]

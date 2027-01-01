@@ -1,6 +1,6 @@
 {
   "id": "de-0418",
-  "title": "Philosophen nach Hauptthese",
+  "title": "Philosophen nach Herkunft",
   "difficulty": "medium",
   "meta": {
     "theme": "philosophie",
@@ -13,46 +13,46 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Erkenntnistheorie",
-      "revealHint": "Was wissen wir?",
+      "label": "Britische Philosophen",
+      "revealHint": "Von der Insel",
       "items": [
-        "Kant",
-        "Descartes",
+        "Hobbes",
+        "Mill",
         "Hume",
         "Locke"
       ]
     },
     {
       "id": "group_b",
-      "label": "Ethik",
-      "revealHint": "Wie handeln wir?",
+      "label": "Griechische Philosophen",
+      "revealHint": "Antike Denker",
       "items": [
         "Aristoteles",
-        "Mill",
-        "Nietzsche",
-        "Singer"
+        "Platon",
+        "Sokrates",
+        "Epikur"
       ]
     },
     {
       "id": "group_c",
-      "label": "Gesellschaft",
-      "revealHint": "Wie leben wir?",
+      "label": "Französische Philosophen",
+      "revealHint": "Aus dem Hexagon",
       "items": [
-        "Rousseau",
-        "Hobbes",
-        "Marx",
-        "Rawls"
+        "Descartes",
+        "Voltaire",
+        "Sartre",
+        "Foucault"
       ]
     },
     {
       "id": "group_d",
-      "label": "Existenz & Sein",
-      "revealHint": "Was bin ich?",
+      "label": "Deutsche Philosophen",
+      "revealHint": "Dichter & Denker",
       "items": [
         "Heidegger",
-        "Sartre",
-        "Camus",
-        "Kierkegaard"
+        "Kant",
+        "Hegel",
+        "Nietzsche"
       ]
     }
   ]

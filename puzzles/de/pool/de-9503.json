@@ -20,14 +20,14 @@
     },
     {
       "id": "g2",
-      "label": "Uhrzeit",
+      "label": "Teile einer Uhr",
       "items": [
         "Stundenzeiger",
         "Minutenzeiger",
         "Zifferblatt",
         "Sekundenzeiger"
       ],
-      "revealHint": "ZEIGER"
+      "revealHint": "UHRTEILE"
     },
     {
       "id": "g3",
@@ -42,14 +42,14 @@
     },
     {
       "id": "g4",
-      "label": "Zeitabschnitte",
+      "label": "Tageszeiten",
       "items": [
         "Vormittag",
         "Nachmittag",
         "Dämmerung",
         "Mitternacht"
       ],
-      "revealHint": "ABSCHNITTE"
+      "revealHint": "TAGESZEIT"
     }
   ]
 }

@@ -30,12 +30,12 @@
         "Mosque",
         "Minaret",
         "Madrasa",
-        "Mausoleum"
+        "Kaaba"
       ]
     },
     {
       "id": "eastern",
-      "label": "Eastern Temples",
+      "label": "Eastern Sacred Sites",
       "items": [
         "Pagoda",
         "Stupa",

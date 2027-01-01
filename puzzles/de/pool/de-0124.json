@@ -1,6 +1,6 @@
 {
   "id": "de-0124",
-  "title": "Haustier-Pflege",
+  "title": "Haustier-Zubehör",
   "difficulty": "easy",
   "meta": {
     "theme": "Haustiere",
@@ -13,42 +13,42 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Hundepflege",
+      "label": "Für Hunde",
       "items": [
-        "Bürsten",
-        "Krallen schneiden",
-        "Ohren reinigen",
-        "Baden"
+        "Leine",
+        "Maulkorb",
+        "Hundehütte",
+        "Hundepfeife"
       ]
     },
     {
       "id": "group_b",
-      "label": "Katzenpflege",
+      "label": "Für Katzen",
       "items": [
         "Katzenstreu",
-        "Kratzkralle",
-        "Fellpflege",
-        "Zähne putzen"
+        "Kratzbaum",
+        "Katzenklappe",
+        "Katzenminze"
       ]
     },
     {
       "id": "group_c",
-      "label": "Kleintiere",
+      "label": "Für Kleintiere",
       "items": [
-        "Käfig reinigen",
+        "Heuraufe",
         "Hamsterrad",
-        "Nager-Futter",
+        "Nagerfutter",
         "Sandbad"
       ]
     },
     {
       "id": "group_d",
-      "label": "Vogelpflege",
+      "label": "Für Vögel",
       "items": [
         "Vogelkäfig",
         "Sitzstange",
-        "Körner",
-        "Schnabelstein"
+        "Voliere",
+        "Sepiaschale"
       ]
     }
   ]

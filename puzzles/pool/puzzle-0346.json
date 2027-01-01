@@ -17,7 +17,7 @@
     {
       "id": "g1",
       "label": "17th-Century Art Movements",
-      "revealHint": "Baroque",
+      "revealHint": "1600s",
       "items": [
         "Baroque",
         "Dutch Golden Age",
@@ -29,7 +29,7 @@
     {
       "id": "g2",
       "label": "18th-Century Art Movements",
-      "revealHint": "Rococo",
+      "revealHint": "1700s",
       "items": [
         "Rococo",
         "Neoclassicism",
@@ -41,7 +41,7 @@
     {
       "id": "g3",
       "label": "Late 19th-Century Art Movements",
-      "revealHint": "Symbolism",
+      "revealHint": "Late 1800s",
       "items": [
         "Symbolism",
         "Post-Impressionism",
@@ -53,7 +53,7 @@
     {
       "id": "g4",
       "label": "Early 20th-Century Art Movements",
-      "revealHint": "Futurism",
+      "revealHint": "Early 1900s",
       "items": [
         "Futurism",
         "Dadaism",

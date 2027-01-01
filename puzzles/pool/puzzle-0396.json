@@ -16,8 +16,8 @@
   "groups": [
     {
       "id": "g1",
-      "label": "AGGRESSIVE GAMBITS",
-      "revealHint": "Attack",
+      "label": "GAMBITS",
+      "revealHint": "Sacrifice",
       "items": [
         "King's Gambit",
         "Queen's Gambit",
@@ -30,7 +30,7 @@
       "label": "SOLID CLASSICAL DEFENCES",
       "revealHint": "Solid",
       "items": [
-        "Sicilian Defence",
+        "Petroff Defence",
         "French Defence",
         "Caro-Kann",
         "Slav Defence"
@@ -44,7 +44,7 @@
         "King's Indian",
         "Nimzo-Indian",
         "Grunfeld Defence",
-        "Catalan Opening"
+        "Queen's Indian"
       ]
     },
     {
@@ -55,7 +55,7 @@
         "English Opening",
         "Reti Opening",
         "Bird's Opening",
-        "Dutch Defence"
+        "Larsen's Opening"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 {
   "id": "de-0171",
-  "title": "Deutschlands Nachbarländer",
+  "title": "Nord, Ost, Süd, West",
   "difficulty": "easy",
   "meta": {
     "theme": "Geografie",
@@ -13,42 +13,42 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Norden Deutschlands",
+      "label": "Städte im Norden",
       "items": [
-        "Dänemark",
-        "Nordsee",
-        "Ostsee",
-        "Schleswig-Holstein"
+        "Hamburg",
+        "Kiel",
+        "Bremen",
+        "Lübeck"
       ]
     },
     {
       "id": "group_b",
-      "label": "Osten Deutschlands",
+      "label": "Städte im Osten",
       "items": [
-        "Polen",
-        "Tschechien",
-        "Oder",
-        "Neisse"
+        "Dresden",
+        "Leipzig",
+        "Erfurt",
+        "Cottbus"
       ]
     },
     {
       "id": "group_c",
-      "label": "Süden Deutschlands",
+      "label": "Städte im Süden",
       "items": [
-        "Österreich",
-        "Schweiz",
-        "Bodensee",
-        "Zugspitze"
+        "München",
+        "Augsburg",
+        "Stuttgart",
+        "Ulm"
       ]
     },
     {
       "id": "group_d",
-      "label": "Westen Deutschlands",
+      "label": "Städte im Westen",
       "items": [
-        "Frankreich",
-        "Luxemburg",
-        "Belgien",
-        "Niederlande"
+        "Köln",
+        "Essen",
+        "Aachen",
+        "Bonn"
       ]
     }
   ]

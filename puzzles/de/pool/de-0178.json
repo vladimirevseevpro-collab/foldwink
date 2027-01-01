@@ -15,10 +15,10 @@
       "id": "group_a",
       "label": "Atlantik-Anrainer",
       "items": [
-        "USA",
-        "Brasilien",
+        "Portugal",
+        "Marokko",
         "Spanien",
-        "Nigeria"
+        "Irland"
       ]
     },
     {
@@ -26,9 +26,9 @@
       "label": "Pazifik-Anrainer",
       "items": [
         "Japan",
-        "Australien",
+        "Peru",
         "Chile",
-        "Indonesien"
+        "Ecuador"
       ]
     },
     {
@@ -38,7 +38,7 @@
         "Indien",
         "Madagaskar",
         "Kenia",
-        "Thailand"
+        "Sri Lanka"
       ]
     },
     {
@@ -46,7 +46,7 @@
       "label": "Arktis und Antarktis",
       "items": [
         "Grönland",
-        "Svalbard",
+        "Spitzbergen",
         "Südgeorgien",
         "Antarktika"
       ]

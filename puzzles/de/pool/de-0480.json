@@ -13,13 +13,13 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Mol. Küche Techniken",
+      "label": "Molekulare Techniken",
       "revealHint": "Physik & Chemie",
       "items": [
         "Sphärifizierung",
         "Sous-vide",
         "Flüssig-Stickstoff",
-        "Gelification"
+        "Gelieren"
       ]
     },
     {
@@ -35,13 +35,13 @@
     },
     {
       "id": "group_c",
-      "label": "Mol. Küche Begriffe",
+      "label": "Begriffe der Molekularküche",
       "revealHint": "Fachwörter",
       "items": [
         "Textur",
         "Emulsion",
         "Schaum",
-        "Gel"
+        "Aroma"
       ]
     },
     {

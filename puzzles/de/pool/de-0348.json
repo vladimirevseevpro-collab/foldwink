@@ -14,22 +14,42 @@
     {
       "id": "seating",
       "label": "Sitzmöbel",
-      "items": ["Sofa", "Sessel", "Hocker", "Stuhl"]
+      "items": [
+        "Sofa",
+        "Sessel",
+        "Hocker",
+        "Stuhl"
+      ]
     },
     {
       "id": "lighting",
       "label": "Lichtquellen",
-      "items": ["Stehlampe", "Tischlampe", "Deckenlampe", "Kerze"]
+      "items": [
+        "Stehlampe",
+        "Tischlampe",
+        "Deckenlampe",
+        "Leselampe"
+      ]
     },
     {
       "id": "media",
       "label": "Für Medien",
-      "items": ["Fernseher", "Radio", "Lautsprecher", "Fernbedienung"]
+      "items": [
+        "Fernseher",
+        "Radio",
+        "Lautsprecher",
+        "Fernbedienung"
+      ]
     },
     {
       "id": "decor",
       "label": "Dekoration",
-      "items": ["Vase", "Bild", "Kissen", "Teppich"]
+      "items": [
+        "Vase",
+        "Bild",
+        "Kissen",
+        "Teppich"
+      ]
     }
   ]
 }

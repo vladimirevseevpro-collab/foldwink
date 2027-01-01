@@ -43,11 +43,11 @@
     },
     {
       "id": "group_d",
-      "label": "Kalte Getränke",
+      "label": "Milchgetränke",
       "items": [
-        "Eistee",
-        "Smoothie",
-        "Milch",
+        "Buttermilch",
+        "Milchshake",
+        "Ayran",
         "Kefir"
       ]
     }

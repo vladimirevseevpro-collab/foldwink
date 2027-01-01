@@ -18,24 +18,24 @@
         "Schleswig-Holstein",
         "Hamburg",
         "Bremen",
-        "Mecklenburg-Vorp."
+        "Niedersachsen"
       ]
     },
     {
       "id": "group_b",
-      "label": "Süddeutsche Länder",
+      "label": "Landeshauptstädte",
       "items": [
-        "Bayern",
-        "Baden-Württemberg",
-        "Saarland",
-        "Rheinland-Pfalz"
+        "München",
+        "Stuttgart",
+        "Mainz",
+        "Potsdam"
       ]
     },
     {
       "id": "group_c",
       "label": "Ostdeutsche Länder",
       "items": [
-        "Berlin",
+        "Sachsen-Anhalt",
         "Brandenburg",
         "Sachsen",
         "Thüringen"
@@ -47,8 +47,8 @@
       "items": [
         "NRW",
         "Hessen",
-        "Niedersachsen",
-        "Sachsen-Anhalt"
+        "Rheinland-Pfalz",
+        "Saarland"
       ]
     }
   ]

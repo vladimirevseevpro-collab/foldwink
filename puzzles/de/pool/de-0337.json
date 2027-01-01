@@ -36,12 +36,12 @@
     {
       "id": "group_c",
       "label": "Werkzeuge im Labor",
-      "revealHint": "Handwerkzeuge",
+      "revealHint": "Zum Hantieren",
       "items": [
         "Pinzette",
         "Spatel",
         "Bunsenbrenner",
-        "Zentrifuge"
+        "Tiegelzange"
       ]
     },
     {

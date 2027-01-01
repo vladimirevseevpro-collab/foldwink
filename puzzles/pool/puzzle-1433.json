@@ -19,7 +19,7 @@
     },
     {
       "id": "g2",
-      "label": "Cloud altitudes",
+      "label": "Cloud types",
       "items": [
         "Cirrus",
         "Altostratus",

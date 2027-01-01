@@ -27,7 +27,7 @@
       "label": "Weltraum-Fahrzeuge",
       "revealHint": "Vehikel ins All",
       "items": [
-        "Dragon Crew",
+        "Crew Dragon",
         "New Shepard",
         "VSS Unity",
         "Starship"
@@ -46,11 +46,11 @@
     },
     {
       "id": "group_d",
-      "label": "Weltraumtourist.-Heraus.",
+      "label": "Hürden des Weltraumtourismus",
       "revealHint": "Probleme & Hürden",
       "items": [
         "Kosten",
-        "Körperliche Belastung",
+        "Raumkrankheit",
         "Strahlung",
         "Weltraummüll"
       ]

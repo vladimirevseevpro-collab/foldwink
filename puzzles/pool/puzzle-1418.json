@@ -14,12 +14,12 @@
         "Plasma",
         "Platelets",
         "Red Cells",
-        "Serum"
+        "White Cells"
       ]
     },
     {
       "id": "g2",
-      "label": "Bone types",
+      "label": "Arm and leg bones",
       "items": [
         "Femur",
         "Tibia",

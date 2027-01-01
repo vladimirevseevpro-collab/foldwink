@@ -45,14 +45,14 @@
       "items": [
         "Carrying Capacity",
         "Boom-Bust Cycle",
-        "Keystone Species",
-        "Apex Predator"
+        "Logistic Growth",
+        "Birth Rate"
       ],
       "color": "blue"
     },
     {
       "id": "g4",
-      "label": "Nutrient Cycles",
+      "label": "Natural Cycles",
       "revealHint": "Cycling",
       "items": [
         "Carbon Cycle",

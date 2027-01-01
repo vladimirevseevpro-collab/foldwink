@@ -23,7 +23,7 @@
     },
     {
       "id": "group_b",
-      "label": "Einhörner und Verwandte",
+      "label": "Pferdeähnliche Fabelwesen",
       "items": [
         "Einhorn",
         "Pegasus",
@@ -47,7 +47,7 @@
       "items": [
         "Kobold",
         "Wichtel",
-        "Gnome",
+        "Gnom",
         "Heinzel"
       ]
     }

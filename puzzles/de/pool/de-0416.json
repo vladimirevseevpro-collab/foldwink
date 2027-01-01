@@ -17,7 +17,7 @@
       "revealHint": "Strom & Spannung",
       "items": [
         "Ohm",
-        "Siemens",
+        "Volta",
         "Hertz",
         "Tesla"
       ]
@@ -40,7 +40,7 @@
       "items": [
         "Diesel",
         "Otto",
-        "Watt",
+        "Daimler",
         "Benz"
       ]
     },

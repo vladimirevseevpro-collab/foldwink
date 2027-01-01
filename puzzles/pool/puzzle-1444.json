@@ -9,7 +9,7 @@
   "groups": [
     {
       "id": "g1",
-      "label": "Named film genres",
+      "label": "Film genres",
       "items": [
         "Noir",
         "Western",

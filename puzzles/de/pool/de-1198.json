@@ -10,7 +10,7 @@
       "id": "skipiste",
       "label": "Auf der Skipiste",
       "items": [
-        "Piste",
+        "Pistenraupe",
         "Schlepplift",
         "Schneekanone",
         "Fangnetz"
@@ -18,7 +18,7 @@
     },
     {
       "id": "skiausruestung",
-      "label": "Für die Ski-Ausrüstung",
+      "label": "Skiausrüstung",
       "items": [
         "Ski",
         "Skischuhe",

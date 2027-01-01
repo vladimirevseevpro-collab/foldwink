@@ -1,6 +1,6 @@
 {
   "id": "de-0082",
-  "title": "Nationalparks Deutschland",
+  "title": "Nationalparks und Tiere",
   "difficulty": "easy",
   "meta": {
     "theme": "Nationalparks Deutschland",
@@ -33,9 +33,9 @@
     },
     {
       "id": "group_c",
-      "label": "Nationalparks im Alpenraum",
+      "label": "Nationalparks in Österreich",
       "items": [
-        "Berchtesgaden",
+        "Donau-Auen",
         "Kalkalpen",
         "Gesäuse",
         "Hohe Tauern"
@@ -43,12 +43,12 @@
     },
     {
       "id": "group_d",
-      "label": "Weitere Nationalparks",
+      "label": "Tiere im Nationalpark",
       "items": [
-        "Müritz",
-        "Unteres Odertal",
-        "Kellerwald",
-        "Sächs. Schweiz"
+        "Luchs",
+        "Wildkatze",
+        "Schwarzstorch",
+        "Seeadler"
       ]
     }
   ]

@@ -12,7 +12,7 @@
       "id": "g1",
       "label": "Anzeichen einer Erkältung",
       "items": [
-        "Husten",
+        "Heiserkeit",
         "Halsschmerzen",
         "Schüttelfrost",
         "Fieber"
@@ -46,7 +46,7 @@
       "label": "Allergiesymptome",
       "items": [
         "Nesselsucht",
-        "Heuschnupfen",
+        "Hautausschlag",
         "Tränende Augen",
         "Juckreiz"
       ],

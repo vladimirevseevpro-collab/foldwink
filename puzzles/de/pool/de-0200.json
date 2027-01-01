@@ -1,6 +1,6 @@
 {
   "id": "de-0200",
-  "title": "Deutsche Geschichte Überblick",
+  "title": "Deutsche Geschichte im Überblick",
   "difficulty": "easy",
   "meta": {
     "theme": "Geschichte",
@@ -15,7 +15,7 @@
       "id": "group_a",
       "label": "Mittelalter",
       "items": [
-        "Heiliges Röm. Reich",
+        "Karl der Große",
         "Kreuzzüge",
         "Hanse",
         "Pest"

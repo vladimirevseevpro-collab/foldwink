@@ -23,7 +23,7 @@
         "Eoraptor",
         "Herrerasaurus"
       ],
-      "revealHint": "TRIASS"
+      "revealHint": "TRIASSIC"
     },
     {
       "id": "g2",
@@ -34,7 +34,7 @@
         "Ceratosaurus",
         "Archaeopteryx"
       ],
-      "revealHint": "JURASS"
+      "revealHint": "JURASSIC"
     },
     {
       "id": "g3",
@@ -45,7 +45,7 @@
         "Quetzalcoatlus",
         "Mosasaurus"
       ],
-      "revealHint": "CRETAC"
+      "revealHint": "CRETACEOUS"
     },
     {
       "id": "g4",
@@ -56,7 +56,7 @@
         "Megalodon",
         "Dodo"
       ],
-      "revealHint": "CENOZO"
+      "revealHint": "CENOZOIC"
     }
   ]
 }

@@ -47,11 +47,11 @@
     {
       "id": "group_d",
       "label": "Waldschutzmaßnahmen",
-      "revealHint": "Waldschutz",
+      "revealHint": "Hilfe für den Wald",
       "items": [
         "Naturschutzgebiet",
         "Totholz-Schutz",
-        "Brennholzverbot",
+        "Waldbrandschutz",
         "Aufforstung"
       ]
     }

@@ -27,32 +27,32 @@
       "label": "Nachteile",
       "revealHint": "Was sie kostet",
       "items": [
-        "Jobverlust Industrie",
-        "Ungleichheit steigt",
+        "Jobverluste",
+        "Ungleichheit",
         "Umweltschäden",
-        "Monokultur Risiko"
+        "Abhängigkeit"
       ]
     },
     {
       "id": "group_c",
-      "label": "Globalis.-Akteure",
+      "label": "Akteure der Globalisierung",
       "revealHint": "Wer sie treibt",
       "items": [
         "WTO",
-        "IMF",
+        "IWF",
         "Weltbank",
-        "Multinationale Konz."
+        "Großkonzerne"
       ]
     },
     {
       "id": "group_d",
-      "label": "Globalis.-Ereignisse",
+      "label": "Ereignisse der Globalisierung",
       "revealHint": "Wendepunkte",
       "items": [
         "Mauerfall 1989",
-        "China WTO-Beitritt",
+        "Chinas WTO-Beitritt",
         "Finanzkrise 2008",
-        "COVID Lieferkettenk."
+        "Corona-Pandemie"
       ]
     }
   ]

@@ -33,13 +33,13 @@
       "items": [
         "Sextant",
         "Octant",
-        "Compass Rose",
+        "Astrolabe",
         "Log Line"
       ]
     },
     {
       "id": "g4",
-      "label": "Sailing points of sail",
+      "label": "Points of sail",
       "items": [
         "Beam Reach",
         "Close Hauled",

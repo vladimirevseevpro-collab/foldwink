@@ -23,7 +23,7 @@
         "Cabriole",
         "Assemblé"
       ],
-      "revealHint": "BALLET"
+      "revealHint": "JUMPS"
     },
     {
       "id": "g2",
@@ -34,7 +34,7 @@
         "Chaîné",
         "Piqué Turn"
       ],
-      "revealHint": "BALLET"
+      "revealHint": "TURNS"
     },
     {
       "id": "g3",
@@ -51,7 +51,7 @@
       "id": "g4",
       "label": "BARRE EXERCISES",
       "items": [
-        "Plie",
+        "Plié",
         "Tendu",
         "Dégagé",
         "Rond de Jambe"

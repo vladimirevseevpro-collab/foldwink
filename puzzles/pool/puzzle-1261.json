@@ -30,16 +30,16 @@
         "Overture",
         "Concerto",
         "Intermission",
-        "Encore"
+        "Symphony"
       ]
     },
     {
       "id": "concert-etiquette",
-      "label": "Concert Etiquette",
+      "label": "Audience Reactions",
       "items": [
         "Applause",
         "Bravo",
-        "Curtain Call",
+        "Cheering",
         "Standing Ovation"
       ]
     }

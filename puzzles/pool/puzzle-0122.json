@@ -50,13 +50,13 @@
     },
     {
       "id": "fruit",
-      "label": "Currants",
+      "label": "Dried fruit",
       "revealHint": "Dried",
       "items": [
         "Sultana",
         "Raisin",
-        "Zante",
-        "Corinth"
+        "Currant",
+        "Prune"
       ]
     }
   ]

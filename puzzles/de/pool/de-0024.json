@@ -13,7 +13,7 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Naturwissenschaften",
+      "label": "MINT-Fächer",
       "items": [
         "Biologie",
         "Chemie",
@@ -33,7 +33,7 @@
     },
     {
       "id": "group_c",
-      "label": "Gesellschaftswissen.",
+      "label": "Gesellschaftsfächer",
       "items": [
         "Geschichte",
         "Geographie",
@@ -43,7 +43,7 @@
     },
     {
       "id": "group_d",
-      "label": "Kunst und Musik",
+      "label": "Kreative Fächer",
       "items": [
         "Kunst",
         "Musik",

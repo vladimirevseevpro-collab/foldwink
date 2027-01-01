@@ -39,7 +39,7 @@
     },
     {
       "id": "paired_wearables",
-      "label": "Whole goods sold as pairs",
+      "label": "Things you wear in pairs",
       "revealHint": "PAIRS",
       "items": [
         "Socks",

@@ -13,7 +13,7 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Symmetrische Verschlüss.",
+      "label": "Symmetrische Verfahren",
       "revealHint": "Ein Schlüssel",
       "items": [
         "AES",
@@ -24,7 +24,7 @@
     },
     {
       "id": "group_b",
-      "label": "Asymmetrische Verschlüss.",
+      "label": "Asymmetrische Verfahren",
       "revealHint": "Schlüsselpaar",
       "items": [
         "RSA",
@@ -36,9 +36,9 @@
     {
       "id": "group_c",
       "label": "Krypto-Konzepte",
-      "revealHint": "Theoret. Begriffe",
+      "revealHint": "Grundbegriffe",
       "items": [
-        "Öffentlicher Schlüssel",
+        "Schlüsseltausch",
         "Hash",
         "Digitale Signatur",
         "Zertifikat"
@@ -50,7 +50,7 @@
       "revealHint": "Einsatzgebiete",
       "items": [
         "HTTPS",
-        "E-Mail-Verschlüss.",
+        "Online-Banking",
         "Blockchain",
         "SSH"
       ]

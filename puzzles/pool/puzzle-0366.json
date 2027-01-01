@@ -28,7 +28,7 @@
       "label": "Famous Number Sequences",
       "items": [
         "Fibonacci",
-        "Pascal's Triangle",
+        "Tribonacci",
         "Lucas Numbers",
         "Catalan Numbers"
       ]
@@ -50,7 +50,7 @@
         "Perfect Number",
         "Abundant Number",
         "Deficient Number",
-        "Amicable Numbers"
+        "Amicable Number"
       ]
     }
   ]

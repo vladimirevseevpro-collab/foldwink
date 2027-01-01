@@ -9,7 +9,7 @@
   "groups": [
     {
       "id": "g1",
-      "label": "Grimm: Klassiker",
+      "label": "Märchen der Brüder Grimm",
       "items": [
         "Aschenputtel",
         "Rotkäppchen",
@@ -20,14 +20,14 @@
     },
     {
       "id": "g2",
-      "label": "Weitere Grimm-Märchen",
+      "label": "Dinge aus Märchen",
       "items": [
-        "Frau Holle",
-        "Rumpelstilzchen",
-        "Dornröschen",
-        "Froschkönig"
+        "Gläserner Schuh",
+        "Zauberspiegel",
+        "Lebkuchenhaus",
+        "Fliegender Teppich"
       ],
-      "revealHint": "GRIMM 2"
+      "revealHint": "DINGE"
     },
     {
       "id": "g3",

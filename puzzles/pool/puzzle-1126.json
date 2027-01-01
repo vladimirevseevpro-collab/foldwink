@@ -35,12 +35,12 @@
     },
     {
       "id": "prep-techniques",
-      "label": "Prep Techniques",
+      "label": "Preserving Techniques",
       "items": [
-        "Peel",
-        "Grate",
-        "Knead",
-        "Season"
+        "Pickle",
+        "Cure",
+        "Freeze",
+        "Ferment"
       ]
     }
   ],

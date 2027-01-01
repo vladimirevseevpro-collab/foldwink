@@ -28,7 +28,7 @@
       "label": "Cold and Flu",
       "items": [
         "Cough Syrup",
-        "Decongestant",
+        "Expectorant",
         "Throat Lozenge",
         "Vapor Rub"
       ]
@@ -39,8 +39,8 @@
       "items": [
         "Antihistamine",
         "Eye Drops",
-        "Nasal Spray",
-        "Inhaler"
+        "Anti-Itch Cream",
+        "EpiPen"
       ]
     },
     {

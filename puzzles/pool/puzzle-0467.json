@@ -26,9 +26,9 @@
     },
     {
       "id": "g2",
-      "label": "CHARACTER",
+      "label": "TYPES OF PERSON",
       "items": [
-        "Chutzpah",
+        "Maven",
         "Schmuck",
         "Mensch",
         "Nebbish"
@@ -36,21 +36,21 @@
     },
     {
       "id": "g3",
-      "label": "TALK / SOCIALISE",
+      "label": "TALKING",
       "items": [
         "Schmooze",
         "Kvetch",
         "Kibitz",
-        "Nosh"
+        "Schpiel"
       ]
     },
     {
       "id": "g4",
-      "label": "WISDOM / PRAISE",
+      "label": "PHYSICAL ACTIONS",
       "items": [
-        "Maven",
-        "Schmaltz",
-        "Schpiel",
+        "Nosh",
+        "Schvitz",
+        "Plotz",
         "Schlep"
       ]
     }

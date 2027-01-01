@@ -29,7 +29,7 @@
       "id": "g2",
       "label": "UFC / MMA",
       "items": [
-        "Women's Strawweight (115 lb)",
+        "Strawweight (115 lb)",
         "Flyweight (125 lb)",
         "Bantamweight (135 lb)",
         "Featherweight (145 lb)"
@@ -45,7 +45,7 @@
         "74 kg",
         "86 kg"
       ],
-      "revealHint": "FREEST"
+      "revealHint": "FREESTYLE"
     },
     {
       "id": "g4",

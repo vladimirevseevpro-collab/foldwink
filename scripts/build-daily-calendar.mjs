@@ -45,14 +45,6 @@ const startArg = process.argv.find((arg) => arg.startsWith("--start="))?.slice("
  * pool; fix a board first, then take it off this list.
  */
 const NOT_FOR_DAILY = new Map([
-  // Two cards can trade places, so a correct reading may cost a mistake.
-  ...["de-0174", "de-0178", "ru-0133", "ru-0142", "ru-0155", "ru-0156", "ru-0203", "ru-0244", "de-0237"].map(
-    (id) => [id, "ambiguous"],
-  ),
-  // Typos, foreign words, cut-off names or wrong facts on the cards.
-  ...["de-0176", "de-0222", "ru-0175", "ru-0177", "ru-0179", "ru-0180", "ru-0220", "ru-0252", "ru-0256"].map(
-    (id) => [id, "wording"],
-  ),
   // Halloween in spring, specialist philosophy, or a tone that does not fit a calm Daily.
   ...["puzzle-0238", "hard-023", "de-0165", "de-0207", "de-0208", "ru-0202"].map((id) => [id, "tone"]),
 ]);

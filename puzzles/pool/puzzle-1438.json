@@ -9,11 +9,11 @@
   "groups": [
     {
       "id": "g1",
-      "label": "Wine glass rims",
+      "label": "Wine glass shapes",
       "items": [
         "Flared",
         "Tulip",
-        "Narrow",
+        "Flute",
         "Bell"
       ]
     },

@@ -29,7 +29,7 @@
       "items": [
         "Mid",
         "L Take",
-        "Pilled",
+        "Ratio",
         "Touch Grass"
       ]
     },
@@ -37,7 +37,7 @@
       "id": "g3",
       "label": "Compliments Online",
       "items": [
-        "GOAT",
+        "Iconic",
         "Slay",
         "Hits Different",
         "Snatched"
@@ -45,12 +45,12 @@
     },
     {
       "id": "g4",
-      "label": "Viral Reaction Words",
+      "label": "Texting Abbreviations",
       "items": [
-        "Legend",
-        "It's Giving",
-        "Ate",
-        "Understood The Assignment"
+        "LOL",
+        "BRB",
+        "IDK",
+        "TBH"
       ]
     }
   ]

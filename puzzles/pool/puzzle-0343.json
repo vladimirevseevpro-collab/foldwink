@@ -52,12 +52,12 @@
     },
     {
       "id": "g4",
-      "label": "Conditioning Types",
+      "label": "Types of Learning",
       "items": [
         "Classical",
         "Operant",
         "Observational",
-        "Latent Learning"
+        "Latent"
       ],
       "color": "purple",
       "revealHint": ""

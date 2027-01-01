@@ -13,13 +13,13 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Symbole des Wunders",
-      "revealHint": "Sichtbare Zeichen",
+      "label": "Begehrte Waren",
+      "revealHint": "Stolzer Besitz",
       "items": [
         "VW Käfer",
         "Nylonstrümpfe",
         "Kühlschrank",
-        "Fernsehen"
+        "Nierentisch"
       ]
     },
     {
@@ -35,13 +35,13 @@
     },
     {
       "id": "group_c",
-      "label": "Produkte der Zeit",
-      "revealHint": "Waren 50er/60er",
+      "label": "Freizeit der 50er",
+      "revealHint": "Nach Feierabend",
       "items": [
-        "Vespa",
-        "Petticoat",
-        "Plattenspieler",
-        "Waschmaschine"
+        "Heimatfilm",
+        "Italienurlaub",
+        "Tanztee",
+        "Camping"
       ]
     },
     {

@@ -16,13 +16,13 @@
   "groups": [
     {
       "id": "g1",
-      "label": "Earth's Core Layers",
+      "label": "Earth's Core",
       "revealHint": "Iron",
       "items": [
         "Inner Core",
         "Outer Core",
-        "D-Prime Layer",
-        "Core-Mantle Boundary"
+        "Geodynamo",
+        "Liquid Metal"
       ]
     },
     {

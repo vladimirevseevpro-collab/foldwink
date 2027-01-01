@@ -18,7 +18,7 @@
       "items": [
         "Hufeisen",
         "Marienkäfer",
-        "Vierblättriges Kleebl.",
+        "Kleeblatt",
         "Schornsteinfeger"
       ]
     },
@@ -27,32 +27,32 @@
       "label": "Unglücksbringer",
       "revealHint": "Bringt Pech!",
       "items": [
-        "Schwarze Katze links",
+        "Schwarze Katze",
         "Spiegel zerbrechen",
         "Leiter unterqueren",
-        "Regenschirm drinnen"
+        "Schirm im Zimmer"
       ]
     },
     {
       "id": "group_c",
-      "label": "Tier-Aberglaube",
-      "revealHint": "Tiere als Zeichen",
+      "label": "Wesen des Volksglaubens",
+      "revealHint": "Sagengestalten",
       "items": [
-        "Eule = Tod",
-        "Schwalbe = Glück",
-        "Krähe = Unglück",
-        "Grille = Heim"
+        "Kobold",
+        "Nixe",
+        "Werwolf",
+        "Klabautermann"
       ]
     },
     {
       "id": "group_d",
-      "label": "Objekt-Aberglaube",
-      "revealHint": "Dinge als Zeichen",
+      "label": "Schutz vor dem Bösen",
+      "revealHint": "Vampire fernhalten",
       "items": [
-        "Salz verschütten",
-        "Neue Schuhe auf Tisch",
-        "Hut aufs Bett",
-        "Messer als Geschenk"
+        "Knoblauch",
+        "Weihwasser",
+        "Kruzifix",
+        "Silberkugel"
       ]
     }
   ]

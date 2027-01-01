@@ -16,12 +16,12 @@
   "groups": [
     {
       "id": "g1",
-      "label": "DIRECTING & WRITING OSCARS",
+      "label": "PICTURE, DIRECTING & WRITING",
       "items": [
         "Best Director",
         "Best Original Screenplay",
         "Best Adapted Screenplay",
-        "Best Original Song"
+        "Best Picture"
       ]
     },
     {

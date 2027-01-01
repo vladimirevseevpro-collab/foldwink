@@ -15,7 +15,7 @@
       "id": "group_a",
       "label": "Föhn",
       "items": [
-        "Kuh wird unruhig",
+        "Warmer Südwind",
         "Kopfschmerzen im Tal",
         "Schneegrenze steigt",
         "Klare Fernsicht"
@@ -25,7 +25,7 @@
       "id": "group_b",
       "label": "Lawine",
       "items": [
-        "Donnerndes Rauschen",
+        "Suchhund im Schnee",
         "Verschüttete Piste",
         "Schutznetz gespannt",
         "Schneebruch im Wald"
@@ -35,9 +35,9 @@
       "id": "group_c",
       "label": "Gewitter",
       "items": [
-        "Gipfelkreuz leuchtet",
+        "Wolken türmen sich",
         "Hagelschlag im August",
-        "Grollen im Tal",
+        "Donner über dem Tal",
         "Blitze über dem Grat"
       ]
     },

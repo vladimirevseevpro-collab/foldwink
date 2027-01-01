@@ -19,7 +19,7 @@
     },
     {
       "id": "g2",
-      "label": "Detergent types",
+      "label": "Laundry products",
       "items": [
         "Liquid Pods",
         "Powder",
@@ -32,7 +32,7 @@
       "label": "Wool garment faults",
       "items": [
         "Pilling",
-        "Bobbling",
+        "Moth Holes",
         "Shrinkage",
         "Snagging"
       ]
@@ -44,7 +44,7 @@
         "Cover",
         "Leg",
         "Scorch Guard",
-        "Rest"
+        "Iron Rest"
       ]
     }
   ]

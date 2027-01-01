@@ -13,12 +13,12 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "DDR-Symbole",
+      "label": "Autos aus dem Westen",
       "items": [
-        "Trabant",
-        "Pionierhalstuch",
-        "Ampelmännchen",
-        "Staatswappen"
+        "VW",
+        "Opel",
+        "BMW",
+        "Audi"
       ]
     },
     {

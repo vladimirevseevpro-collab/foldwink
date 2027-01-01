@@ -17,7 +17,7 @@
       "revealHint": "Grün in der Stadt",
       "items": [
         "Stadtpark",
-        "Dachbegrünung",
+        "Grünstreifen",
         "Baumreihe",
         "Kleingarten"
       ]
@@ -27,10 +27,10 @@
       "label": "Hitzeinsel-Begriffe",
       "revealHint": "Stadt heizt auf",
       "items": [
-        "Aufheizung Asphalt",
+        "Heißer Asphalt",
         "Fehlende Verdunstung",
         "Luftschadstoffe",
-        "Wärme Beton"
+        "Warmer Beton"
       ]
     },
     {
@@ -50,8 +50,8 @@
       "revealHint": "Zukunft der Städte",
       "items": [
         "Schwammstadt",
-        "Car-free Zonen",
-        "Urban Farming",
+        "Autofreie Zonen",
+        "Ladesäulen",
         "Mobilitätswende"
       ]
     }

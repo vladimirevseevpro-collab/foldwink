@@ -19,18 +19,18 @@
         "Koffer packen sofort",
         "Kein Rückflug gebucht",
         "Handy bleibt zuhause",
-        "Niemand weiß wo"
+        "Spurlos verschwinden"
       ]
     },
     {
       "id": "group_b",
       "label": "Entdeckerdrang",
-      "revealHint": "NEUES TERRITORY SUCHEN",
+      "revealHint": "NEULAND SUCHEN",
       "items": [
         "Karte ohne Route",
         "Straße endet irgendwo",
         "Sprache unbekannt",
-        "Ersten sein an Ort"
+        "Als Erster dort sein"
       ]
     },
     {
@@ -38,10 +38,10 @@
       "label": "Selbstfindung",
       "revealHint": "WER BIN ICH WIRKLICH",
       "items": [
-        "Alleine unterwegs sein",
-        "Tagebuch täglich voll",
-        "Fremde fragen nach mir",
-        "Ohne Spiegel"
+        "Täglich meditieren",
+        "Tagebuch schreiben",
+        "Nach dem Sinn fragen",
+        "Zeit im Kloster"
       ]
     },
     {
@@ -51,7 +51,7 @@
       "items": [
         "Hotel mit Aussicht",
         "Lokales Menü bestellen",
-        "Siesta einhalten hier",
+        "Lange Siesta halten",
         "Morgen nichts planen"
       ]
     }

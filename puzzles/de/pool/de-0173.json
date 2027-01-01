@@ -1,6 +1,6 @@
 {
   "id": "de-0173",
-  "title": "EU-Mitgliedsstaaten",
+  "title": "Die EU und ihre Nachbarn",
   "difficulty": "easy",
   "meta": {
     "theme": "Geografie",
@@ -13,42 +13,42 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Gründungsmitglieder 1957",
+      "label": "EU-Hauptstädte",
       "items": [
-        "Deutschland",
-        "Frankreich",
-        "Italien",
-        "Belgien"
+        "Paris",
+        "Rom",
+        "Madrid",
+        "Wien"
       ]
     },
     {
       "id": "group_b",
-      "label": "Beitritt 1973–1995",
+      "label": "EU-Organe",
       "items": [
-        "Dänemark",
-        "Irland",
-        "Griechenland",
-        "Österreich"
+        "Parlament",
+        "Kommission",
+        "Rat",
+        "Gerichtshof"
       ]
     },
     {
       "id": "group_c",
-      "label": "Beitritt 2004–2007",
+      "label": "Beigetreten 2004",
       "items": [
         "Polen",
         "Tschechien",
         "Ungarn",
-        "Rumänien"
+        "Slowakei"
       ]
     },
     {
       "id": "group_d",
-      "label": "Beitritt 2004–2013",
+      "label": "Keine EU-Mitglieder",
       "items": [
-        "Kroatien",
-        "Slowenien",
-        "Bulgarien",
-        "Malta"
+        "Norwegen",
+        "Schweiz",
+        "Island",
+        "Serbien"
       ]
     }
   ]

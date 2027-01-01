@@ -14,7 +14,7 @@
     {
       "id": "group_a",
       "label": "Liberalismus-Vertreter",
-      "revealHint": "Freiheit des Einz.",
+      "revealHint": "Freiheit zuerst",
       "items": [
         "Locke",
         "Mill",
@@ -36,7 +36,7 @@
     {
       "id": "group_c",
       "label": "Sozialismus-Vertreter",
-      "revealHint": "Gemeins. Eigentum",
+      "revealHint": "Gemeineigentum",
       "items": [
         "Marx",
         "Engels",

@@ -1,6 +1,6 @@
 {
   "id": "puzzle-0402",
-  "title": "Tarot Arcana",
+  "title": "Tarot deck",
   "difficulty": "medium",
   "editorialSummary": "Major Arcana tarot cards by thematic cluster. False trail: The Hermit reads as a journey card (wandering figure) but represents inward reflection/wisdom — placed with virtue. The Tower represents sudden upheaval — placed with change, not power.",
   "meta": {
@@ -27,13 +27,13 @@
     },
     {
       "id": "g2",
-      "label": "VIRTUE CARDS",
-      "revealHint": "Virtue",
+      "label": "TAROT SUITS",
+      "revealHint": "Suits",
       "items": [
-        "Strength",
-        "Justice",
-        "Temperance",
-        "The Hermit"
+        "Cups",
+        "Wands",
+        "Swords",
+        "Pentacles"
       ]
     },
     {
@@ -49,13 +49,13 @@
     },
     {
       "id": "g4",
-      "label": "JOURNEY AND CHANGE CARDS",
-      "revealHint": "Journey",
+      "label": "DARK CARDS",
+      "revealHint": "Dark",
       "items": [
-        "The Fool",
+        "Death",
+        "The Devil",
         "The Tower",
-        "Wheel of Fortune",
-        "Judgement"
+        "The Hanged Man"
       ]
     }
   ]

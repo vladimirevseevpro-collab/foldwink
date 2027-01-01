@@ -30,13 +30,13 @@
         "Remote Work",
         "Hybrid-Modell",
         "Co-Working-Space",
-        "Digit. Nomadentum"
+        "Videokonferenz"
       ]
     },
     {
       "id": "group_c",
       "label": "Gig Economy",
-      "revealHint": "Plattformarbeit",
+      "revealHint": "Jobs auf Abruf",
       "items": [
         "Freelancing",
         "Plattformarbeit",
@@ -49,9 +49,9 @@
       "label": "Grundeinkommen",
       "revealHint": "BGE Debatte",
       "items": [
-        "Universales Einkommen",
-        "Negative Einkommensst.",
-        "Pilotprojekte BGE",
+        "Geld für alle",
+        "Ohne Gegenleistung",
+        "Pilotprojekte",
         "Robotersteuer"
       ]
     }

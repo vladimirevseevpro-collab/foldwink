@@ -16,8 +16,8 @@
   "groups": [
     {
       "id": "temp",
-      "label": "Cold temperatures",
-      "revealHint": "Temp",
+      "label": "Extreme cold",
+      "revealHint": "Freezing",
       "items": [
         "Frostbite",
         "Hypothermia",
@@ -49,8 +49,8 @@
     },
     {
       "id": "colour",
-      "label": "Cool colours",
-      "revealHint": "Colour",
+      "label": "Cool greys",
+      "revealHint": "Grey",
       "items": [
         "Slate",
         "Pewter",

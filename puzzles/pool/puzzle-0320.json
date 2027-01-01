@@ -16,46 +16,46 @@
   "groups": [
     {
       "id": "90s",
-      "label": "1990s Internet Milestones",
+      "label": "Launched in the 1990s",
       "revealHint": "1990s",
       "items": [
-        "World Wide Web",
-        "Dial-Up Modem",
-        "Email Clients",
-        "Search Engines"
+        "Netscape",
+        "GeoCities",
+        "ICQ",
+        "AltaVista"
       ]
     },
     {
       "id": "00s",
-      "label": "2000s Internet Milestones",
+      "label": "Launched in the 2000s",
       "revealHint": "2000s",
       "items": [
-        "Wi-Fi",
-        "Social Networks",
-        "Broadband Internet",
-        "GPS Navigation"
+        "Wikipedia",
+        "MySpace",
+        "YouTube",
+        "Skype"
       ]
     },
     {
       "id": "10s",
-      "label": "2010s Internet Milestones",
+      "label": "Launched in the 2010s",
       "revealHint": "2010s",
       "items": [
-        "Smartphones",
-        "App Stores",
-        "Streaming Video",
-        "Cloud Storage"
+        "Instagram",
+        "Snapchat",
+        "Vine",
+        "Google+"
       ]
     },
     {
       "id": "20s",
-      "label": "2020s Internet Milestones",
+      "label": "Launched in the 2020s",
       "revealHint": "2020s",
       "items": [
-        "5G Networks",
-        "AI Chatbots",
-        "Remote Work Tools",
-        "Short-Form Video"
+        "ChatGPT",
+        "Threads",
+        "Clubhouse",
+        "DeepSeek"
       ]
     }
   ]

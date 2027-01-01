@@ -27,10 +27,10 @@
     },
     {
       "id": "sea",
-      "label": "Blue sea",
-      "revealHint": "Sea",
+      "label": "Shades of blue",
+      "revealHint": "Shade",
       "items": [
-        "Lagoon",
+        "Navy",
         "Sapphire",
         "Cobalt",
         "Azure"
@@ -44,7 +44,7 @@
         "Delta",
         "Slide Guitar",
         "Twelve-Bar",
-        "Muddy"
+        "Harmonica"
       ]
     },
     {

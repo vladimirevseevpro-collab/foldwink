@@ -17,13 +17,13 @@
     },
     {
       "id": "school",
-      "label": "Classroom",
+      "label": "School",
       "revealHint": "SCHOOL",
       "items": [
         "Chalkboard",
         "Eraser",
         "Locker",
-        "Textbook"
+        "Homework"
       ]
     },
     {

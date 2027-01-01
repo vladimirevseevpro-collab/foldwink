@@ -15,7 +15,7 @@
         "Kaiserfisch",
         "Doktorfisch"
       ],
-      "revealHint": "KORALLENRIFF"
+      "revealHint": "FISCHE"
     },
     {
       "id": "korallen",
@@ -26,7 +26,7 @@
         "Feuerkoralle",
         "Hirnkoralle"
       ],
-      "revealHint": "KORALLENARTEN"
+      "revealHint": "KORALLEN"
     },
     {
       "id": "zahnwale",

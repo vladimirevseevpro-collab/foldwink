@@ -29,7 +29,7 @@
     {
       "id": "escape",
       "label": "Meaning ESCAPE",
-      "revealHint": "FLEE",
+      "revealHint": "ESCAPE",
       "items": [
         "Flee",
         "Bolt",

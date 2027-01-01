@@ -20,7 +20,7 @@
       "revealHint": "FASTEN",
       "items": [
         "Button",
-        "Clip",
+        "Hook",
         "Snap",
         "Pin"
       ]
@@ -32,7 +32,7 @@
       "items": [
         "Barrette",
         "Scrunchie",
-        "Bobby Pin",
+        "Curler",
         "Headband"
       ]
     },
@@ -42,7 +42,7 @@
       "revealHint": "TOOLS",
       "items": [
         "Wrench",
-        "Pliers",
+        "Screwdriver",
         "Hammer",
         "Chisel"
       ]

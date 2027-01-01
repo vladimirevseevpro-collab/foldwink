@@ -26,7 +26,7 @@
       "label": "Plattdeutsch",
       "items": [
         "Moin",
-        "Tschüss",
+        "Schnacken",
         "Lütt",
         "Lüüd"
       ]
@@ -35,10 +35,10 @@
       "id": "group_c",
       "label": "Sächsische Eigenheiten",
       "items": [
-        "Ei!",
-        "Nee!",
-        "Drääsdner",
-        "Nu isses"
+        "Ei verbibbsch",
+        "Bemme",
+        "Motschekiebchen",
+        "Nu klar"
       ]
     },
     {
@@ -46,8 +46,8 @@
       "label": "Schwäbische Eigenheiten",
       "items": [
         "Schaffa",
-        "Gell?",
-        "Heim",
+        "Gsälz",
+        "Mädle",
         "Häusle"
       ]
     }

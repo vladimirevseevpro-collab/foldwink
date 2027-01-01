@@ -13,46 +13,46 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Substantive",
-      "revealHint": "Das Nomen",
+      "label": "Wortfamilie laufen",
+      "revealHint": "Schnell zu Fuß",
       "items": [
-        "Lauf",
-        "Schrift",
-        "Sprung",
-        "Wurf"
+        "Läufer",
+        "Anlauf",
+        "Verlauf",
+        "geläufig"
       ]
     },
     {
       "id": "group_b",
-      "label": "Verben",
-      "revealHint": "Das Tätigkeitswort",
+      "label": "Wortfamilie schreiben",
+      "revealHint": "Mit dem Stift",
       "items": [
-        "laufen",
-        "schreiben",
-        "springen",
-        "werfen"
+        "Schrift",
+        "Abschrift",
+        "Schreibtisch",
+        "schriftlich"
       ]
     },
     {
       "id": "group_c",
-      "label": "Adjektive",
-      "revealHint": "Das Eigenschaftswort",
+      "label": "Wortfamilie springen",
+      "revealHint": "Mit einem Satz",
       "items": [
-        "läuferisch",
-        "schriftlich",
-        "sprunghaft",
-        "wurfgerecht"
+        "Springer",
+        "Ursprung",
+        "Vorsprung",
+        "Sprungbrett"
       ]
     },
     {
       "id": "group_d",
-      "label": "Adverbien",
-      "revealHint": "Das Umstandswort",
+      "label": "Wortfamilie werfen",
+      "revealHint": "Mit Schwung",
       "items": [
-        "laufend",
-        "schriftweise",
-        "sprungartig",
-        "werfend"
+        "Wurf",
+        "Entwurf",
+        "Vorwurf",
+        "Werfer"
       ]
     }
   ]

@@ -18,9 +18,9 @@
       "label": "Road Signs",
       "items": [
         "Stop",
-        "Yield",
+        "Give Way",
         "No Parking",
-        "Pedestrian Crossing"
+        "No Entry"
       ]
     },
     {

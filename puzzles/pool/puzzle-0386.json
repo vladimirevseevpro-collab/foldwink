@@ -29,7 +29,7 @@
       "label": "DRAMA SUBGENRES",
       "items": [
         "Biopic",
-        "War Film",
+        "Coming-of-Age",
         "Courtroom Drama",
         "Melodrama"
       ]
@@ -46,12 +46,12 @@
     },
     {
       "id": "g4",
-      "label": "HYBRID GENRES",
+      "label": "HORROR SUBGENRES",
       "items": [
-        "Dark Comedy",
-        "Noir",
-        "Psychological Thriller",
-        "Docudrama"
+        "Slasher",
+        "Zombie",
+        "Haunted House",
+        "Found Footage"
       ]
     }
   ]

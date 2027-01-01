@@ -19,11 +19,11 @@
       "label": "NAHUATL: FOOD",
       "items": [
         "Chocolate",
-        "Tomato",
-        "Avocado",
-        "Chili"
+        "Tamale",
+        "Guacamole",
+        "Pozole"
       ],
-      "revealHint": "NAHUAT"
+      "revealHint": "FOOD"
     },
     {
       "id": "g2",
@@ -34,29 +34,29 @@
         "Axolotl",
         "Quetzal"
       ],
-      "revealHint": "NAHUAT"
+      "revealHint": "ANIMALS"
     },
     {
       "id": "g3",
       "label": "NAHUATL: PLANTS",
       "items": [
         "Mesquite",
-        "Copal",
+        "Chayote",
         "Zapote",
         "Nopal"
       ],
-      "revealHint": "NAHUAT"
+      "revealHint": "PLANTS"
     },
     {
       "id": "g4",
-      "label": "NAHUATL: PLACE / RITUAL",
+      "label": "NAHUATL: AZTEC LIFE",
       "items": [
         "Milpa",
         "Atlatl",
         "Teocalli",
-        "Cenote"
+        "Chinampa"
       ],
-      "revealHint": "NAHUAT"
+      "revealHint": "AZTEC LIFE"
     }
   ]
 }

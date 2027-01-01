@@ -23,12 +23,12 @@
     },
     {
       "id": "group_b",
-      "label": "Parteien-Geschichte",
+      "label": "Parteifarben",
       "items": [
-        "Gründung CDU",
-        "SPD-Godesberger",
-        "Grüne 1980",
-        "FDP-Neoliberalismus"
+        "Schwarz",
+        "Rot",
+        "Grün",
+        "Gelb"
       ]
     },
     {
@@ -36,7 +36,7 @@
       "label": "Parteivorsitzende",
       "items": [
         "Friedrich Merz",
-        "Olaf Scholz",
+        "Lars Klingbeil",
         "Robert Habeck",
         "Christian Lindner"
       ]
@@ -48,7 +48,7 @@
         "Große Koalition",
         "Ampelkoalition",
         "Jamaika",
-        "Rot-Grün"
+        "Sozialliberal"
       ]
     }
   ]

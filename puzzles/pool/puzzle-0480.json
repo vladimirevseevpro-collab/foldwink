@@ -30,32 +30,32 @@
       "label": "PUSH YOUR LUCK",
       "revealHint": "Risk",
       "items": [
-        "Farkle",
-        "Yahtzee",
+        "Pig",
+        "Can't Stop",
         "Zombie Dice",
-        "Pass the Pigs"
+        "Martian Dice"
       ]
     },
     {
       "id": "g3",
-      "label": "MATCHING / BLUFFING",
-      "revealHint": "Match",
+      "label": "BLUFFING",
+      "revealHint": "Bluff",
       "items": [
-        "Bunco",
+        "Mia",
         "Perudo",
-        "Mexico",
+        "Call My Bluff",
         "Liar's Dice"
       ]
     },
     {
       "id": "g4",
-      "label": "ELIMINATION",
-      "revealHint": "Out",
+      "label": "SCORING COMBINATIONS",
+      "revealHint": "Combos",
       "items": [
-        "Ship Captain Crew",
-        "Left Center Right",
-        "Pig",
-        "Shut the Box"
+        "Yahtzee",
+        "Yacht",
+        "Balut",
+        "Poker Dice"
       ]
     }
   ]

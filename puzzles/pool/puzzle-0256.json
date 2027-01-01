@@ -20,7 +20,7 @@
         "Gable",
         "Hip",
         "Mansard",
-        "Flat"
+        "Gambrel"
       ]
     },
     {
@@ -39,7 +39,7 @@
       "items": [
         "Dutch",
         "French",
-        "Sliding",
+        "Revolving",
         "Pocket"
       ]
     },

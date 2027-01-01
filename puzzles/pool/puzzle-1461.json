@@ -9,7 +9,7 @@
   "groups": [
     {
       "id": "g1",
-      "label": "Garden birds with crests",
+      "label": "Birds with crests",
       "items": [
         "Hoopoe",
         "Waxwing",
@@ -19,7 +19,7 @@
     },
     {
       "id": "g2",
-      "label": "Seed types for birds",
+      "label": "Food for wild birds",
       "items": [
         "Millet",
         "Nyjer",

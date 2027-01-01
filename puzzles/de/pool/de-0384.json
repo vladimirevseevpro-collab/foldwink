@@ -30,7 +30,7 @@
         "PECH-Regel",
         "Physiotherapie",
         "Operation",
-        "Tape"
+        "Gipsverband"
       ]
     },
     {
@@ -52,7 +52,7 @@
         "Laktattest",
         "VO2max",
         "Spiroergometrie",
-        "EKG Belastung"
+        "Belastungs-EKG"
       ]
     }
   ]

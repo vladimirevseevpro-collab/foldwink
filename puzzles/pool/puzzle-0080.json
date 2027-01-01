@@ -1,6 +1,6 @@
 {
   "id": "puzzle-0080",
-  "title": "Festival of the year",
+  "title": "Festivals by season",
   "difficulty": "easy",
   "groups": [
     {
@@ -19,18 +19,18 @@
       "items": [
         "Holi",
         "Easter",
-        "Passover",
-        "Songkran"
+        "May Day",
+        "St Patrick's Day"
       ]
     },
     {
       "id": "autumn-festivals",
       "label": "Autumn Festivals",
       "items": [
-        "Diwali",
+        "Day of the Dead",
         "Oktoberfest",
-        "Mooncake",
-        "Samhain"
+        "Thanksgiving",
+        "Halloween"
       ]
     },
     {
@@ -38,8 +38,8 @@
       "label": "Summer Events",
       "items": [
         "Midsummer",
-        "Obon",
-        "Carnival",
+        "Canada Day",
+        "Fourth of July",
         "Bastille Day"
       ]
     }

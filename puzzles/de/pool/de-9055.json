@@ -17,7 +17,7 @@
       "revealHint": "KEINE SPANNUNG MEHR",
       "items": [
         "Stift dreht sich",
-        "Blick zur Uhr zweimal",
+        "Blick zur Uhr",
         "Gähnen hinter Hand",
         "Finger trommeln leise"
       ]
@@ -27,7 +27,7 @@
       "label": "Lügen",
       "revealHint": "WAHRHEIT VERBERGEN",
       "items": [
-        "Hand vor Mund kurz",
+        "Hand vor dem Mund",
         "Blick nach oben links",
         "Nase kurz berühren",
         "Stimme höher"
@@ -36,7 +36,7 @@
     {
       "id": "group_c",
       "label": "Sympathie",
-      "revealHint": "DU MAGST MICH GUT",
+      "revealHint": "ICH MAG DICH",
       "items": [
         "Füße zeigen zueinander",
         "Spiegeln unbewusst",

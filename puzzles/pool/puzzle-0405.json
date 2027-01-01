@@ -34,7 +34,7 @@
         "Bromine",
         "Iodine"
       ],
-      "revealHint": "HALOGE"
+      "revealHint": "HALOGENS"
     },
     {
       "id": "g3",
@@ -56,7 +56,7 @@
         "Calcium",
         "Barium"
       ],
-      "revealHint": "ALKALI"
+      "revealHint": "EARTH"
     }
   ]
 }

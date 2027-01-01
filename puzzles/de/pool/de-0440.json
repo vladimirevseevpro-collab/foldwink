@@ -13,24 +13,24 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Altes Testament",
-      "revealHint": "Erster Bund",
+      "label": "Könige Israels",
+      "revealHint": "Auf dem Thron",
       "items": [
-        "Mose",
+        "Saul",
         "David",
-        "Abraham",
+        "Ahab",
         "Salomo"
       ]
     },
     {
       "id": "group_b",
-      "label": "Neues Testament",
-      "revealHint": "Jesus-Zeit",
+      "label": "Frauen der Bibel",
+      "revealHint": "Weibliche Figuren",
       "items": [
         "Maria",
-        "Josef",
-        "Johannes",
-        "Magdalena"
+        "Eva",
+        "Sara",
+        "Ruth"
       ]
     },
     {

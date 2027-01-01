@@ -10,7 +10,7 @@
     {
       "id": "beruf",
       "label": "Berufe am Theater",
-      "revealHint": "THEATER",
+      "revealHint": "BERUFE",
       "items": [
         "Regisseur",
         "Dramaturg",

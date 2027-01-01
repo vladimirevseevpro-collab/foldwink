@@ -15,8 +15,8 @@
       "id": "group_a",
       "label": "Gründerzeit",
       "items": [
-        "Stuck-Fassade",
-        "Dampfschiff auf Rhein",
+        "Stuckfassade",
+        "Pferdedroschke",
         "Börsenkrach 1873",
         "Prachtallee gebaut"
       ]
@@ -38,14 +38,14 @@
         "Käfer vor der Tür",
         "Kühlschrank voll",
         "Urlaub in Rimini",
-        "Schornstein raucht"
+        "Nierentisch"
       ]
     },
     {
       "id": "group_d",
       "label": "Mauerfall-Ära",
       "items": [
-        "Trabant auf Weststraße",
+        "Trabi im Westen",
         "Tränen am Übergang",
         "D-Mark für alle",
         "Gorbatschow-Plakat"

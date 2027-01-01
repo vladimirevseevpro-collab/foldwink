@@ -35,7 +35,7 @@
     },
     {
       "id": "group_c",
-      "label": "Deutsche Biologen",
+      "label": "Deutsche Mediziner und Biologen",
       "revealHint": "Leben erforscht",
       "items": [
         "Haeckel",
@@ -51,7 +51,7 @@
       "items": [
         "Kepler",
         "Herschel",
-        "Fraunhofer",
+        "Galle",
         "Bessel"
       ]
     }

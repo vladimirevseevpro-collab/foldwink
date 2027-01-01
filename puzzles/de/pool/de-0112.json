@@ -23,22 +23,22 @@
     },
     {
       "id": "group_b",
-      "label": "Staatliche Feiertage",
+      "label": "Weltliche Feiertage",
       "items": [
         "Deutsche Einheit",
-        "Reformationstag",
+        "Frauentag",
         "Neujahr",
         "Tag der Arbeit"
       ]
     },
     {
       "id": "group_c",
-      "label": "Regionale Feste",
+      "label": "Private Feste",
       "items": [
-        "Karneval",
-        "Schützenfest",
-        "Erntedankfest",
-        "Kirmes"
+        "Geburtstag",
+        "Hochzeit",
+        "Verlobung",
+        "Einschulung"
       ]
     },
     {

@@ -28,12 +28,12 @@
     },
     {
       "id": "regal",
-      "label": "Im Regal in der Garage",
+      "label": "Am Fahrrad in der Garage",
       "items": [
-        "Farbeimer",
-        "Pinsel",
-        "Schraubensortiment",
-        "Arbeitshandschuhe"
+        "Sattel",
+        "Lenker",
+        "Pedal",
+        "Kette"
       ]
     },
     {

@@ -31,8 +31,8 @@
       "revealHint": "Function",
       "items": [
         "Haskell",
-        "Erlang",
-        "Clojure",
+        "OCaml",
+        "Scheme",
         "Elm"
       ]
     },
@@ -44,7 +44,7 @@
         "SQL",
         "HTML",
         "Prolog",
-        "XSLT"
+        "CSS"
       ]
     },
     {

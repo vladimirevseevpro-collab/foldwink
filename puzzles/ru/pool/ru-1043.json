@@ -33,7 +33,7 @@
     {
       "id": "plane_parts",
       "label": "Детали самолёта",
-      "revealHint": "САМОЛЁТ",
+      "revealHint": "ДЕТАЛИ",
       "items": [
         "Крыло",
         "Хвост",

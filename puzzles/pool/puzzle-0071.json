@@ -15,12 +15,12 @@
     },
     {
       "id": "hiking",
-      "label": "Hiking Gear",
+      "label": "Hiking Clothes",
       "items": [
-        "Trail Map",
-        "Water Flask",
+        "Rain Jacket",
+        "Wool Socks",
         "Boots",
-        "Headlamp"
+        "Sun Hat"
       ]
     },
     {

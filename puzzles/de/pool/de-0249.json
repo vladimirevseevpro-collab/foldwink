@@ -35,7 +35,7 @@
       "id": "group_c",
       "label": "Ballett-Techniken",
       "items": [
-        "Pliée",
+        "Plié",
         "Arabesque",
         "Grand jeté",
         "Pirouette"
@@ -43,12 +43,12 @@
     },
     {
       "id": "group_d",
-      "label": "Ballett-Begriffe",
+      "label": "Ballett-Kleidung",
       "items": [
-        "Pointe",
-        "Corps de ballet",
-        "Pas de deux",
-        "Variation"
+        "Tutu",
+        "Spitzenschuhe",
+        "Trikot",
+        "Strumpfhose"
       ]
     }
   ]

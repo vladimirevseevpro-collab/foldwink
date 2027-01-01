@@ -40,8 +40,8 @@
       "items": [
         "Wasser steigt lautlos",
         "Wolkenfront von West",
-        "Stille vor dem Hagel",
-        "Strömung ans Ufer"
+        "Donner in der Ferne",
+        "Riss im Deich"
       ]
     },
     {
@@ -49,10 +49,10 @@
       "label": "Stagnation",
       "revealHint": "ALLES STEHT STILL",
       "items": [
-        "Teich ohne Zufluss",
+        "Schilf ohne Regung",
         "Windstille drei Tage",
         "Moos wächst über Pfad",
-        "Same ohne Regen"
+        "See ohne Wellen"
       ]
     }
   ]

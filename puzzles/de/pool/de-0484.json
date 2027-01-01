@@ -35,13 +35,13 @@
     },
     {
       "id": "group_c",
-      "label": "Krypto-Technologien",
-      "revealHint": "Methoden & Layer",
+      "label": "Kryptobörsen",
+      "revealHint": "Handelsplätze",
       "items": [
-        "Smart Contract",
-        "Proof of Work",
-        "Proof of Stake",
-        "Layer 2"
+        "Coinbase",
+        "Binance",
+        "Kraken",
+        "Bitpanda"
       ]
     },
     {
@@ -51,7 +51,7 @@
       "items": [
         "NFT",
         "DeFi",
-        "Supply-Chain-Track.",
+        "Lieferketten",
         "Digitale Identität"
       ]
     }

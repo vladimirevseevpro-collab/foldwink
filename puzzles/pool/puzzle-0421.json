@@ -27,7 +27,7 @@
     },
     {
       "id": "g2",
-      "label": "SOFT FRESH CHEESES",
+      "label": "SOFT CHEESES",
       "items": [
         "Brie",
         "Camembert",
@@ -43,7 +43,7 @@
         "Fontina",
         "Havarti",
         "Munster",
-        "Gouda"
+        "Monterey Jack"
       ],
       "revealHint": "Semi"
     },

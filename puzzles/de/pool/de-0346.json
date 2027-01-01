@@ -13,13 +13,13 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "Monde des Mars",
-      "revealHint": "Roter Planet",
+      "label": "Monde des Neptun",
+      "revealHint": "Äußerster Planet",
       "items": [
-        "Phobos",
-        "Deimos",
-        "Stickney",
-        "Laputa"
+        "Triton",
+        "Nereide",
+        "Proteus",
+        "Larissa"
       ]
     },
     {

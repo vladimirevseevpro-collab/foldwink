@@ -7,10 +7,10 @@
       "id": "household-pets",
       "label": "Household Pets",
       "items": [
-        "Hamster",
+        "Cat",
         "Goldfish",
         "Parrot",
-        "Guinea Pig"
+        "Canary"
       ]
     },
     {
@@ -25,7 +25,7 @@
     },
     {
       "id": "mice-relatives",
-      "label": "Mice and Relatives",
+      "label": "Rodents",
       "items": [
         "Mouse",
         "Rat",

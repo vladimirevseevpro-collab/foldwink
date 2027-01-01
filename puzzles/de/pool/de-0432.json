@@ -1,6 +1,6 @@
 {
   "id": "de-0432",
-  "title": "Jugendsprache nach Jahrzehnt",
+  "title": "Jugendsprache nach Bedeutung",
   "difficulty": "medium",
   "meta": {
     "theme": "sprache",
@@ -13,46 +13,46 @@
   "groups": [
     {
       "id": "group_a",
-      "label": "80er-Jugendsprache",
-      "revealHint": "Neue Welle & Punk",
+      "label": "Heißt: richtig gut",
+      "revealHint": "Höchstes Lob",
       "items": [
-        "Affe",
-        "Porno",
-        "Trash",
-        "Krass"
+        "Dufte",
+        "Knorke",
+        "Geil",
+        "Lit"
       ]
     },
     {
       "id": "group_b",
-      "label": "90er-Jugendsprache",
-      "revealHint": "Techno & HipHop",
+      "label": "Anrede für Freunde",
+      "revealHint": "Unter Kumpels",
       "items": [
-        "Aggro",
-        "Chillen",
+        "Bro",
+        "Alter",
         "Digger",
-        "Abzocken"
+        "Homie"
       ]
     },
     {
       "id": "group_c",
-      "label": "00er-Jugendsprache",
-      "revealHint": "Internet-Ära",
+      "label": "Heißt: richtig schlecht",
+      "revealHint": "Gar kein Lob",
       "items": [
-        "Lol",
-        "Nerd",
-        "Fail",
-        "Owned"
+        "Cringe",
+        "Ätzend",
+        "Lame",
+        "Mies"
       ]
     },
     {
       "id": "group_d",
-      "label": "10er-Jugendsprache",
-      "revealHint": "Social Media",
+      "label": "Nichts tun",
+      "revealHint": "Ohne Stress",
       "items": [
-        "Cringe",
-        "Flexen",
-        "Lit",
-        "Savage"
+        "Chillen",
+        "Gammeln",
+        "Abhängen",
+        "Relaxen"
       ]
     }
   ]

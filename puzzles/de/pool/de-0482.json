@@ -16,7 +16,7 @@
       "label": "DSGVO-Grundlagen",
       "revealHint": "EU-Datenschutz",
       "items": [
-        "Datenschutzbeauftrag.",
+        "Transparenz",
         "Einwilligung",
         "Zweckbindung",
         "Datensparsamkeit"
@@ -46,13 +46,13 @@
     },
     {
       "id": "group_d",
-      "label": "Datenschutz-Konzepte",
-      "revealHint": "Techn. Lösungen",
+      "label": "Technischer Datenschutz",
+      "revealHint": "Technik schützt",
       "items": [
         "Pseudonymisierung",
         "Anonymisierung",
         "Verschlüsselung",
-        "Privacy by Design"
+        "Zugriffskontrolle"
       ]
     }
   ]

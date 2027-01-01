@@ -1,6 +1,6 @@
 {
   "id": "puzzle-0384",
-  "title": "Roman Gods",
+  "title": "Gods of many lands",
   "difficulty": "easy",
   "editorialSummary": "Roman gods by domain. False trail: Players who know Greek names may assign by Greek domain rather than Roman function. Bacchus with harvest is the educational payoff.",
   "meta": {
@@ -16,42 +16,42 @@
   "groups": [
     {
       "id": "g1",
-      "label": "MAJOR STATE GODS",
+      "label": "ROMAN GODS",
       "items": [
         "Jupiter",
         "Juno",
         "Minerva",
-        "Janus"
+        "Neptune"
       ]
     },
     {
       "id": "g2",
-      "label": "SEA AND UNDERWORLD GODS",
+      "label": "NORSE GODS",
       "items": [
-        "Neptune",
-        "Pluto",
-        "Proserpina",
-        "Orcus"
+        "Odin",
+        "Thor",
+        "Loki",
+        "Freya"
       ]
     },
     {
       "id": "g3",
-      "label": "RURAL AND NATURE GODS",
+      "label": "EGYPTIAN GODS",
       "items": [
-        "Ceres",
-        "Bacchus",
-        "Pomona",
-        "Faunus"
+        "Ra",
+        "Isis",
+        "Osiris",
+        "Anubis"
       ]
     },
     {
       "id": "g4",
-      "label": "MAJOR ROMAN GODS",
+      "label": "GREEK GODS",
       "items": [
-        "Venus",
-        "Mars",
-        "Vulcan",
-        "Vesta"
+        "Aphrodite",
+        "Ares",
+        "Hephaestus",
+        "Hestia"
       ]
     }
   ]

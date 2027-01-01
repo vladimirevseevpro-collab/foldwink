@@ -41,10 +41,10 @@
       "label": "Communication channel",
       "revealHint": "Comms",
       "items": [
-        "Frequency",
-        "Wavelength",
-        "Transmitter",
-        "Receiver"
+        "Email",
+        "Phone Call",
+        "Live Chat",
+        "Text Message"
       ]
     },
     {

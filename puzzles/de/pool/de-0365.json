@@ -35,14 +35,14 @@
     },
     {
       "id": "group_c",
-      "label": "Lateinamerikan. Gerichte",
+      "label": "Gerichte aus Lateinamerika",
       "items": [
         "Tacos",
         "Ceviche",
         "Empanadas",
         "Feijoada"
       ],
-      "revealHint": "LatAm"
+      "revealHint": "Mittel-/Südamerika"
     },
     {
       "id": "group_d",

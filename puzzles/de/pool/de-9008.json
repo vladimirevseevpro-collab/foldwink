@@ -1,6 +1,6 @@
 {
   "id": "de-9008",
-  "title": "Mut in anderen Worten",
+  "title": "Mutig oder feige?",
   "difficulty": "easy",
   "meta": {
     "theme": "Charaktereigenschaften via Redewendungen",
@@ -15,9 +15,9 @@
       "id": "group_a",
       "label": "Mut",
       "items": [
-        "Ins Kalte gesprungen",
+        "Sprung gewagt",
         "Gegen den Strom",
-        "Erster Stein gewagt",
+        "Die Wahrheit gesagt",
         "Allein losgegangen"
       ]
     },
@@ -25,30 +25,30 @@
       "id": "group_b",
       "label": "Feigheit",
       "items": [
-        "Hinterm Ofen geblieben",
-        "Anderen vorgeschickt",
+        "In Deckung geblieben",
+        "Andere vorgeschickt",
         "Schwanz eingezogen",
         "Lieber nichts gesagt"
       ]
     },
     {
       "id": "group_c",
-      "label": "Entschlossenheit",
+      "label": "Fleiß",
       "items": [
-        "Würfel gefallen",
-        "Kein Zurück mehr",
-        "Brücken abgebrochen",
-        "Bis zum Ende durch"
+        "Früh am Schreibtisch",
+        "Ärmel hochgekrempelt",
+        "Pause ausgelassen",
+        "Liste abgearbeitet"
       ]
     },
     {
       "id": "group_d",
-      "label": "Zögern",
+      "label": "Zorn",
       "items": [
-        "Auf Zeit gespielt",
-        "Wartet noch ab",
-        "Immer noch ein Aber",
-        "Entschluss auf morgen"
+        "Tür zugeknallt",
+        "Rot angelaufen",
+        "Laut gebrüllt",
+        "Faust geballt"
       ]
     }
   ]

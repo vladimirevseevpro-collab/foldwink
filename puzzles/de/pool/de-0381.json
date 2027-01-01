@@ -14,11 +14,11 @@
     {
       "id": "group_a",
       "label": "Suchtsubstanzen",
-      "revealHint": "Suchtsubstanzen",
+      "revealHint": "Was süchtig macht",
       "items": [
         "Alkohol",
         "Nikotin",
-        "Opioid",
+        "Heroin",
         "Kokain"
       ]
     },

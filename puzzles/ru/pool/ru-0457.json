@@ -14,7 +14,7 @@
     {
       "id": "aircraft_parts",
       "label": "Корпусные агрегаты",
-      "revealHint": "САМОЛЁТ",
+      "revealHint": "КОРПУС",
       "items": [
         "Фюзеляж",
         "Крыло",

@@ -53,7 +53,7 @@
       "label": "Physical power",
       "revealHint": "Physical",
       "items": [
-        "Horsepower",
+        "Leverage",
         "Torque",
         "Thrust",
         "Momentum"

@@ -19,7 +19,7 @@
         "Blick hält stand",
         "Körper breit machen",
         "Erster am Futter",
-        "Anderen wegdrängen"
+        "Andere wegdrängen"
       ]
     },
     {
@@ -27,10 +27,10 @@
       "label": "Unterwerfung",
       "revealHint": "DU BIST DER BOSS",
       "items": [
-        "Bauch zeigen liegend",
+        "Zeigt den Bauch",
         "Schwanz eingezogen",
-        "Blick ausweichen",
-        "Leckt Maul des Anderen"
+        "Weicht Blicken aus",
+        "Leckt fremdes Maul"
       ]
     },
     {
@@ -40,7 +40,7 @@
       "items": [
         "Vorderbeine tief",
         "Hintern hoch gestreckt",
-        "Kurzer Anlauf weg",
+        "Bringt den Ball",
         "Anbellen und weglaufen"
       ]
     },
@@ -49,10 +49,10 @@
       "label": "Angst",
       "revealHint": "GEFAHR WAHRGENOMMEN",
       "items": [
-        "Ohren nach hinten",
-        "Fell am Rücken sträubt",
+        "Flieht vor Donner",
+        "Gesträubtes Fell",
         "Zittern ohne Kälte",
-        "Hinter Besitzer"
+        "Versteckt sich"
       ]
     }
   ]

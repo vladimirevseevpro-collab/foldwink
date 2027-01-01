@@ -37,18 +37,18 @@
       "items": [
         "Modem wählt sich ein",
         "Erste Webseite online",
-        "Mail statt Brief",
+        "Router blinkt",
         "Daten wandern global"
       ]
     },
     {
       "id": "group_d",
-      "label": "Mobilität",
+      "label": "Mobile Geräte",
       "items": [
         "Walkman am Ohr",
         "Handy in der Tasche",
         "Laptop im Rucksack",
-        "Überall erreichbar"
+        "Navi im Auto"
       ]
     }
   ]

@@ -9,8 +9,8 @@
       "label": "Newspaper Sections",
       "revealHint": "Newspaper",
       "items": [
-        "Sports",
-        "Headline",
+        "Weather",
+        "Obituaries",
         "Classifieds",
         "Editorial"
       ]
@@ -28,13 +28,13 @@
     },
     {
       "id": "magazines",
-      "label": "Magazine Types",
+      "label": "Magazines",
       "revealHint": "Magazine",
       "items": [
-        "Fashion",
-        "Gossip",
-        "Science",
-        "Cooking"
+        "Vogue",
+        "Time",
+        "Elle",
+        "Wired"
       ]
     },
     {

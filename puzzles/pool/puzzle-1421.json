@@ -29,12 +29,12 @@
     },
     {
       "id": "g3",
-      "label": "Sprint start positions",
+      "label": "Calls at a race start",
       "items": [
         "Set",
         "Ready",
         "On Your Marks",
-        "Crouch"
+        "Go"
       ]
     },
     {

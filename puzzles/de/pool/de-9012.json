@@ -1,6 +1,6 @@
 {
   "id": "de-9012",
-  "title": "Sturm im Glas",
+  "title": "Gesellschaft im Alltag",
   "difficulty": "easy",
   "meta": {
     "theme": "Metaphern für soziale Phänomene",
@@ -17,8 +17,8 @@
       "items": [
         "Stampede im Gedränge",
         "Alle fliehen sofort",
-        "Gerücht zündet Menge",
-        "Vernunft verloren"
+        "Menge drängt zur Tür",
+        "Notausgang blockiert"
       ]
     },
     {
@@ -26,8 +26,8 @@
       "label": "Herdentrieb",
       "items": [
         "Alle kaufen dasselbe",
-        "Schlange wächst selbst",
-        "Mode ohne eignen Sinn",
+        "Anstellen ohne Grund",
+        "Jedem Trend folgen",
         "Mitlachen ohne Witz"
       ]
     },

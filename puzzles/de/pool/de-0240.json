@@ -33,12 +33,12 @@
     },
     {
       "id": "group_c",
-      "label": "TV-Genres",
+      "label": "Fernsehtechnik",
       "items": [
-        "Krimi",
-        "Komödie",
-        "Nachrichten",
-        "Reality-TV"
+        "Fernbedienung",
+        "Antenne",
+        "Bildschirm",
+        "Receiver"
       ]
     },
     {

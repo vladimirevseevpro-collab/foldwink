@@ -18,7 +18,7 @@
       "items": [
         "Arbeitsmigration",
         "Flucht",
-        "Familienzusammenf.",
+        "Familiennachzug",
         "Bildungsmigration"
       ]
     },
@@ -39,14 +39,14 @@
       "revealHint": "Rechtlicher Schutz",
       "items": [
         "Asylrecht",
-        "Genfer Flüchtlingskonv",
+        "Genfer Konvention",
         "Aufenthaltsrecht",
         "Abschiebeschutz"
       ]
     },
     {
       "id": "group_d",
-      "label": "Migrations-Herausford.",
+      "label": "Herausforderungen der Migration",
       "revealHint": "Schwierige Fragen",
       "items": [
         "Integration",

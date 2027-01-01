@@ -33,7 +33,7 @@
     {
       "id": "bikeparts",
       "label": "Части велосипеда",
-      "revealHint": "ВЕЛОСИПЕД",
+      "revealHint": "ДЕТАЛИ",
       "items": [
         "Руль",
         "Педаль",

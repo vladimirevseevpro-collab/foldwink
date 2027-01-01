@@ -43,12 +43,12 @@
     },
     {
       "id": "group_d",
-      "label": "Zierbäume",
+      "label": "Teile eines Baums",
       "items": [
-        "Magnolie",
-        "Hängebirke",
-        "Trauerweide",
-        "Blutbuche"
+        "Wurzel",
+        "Stamm",
+        "Rinde",
+        "Krone"
       ]
     }
   ]

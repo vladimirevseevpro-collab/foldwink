@@ -1,6 +1,6 @@
 {
   "id": "de-9032",
-  "title": "Was der Himmel ankündigt",
+  "title": "Vier Jahreszeiten",
   "difficulty": "easy",
   "meta": {
     "theme": "Jahreszeiten durch Wetterphänomene",
@@ -16,8 +16,8 @@
       "label": "Frühling",
       "items": [
         "Erster Schmetterling",
-        "Tau auf dem Gras",
-        "Gewitter am Abend",
+        "Osterglocken blühen",
+        "Krokusse im Park",
         "Knospen am Ast"
       ]
     },
@@ -37,7 +37,7 @@
       "items": [
         "Nebel im Tal",
         "Kastanien auf dem Weg",
-        "Erster Bodenfrost",
+        "Buntes Laub",
         "Stare ziehen fort"
       ]
     },
@@ -46,7 +46,7 @@
       "label": "Winter",
       "items": [
         "Raureif am Fenster",
-        "Sturm aus dem Norden",
+        "Schneemann im Garten",
         "Atemwolke in der Kälte",
         "Gefrorener Tümpel"
       ]

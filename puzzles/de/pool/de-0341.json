@@ -14,7 +14,7 @@
     {
       "id": "group_a",
       "label": "Netzwerkprotokolle",
-      "revealHint": "Kommunikationsreg.",
+      "revealHint": "Regeln im Netz",
       "items": [
         "TCP/IP",
         "HTTP",

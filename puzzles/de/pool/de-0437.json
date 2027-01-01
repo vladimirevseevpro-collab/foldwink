@@ -17,8 +17,8 @@
       "revealHint": "Eigene Meinung",
       "items": [
         "Confirmation Bias",
-        "Selektiv wahrnehmen",
-        "Gegenbeweise negiert",
+        "Filterblase",
+        "Rosinenpicken",
         "Echokammer"
       ]
     },
@@ -27,21 +27,21 @@
       "label": "Anker-Effekt",
       "revealHint": "Erster Wert zählt",
       "items": [
-        "Erster Wert bestimmt",
+        "Startgebot",
         "Preisanker",
-        "Verhandlungstaktik",
-        "Zahl beeinflusst"
+        "Erstes Angebot",
+        "Streichpreis"
       ]
     },
     {
       "id": "group_c",
-      "label": "Verfügbarkeitsheurist.",
+      "label": "Verfügbarkeitsheuristik",
       "revealHint": "Bekanntes = häufig",
       "items": [
-        "Medienwirkung",
-        "Lebhaftes Erinnern",
+        "Schlagzeilen",
+        "Haiangst",
         "Flugangst",
-        "Wahrscheinlichk.irrtum"
+        "Terrorangst"
       ]
     },
     {
@@ -49,10 +49,10 @@
       "label": "Dunning-Kruger",
       "revealHint": "Blind für Schwäche",
       "items": [
-        "Überschätzung sich",
-        "Kompetenz unterschätzt",
-        "Gipfel Dummheit",
-        "Lernkurve"
+        "Selbstüberschätzung",
+        "Halbwissen",
+        "Ahnungslosigkeit",
+        "Hobby-Experte"
       ]
     }
   ]

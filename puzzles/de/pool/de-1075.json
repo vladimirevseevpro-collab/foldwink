@@ -42,7 +42,7 @@
     },
     {
       "id": "himmel",
-      "label": "Erscheinungen am Weltraumhimmel",
+      "label": "Erscheinungen am Himmel",
       "revealHint": "HIMMEL",
       "items": [
         "Komet",

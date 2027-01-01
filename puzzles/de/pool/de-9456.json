@@ -35,7 +35,7 @@
       "items": [
         "Stellplatz",
         "Sanitärhaus",
-        "Wohnwagen",
+        "Platzwart",
         "Rezeption"
       ],
       "revealHint": "PLATZ"
@@ -46,7 +46,7 @@
       "items": [
         "Sterne",
         "Taschenlampe",
-        "Grillen",
+        "Fledermaus",
         "Eule"
       ],
       "revealHint": "NACHT"

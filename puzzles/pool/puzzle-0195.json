@@ -40,7 +40,7 @@
         "Exit",
         "Rest Area",
         "Mile Marker",
-        "Detour"
+        "Hospital"
       ]
     },
     {
@@ -50,7 +50,7 @@
         "Workers Ahead",
         "Flagger",
         "Lane Closed",
-        "Cones Ahead"
+        "Detour"
       ]
     }
   ]

@@ -19,7 +19,7 @@
     },
     {
       "id": "g2",
-      "label": "Roof tile shapes",
+      "label": "Roof coverings",
       "items": [
         "Pantile",
         "Plain Tile",
@@ -29,11 +29,11 @@
     },
     {
       "id": "g3",
-      "label": "Mortar mixes",
+      "label": "Types of mortar",
       "items": [
         "Lime",
         "Cement",
-        "Gauging",
+        "Gypsum",
         "Pointing"
       ]
     },

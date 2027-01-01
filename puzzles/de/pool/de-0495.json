@@ -27,10 +27,10 @@
       "label": "Demokratie-Konzepte",
       "revealHint": "Neue Formen",
       "items": [
-        "Liquid Democracy",
-        "Delib. Demokratie",
+        "Losverfahren",
+        "Volksentscheid",
         "Bürgerrat",
-        "Partizipationsplattf."
+        "Runder Tisch"
       ]
     },
     {
@@ -40,13 +40,13 @@
       "items": [
         "E-Voting",
         "Online-Petitionen",
-        "Bürgerhaushalt digit.",
-        "Open Government"
+        "Wahl-O-Mat",
+        "Online-Parteitag"
       ]
     },
     {
       "id": "group_d",
-      "label": "Demokratie-Bewegungen",
+      "label": "Protestbewegungen",
       "revealHint": "Aktivismus",
       "items": [
         "Fridays for Future",

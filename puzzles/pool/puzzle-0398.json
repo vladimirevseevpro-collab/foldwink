@@ -16,7 +16,7 @@
   "groups": [
     {
       "id": "g1",
-      "label": "THE FIVE CLASSICAL ORDERS",
+      "label": "CLASSICAL ORDERS",
       "revealHint": "Orders",
       "items": [
         "Doric",
@@ -55,7 +55,7 @@
         "Entasis",
         "Module",
         "Intercolumniation",
-        "Pediment"
+        "Symmetry"
       ]
     }
   ]

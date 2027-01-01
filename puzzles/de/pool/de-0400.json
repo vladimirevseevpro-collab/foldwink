@@ -29,7 +29,7 @@
       "items": [
         "Fossilien",
         "Homologe Organe",
-        "Molekularbiol.",
+        "DNA-Vergleich",
         "Biogeografie"
       ]
     },
@@ -38,16 +38,16 @@
       "label": "Evolutionsfehlkonzepte",
       "revealHint": "Häufige Irrtümer",
       "items": [
-        "Zielorientiert",
-        "Stärkste überleben",
+        "Höherentwicklung",
+        "Recht des Stärkeren",
         "Lamarckismus",
-        "Affenabstammung"
+        "Affe als Vorfahr"
       ]
     },
     {
       "id": "group_d",
-      "label": "Schlüsselfiguren Evolution",
-      "revealHint": "Evolutions-Pioneer",
+      "label": "Evolutionsforscher",
+      "revealHint": "Große Forscher",
       "items": [
         "Darwin",
         "Wallace",

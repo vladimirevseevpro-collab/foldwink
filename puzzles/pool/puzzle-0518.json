@@ -1,6 +1,6 @@
 {
   "id": "puzzle-0518",
-  "title": "Heads, Legs, Brands & Cheeses",
+  "title": "Double Takes",
   "difficulty": "medium",
   "meta": {
     "theme": "wave2_puzzle",
@@ -46,7 +46,7 @@
     },
     {
       "id": "g4_cheese_varieties",
-      "label": "Aged Hard Cheeses",
+      "label": "Cheeses",
       "revealHint": "CHEESE",
       "items": [
         "Cheddar",

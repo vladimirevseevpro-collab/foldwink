@@ -16,7 +16,7 @@
       "label": "Exoplaneten-Typen",
       "revealHint": "Planetenkategorien",
       "items": [
-        "Heiße Jupiter",
+        "Heißer Jupiter",
         "Super-Erde",
         "Mini-Neptun",
         "Ozeanplanet"
@@ -28,7 +28,7 @@
       "revealHint": "Wie man sie findet",
       "items": [
         "Transitmethode",
-        "Radialgeschw.-Methode",
+        "Astrometrie",
         "Direktabbildung",
         "Gravitationslinse"
       ]
@@ -49,10 +49,10 @@
       "label": "Exoplaneten-Begriffe",
       "revealHint": "Fachvokabular",
       "items": [
-        "Habitabilit. Zone",
+        "Habitable Zone",
         "Albedo",
-        "Transit-Tiefe",
-        "Radialgeschwindigkeit"
+        "Zentralstern",
+        "Biosignatur"
       ]
     }
   ]

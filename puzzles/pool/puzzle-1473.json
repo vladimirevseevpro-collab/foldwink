@@ -9,7 +9,7 @@
   "groups": [
     {
       "id": "g1",
-      "label": "Sea trade goods",
+      "label": "Spices",
       "items": [
         "Pepper",
         "Cinnamon",
@@ -19,7 +19,7 @@
     },
     {
       "id": "g2",
-      "label": "Silk road goods",
+      "label": "Silk Road luxuries",
       "items": [
         "Lapis Lazuli",
         "Jade",

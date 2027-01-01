@@ -17,9 +17,9 @@
       "revealHint": "Südlicher Wald",
       "items": [
         "Schatzhauser",
-        "Wassernix",
-        "Holzmann",
-        "Erdmänneken"
+        "Mummelsee-Nixen",
+        "Holländer-Michel",
+        "Erdmännle"
       ]
     },
     {
@@ -28,7 +28,7 @@
       "revealHint": "Am großen Fluss",
       "items": [
         "Loreley",
-        "Heinzelmänner",
+        "Heinzelmännchen",
         "Nibelungen",
         "Rolandsage"
       ]
@@ -40,7 +40,7 @@
       "items": [
         "Rattenfänger",
         "Strandräuber",
-        "Stormgeist",
+        "Klabautermann",
         "Blanker Hans"
       ]
     },
@@ -49,7 +49,7 @@
       "label": "Sagen: Bayern",
       "revealHint": "Alpenland",
       "items": [
-        "Watzmannlegende",
+        "König Watzmann",
         "Berchta",
         "Perchten",
         "Wildes Heer"

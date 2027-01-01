@@ -16,14 +16,14 @@
   "groups": [
     {
       "id": "g1",
-      "label": "EARLY MODERN (PRE-1900)",
+      "label": "19TH CENTURY & EARLIER",
       "items": [
         "Impressionism",
         "Realism",
         "Romanticism",
         "Neoclassicism"
       ],
-      "revealHint": "EARLY"
+      "revealHint": "1800s"
     },
     {
       "id": "g2",
@@ -34,7 +34,7 @@
         "Expressionism",
         "Futurism"
       ],
-      "revealHint": "EARLY"
+      "revealHint": "1910s"
     },
     {
       "id": "g3",
@@ -45,7 +45,7 @@
         "Pop Art",
         "Minimalism"
       ],
-      "revealHint": "MID"
+      "revealHint": "1950s"
     },
     {
       "id": "g4",
@@ -54,9 +54,9 @@
         "Street Art",
         "Digital Art",
         "Neo-Expressionism",
-        "Conceptual Art"
+        "AI Art"
       ],
-      "revealHint": "LATE"
+      "revealHint": "1980s on"
     }
   ]
 }

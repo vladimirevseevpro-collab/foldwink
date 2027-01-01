@@ -29,9 +29,9 @@
     },
     {
       "id": "g3",
-      "label": "Sweets sold by weight",
+      "label": "Soft and chewy sweets",
       "items": [
-        "Gobstopper",
+        "Nougat",
         "Jelly Bean",
         "Fudge",
         "Marshmallow"

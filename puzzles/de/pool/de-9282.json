@@ -34,7 +34,7 @@
       "id": "g3",
       "label": "Hinter der Bühne",
       "items": [
-        "Souffleurkasten",
+        "Kostümfundus",
         "Garderobe",
         "Schnürboden",
         "Requisite"
@@ -48,7 +48,7 @@
         "Komödie",
         "Tragödie",
         "Posse",
-        "Singspiel"
+        "Schwank"
       ],
       "revealHint": "GENRE"
     }

@@ -32,11 +32,11 @@
     {
       "id": "gymnastik",
       "label": "Kleingeräte für Gymnastik",
-      "revealHint": "GYM",
+      "revealHint": "GYMNASTIK",
       "items": [
         "Gymnastikball",
         "Springseil",
-        "Widerstandsband",
+        "Balancekissen",
         "Gymnastikmatte"
       ]
     },

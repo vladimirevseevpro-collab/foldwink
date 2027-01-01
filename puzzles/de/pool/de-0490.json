@@ -18,8 +18,8 @@
       "items": [
         "Minimales Genom",
         "BioBricks",
-        "Genregulationssch.",
-        "Orthogonale Biosyst."
+        "Genschalter",
+        "DNA-Synthese"
       ]
     },
     {
@@ -28,7 +28,7 @@
       "revealHint": "Nutzungsgebiete",
       "items": [
         "Biokraftstoff",
-        "Arzneimittel-Syn.",
+        "Impfstoffe",
         "Biomaterial",
         "Biosensor"
       ]
@@ -49,10 +49,10 @@
       "label": "SynBio-Gefahren",
       "revealHint": "Risiken & Kritik",
       "items": [
-        "Biosicherheitsrisiko",
-        "Unbeabsicht. Verbr.",
-        "Biowaffe Potential",
-        "Eigentumsrecht Gen"
+        "Ökoschäden",
+        "Laborunfall",
+        "Biowaffe",
+        "Genpatente"
       ]
     }
   ]

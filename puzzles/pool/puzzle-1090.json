@@ -43,7 +43,7 @@
     },
     {
       "id": "bonnet",
-      "label": "Parts beneath the hood",
+      "label": "Under the bonnet",
       "revealHint": "Engine bay",
       "items": [
         "Engine",

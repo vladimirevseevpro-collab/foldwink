@@ -15,7 +15,7 @@
       "items": [
         "Feature",
         "Profile",
-        "Review",
+        "Obituary",
         "Interview"
       ]
     },
@@ -44,7 +44,7 @@
     {
       "id": "breaks",
       "label": "Ways a story surfaces",
-      "revealHint": "Scoops",
+      "revealHint": "Breaking news",
       "items": [
         "Scoop",
         "Exclusive",

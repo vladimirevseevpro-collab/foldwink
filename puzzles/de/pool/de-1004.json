@@ -1,6 +1,6 @@
 {
   "id": "de-1004",
-  "title": "Große Wasser",
+  "title": "Große Gewässer",
   "difficulty": "easy",
   "meta": {
     "theme": "Gewässer"
@@ -18,7 +18,7 @@
     },
     {
       "id": "binnen",
-      "label": "Binnenmeere",
+      "label": "Meere",
       "items": [
         "Mittelmeer",
         "Schwarzes Meer",

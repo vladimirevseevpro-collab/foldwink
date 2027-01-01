@@ -31,7 +31,7 @@
         "Азербайджанцы",
         "Абхазцы"
       ],
-      "revealHint": "КАВКАЗ"
+      "revealHint": "ЮЖНЫЙ"
     },
     {
       "id": "caucasus_food",
@@ -42,7 +42,7 @@
         "Долма",
         "Хинкали"
       ],
-      "revealHint": "КАВКАЗСКАЯ"
+      "revealHint": "КУХНЯ"
     },
     {
       "id": "caucasus_dances",
@@ -53,7 +53,7 @@
         "Яллы",
         "Хоруми"
       ],
-      "revealHint": "КАВКАЗСКИЕ"
+      "revealHint": "ТАНЦЫ"
     }
   ]
 }

@@ -18,17 +18,17 @@
         "Rotkäppchen",
         "Daumesdick",
         "Hans im Glück",
-        "Frau Holle"
+        "Rapunzel"
       ]
     },
     {
       "id": "group_b",
       "label": "Böse Figuren",
       "items": [
-        "Böse Hexe",
+        "Hexe",
         "Stiefmutter",
         "Riese",
-        "Zauberer"
+        "Räuber"
       ]
     },
     {
@@ -37,8 +37,8 @@
       "items": [
         "Fee",
         "Jäger",
-        "Tauben",
-        "Gute Mutter"
+        "Sieben Zwerge",
+        "Weise Frau"
       ]
     },
     {

@@ -25,7 +25,7 @@
       "id": "group_b",
       "label": "Ereignisse",
       "items": [
-        "Hyperinflation",
+        "Hitlerputsch",
         "Kapp-Putsch",
         "Ruhrbesetzung",
         "Schwarzer Freitag"
@@ -37,13 +37,13 @@
       "items": [
         "Arbeitslosigkeit",
         "Dolchstoßlegende",
-        "Straßenkämpfe",
+        "Splitterparteien",
         "Reparationslast"
       ]
     },
     {
       "id": "group_d",
-      "label": "Goldene Zwanziger Kultur",
+      "label": "Kultur der Goldenen Zwanziger",
       "items": [
         "Bauhaus",
         "Kabarett",

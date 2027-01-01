@@ -29,9 +29,9 @@
     },
     {
       "id": "g3",
-      "label": "Ferry passenger areas",
+      "label": "Areas on a ferry",
       "items": [
-        "Foot Passenger",
+        "Sun Deck",
         "Vehicle Deck",
         "Cabin",
         "Lounge"
