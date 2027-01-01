@@ -17,6 +17,11 @@ describe("figures of solved groups", () => {
       ["Столицы Азии", "balloon"],
       ["Weather", "umbrella"],
       ["FIRE + ___", "book"],
+      ["Sea mammals", "fish"],
+      ["Tiere im Meer", "fish"],
+      ["Инструменты мастера", "mill"],
+      ["Домашний скот", "cat"],
+      ["Reptiles", "crane"],
     ];
     for (const [label, motif] of labels) expect(motifForGroup({ label })).toBe(motif);
   });

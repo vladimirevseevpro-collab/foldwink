@@ -47,14 +47,16 @@ export const motifFromCode = (code: string): Motif => MOTIF_BY_CODE.get(code) ??
 
 /**
  * Beginnings of words, first match wins, so narrow themes stand before wide
- * ones. A trailing "." asks for the whole word.
+ * ones. A trailing "." asks for the whole word, "+" joins the words of a phrase.
  */
 const THEMES: readonly (readonly [Motif, string])[] = [
+  ["fish", "sea+mammal sea+animal sea+creatur tiere+im+meer морские+живот морские+млеко"],
+  ["mill", "инструменты+мастера"],
   [
     "book",
     "word verb. verbs noun adjectiv synonym anagram palindrom rhym homophon prefix suffix letter. letters alphabet spelling language idiom phrase proverb saying before. after. ___ hidden novel book author writer poet poem litera librar fairy tale punctuat grammar " +
       "wort wörter verben reim sprich redens buchstab alphabet sprach vorsilb nachsilb umlaut teekessel spiegelwort rückwärts doppel buch bücher dichter märchen schriftstell roman. romane literatur " +
-      "слов глагол синоним антоним рифм приставк суффикс буква буквы алфавит язык. языки поговор пословиц фразеолог крылат палиндром омоним начинаются книг книж писател поэт стихи. стихов стихотв роман. романы сказк литератур пушкин гогол персонажи",
+      "слов глагол синоним антоним рифм приставк суффикс буква буквы алфавит язык. языки поговор пословиц фразеолог крылат палиндром омоним начинаются книг книж писател поэт стихи. стихов стихотв роман. романы сказк литератур пушкин гогол персонажи bibliothek библиотек",
   ],
   [
     "butterfly",
@@ -62,15 +64,15 @@ const THEMES: readonly (readonly [Motif, string])[] = [
   ],
   [
     "fish",
-    "fish salmon tuna trout herring shark ocean. marine aquari seafood whale coral reef shellfish crustacean mollus fisch haie meerestier meeresfr aquarium wale. рыб акул аквариум морепродукт дары киты обитатели",
+    "fish salmon tuna trout herring shark ocean. marine aquari seafood whale coral reef shellfish crustacean mollus fisch haie meerestier meeresfr aquarium wale. рыб акул аквариум морепродукт дары киты обитатели angeln рыбал",
   ],
   [
     "bird",
-    "bird songbird wader waterfowl heron hawk falcon robin. goose lark. swan eagle sparrow pigeon owl. owls parrot duck. ducks wildfowl raptor poultry penguin feather schwan falke. adler spatz taube. vogel vögel voegel eule gans gänse ente. enten greifvög птиц орел. лебед воробе голуб соловь совы попуга пернат утки",
+    "bird songbird wader waterfowl heron hawk falcon robin. goose lark. swan eagle sparrow pigeon owl. owls parrot duck. ducks wildfowl raptor poultry penguin feather schwan falke. adler spatz taube. vogel vögel voegel eule gans gänse ente. enten greifvög птиц орел. лебед воробе голуб соловь совы попуга пернат утки крылья wings. flügel. flugtier",
   ],
   [
     "cat",
-    "animal mammal dog. dogs cat. cats horse farm. zoo. safari wildlife predator rodent reptil snake dinosaur pet. pets creature beast livestock bear. bears monkey tier. tiere tierart säugetier hund katze pferd nagetier reptil schlange dinosaur haustier waldtier raubtier bauernhof животн звер собак собач кошк кошач лошад млекопит рептил змеи динозавр грызун хищник питомц ферм",
+    "animal mammal dog. dogs cat. cats horse farm. zoo. safari wildlife predator rodent dinosaur pet. pets creature beast livestock bear. bears monkey tier. tiere tierart säugetier hund katze pferd nagetier dinosaur haustier waldtier raubtier bauernhof животн звер собак собач кошк кошач лошад млекопит динозавр грызун хищник питомц ферм скот. любимц копытн звери",
   ],
   [
     "flower",
@@ -90,7 +92,7 @@ const THEMES: readonly (readonly [Motif, string])[] = [
   ],
   [
     "note",
-    "music violin trumpet flute song. songs instrument percussion sound dance dancing concert band. guitar piano opera singer jazz drum choir ballet genre melod composer rhythm musik lied. lieder instrument tanz tänze konzert gitarre klavier oper. opern chor. chöre geräusch klang komponist музык песн инструменты. муз танц концерт гитар фортепиан опер. оперы хор. звук композитор балет рок. ритм жанр",
+    "music violin trumpet flute song. songs instrument percussion sound dance dancing concert band. guitar piano opera singer jazz drum choir ballet genre melod composer rhythm musik lied. lieder instrument tanz tänze konzert gitarre klavier oper. opern chor. chöre geräusch klang komponist музык песн инструменты. муз танц концерт гитар фортепиан опер. оперы хор. звук композитор балет рок. ритм жанр orchestr strings. singing orchester noten. notenschr нотн нотная оркестр",
   ],
   [
     "star",
@@ -98,11 +100,11 @@ const THEMES: readonly (readonly [Motif, string])[] = [
   ],
   [
     "boat",
-    "boat ship. ships sail nautical naval harbour harbor port. river lake sea. seas ocean water. pirate beach swim canoe island boot. boote schiff segel hafen flüsse fluss fluesse seen. meer. meere ozean wasser. pirat strand schwimm insel корабл корабел судн лодк парус морск моря. море. порт. реки рек. озер океан пират пляж плав остров водоем впадают",
+    "boat ship. ships sail nautical naval harbour harbor port. river lake sea. seas ocean water. pirate beach swim canoe island boot. boote schiff segel hafen flüsse fluss fluesse seen. meer. meere ozean wasser. pirat strand schwimm insel корабл корабел судн лодк парус морск моря. море. порт. реки рек. озер океан пират пляж плав остров водоем впадают суда. воду",
   ],
   [
     "car",
-    "car. cars vehicle truck motor. motorcycle driv road traffic train. trains railway bus. bike bicycle cycl wheel transport garage auto. autos fahrzeug lkw motorrad straße verkehr zug. züge bahn. bahnhof fahrrad fahrbahn reifen führersch машин автомоб мотоцикл дорог дорож поезд железнодор велосипед транспорт колес колёс водител",
+    "car. cars vehicle truck motor. motorcycle driv road traffic train. trains railway bus. bike bicycle cycl wheel transport garage auto. autos fahrzeug lkw motorrad straße verkehr zug. züge bahn. bahnhof fahrrad fahrbahn reifen führersch машин автомоб мотоцикл дорог дорож поезд железнодор велосипед транспорт колес колёс водител automotor laufrad",
   ],
   [
     "balloon",
@@ -112,7 +114,7 @@ const THEMES: readonly (readonly [Motif, string])[] = [
     "cup",
     "coffee tea. teas drink beverage breakfast food cook baking bakery bread pastr cake dessert ice-cream cream chees pasta noodle soup sauce spice dish. dishes kitchen snack sandwich pizza meat. meats sausage cuisine dairy candy chocolat wine. wines beer. cocktail cafe café restaurant egg. eggs lunch dinner meal. juice recipe sweet. sweets condiment barbecue breakfast tableware cutlery " +
       "kaffee tee. getränk getraenk frühstück fruehstueck essen. speise koch back. backen bäck brot gebäck kuchen torte eissort käse kaese nudel suppe soße sauce gewürz küche kueche wurst fleisch süß schokolad wein. bier. restaurant imbiss beilage mittag geschirr besteck " +
-      "кофе чай. чая напит завтрак еда. блюд кухн кухон готов выпеч хлеб торт пирог десерт мороженое сыр. сыры макарон паста. суп. супы суповые супа соус спец. специ приправ колбас мясо. мяса сладост шоколад вино. вина пиво. обед ужин посуд каш каши конфет молочн",
+      "кофе чай. чая напит завтрак еда. блюд кухн кухон готов выпеч хлеб торт пирог десерт мороженое сыр. сыры макарон паста. суп. супы суповые супа соус спец. специ приправ колбас мясо. мяса сладост шоколад вино. вина пиво. обед ужин посуд каш каши конфет молочн crockery milch grill tisch. nachtisch brot.",
   ],
   [
     "shirt",
@@ -120,11 +122,11 @@ const THEMES: readonly (readonly [Motif, string])[] = [
   ],
   [
     "ball",
-    "sport ball. football soccer tennis golf basketball baseball hockey game. games chess toy. toys playground gym. fitness athlet olymp card. cards puzzle circus bowling boxing skiing play. fußball spiel. spiele schach spielzeug spielplatz turnen athlet karten. zirkus boxen спорт мяч футбол теннис хокке баскет игр игруш шахмат фитнес олимп карты. цирк бокс гимнаст",
+    "sport ball. football soccer tennis golf basketball baseball hockey game. games chess toy. toys playground gym. fitness athlet olymp card. cards puzzle circus bowling boxing skiing play. fußball spiel. spiele schach spielzeug spielplatz turnen athlet karten. zirkus boxen спорт мяч футбол теннис хокке баскет игр игруш шахмат фитнес олимп карты. цирк бокс гимнаст kartenfarb",
   ],
   [
     "heart",
-    "love wedding family emotion feeling heart body hair. baby birthday party friend mood care. beauty makeup medic hospital doctor dental health face. hand. hands skin. bone. gefühl liebe hochzeit familie geburtstag freund körper koerper haar. haare frisur baby pflege kranken arzt ärzt zahn gesund gesicht hand. knochen stimmung любов любви свадьб семь семей эмоц чувств сердц тело. тела причес причёс волос малыш день. друж уход. макияж медиц больниц врач зуб. зубы здоров лицо. лица кость кости настроен",
+    "love wedding family emotion feeling heart body hair. baby birthday party friend mood care. beauty makeup medic hospital doctor dental health face. hand. hands skin. bone. gefühl liebe hochzeit familie geburtstag freund körper koerper haar. haare frisur baby pflege kranken arzt ärzt zahn gesund gesicht hand. knochen stimmung любов любви свадьб семь семей эмоц чувств сердц тело. тела причес причёс волос малыш день. друж уход. макияж медиц больниц врач зуб. зубы здоров лицо. лица кость кости настроен organ. organs organe органы",
   ],
   [
     "crown",
@@ -132,7 +134,7 @@ const THEMES: readonly (readonly [Motif, string])[] = [
   ],
   [
     "house",
-    "house home. room. rooms furnitur building. buildings architect bathroom bedroom kitchen roof. door. window. bridge office school. shop. shops store. museum church hotel living haus. häuser wohn zimmer möbel moebel gebäude gebaeude architekt bad. schlafzimmer dach. tür fenster brücke büro schule geschäft museum kirche дом. дома домаш комнат мебел здан архитект ванн спальн крыш двер окн мост. мосты офис школ магазин музей храм построй интерьер",
+    "house home. room. rooms furnitur building. buildings architect bathroom bedroom kitchen roof. door. window. bridge office school. shop. shops store. museum church hotel living haus. häuser wohn zimmer möbel moebel gebäude gebaeude architekt bad. schlafzimmer dach. tür fenster brücke büro schule geschäft museum kirche дом. дома домаш комнат мебел здан архитект ванн спальн крыш двер окн мост. мосты офис школ магазин музей храм построй интерьер bauten haustür kindergart квартир",
   ],
   [
     "mill",
@@ -151,8 +153,9 @@ const normal = (text: string) =>
 const RULES = THEMES.map(([motif, words]) => {
   const stems = words
     .replace(/ё/gu, "е")
-    .split(" ")
-    .map((stem) => (stem.endsWith(".") ? `${stem.slice(0, -1)} ` : stem));
+    .split(/\s+/u)
+    .map((stem) => (stem.endsWith(".") ? `${stem.slice(0, -1)} ` : stem))
+    .map((stem) => stem.replaceAll("+", " "));
   return { motif, test: new RegExp(` (?:${stems.join("|")})`, "u") };
 });
 
