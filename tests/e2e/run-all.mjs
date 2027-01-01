@@ -25,6 +25,7 @@ const diagnosticBuild = process.argv.includes("--diagnostic-build");
 const allAgents = [
   "tests/e2e/progression-validator.mjs",
   "tests/e2e/gameplay-smoke.mjs",
+  "tests/e2e/quick-taps-qa.mjs",
   "tests/e2e/responsive-smoke.mjs",
   "tests/e2e/foldwink-tabs-layout.mjs",
   "tests/e2e/itch-embed-smoke.mjs",

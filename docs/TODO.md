@@ -14,7 +14,8 @@
 - [x] Living figures, tunes, the book by the player's clock and the film postcard. Report: `docs/reports/FOLDWINK_LIVING_BOOK_2027-01-01.md`.
 - [x] The coals by the fire are a solid heap in front of the wall. Rooms move a little: sparks, leaves, chalk dust, breathing silk (`src/fx/deskLife.ts`).
 - [ ] Try the film postcard on iPhone and Android: recording, sending to a messenger.
-- [ ] Owner approves and we deploy the living book with the Owl and the new puzzles.
+- [x] Owner approved the living book, the Owl and the corrected puzzles; build `61ab490` live on neural-void.com/foldwink since 2027-01-01.
+- [x] Two quick taps always select two cards (2027-01-01): `docs/reports/FOLDWINK_STEADY_TAPS_2027-01-01.md`. Not deployed yet.
 - [ ] Owner listens to every cue and room tone on a phone and headphones.
 
 ## Progression, step 1 (2026-12-24)
