@@ -1,0 +1,71 @@
+{
+  "id": "de-9801",
+  "title": "Doppelagenten",
+  "difficulty": "medium",
+  "editorialSummary": "Schloss, Angel und Spion gehören scheinbar zum König, zum Angler und zum Geheimdienst.",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": false,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Schloss": [
+        "g2"
+      ],
+      "Angel": [
+        "g3"
+      ],
+      "Spion": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "An der Haustür",
+      "revealHint": "TÜR",
+      "items": [
+        "Schloss",
+        "Angel",
+        "Spion",
+        "Klinke"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Herrschaftliche Bauten",
+      "revealHint": "ADEL",
+      "items": [
+        "Burg",
+        "Palast",
+        "Festung",
+        "Residenz"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Beim Angeln",
+      "revealHint": "FISCHEN",
+      "items": [
+        "Köder",
+        "Schwimmer",
+        "Rute",
+        "Kescher"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Im Geheimdienst",
+      "revealHint": "GEHEIM",
+      "items": [
+        "Agent",
+        "Tarnung",
+        "Deckname",
+        "Wanze"
+      ]
+    }
+  ]
+}

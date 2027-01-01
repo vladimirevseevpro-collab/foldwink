@@ -1,0 +1,71 @@
+{
+  "id": "puzzle-9806",
+  "title": "Handle With Care",
+  "difficulty": "medium",
+  "editorialSummary": "Bread, Ice and Record sit in the bakery, the glass and the music shop until you break them.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Bread": [
+        "g2"
+      ],
+      "Ice": [
+        "g3"
+      ],
+      "Record": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Sayings with BREAK",
+      "revealHint": "BREAK",
+      "items": [
+        "Bread",
+        "Ice",
+        "Record",
+        "News"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "At the bakery",
+      "revealHint": "BAKERY",
+      "items": [
+        "Croissant",
+        "Bagel",
+        "Scone",
+        "Muffin"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "In a cocktail glass",
+      "revealHint": "DRINK",
+      "items": [
+        "Olive",
+        "Straw",
+        "Lemon Slice",
+        "Paper Umbrella"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Ways to buy music",
+      "revealHint": "MUSIC",
+      "items": [
+        "Cassette",
+        "CD",
+        "Download",
+        "Sheet Music"
+      ]
+    }
+  ]
+}

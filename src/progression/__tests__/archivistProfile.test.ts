@@ -65,19 +65,21 @@ describe("archivist profile & rewards engine", () => {
       lineageId: "official-001",
       context: "practice",
       result: "win",
+      run: { difficulty: "easy", mistakesUsed: 0, groupsFound: 4, unaided: false },
     });
     const replay = commitSolveReward({
       language: "en",
       lineageId: "official-001",
       context: "zen",
       result: "win",
+      run: { difficulty: "easy", mistakesUsed: 0, groupsFound: 4, unaided: false },
     });
 
-    expect(first).toMatchObject({ awarded: true, xpGained: 80, reason: "awarded" });
+    expect(first).toMatchObject({ awarded: true, xpGained: 100, reason: "awarded" });
     expect(replay).toMatchObject({ awarded: false, xpGained: 0, reason: "already-consumed" });
     const profile = loadArchivistProfile();
     expect(profile.version).toBe(2);
-    expect(profile.xp).toBe(80);
+    expect(profile.xp).toBe(100);
     expect(profile.consumedRewardKeys).toEqual(["unique-solve:en:official-001"]);
   });
 

@@ -1,3 +1,18 @@
+import { loadTheme } from "../styles/themes";
+import { startAmbience } from "./ambience";
+import { CHALK_CUES, CHALK_SOLVE, chalkStroke } from "./chalk";
+import {
+  composeTune,
+  homeward,
+  PARTS,
+  PHRASE_STEPS,
+  playNote,
+  playTune,
+  STEP_S,
+  TUNE_STEPS,
+  type Tune,
+} from "./melody";
+import { SILK_CUES, silkRustle } from "./silk";
 import { SOUND_EVENTS, getSoundCueUrl, type SoundEvent } from "./cues";
 
 export type { SoundEvent } from "./cues";
@@ -26,10 +41,12 @@ export type { SoundEvent } from "./cues";
 interface SoundSettings {
   muted: boolean;
   volume: number; // 0..1
+  /** Room tone under the cues; only audible while not muted. */
+  ambience: boolean;
 }
 
 const STORAGE_KEY = "foldwink:sound";
-const DEFAULT_SETTINGS: SoundSettings = { muted: false, volume: 0.75 };
+const DEFAULT_SETTINGS: SoundSettings = { muted: false, volume: 0.75, ambience: true };
 
 let cachedSettings: SoundSettings | null = null;
 let audioCtx: AudioContext | null = null;
@@ -66,6 +83,8 @@ function loadSettings(): SoundSettings {
         typeof parsed.volume === "number" && parsed.volume >= 0 && parsed.volume <= 1
           ? parsed.volume
           : DEFAULT_SETTINGS.volume,
+      ambience:
+        typeof parsed.ambience === "boolean" ? parsed.ambience : DEFAULT_SETTINGS.ambience,
     };
     return cachedSettings;
   } catch {
@@ -93,6 +112,40 @@ export function setSoundMuted(muted: boolean): void {
   persistSettings(next);
   if (masterGain) {
     masterGain.gain.value = next.muted ? 0 : next.volume;
+  }
+}
+
+export function setAmbienceEnabled(ambience: boolean): void {
+  const next = { ...loadSettings(), ambience };
+  cachedSettings = next;
+  persistSettings(next);
+}
+
+let ambienceTheme: string | null = null;
+let stopAmbience: (() => void) | null = null;
+
+/**
+ * Brings the room tone in line with mute, the ambience setting and the desk
+ * theme. Call it from a user gesture the first time: browsers keep a new
+ * context silent otherwise.
+ */
+export function syncAmbience(): void {
+  const settings = loadSettings();
+  const theme = settings.muted || !settings.ambience ? null : loadTheme();
+  if (theme !== null) {
+    const ctx = getOrCreateContext();
+    if (!ctx || !masterGain) return;
+    if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
+  }
+  if (theme === ambienceTheme) return;
+  stopAmbience?.();
+  stopAmbience = null;
+  ambienceTheme = theme;
+  if (theme === null || !audioCtx || !masterGain) return;
+  try {
+    stopAmbience = startAmbience(audioCtx, masterGain, theme);
+  } catch {
+    /* decorative only */
   }
 }
 
@@ -397,6 +450,42 @@ const RECIPES: Record<SoundEvent, Recipe> = {
       decay: 0.5,
     });
   },
+  // PAPER FOLD — two firm creases, then the wings catch air.
+  fold: (ctx, dest) => {
+    [0.26, 0.45].forEach((delay) =>
+      playTap(ctx, dest, { duration: 0.09, filterHz: 2400, gain: 0.2, delay }),
+    );
+    [0.68, 0.86, 1.04].forEach((delay) =>
+      playTap(ctx, dest, { duration: 0.11, filterHz: 900, gain: 0.12, delay }),
+    );
+  },
+  // CARD RIFFLE — a small stack running off the thumb.
+  shuffle: (ctx, dest) => {
+    for (let i = 0; i < 6; i += 1) {
+      playTap(ctx, dest, { duration: 0.03, filterHz: 1700, gain: 0.12, delay: i * 0.045 });
+    }
+  },
+  // EMBER WAKING — a soft warm breath with a few dry crackles in it.
+  ember: (ctx, dest) => {
+    playBody(ctx, dest, { freq: 150, duration: 0.5, gain: 0.12, type: "sine", decay: 0.5 });
+    [0.02, 0.11, 0.17, 0.33, 0.52].forEach((delay) =>
+      playTap(ctx, dest, { duration: 0.012, filterHz: 3200, gain: 0.1, delay }),
+    );
+  },
+  // GOLDEN SEAM — porcelain ticks, then the gold runs along the crack.
+  seam: (ctx, dest) => {
+    playTap(ctx, dest, { duration: 0.02, filterHz: 4200, gain: 0.16 });
+    [1180, 1330, 1580].forEach((freq, i) =>
+      playBody(ctx, dest, {
+        freq,
+        duration: 0.35,
+        gain: 0.045,
+        type: "sine",
+        decay: 0.35,
+        delay: 0.2 + i * 0.16,
+      }),
+    );
+  },
 };
 
 export interface PlaySoundOptions {
@@ -407,6 +496,27 @@ export interface PlaySoundOptions {
   gainJitter?: number;
   /** Idempotency key for committed state transitions (solve, terminal, Wink). */
   eventKey?: string;
+}
+
+/** Materials that answer a touch with their own voice instead of paper. */
+const MATERIAL_CUES = {
+  chalk: { cues: CHALK_CUES, play: chalkStroke, gain: 0.2 },
+  silk: { cues: SILK_CUES, play: silkRustle, gain: 0.16 },
+} as const;
+
+function playMaterialCue(ctx: AudioContext, event: SoundEvent, dest: AudioNode): boolean {
+  const theme = loadTheme();
+  if (theme !== "chalk" && theme !== "silk") return false;
+  const { cues, play, gain } = MATERIAL_CUES[theme];
+  const written = theme === "chalk" && event === "correct";
+  const lengths = written ? CHALK_SOLVE : cues[event];
+  if (!lengths) return false;
+  let at = ctx.currentTime;
+  for (const seconds of lengths) {
+    play(ctx, dest, getNoiseBuffer(ctx), at, seconds, gain);
+    at += seconds + 0.05;
+  }
+  return !written;
 }
 
 export function playSound(event: SoundEvent, options?: PlaySoundOptions): void {
@@ -455,6 +565,7 @@ export function playSound(event: SoundEvent, options?: PlaySoundOptions): void {
   const runCue = (): void => {
     try {
       if (!masterGain) return;
+      if (playMaterialCue(ctx, event, masterGain)) return;
       if (!playDecodedCue(ctx, event, masterGain, rate, gainMult)) {
         RECIPES[event](ctx, masterGain);
         void loadCue(ctx, event);
@@ -482,6 +593,93 @@ export function playSound(event: SoundEvent, options?: PlaySoundOptions): void {
     });
 }
 
+let tune: { seed: string; notes: Tune } | null = null;
+let stopTune: (() => void) | null = null;
+
+function tuneOf(seed: string): Tune {
+  if (tune?.seed !== seed) tune = { seed, notes: composeTune(seed) };
+  return tune.notes;
+}
+
+/** Runs once the context really plays; see the note on iOS in `playSound`. */
+function whenRunning(play: (ctx: AudioContext, dest: AudioNode) => void): void {
+  if (loadSettings().muted) return;
+  const ctx = getOrCreateContext();
+  const dest = masterGain;
+  if (!ctx || !dest) return;
+  const run = () => {
+    try {
+      if (ctx === audioCtx) play(ctx, dest);
+    } catch {
+      /* music is decoration */
+    }
+  };
+  if (ctx.state === "running") run();
+  else void ctx.resume().then(run, () => undefined);
+}
+
+/** A chosen card plucks the next note of the puzzle's tune, under the paper sound. */
+export function playTuneNote(seed: string, index: number): void {
+  const midi = tuneOf(seed).opening[index];
+  if (midi === undefined) return;
+  whenRunning((ctx, dest) =>
+    playNote(ctx, dest, "kalimba", midi, ctx.currentTime, STEP_S * 2, 0.45),
+  );
+}
+
+/** One phrase with as many instruments as there are solved groups, or the whole piece. */
+export function playTuneSoFar(
+  seed: string,
+  { parts, whole, eventKey }: { parts: number; whole: boolean; eventKey: string },
+): void {
+  if (consumedEventKeys.has(eventKey)) return;
+  consumedEventKeys.add(eventKey);
+  whenRunning((ctx, dest) => {
+    stopTune?.();
+    stopTune = playTune(ctx, dest, tuneOf(seed), {
+      parts,
+      steps: whole ? TUNE_STEPS : PHRASE_STEPS,
+      at: ctx.currentTime + (whole ? 0.9 : 0.35),
+    });
+  });
+}
+
+/** Fades the music out, for example when the next puzzle begins. */
+export function quietTune(): void {
+  stopTune?.();
+  stopTune = null;
+}
+
+/**
+ * The end of the tune for a film. The film always carries its music; the
+ * speakers follow the mute switch as usual.
+ */
+export function recordTune(
+  seed: string,
+): { stream: MediaStream; start: () => void; stop: () => void } | null {
+  const ctx = getOrCreateContext();
+  if (!ctx || !masterGain || typeof ctx.createMediaStreamDestination !== "function")
+    return null;
+  quietTune();
+  if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
+  const film = ctx.createMediaStreamDestination();
+  const both = ctx.createGain();
+  both.connect(film);
+  both.connect(masterGain);
+  return {
+    stream: film.stream,
+    start: () => {
+      if (ctx !== audioCtx) return;
+      stopTune = playTune(ctx, both, homeward(tuneOf(seed)), {
+        parts: PARTS.length,
+        steps: TUNE_STEPS,
+        at: ctx.currentTime + 0.1,
+      });
+    },
+    stop: quietTune,
+  };
+}
+
 /** Pause decorative audio while the page is backgrounded. Playback resumes
  * only through the next explicit sound event/user gesture. */
 export function suspendSound(): void {
@@ -494,6 +692,10 @@ export function suspendSound(): void {
 }
 
 export function disposeSound(): void {
+  stopTune = null;
+  stopAmbience?.();
+  stopAmbience = null;
+  ambienceTheme = null;
   if (audioCtx) {
     try {
       void audioCtx.close();

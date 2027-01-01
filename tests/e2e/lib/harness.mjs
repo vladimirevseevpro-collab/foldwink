@@ -137,9 +137,6 @@ export async function waitForMenu(page) {
 
 /** Open W3's Practice difficulty picker without toggling it closed. */
 export async function openPracticePicker(page) {
-  const toggle = page.getByTestId("menu-practice-toggle");
-  await toggle.waitFor({ state: "visible" });
-  if ((await toggle.getAttribute("aria-expanded")) !== "true") await toggle.click();
   await page.getByTestId("menu-practice-easy").waitFor({ state: "visible" });
 }
 

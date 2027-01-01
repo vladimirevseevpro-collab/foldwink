@@ -1,0 +1,51 @@
+/* The Fox's gift: a folded ember, and the words it has warmed. */
+.fw-ember {
+  position: relative;
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  rotate: 45deg;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #ffd98a 0 50%, #ee7b3a 50% 100%);
+  box-shadow: 0 0 10px 2px rgb(255 150 70 / 0.55);
+  transition:
+    filter 600ms ease,
+    box-shadow 400ms ease,
+    scale 300ms ease;
+}
+.fw-ember[data-state="ready"] {
+  animation: fw-ember-breathe 3.2s ease-in-out infinite;
+}
+.fw-ember[data-state="armed"] {
+  scale: 1.2;
+  box-shadow: 0 0 20px 6px rgb(255 160 80 / 0.8);
+}
+.fw-ember[data-state="spent"] {
+  filter: grayscale(1) brightness(0.5);
+  box-shadow: none;
+}
+@keyframes fw-ember-breathe {
+  50% {
+    box-shadow: 0 0 16px 5px rgb(255 150 70 / 0.35);
+  }
+}
+
+.fw-card.fw-warm {
+  background-image: radial-gradient(
+    circle at 50% 110%,
+    #ffb061 0%,
+    #ffd9a0 45%,
+    transparent 85%
+  );
+  border-color: #e08a3c;
+  box-shadow:
+    0 0 16px 2px rgb(255 160 80 / 0.55),
+    0 3px 0 #b9733a;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-ember,
+  .fw-ember[data-state="ready"] {
+    animation: none;
+    transition: none;
+  }
+}

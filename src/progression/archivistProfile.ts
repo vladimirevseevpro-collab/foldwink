@@ -3,9 +3,11 @@ import { GUILD_RANKS } from "./types";
 import { safeRead, safeWrite } from "../utils/storage";
 import {
   evaluateRewardPolicy,
+  getEffortRewardKey,
   type RewardContext,
   type RewardLanguage,
   type RewardReceipt,
+  type RewardRun,
 } from "../game/application/rewardPolicy";
 
 const PROFILE_STORAGE_KEY = "foldwink:archivistProfile";
@@ -80,7 +82,17 @@ export interface CommitSolveRewardInput {
   lineageId: string;
   context: RewardContext;
   result: "win" | "loss";
+  run: RewardRun;
   officialLineage?: boolean;
+}
+
+/** Folds an earlier loss on the same puzzle already paid. */
+export function priorEffortFolds(
+  profile: ArchivistProfile,
+  input: Pick<CommitSolveRewardInput, "language" | "lineageId">,
+): number {
+  const key = getEffortRewardKey(input.language, input.lineageId);
+  return profile.rewardReceipts?.[key]?.xpGained ?? 0;
 }
 
 /**
@@ -96,6 +108,7 @@ export function commitSolveReward(input: CommitSolveRewardInput): RewardReceipt 
     currentXp: profile.xp,
     currentLevel: profile.level,
     consumedRewardKeys: profile.consumedRewardKeys ?? [],
+    priorEffort: priorEffortFolds(profile, input),
   });
 
   if (decision.receipt.awarded) {

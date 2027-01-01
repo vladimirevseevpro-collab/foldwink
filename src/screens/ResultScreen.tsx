@@ -1,13 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useGameStore } from "../game/state/appStore";
 import { useT, useLang } from "../i18n/useLanguage";
 import { localizeResultLabel } from "../i18n/resultLabels";
-import { useFeedback } from "../feedback/useFeedback";
+import { useTune } from "../audio/useSound";
 import { Button } from "../components/Button";
 import { ResultSummary } from "../components/ResultSummary";
 import { ShareButton } from "../components/ShareButton";
-import { DuelVerdictBanner } from "../components/DuelVerdictBanner";
-import { formatDuelResponse } from "../game/engine/duelResponse";
 import { DailyCountdown } from "../components/DailyCountdown";
 import { TipJarLink } from "../components/TipJarLink";
 import { SupporterUnlockCta } from "../components/SupporterUnlockCta";
@@ -15,6 +13,10 @@ import { SoundToggle } from "../components/SoundToggle";
 import { SEALS } from "../progression/stamps";
 import { loadArchivistProfile } from "../progression/archivistProfile";
 import { buildShareString } from "../game/engine/share";
+import type { DuelSide } from "../game/engine/duel";
+import { MAX_MISTAKES } from "../game/types/game";
+import { helpUsed } from "../game/engine/warmth";
+import { useProgressionStrings } from "../i18n/progressionStrings";
 import { gradeResult } from "../game/engine/grading";
 import { mediumReadiness } from "../game/engine/readiness";
 import { ENABLE_ARCHIVIST_LAYER } from "../game/config/features";
@@ -24,11 +26,22 @@ import { isSupporter } from "../monetization/supporter";
 import { loadDailyHistory } from "../stats/persistence";
 import { derivePersonalMoment, mergeDailyHistory, addLocalDays } from "../stats/dailyRitual";
 import { formatDuration, computePlayerArchetype } from "../game/engine/result";
-import { bucketDuration, createChallengeUrl } from "../share/challengeLink";
+import {
+  bucketDuration,
+  createChallengeUrl,
+  type ChallengeCreatorResult,
+} from "../share/challengeLink";
 import { newlyEarnedCollectionMilestone } from "../progression/milestones";
-import { StampArtwork } from "../components/StampArtwork";
+import { FoldsEarned } from "../components/progression/FoldsEarned";
+import { PostageStamp } from "../components/passport/PostageStamp";
 import { loadResearchState, recordBoardFeedback } from "../analytics/researchCohort";
 import { trackEvent } from "../analytics/eventLog";
+
+const INVITE = {
+  en: "Your turn?",
+  ru: "А у тебя получится?",
+  de: "Schaffst du es auch?",
+};
 
 // Deterministic picker: same puzzle id → same copy every replay, so we
 // rotate without introducing variable-reward feel. Empty array safe-guard.
@@ -37,6 +50,10 @@ function pickVariant(variants: readonly string[], seed: string): string {
   const h = seedFromString(seed);
   return variants[h % variants.length];
 }
+
+const DuelSheet = lazy(() =>
+  import("../components/duel/DuelSheet").then((module) => ({ default: module.DuelSheet })),
+);
 
 export function ResultScreen() {
   const summary = useGameStore((s) => s.summary);
@@ -56,9 +73,11 @@ export function ResultScreen() {
   const duel = useGameStore((s) => s.duel);
   const t = useT();
   const lang = useLang();
-  const feedback = useFeedback();
+  const progression = useProgressionStrings();
+  const tune = useTune(puzzle?.id ?? "");
+  // Leaving the result ends the music.
+  useEffect(() => tune.quiet, [tune]);
   const focusRef = useRef<HTMLDivElement>(null);
-  const [duelResponseSent, setDuelResponseSent] = useState(false);
   const [feedbackRecorded, setFeedbackRecorded] = useState<"yes" | "no" | null>(null);
   useEffect(() => {
     if (!active?.attemptId || !active.puzzleId) return;
@@ -71,51 +90,6 @@ export function ResultScreen() {
   useEffect(() => {
     focusRef.current?.focus();
   }, []);
-
-  const handleSendDuelResponse = async () => {
-    if (!puzzle || !summary || !duel) return;
-    const text = formatDuelResponse({
-      puzzleId: puzzle.id,
-      challengerMistakes: duel.challengerMistakes,
-      challengerTimeSec: duel.challengerTimeSec,
-      playerResult: summary.result,
-      playerMistakes: summary.mistakesUsed,
-      playerDurationMs: summary.durationMs,
-      lang,
-    });
-
-    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-      try {
-        await navigator.share({
-          title: lang === "ru" ? "Дуэль Foldwink" : "Foldwink Duel",
-          text,
-        });
-        setDuelResponseSent(true);
-        feedback("submit");
-        setTimeout(() => setDuelResponseSent(false), 2400);
-        return;
-      } catch (error) {
-        const cancelled =
-          !!error &&
-          typeof error === "object" &&
-          ((error as { name?: unknown }).name === "AbortError" ||
-            (typeof (error as { message?: unknown }).message === "string" &&
-              /cancel|abort/i.test((error as { message: string }).message)));
-        if (cancelled) return;
-      }
-    }
-
-    try {
-      if (typeof navigator !== "undefined" && navigator.clipboard) {
-        await navigator.clipboard.writeText(text);
-        setDuelResponseSent(true);
-        feedback("submit");
-        setTimeout(() => setDuelResponseSent(false), 2400);
-      }
-    } catch {
-      /* ignore */
-    }
-  };
 
   // The terminal win/loss sound used to play from this screen's mount.
   // After v0.7's 600 ms board-hold (store.ts RESULT_HOLD_MS), it plays
@@ -147,31 +121,31 @@ export function ResultScreen() {
     strings: t,
     grade,
   });
-  const challengeUrl = active?.puzzleRef
-    ? createChallengeUrl(
-        active.puzzleRef,
-        {
-          result: summary.result,
-          mistakesUsed: summary.mistakesUsed,
-          winkUsed: Boolean(active.winkedGroupId),
-          durationBucket: bucketDuration(summary.durationMs),
-        },
-        typeof window === "undefined"
-          ? ""
-          : `${window.location.origin}${window.location.pathname}`,
-      )
-    : null;
-  const officialChallengeUrl = challengeUrl?.ok ? challengeUrl.url : undefined;
+  const ownResult: ChallengeCreatorResult = {
+    result: summary.result,
+    mistakesUsed: summary.mistakesUsed,
+    winkUsed: active !== null && helpUsed(active),
+    durationBucket: bucketDuration(summary.durationMs),
+    moves: active?.moves,
+  };
+  const linkWithResult = (answered?: ChallengeCreatorResult): string | undefined => {
+    if (!active?.puzzleRef) return undefined;
+    const link = createChallengeUrl(active.puzzleRef, ownResult, "", answered);
+    return link.ok ? link.url : undefined;
+  };
+  // Links from before 2027 carry only the number of mistakes.
+  const friendResult: DuelSide | null = duel && {
+    result: duel.challengerMistakes >= MAX_MISTAKES ? "loss" : "win",
+    mistakesUsed: duel.challengerMistakes,
+    ...duel.challenge.creatorResult,
+  };
 
-  const subtitle = isDaily
-    ? t.result.subtitleDaily(today)
-    : isZen
-      ? `${lang === "ru" ? "Серия Дзен" : lang === "de" ? "Zen-Serie" : "Zen Streak"}: ${stats.zenStreak ?? 0}`
-      : t.result.subtitleStandard(Math.max(1, progress.cursor));
   const mergedDailyHistory = mergeDailyHistory(loadDailyHistory(), todayDailyRecord);
   const dailyMoment = isDaily ? derivePersonalMoment(mergedDailyHistory, today) : null;
 
-  const archetype = computePlayerArchetype(summary, puzzle.difficulty, active?.winkedGroupId);
+  const helpMarker =
+    active?.winkedGroupId ?? active?.warmth?.from ?? (active?.seam ? "seam" : undefined);
+  const archetype = computePlayerArchetype(summary, puzzle.difficulty, helpMarker);
 
   const profile = ENABLE_ARCHIVIST_LAYER ? loadArchivistProfile() : null;
   const activeSeal = profile ? (SEALS.find((s) => s.id === profile.sealId) ?? SEALS[0]) : null;
@@ -179,21 +153,20 @@ export function ResultScreen() {
   const cardOptions = {
     mode: (isDaily ? "daily" : "standard") as "daily" | "standard",
     title: puzzle.title,
-    subtitle,
+    subtitle: puzzle.title,
     result: summary.result,
     mistakesUsed: summary.mistakesUsed,
     durationMs: summary.durationMs,
     difficulty: puzzle.difficulty,
     groupOrder: puzzle.groups.map((g) => g.id),
     solvedGroupIds: summary.solvedGroupIds,
-    winkUsed: active?.winkedGroupId !== null && active?.winkedGroupId !== undefined,
+    winkUsed: helpMarker !== undefined,
     winkAvailable: puzzle.difficulty === "medium",
     winkedGroupId: active?.winkedGroupId,
     difficultyLabel: t.difficulty[puzzle.difficulty],
     supporter: isSupporter(),
-    archetype: `${archetype.icon} ${localizeResultLabel(archetype.badge, lang)}`,
-    sealIcon: activeSeal?.icon,
-    sealLabel: activeSeal?.label,
+    archetype: localizeResultLabel(archetype.title, lang),
+    sealId: activeSeal?.id,
     dateStr: isDaily ? today : todayLocal(),
     kintsugiRestored: Boolean(
       todayDailyRecord?.graceWaxUsed ||
@@ -204,9 +177,14 @@ export function ResultScreen() {
       closeCall: t.resultSummary.outOfMistakes,
       time: t.resultSummary.time,
       mistakes: t.resultSummary.mistakes,
-      winkUsed: t.tabs.winkUsed,
+      winkUsed: active?.warmth
+        ? progression.warmth
+        : active?.seam
+          ? progression.seamShort
+          : t.tabs.winkUsed,
       noWink: t.tabs.winkShort,
       supporter: t.monetization.badgeLabel,
+      invite: INVITE[lang],
     },
   };
 
@@ -225,27 +203,27 @@ export function ResultScreen() {
       aria-labelledby="result-heading"
       tabIndex={-1}
     >
-      {duel && (
-        <div className="mb-3">
-          <DuelVerdictBanner
-            puzzleId={puzzle.id}
-            challengerMistakes={duel.challengerMistakes}
-            challengerTimeSec={duel.challengerTimeSec}
-            playerResult={summary.result}
-            playerMistakes={summary.mistakesUsed}
-            playerDurationMs={summary.durationMs}
-            lang={lang}
-            challenge={duel.challenge}
+      {friendResult && (
+        <Suspense fallback={null}>
+          <DuelSheet
+            puzzle={puzzle}
+            mine={ownResult}
+            friend={friendResult}
+            answerUrl={linkWithResult({ winkUsed: false, ...friendResult })}
           />
-        </div>
+        </Suspense>
       )}
 
       <ResultSummary
         summary={summary}
         puzzle={puzzle}
         currentStreak={isZen ? (stats.zenStreak ?? 0) : stats.currentStreak}
-        winkedGroupId={active?.winkedGroupId}
+        winkedGroupId={helpMarker}
       />
+
+      {rewardReceipt && profile && (
+        <FoldsEarned receipt={rewardReceipt} profile={profile} isWin={isWin} />
+      )}
 
       <div className="mt-3 flex flex-col gap-2" data-testid="result-cta-stack">
         {isDaily ? (
@@ -274,18 +252,15 @@ export function ResultScreen() {
               {t.result.tryMedium}
             </Button>
           )}
-        <ShareButton text={shareText} card={cardOptions} challengeUrl={officialChallengeUrl} />
-        {duel?.challenge.source === "legacy" && (
-          <button
-            type="button"
-            onClick={handleSendDuelResponse}
-            className="w-full py-2.5 px-4 rounded-xl border border-amber-400/70 bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm"
-            data-testid="result-send-duel-response"
-          >
-            <span>{duelResponseSent ? "✓" : "⚔️"}</span>
-            <span>{duelResponseSent ? t.duel.responseSent : t.duel.sendResponse}</span>
-          </button>
-        )}
+        <ShareButton
+          text={shareText}
+          card={cardOptions}
+          challengeUrl={linkWithResult()}
+          challengeText={progression.duelInvite(
+            puzzle.title,
+            isWin ? summary.mistakesUsed : null,
+          )}
+        />
       </div>
 
       {isDaily && (
@@ -294,210 +269,138 @@ export function ResultScreen() {
         </div>
       )}
 
-      {isWin && rewardReceipt && (
-        <div
-          className="mt-3 rounded-lg border border-line bg-surface px-4 py-3 text-center"
-          data-testid="result-reward-receipt"
-        >
-          {rewardReceipt.awarded ? (
-            <>
-              <div className="text-[10px] uppercase tracking-[0.14em] text-muted">
-                {lang === "ru"
-                  ? "Запись в архиве"
-                  : lang === "de"
-                    ? "Archiveintrag"
-                    : "Archive entry"}
-              </div>
-              <div className="mt-1 text-lg font-bold text-accent">
-                +{rewardReceipt.xpGained} XP
-              </div>
-            </>
-          ) : (
-            <div className="text-xs text-muted">
-              {rewardReceipt.reason === "already-consumed"
-                ? lang === "ru"
-                  ? "Повтор: прогресс за этот пазл уже засчитан"
-                  : lang === "de"
-                    ? "Wiederholung: Der Fortschritt wurde bereits gezählt"
-                    : "Replay: this puzzle's progress was already counted"
-                : lang === "ru"
-                  ? "Эта игровая сессия не влияет на прогресс"
-                  : lang === "de"
-                    ? "Diese Spielsitzung zählt nicht zum Fortschritt"
-                    : "This game session does not count toward progression"}
-            </div>
-          )}
-        </div>
-      )}
-
-      {earnedMilestone && (
-        <div
-          className="mt-3 flex items-center gap-3 rounded-lg border border-accent/60 bg-surface px-4 py-3"
-          data-testid="result-collection-milestone"
-        >
-          <StampArtwork stampId={earnedMilestone.id} color={earnedMilestone.color} size={42} />
-          <div className="text-left">
-            <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
-              {lang === "ru"
-                ? "Новая страница архива"
-                : lang === "de"
-                  ? "Neue Archivseite"
-                  : "New archive page"}
-            </div>
-            <div className="mt-0.5 text-sm font-bold text-text">
-              {earnedMilestone.label[lang]}
-            </div>
-            <div className="mt-0.5 text-[11px] text-muted">{earnedMilestone.detail[lang]}</div>
+      <section className="fw-sheet mt-5 px-5 py-4 text-center" data-testid="result-note">
+        {earnedMilestone && (
+          <div
+            className="mb-4 flex items-center justify-center gap-4 text-left"
+            data-testid="result-collection-milestone"
+          >
+            <PostageStamp
+              motif={earnedMilestone.id}
+              color={earnedMilestone.color}
+              value={String(earnedMilestone.threshold)}
+              width={82}
+              className="fw-stamp-fresh"
+            />
+            <div className="fw-display text-xl font-bold">{earnedMilestone.label[lang]}</div>
           </div>
-        </div>
-      )}
-
-      {isWin && (
-        <div
-          className={`mt-3 rounded-lg px-4 py-2.5 text-center border ${
-            grade.noWinkMedium || showNewBest
-              ? "bg-surface border-accent/60"
-              : "bg-surface border-line"
-          }`}
-        >
-          <div className="flex items-center justify-center gap-2">
-            <span className="text-[10px] uppercase text-muted">{t.result.grade}</span>
-            <span
-              className={`text-base font-bold ${
-                grade.noWinkMedium || showNewBest ? "text-accent" : "text-text"
-              }`}
-            >
-              {localizeResultLabel(grade.label, lang)}
-            </span>
-          </div>
-          {(grade.caption || showNewBest) && (
-            <div className="text-[11px] text-muted mt-0.5">
-              {showNewBest ? (
-                <>
-                  <span className="text-accent">{t.result.newBest(stats.bestStreak)}</span>
-                  {grade.caption && (
-                    <span className="opacity-70">
-                      {" "}
-                      · {localizeResultLabel(grade.caption, lang)}
-                    </span>
-                  )}
-                </>
-              ) : (
-                localizeResultLabel(grade.caption, lang)
-              )}
-            </div>
-          )}
-          {/* Seeded win affirmation — deterministic per puzzle id, keeps
-              repeat sessions feeling fresh without introducing variable-
-              ratio randomness. */}
-          <div className="text-[11px] text-muted mt-1 italic opacity-80">
-            {pickVariant(t.result.winAffirmations, puzzle.id)}
-          </div>
-        </div>
-      )}
-
-      {!isWin && (
-        <div className="mt-3 rounded-lg bg-surface border border-line px-4 py-3 text-center">
-          <div className="text-[10px] uppercase text-muted mb-1">{t.result.closeOne}</div>
-          <p className="text-sm text-text">
-            {pickVariant(t.result.missedVariants, puzzle.id)}{" "}
-            {isDaily ? t.result.nextDaily : t.result.tryFresh}
-          </p>
-        </div>
-      )}
-
-      <div
-        className="mt-3 rounded-lg border border-line bg-surface px-4 py-3"
-        data-testid="board-feedback"
-      >
-        <div className="text-xs text-muted">
-          {lang === "ru"
-            ? "Какая-то связь показалась неочевидной?"
-            : lang === "de"
-              ? "War eine Verbindung unklar?"
-              : "Was a connection unclear?"}
-        </div>
-        <div className="mt-2 flex gap-2">
-          {(["yes", "no"] as const).map((value) => (
-            <button
-              key={value}
-              type="button"
-              disabled={feedbackRecorded !== null}
-              onClick={() => {
-                if (feedbackRecorded) return;
-                const result = recordBoardFeedback(
-                  value,
-                  active?.puzzleId,
-                  active?.puzzleRef?.contentVersion,
-                  active?.attemptId,
-                );
-                if (result.recorded) {
-                  trackEvent({
-                    name: "board_feedback_recorded",
-                    props: {
-                      surface: "result",
-                      lang,
-                      outcome: value === "yes" ? "accepted" : "dismissed",
-                    },
-                  });
-                }
-                setFeedbackRecorded(value);
-              }}
-              aria-pressed={feedbackRecorded === value}
-              className={`min-h-10 flex-1 rounded-lg border px-3 text-xs transition-colors ${feedbackRecorded === value ? "border-accent bg-accent/15 text-text" : "border-line text-text hover:bg-surfaceHi disabled:opacity-60"}`}
-              data-testid={`board-feedback-${value}`}
-            >
-              {value === "yes"
-                ? lang === "ru"
-                  ? "Да"
-                  : lang === "de"
-                    ? "Ja"
-                    : "Yes"
-                : lang === "ru"
-                  ? "Нет"
-                  : lang === "de"
-                    ? "Nein"
-                    : "No"}
-            </button>
-          ))}
-        </div>
-        {feedbackRecorded && (
-          <p className="mt-2 text-[11px] text-muted" role="status">
-            {lang === "ru"
-              ? "Сохранено только на этом устройстве и попадёт в отчёт лишь при добровольном экспорте."
-              : lang === "de"
-                ? "Nur auf diesem Gerät gespeichert und erst bei einem freiwilligen Export geteilt."
-                : "Saved only on this device and shared only through a voluntary export."}
-          </p>
         )}
-      </div>
-
-      {isDaily && dailyMoment && (
-        <div
-          className="mt-3 rounded-lg border border-line bg-surface px-4 py-3 text-center"
-          data-testid="daily-personal-moment"
-        >
-          <div className="text-[10px] uppercase text-muted">{t.daily.momentLabel}</div>
-          <div className="mt-1 text-sm text-text">
+        {isWin ? (
+          <>
+            <div className="fw-display text-2xl font-extrabold">
+              {localizeResultLabel(grade.label, lang)}
+            </div>
+            {showNewBest && (
+              <p className="mt-1 text-sm font-semibold text-accent">
+                {t.result.newBest(stats.bestStreak)}
+              </p>
+            )}
+            {/* Deterministic per puzzle id, so repeat sessions stay fresh
+                without variable-ratio randomness. */}
+            <p className="fw-hand mt-1 text-xl">
+              {pickVariant(t.result.winAffirmations, puzzle.id)}
+            </p>
+          </>
+        ) : (
+          <>
+            <div className="fw-display text-2xl font-extrabold">{t.result.closeOne}</div>
+            <p className="fw-hand mt-1 text-xl">
+              {pickVariant(t.result.missedVariants, puzzle.id)}{" "}
+              {isDaily ? t.result.nextDaily : t.result.tryFresh}
+            </p>
+          </>
+        )}
+        {isDaily && dailyMoment && (
+          <div
+            className="mt-3 border-t border-line pt-3 text-sm"
+            data-testid="daily-personal-moment"
+          >
             {dailyMoment.kind === "first-daily" && t.daily.momentFirst}
             {dailyMoment.kind === "fastest-win" &&
               t.daily.momentFastest(formatDuration(dailyMoment.record.durationMs))}
             {dailyMoment.kind === "flawless-win" && t.daily.momentFlawless}
             {dailyMoment.kind === "today-logged" && t.daily.momentLogged}
-          </div>
-          {dailyMoment.kind === "fastest-win" && dailyMoment.comparedTo && (
-            <div className="mt-1 text-[11px] text-muted">
-              {t.daily.momentFastestCompared(
-                formatDuration(dailyMoment.comparedTo.durationMs),
-                dailyMoment.comparedTo.date,
-              )}
+            {dailyMoment.kind === "fastest-win" && dailyMoment.comparedTo && (
+              <div className="mt-1 text-xs text-muted">
+                {t.daily.momentFastestCompared(
+                  formatDuration(dailyMoment.comparedTo.durationMs),
+                  dailyMoment.comparedTo.date,
+                )}
+              </div>
+            )}
+            <div className="mt-1 text-xs text-muted">
+              {t.daily.recentSummary(dailyMoment.recent.solved, dailyMoment.recent.recorded)}
             </div>
-          )}
-          <div className="mt-1 text-[11px] text-muted">
-            {t.daily.recentSummary(dailyMoment.recent.solved, dailyMoment.recent.recorded)}
           </div>
+        )}
+        <div
+          className="mt-3 border-t border-line pt-2 text-xs text-muted"
+          data-testid="board-feedback"
+        >
+          <div className="flex flex-wrap items-center justify-center gap-x-2">
+            <span>
+              {lang === "ru"
+                ? "Какая-то связь показалась неочевидной?"
+                : lang === "de"
+                  ? "War eine Verbindung unklar?"
+                  : "Was a connection unclear?"}
+            </span>
+            <span className="flex">
+              {(["yes", "no"] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  disabled={feedbackRecorded !== null}
+                  onClick={() => {
+                    if (feedbackRecorded) return;
+                    const result = recordBoardFeedback(
+                      value,
+                      active?.puzzleId,
+                      active?.puzzleRef?.contentVersion,
+                      active?.attemptId,
+                    );
+                    if (result.recorded) {
+                      trackEvent({
+                        name: "board_feedback_recorded",
+                        props: {
+                          surface: "result",
+                          lang,
+                          outcome: value === "yes" ? "accepted" : "dismissed",
+                        },
+                      });
+                    }
+                    setFeedbackRecorded(value);
+                  }}
+                  aria-pressed={feedbackRecorded === value}
+                  className={`min-h-11 min-w-11 px-2 font-bold underline-offset-4 ${feedbackRecorded === value ? "text-accent underline" : "text-text hover:underline"}`}
+                  data-testid={`board-feedback-${value}`}
+                >
+                  {value === "yes"
+                    ? lang === "ru"
+                      ? "Да"
+                      : lang === "de"
+                        ? "Ja"
+                        : "Yes"
+                    : lang === "ru"
+                      ? "Нет"
+                      : lang === "de"
+                        ? "Nein"
+                        : "No"}
+                </button>
+              ))}
+            </span>
+          </div>
+          {feedbackRecorded && (
+            <p className="mt-2 text-[11px] text-muted" role="status">
+              {lang === "ru"
+                ? "Сохранено только на этом устройстве и попадёт в отчёт лишь при добровольном экспорте."
+                : lang === "de"
+                  ? "Nur auf diesem Gerät gespeichert und erst bei einem freiwilligen Export geteilt."
+                  : "Saved only on this device and shared only through a voluntary export."}
+            </p>
+          )}
         </div>
-      )}
+      </section>
 
       <div className="mt-3 flex flex-col gap-2" data-testid="result-secondary-actions">
         <Button variant="secondary" onClick={showStats}>
@@ -519,7 +422,7 @@ export function ResultScreen() {
       {isWin && <SupporterUnlockCta context="result" />}
 
       <div className="mt-4 flex items-center justify-center">
-        <SoundToggle compact />
+        <SoundToggle />
       </div>
     </div>
   );

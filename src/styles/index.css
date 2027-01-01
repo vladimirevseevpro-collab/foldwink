@@ -39,6 +39,7 @@ body {
   --theme-accent: #e27a5b;
   --theme-accent-hi: #ef8d6f;
   --theme-accent-border: #b8573b;
+  --theme-accent-depth: #8e382c;
   --theme-line: #48392f;
   --theme-glow: radial-gradient(
     ellipse at center,
@@ -58,6 +59,7 @@ body {
   --theme-accent: #60b278;
   --theme-accent-hi: #78c58e;
   --theme-accent-border: #428e57;
+  --theme-accent-depth: #2d6e41;
   --theme-line: #324437;
   --theme-glow: radial-gradient(
     ellipse at center,
@@ -77,6 +79,7 @@ body {
   --theme-accent: #a58ded;
   --theme-accent-hi: #b8a3f5;
   --theme-accent-border: #8062d6;
+  --theme-accent-depth: #5e44b0;
   --theme-line: #2f3954;
   --theme-glow: radial-gradient(
     ellipse at center,
@@ -96,6 +99,7 @@ body {
   --theme-accent: #df9f43;
   --theme-accent-hi: #eab25f;
   --theme-accent-border: #b87b22;
+  --theme-accent-depth: #8e5d17;
   --theme-line: #524536;
   --theme-glow: radial-gradient(
     ellipse at center,
@@ -103,6 +107,51 @@ body {
     rgba(184, 123, 34, 0.05) 45%,
     transparent 75%
   );
+}
+
+[data-theme="hearth"] {
+  --theme-bg: #170f0c;
+  --theme-surface: #241814;
+  --theme-surface-hi: #33221b;
+  --theme-surface-hover: #402b22;
+  --theme-text: #fbeee0;
+  --theme-muted: #d9bfab;
+  --theme-accent: #f0843c;
+  --theme-accent-hi: #f89c5c;
+  --theme-accent-border: #b85a20;
+  --theme-accent-depth: #83380f;
+  --theme-line: #4c3328;
+  --theme-glow: radial-gradient(ellipse at center, rgba(240, 132, 60, 0.13), transparent 75%);
+}
+
+[data-theme="chalk"] {
+  --theme-bg: #18211e;
+  --theme-surface: #202c28;
+  --theme-surface-hi: #2a3934;
+  --theme-surface-hover: #34463f;
+  --theme-text: #f4f4ec;
+  --theme-muted: #bccbc3;
+  --theme-accent: #f2d16b;
+  --theme-accent-hi: #f8df91;
+  --theme-accent-border: #bb983a;
+  --theme-accent-depth: #6f570f;
+  --theme-line: #42564e;
+  --theme-glow: radial-gradient(ellipse at center, rgba(240, 240, 220, 0.13), transparent 75%);
+}
+
+[data-theme="silk"] {
+  --theme-bg: #1b1412;
+  --theme-surface: #2a1f1c;
+  --theme-surface-hi: #392b27;
+  --theme-surface-hover: #473630;
+  --theme-text: #fbf1ea;
+  --theme-muted: #dcc7bb;
+  --theme-accent: #e8b7a0;
+  --theme-accent-hi: #f3cbb8;
+  --theme-accent-border: #b98570;
+  --theme-accent-depth: #7c4a39;
+  --theme-line: #574239;
+  --theme-glow: radial-gradient(ellipse at center, rgba(232, 183, 160, 0.13), transparent 75%);
 }
 
 body {
@@ -210,7 +259,7 @@ body::after {
   overflow: clip;
 
   transform: perspective(600px) translate3d(0, var(--lift), 0) rotateX(var(--tilt-x))
-    rotateY(var(--tilt-y)) scale(var(--press-scale));
+    rotateY(var(--tilt-y)) rotate(var(--rot, 0deg)) scale(var(--press-scale));
   transition:
     transform 150ms var(--fw-ease-lift),
     box-shadow 150ms var(--fw-ease-lift),
@@ -226,12 +275,6 @@ body::after {
     background-color 150ms ease-out,
     border-color 150ms ease-out,
     color 150ms ease-out !important;
-}
-
-@media (hover: hover) {
-  .fw-card:not([data-state="solved"]):not(:disabled):hover {
-    --lift: -2px;
-  }
 }
 
 .fw-card[data-pressed="true"],
@@ -312,7 +355,7 @@ button {
 }
 
 *:focus-visible {
-  outline: 2px solid #e27a5b;
+  outline: 2px solid var(--theme-accent, #e27a5b);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -356,13 +399,13 @@ button {
 
 @keyframes fw-streak-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(103, 215, 208, 0.45);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--theme-accent, #e27a5b) 45%, transparent);
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(103, 215, 208, 0);
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--theme-accent, #e27a5b) 0%, transparent);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(103, 215, 208, 0);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--theme-accent, #e27a5b) 0%, transparent);
   }
 }
 
@@ -582,14 +625,14 @@ button {
   0%,
   100% {
     box-shadow:
-      0 0 0 0 rgba(103, 215, 208, 0.4),
-      0 3px 0 #367f7a;
+      0 0 0 0 color-mix(in srgb, var(--theme-accent, #e27a5b) 40%, transparent),
+      0 3px 0 var(--theme-accent-depth, #8e382c);
     transform: translateY(0);
   }
   50% {
     box-shadow:
-      0 0 16px 3px rgba(103, 215, 208, 0.45),
-      0 3px 0 #367f7a;
+      0 0 16px 3px color-mix(in srgb, var(--theme-accent, #e27a5b) 45%, transparent),
+      0 3px 0 var(--theme-accent-depth, #8e382c);
     transform: translateY(-1px);
   }
 }
@@ -631,6 +674,200 @@ button {
   animation: fw-spin-once 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Desk scene: generated painted layers behind the vector UI (DeskScene.tsx).
+   Each desk theme points the four slots at its own images
+   (/desk/<theme>/desk|a|b|c.webp); only the active theme's files are fetched.
+   Slots: a = round object in a corner, b = long object lying diagonally,
+   c = origami crane on wide screens: a 9-frame turntable pre-rendered in
+   Blender, the frame picked from the pointer (--desk-frame, 0..8). --desk-x / --desk-y run from -1 to 1 and
+   live on <html>, so the game mat can lean its shadow with the props.
+   Depth cues, all transform-only: the desk tilts a little, every prop floats
+   above its own shadow (::before) and the shadow lags behind the prop. */
+:root {
+  --desk-x: 0;
+  --desk-y: 0;
+  --desk-frame: 4;
+}
+.fw-desk {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1400px;
+  --desk-shade: 20, 14, 10;
+  --desk-dim: 0.38;
+  --desk-b-rot: 78deg;
+  --desk-ease: transform 900ms cubic-bezier(0.16, 0.82, 0.25, 1);
+}
+[data-theme="walnut"] :is(.fw-desk, .fw-table) {
+  --desk-base: url("/desk/walnut/desk.webp");
+  --desk-a: url("/desk/walnut/a.webp");
+  --desk-b: url("/desk/walnut/b.webp");
+  --desk-c: url("/desk/walnut/crane.webp");
+}
+[data-theme="matcha"] :is(.fw-desk, .fw-table) {
+  --desk-base: url("/desk/matcha/desk.webp");
+  --desk-a: url("/desk/matcha/a.webp");
+  --desk-b: url("/desk/matcha/b.webp");
+  --desk-c: url("/desk/matcha/crane.webp");
+  --desk-shade: 10, 16, 12;
+}
+[data-theme="midnight"] :is(.fw-desk, .fw-table) {
+  --desk-base: url("/desk/midnight/desk.webp");
+  --desk-a: url("/desk/midnight/a.webp");
+  --desk-b: url("/desk/midnight/b.webp");
+  --desk-c: url("/desk/midnight/crane.webp");
+  --desk-shade: 8, 10, 18;
+}
+[data-theme="manila"] :is(.fw-desk, .fw-table) {
+  --desk-base: url("/desk/manila/desk.webp");
+  --desk-a: url("/desk/manila/a.webp");
+  --desk-b: url("/desk/manila/b.webp");
+  --desk-c: url("/desk/manila/crane.webp");
+  --desk-shade: 22, 16, 10;
+  /* the kraft sheet under the grid is light; keep muted labels readable */
+  --desk-dim: 0.52;
+}
+[data-theme="hearth"] :is(.fw-desk, .fw-table) {
+  --desk-base: url("/desk/hearth/desk.webp");
+  --desk-c: url("/desk/walnut/crane.webp");
+  --desk-foot: url("/desk/hearth/embers.webp");
+  --desk-shade: 18, 10, 7;
+}
+[data-theme="chalk"] :is(.fw-desk, .fw-table) {
+  --desk-base: url("/desk/chalk/desk.webp");
+  --desk-a: url("/desk/chalk/a.webp");
+  --desk-b: url("/desk/chalk/b.webp");
+  --desk-c: url("/desk/chalk/c.webp");
+  --desk-foot: url("/desk/chalk/ledge.webp");
+  --desk-shade: 16, 24, 21;
+  --desk-dim: 0.1;
+}
+[data-theme="silk"] :is(.fw-desk, .fw-table) {
+  --desk-base: url("/desk/silk/desk.webp");
+  --desk-c: url("/desk/walnut/crane.webp");
+  --desk-shade: 24, 16, 14;
+  --desk-dim: 0.2;
+}
+.fw-desk-layer {
+  position: absolute;
+  transition: var(--desk-ease);
+  will-change: transform;
+}
+.fw-desk-base {
+  inset: -40px;
+  background-image:
+    radial-gradient(ellipse at 50% 42%, transparent 30%, rgba(var(--desk-shade), 0.6) 100%),
+    linear-gradient(
+      rgba(var(--desk-shade), var(--desk-dim)),
+      rgba(var(--desk-shade), var(--desk-dim))
+    ),
+    var(--desk-base, none);
+  background-size: cover;
+  background-position: center;
+  /* The desk surface leans with the pointer, as if the table were tilted. */
+  transform: translate3d(calc(var(--desk-x) * -8px), calc(var(--desk-y) * -8px), 0)
+    rotateX(calc(var(--desk-y) * 2deg)) rotateY(calc(var(--desk-x) * -2deg)) scale(1.04);
+}
+/* A prop is an empty box moved by parallax; ::after draws the object and
+   ::before its cast shadow. The shadow sits on the desk, so it moves less
+   than the object and the gap between them reads as height. */
+.fw-desk-prop::before,
+.fw-desk-prop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--prop-img, none);
+  background-repeat: no-repeat;
+  background-size: var(--prop-size, contain);
+  background-position: var(--prop-pos, center);
+  transition: var(--desk-ease);
+}
+.fw-desk-prop::before {
+  filter: brightness(0) blur(var(--prop-blur, 9px));
+  opacity: 0.5;
+  transform: translate(
+      calc(var(--prop-lift, 12px) * 0.5 - var(--desk-x) * var(--prop-lift, 12px) * 1.5),
+      calc(var(--prop-lift, 12px) * 0.9 - var(--desk-y) * var(--prop-lift, 12px) * 1.2)
+    )
+    rotate(var(--prop-rot, 0deg)) scale(0.98);
+}
+.fw-desk-prop::after {
+  filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, 0.4));
+  transform: rotate(var(--prop-rot, 0deg));
+}
+.fw-desk-a {
+  --prop-img: var(--desk-a);
+  --prop-lift: 14px;
+  width: clamp(150px, 24vw, 300px);
+  aspect-ratio: 1;
+  /* Phones: the top of the screen is header + title, so the object rests in
+     the free corner under the controls without washing out the Submit CTA. */
+  bottom: -68px;
+  right: -76px;
+  transform: translate3d(calc(var(--desk-x) * -22px), calc(var(--desk-y) * -22px), 0);
+}
+@media (min-width: 1100px) {
+  .fw-desk-a {
+    /* Fit the free margin beside the 800px game column. */
+    width: clamp(150px, calc((100vw - 800px) / 2 + 20px), 300px);
+    bottom: auto;
+    top: 9vh;
+    right: -40px;
+  }
+}
+.fw-desk-b {
+  --prop-img: var(--desk-b);
+  --prop-rot: var(--desk-b-rot);
+  --prop-lift: 7px;
+  --prop-blur: 5px;
+  width: clamp(170px, 26vw, 320px);
+  aspect-ratio: 1;
+  bottom: clamp(-60px, -3vw, -20px);
+  left: clamp(-70px, -4vw, -30px);
+  transform: translate3d(calc(var(--desk-x) * -16px), calc(var(--desk-y) * -16px), 0);
+}
+.fw-desk-c {
+  --prop-img: var(--desk-c);
+  --prop-size: 900% 100%;
+  --prop-pos: calc(var(--desk-frame) * 12.5%) 0;
+  --prop-lift: 26px;
+  --prop-blur: 12px;
+  display: none;
+  width: clamp(150px, 15vw, 240px);
+  aspect-ratio: 360 / 241;
+  top: 24vh;
+  left: 5vw;
+  transform: translate3d(calc(var(--desk-x) * -30px), calc(var(--desk-y) * -30px), 0);
+}
+@media (min-width: 1100px) {
+  .fw-desk-c {
+    display: block;
+  }
+}
+/* The game mat lies on the desk too: its soft shadow leans with the props. */
+[data-theme] .fw-mat-lift::after {
+  content: "";
+  position: absolute;
+  inset: 3% 1% -2% 1%;
+  z-index: -1;
+  border-radius: 1.25rem;
+  background: rgba(0, 0, 0, 0.45);
+  filter: blur(24px);
+  pointer-events: none;
+  transform: translate(calc(var(--desk-x) * -20px), calc(16px + var(--desk-y) * -14px));
+  transition: var(--desk-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-desk-layer,
+  .fw-desk-prop::before,
+  .fw-desk-prop::after,
+  .fw-mat-lift::after {
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fw-result-pop,
   .fw-streak-pulse,
@@ -663,16 +900,13 @@ button {
 
 @keyframes fw-deal {
   0% {
-    transform: perspective(600px) rotateX(15deg) translateY(20px);
+    transform: perspective(600px) translate3d(0, -46px, 0) rotateX(-28deg) rotate(-7deg)
+      scale(1.12);
     opacity: 0;
-  }
-  100% {
-    transform: perspective(600px) rotateX(0deg) translateY(0);
-    opacity: 1;
   }
 }
 .fw-deal {
-  animation: fw-deal 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: fw-deal 520ms cubic-bezier(0.2, 0.9, 0.25, 1.08) backwards;
 }
 
 .fw-grid-glow::before {
@@ -777,10 +1011,43 @@ button {
 }
 
 /* Short desktop/tablet viewports keep the complete decision row above the fold. */
-@media (min-width: 401px) and (max-height: 820px) {
+@media (min-width: 401px) and (max-height: 920px) {
+  .fw-safe-pt {
+    padding-top: calc(0.5rem + env(safe-area-inset-top, 0px));
+  }
+  .fw-game-header {
+    margin-bottom: 0.5rem !important;
+  }
+  .fw-tabs-wrap {
+    margin-bottom: 0.5rem !important;
+  }
+  .fw-tab-item {
+    height: 2.85rem !important;
+  }
   .fw-card,
   .fw-origami-plate {
-    height: 76px !important;
-    min-height: 64px !important;
+    height: 82px !important;
+    min-height: 60px !important;
+  }
+  .fw-game-controls {
+    margin-top: 0.5rem !important;
+  }
+}
+
+@media (min-width: 401px) and (max-height: 780px) {
+  .fw-tabs-wrap {
+    margin-bottom: 0.375rem !important;
+  }
+  .fw-tab-item {
+    height: 2.4rem !important;
+  }
+  .fw-card,
+  .fw-origami-plate {
+    height: 62px !important;
+    min-height: 54px !important;
+  }
+  .fw-game-status {
+    margin-top: 0.25rem !important;
+    height: 1rem !important;
   }
 }

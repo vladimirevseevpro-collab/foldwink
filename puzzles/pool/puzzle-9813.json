@@ -1,0 +1,67 @@
+{
+  "id": "puzzle-9813",
+  "title": "Domino Effect",
+  "difficulty": "hard",
+  "editorialSummary": "Crane goes to the building site, so Swift flies, so Fleet has to mean fast.",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": false,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Crane": [
+        "g2"
+      ],
+      "Swift": [
+        "g3"
+      ],
+      "Fleet": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "On a building site",
+      "items": [
+        "Crane",
+        "Digger",
+        "Bulldozer",
+        "Cement Mixer"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Birds",
+      "items": [
+        "Swift",
+        "Robin",
+        "Heron",
+        "Wren"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Fast",
+      "items": [
+        "Fleet",
+        "Rapid",
+        "Quick",
+        "Speedy"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Groups of ships",
+      "items": [
+        "Armada",
+        "Convoy",
+        "Flotilla",
+        "Navy"
+      ]
+    }
+  ]
+}

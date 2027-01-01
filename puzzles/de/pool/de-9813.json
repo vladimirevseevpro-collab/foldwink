@@ -1,0 +1,67 @@
+{
+  "id": "de-9813",
+  "title": "Auf den Punkt gebracht",
+  "difficulty": "hard",
+  "editorialSummary": "Aus Bar, Kuchen und Zahlen werden mit zwei Punkten Bär, Küchen und zählen.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Bar": [
+        "g2"
+      ],
+      "Kuchen": [
+        "g3"
+      ],
+      "Zahlen": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Mit Umlaut ein neues Wort",
+      "items": [
+        "Bar",
+        "Kuchen",
+        "Zahlen",
+        "Kur"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Im Nachtleben",
+      "items": [
+        "Club",
+        "Disco",
+        "Kneipe",
+        "Casino"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Süßes Gebäck",
+      "items": [
+        "Kekse",
+        "Waffeln",
+        "Muffins",
+        "Krapfen"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Im Matheunterricht",
+      "items": [
+        "Formeln",
+        "Gleichungen",
+        "Winkel",
+        "Geometrie"
+      ]
+    }
+  ]
+}

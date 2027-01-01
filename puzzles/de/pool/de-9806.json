@@ -1,0 +1,71 @@
+{
+  "id": "de-9806",
+  "title": "Mir geht ein Licht auf",
+  "difficulty": "medium",
+  "editorialSummary": "Die Birne leuchtet, also ist die Melone Obst und der Zylinder ein Hut.",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": false,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Birne": [
+        "g2"
+      ],
+      "Melone": [
+        "g3"
+      ],
+      "Zylinder": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Teile einer elektrischen Lampe",
+      "revealHint": "LAMPE",
+      "items": [
+        "Birne",
+        "Kabel",
+        "Schalter",
+        "Fassung"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Obst",
+      "revealHint": "OBST",
+      "items": [
+        "Melone",
+        "Apfel",
+        "Pflaume",
+        "Aprikose"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Auf dem Kopf",
+      "revealHint": "KOPF",
+      "items": [
+        "Zylinder",
+        "Mütze",
+        "Kappe",
+        "Strohhut"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Im Automotor",
+      "revealHint": "MOTOR",
+      "items": [
+        "Kurbelwelle",
+        "Ventil",
+        "Zündkerze",
+        "Keilriemen"
+      ]
+    }
+  ]
+}

@@ -3931,6 +3931,646 @@
       "independentReview": null,
       "playtest": null,
       "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9801",
+        "lineageId": "de-9801",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "multiple-meaning",
+        "classification"
+      ],
+      "topicTags": [
+        "Doppelagenten"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9802",
+        "lineageId": "de-9802",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Darüber spricht man nicht"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9803",
+        "lineageId": "de-9803",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Voll getroffen"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9804",
+        "lineageId": "de-9804",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "multiple-meaning",
+        "classification"
+      ],
+      "topicTags": [
+        "Gut im Griff"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9805",
+        "lineageId": "de-9805",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "multiple-meaning",
+        "classification"
+      ],
+      "topicTags": [
+        "Auf der Matte"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9806",
+        "lineageId": "de-9806",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "multiple-meaning",
+        "classification"
+      ],
+      "topicTags": [
+        "Mir geht ein Licht auf"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9807",
+        "lineageId": "de-9807",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Kraftakt"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9808",
+        "lineageId": "de-9808",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Blind Date"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9809",
+        "lineageId": "de-9809",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "multiple-meaning",
+        "classification"
+      ],
+      "topicTags": [
+        "Mit fremden Federn"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9810",
+        "lineageId": "de-9810",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Von hinten"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9811",
+        "lineageId": "de-9811",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "multiple-meaning",
+        "classification"
+      ],
+      "topicTags": [
+        "Kreuz und quer"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9812",
+        "lineageId": "de-9812",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "multiple-meaning",
+        "classification"
+      ],
+      "topicTags": [
+        "Alle Mann an Deck"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9813",
+        "lineageId": "de-9813",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B3",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Auf den Punkt gebracht"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9814",
+        "lineageId": "de-9814",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B3",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Da kannst du drauf zählen"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9815",
+        "lineageId": "de-9815",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B3",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Vorneweg"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9816",
+        "lineageId": "de-9816",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B3",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Stille Post"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9817",
+        "lineageId": "de-9817",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B3",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Hin und zurück"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9818",
+        "lineageId": "de-9818",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B3",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "multiple-meaning",
+        "classification"
+      ],
+      "topicTags": [
+        "Tragende Rolle"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9819",
+        "lineageId": "de-9819",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B3",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "multiple-meaning",
+        "classification"
+      ],
+      "topicTags": [
+        "Spiel, Satz und Sieg"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "de",
+        "puzzleId": "de-9820",
+        "lineageId": "de-9820",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B3",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Das gönnen wir uns"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
     }
   ]
 }

@@ -61,7 +61,9 @@
   "dependencies": {
     "@capacitor/core": "^8.5.1",
     "@capacitor/ios": "^8.5.1",
+    "@fontsource-variable/alegreya": "^5.3.1",
     "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource/marck-script": "^5.3.1",
     "@ribpay/qr-code-generator": "^1.0.6",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

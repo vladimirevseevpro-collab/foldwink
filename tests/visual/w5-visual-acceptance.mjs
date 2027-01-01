@@ -77,7 +77,7 @@ async function solvePuzzle0004(page) {
 
 async function openPassport(page) {
   await page.getByRole("button", { name: /Passport/u }).first().click();
-  await page.getByTestId("open-profile-transfer").waitFor();
+  await page.getByTestId("passport-close").waitFor();
 }
 
 const cases = [];
@@ -110,11 +110,10 @@ for (const viewport of VIEWPORTS) {
       await seedDismissedOnboarding(page);
       await page.goto(BASE_URL);
       await waitForMenu(page);
-      await openPassport(page);
       await page.getByTestId("open-profile-transfer").click();
       await assertDialogFits(page, "profile-transfer-dialog");
-      const activeId = await page.evaluate(() => document.activeElement?.id ?? "");
-      if (activeId !== "profile-import-file") {
+      const activeId = await page.evaluate(() => document.activeElement?.dataset.testid ?? "");
+      if (activeId !== "profile-transfer-export") {
         throw new Error(`profile transfer initial focus is ${activeId || "missing"}`);
       }
 
@@ -123,6 +122,7 @@ for (const viewport of VIEWPORTS) {
       const download = await downloadPromise;
       const backupPath = await download.path();
       const backupText = await readFile(backupPath, "utf8");
+      await page.getByTestId("profile-transfer-paste").click();
       await page.getByTestId("profile-transfer-import-text").fill(backupText);
       await page.getByTestId("profile-transfer-preview-action").click();
       const preview = page.getByTestId("profile-transfer-preview");

@@ -282,7 +282,7 @@ describe("store — result-hold timing", () => {
     expect(store.getState().summary).not.toBeNull();
     expect(store.getState().screen).toBe("game");
     expect(pending).toHaveLength(1);
-    expect(pending[0].ms).toBe(600);
+    expect(pending[0].ms).toBe(520);
     pending[0].cb();
     expect(store.getState().screen).toBe("result");
   });
@@ -823,6 +823,80 @@ describe("store — wink mechanic", () => {
   });
 });
 
+describe("store — warmth", () => {
+  function mediumGame() {
+    const store = createStore(makeDeps([mkPuzzle("m1", { difficulty: "medium" })]));
+    store.getState().startMedium();
+    return store;
+  }
+
+  it("warms two words of one group, once, and takes the move from Wink", () => {
+    const store = mediumGame();
+    const items = store.getState().puzzle!.groups[0].items;
+    store.getState().warmWord(items[0]);
+    const warmth = store.getState().active?.warmth;
+    expect(warmth).toEqual({ from: items[0], to: items[1] });
+
+    store.getState().warmWord(store.getState().puzzle!.groups[1].items[0]);
+    store.getState().winkTab("g2");
+    expect(store.getState().active?.warmth).toEqual(warmth);
+    expect(store.getState().active?.winkedGroupId).toBeNull();
+  });
+
+  it("is gone once Wink took the move", () => {
+    const store = mediumGame();
+    store.getState().winkTab("g2");
+    store.getState().warmWord(store.getState().puzzle!.groups[0].items[0]);
+    expect(store.getState().active?.warmth).toBeUndefined();
+  });
+});
+
+describe("store — golden seam", () => {
+  const miss = (store: ReturnType<typeof createStore>, words: string[]) => {
+    store.getState().clearSelection();
+    for (const word of words) store.getState().toggleSelection(word);
+    store.getState().submit();
+  };
+  const misses = [
+    ["a", "e", "i", "m"],
+    ["b", "f", "j", "n"],
+    ["c", "g", "k", "o"],
+    ["d", "h", "l", "p"],
+  ];
+
+  it("mends one mistake, which still counts in the result", () => {
+    const store = createStore(makeDeps([mkPuzzle("m1", { difficulty: "medium" })]));
+    store.getState().startMedium();
+    store.getState().mendLastMistake();
+    expect(store.getState().active?.seam).toBeUndefined();
+
+    miss(store, misses[0]);
+    store.getState().mendLastMistake();
+    expect(store.getState().active).toMatchObject({ seam: true, mistakesUsed: 0 });
+    store.getState().winkTab("g2");
+    expect(store.getState().active?.winkedGroupId).toBeNull();
+
+    miss(store, misses[1]);
+    store.getState().mendLastMistake();
+    expect(store.getState().active?.mistakesUsed).toBe(1);
+    store.getState().clearSelection();
+    winCurrentPuzzle(store);
+    expect(store.getState().summary).toMatchObject({ result: "win", mistakesUsed: 2 });
+    expect(store.getState().active?.moves).toHaveLength(6 * 4);
+  });
+
+  it("lets a fifth mistake end the game and never reports more than four", () => {
+    const store = createStore(makeDeps([mkPuzzle("m1", { difficulty: "medium" })]));
+    store.getState().startMedium();
+    miss(store, misses[0]);
+    store.getState().mendLastMistake();
+    for (const words of misses.slice(1)) miss(store, words);
+    expect(store.getState().active?.result).toBeUndefined();
+    miss(store, ["a", "b", "e", "f"]);
+    expect(store.getState().summary).toMatchObject({ result: "loss", mistakesUsed: 4 });
+  });
+});
+
 describe("store — mastery challenge", () => {
   it("allows one mistake and ends on the second without counting normal stats", () => {
     const puzzle = mkPuzzle("m1", { difficulty: "medium" });
@@ -863,6 +937,24 @@ describe("store — duel mode", () => {
       challenge: { source: "legacy" },
     });
     expect(store.getState().active?.countsToStats).toBe(false);
+  });
+
+  it("brings the friend's result back with an unfinished game", () => {
+    const puzzle = mkPuzzle("duel-puzzle-1");
+    const creatorResult = {
+      result: "win" as const,
+      mistakesUsed: 2,
+      winkUsed: false,
+      moves: "0123",
+    };
+    const before = createStore(makeDeps([puzzle]));
+    before
+      .getState()
+      .startDuel("duel-puzzle-1", 2, 0, { source: "challenge-v2", creatorResult });
+    const after = createStore(
+      makeDeps([puzzle], { initialActive: before.getState().active, initialPuzzle: puzzle }),
+    );
+    expect(after.getState().duel?.challenge.creatorResult).toEqual(creatorResult);
   });
 
   it("clears duel state when returning to menu", () => {

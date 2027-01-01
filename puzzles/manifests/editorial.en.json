@@ -3935,6 +3935,646 @@
       "independentReview": null,
       "playtest": null,
       "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9801",
+        "lineageId": "puzzle-9801",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "multiple-meaning",
+        "classification"
+      ],
+      "topicTags": [
+        "Flow Chart"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9802",
+        "lineageId": "puzzle-9802",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "multiple-meaning",
+        "classification"
+      ],
+      "topicTags": [
+        "Pulling Together"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9803",
+        "lineageId": "puzzle-9803",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Tough Nut"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9804",
+        "lineageId": "puzzle-9804",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Letting Go"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9805",
+        "lineageId": "puzzle-9805",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "multiple-meaning",
+        "classification"
+      ],
+      "topicTags": [
+        "Home Ground"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9806",
+        "lineageId": "puzzle-9806",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Handle With Care"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9807",
+        "lineageId": "puzzle-9807",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Not an Artist"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9808",
+        "lineageId": "puzzle-9808",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "multiple-meaning",
+        "classification"
+      ],
+      "topicTags": [
+        "House of Cards"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9809",
+        "lineageId": "puzzle-9809",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Without Warning"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9810",
+        "lineageId": "puzzle-9810",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Choosy"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9811",
+        "lineageId": "puzzle-9811",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "multiple-meaning",
+        "classification"
+      ],
+      "topicTags": [
+        "Fish Out of Water"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9812",
+        "lineageId": "puzzle-9812",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "B2",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "multiple-meaning",
+        "classification"
+      ],
+      "topicTags": [
+        "All's Well"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "approved",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9813",
+        "lineageId": "puzzle-9813",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B3",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "multiple-meaning",
+        "classification"
+      ],
+      "topicTags": [
+        "Domino Effect"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9814",
+        "lineageId": "puzzle-9814",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B3",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Left Unsaid"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9815",
+        "lineageId": "puzzle-9815",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B3",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Headliners"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9816",
+        "lineageId": "puzzle-9816",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B3",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Count Me In"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9817",
+        "lineageId": "puzzle-9817",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B3",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Blank Sheet"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9818",
+        "lineageId": "puzzle-9818",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B3",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Said Out Loud"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9819",
+        "lineageId": "puzzle-9819",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B3",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Sweet Ending"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-9820",
+        "lineageId": "puzzle-9820",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "B4",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "wordplay",
+        "classification"
+      ],
+      "topicTags": [
+        "Having It Both Ways"
+      ],
+      "anchorGroupId": "g2",
+      "ambiguityRisk": "low",
+      "tabReview": "not-applicable",
+      "mobileFit": "approved",
+      "authorReview": {
+        "reviewerId": "claude-puzzle-designer-curated",
+        "date": "2027-01-01"
+      },
+      "independentReview": {
+        "reviewerId": "claude-blind-validator-curated",
+        "date": "2027-01-01"
+      },
+      "playtest": null,
+      "status": "ready"
     }
   ]
 }

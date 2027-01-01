@@ -1,0 +1,67 @@
+{
+  "id": "de-9818",
+  "title": "Tragende Rolle",
+  "difficulty": "hard",
+  "editorialSummary": "Kiefer, Speiche und Becken sind hier weder Baum noch Rad noch Schwimmbad, sondern Knochen.",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": false,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Kiefer": [
+        "g2"
+      ],
+      "Speiche": [
+        "g3"
+      ],
+      "Becken": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Knochen",
+      "items": [
+        "Kiefer",
+        "Speiche",
+        "Becken",
+        "Elle"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Bäume",
+      "items": [
+        "Fichte",
+        "Linde",
+        "Ulme",
+        "Erle"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Am Laufrad",
+      "items": [
+        "Felge",
+        "Schlauch",
+        "Nabe",
+        "Ventil"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Im Schwimmbad",
+      "items": [
+        "Rutsche",
+        "Sprungturm",
+        "Umkleide",
+        "Bademeister"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "de-9802",
+  "title": "Darüber spricht man nicht",
+  "difficulty": "medium",
+  "editorialSummary": "Die Kohle braucht der Grill, also müssen Moos und Mäuse Geld sein.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Moos": [
+        "g4"
+      ],
+      "Mäuse": [
+        "g3"
+      ],
+      "Kohle": [
+        "g1"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Umgangssprachlich: Geld",
+      "revealHint": "GELD",
+      "items": [
+        "Moos",
+        "Mäuse",
+        "Knete",
+        "Zaster"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Zum Grillen",
+      "revealHint": "GRILL",
+      "items": [
+        "Kohle",
+        "Rost",
+        "Anzünder",
+        "Grillzange"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Nagetiere",
+      "revealHint": "NAGER",
+      "items": [
+        "Hamster",
+        "Biber",
+        "Eichhörnchen",
+        "Ratten"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Auf dem Waldboden",
+      "revealHint": "WALD",
+      "items": [
+        "Farn",
+        "Pilze",
+        "Laub",
+        "Tannenzapfen"
+      ]
+    }
+  ]
+}

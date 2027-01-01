@@ -1,0 +1,67 @@
+{
+  "id": "puzzle-9819",
+  "title": "Sweet Ending",
+  "difficulty": "hard",
+  "editorialSummary": "Pan, Cup and Cheese leave the kitchen shelf and the fridge to become cakes.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Pan": [
+        "g2"
+      ],
+      "Cup": [
+        "g3"
+      ],
+      "Cheese": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Add CAKE to make one word",
+      "items": [
+        "Pan",
+        "Cup",
+        "Cheese",
+        "Fish"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "For cooking",
+      "items": [
+        "Wok",
+        "Casserole Dish",
+        "Saucepan",
+        "Steamer"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Crockery",
+      "items": [
+        "Plate",
+        "Bowl",
+        "Saucer",
+        "Jug"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Dairy products",
+      "items": [
+        "Butter",
+        "Yoghurt",
+        "Milk",
+        "Sour Cream"
+      ]
+    }
+  ]
+}

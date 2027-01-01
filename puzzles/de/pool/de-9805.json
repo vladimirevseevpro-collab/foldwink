@@ -1,0 +1,71 @@
+{
+  "id": "de-9805",
+  "title": "Auf der Matte",
+  "difficulty": "medium",
+  "editorialSummary": "Kronen gehören zum Zahnarzt, Ringe zum Schmuck, und darum turnt das Pferd.",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": false,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Kronen": [
+        "g2"
+      ],
+      "Ringe": [
+        "g3"
+      ],
+      "Pferd": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Beim Zahnarzt",
+      "revealHint": "ZAHN",
+      "items": [
+        "Kronen",
+        "Brücken",
+        "Füllungen",
+        "Implantate"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Schmuck",
+      "revealHint": "SCHMUCK",
+      "items": [
+        "Ringe",
+        "Ketten",
+        "Broschen",
+        "Armbänder"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Turngeräte",
+      "revealHint": "TURNEN",
+      "items": [
+        "Pferd",
+        "Reck",
+        "Barren",
+        "Schwebebalken"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Auf dem Bauernhof",
+      "revealHint": "HOF",
+      "items": [
+        "Kuh",
+        "Ziege",
+        "Schaf",
+        "Schwein"
+      ]
+    }
+  ]
+}

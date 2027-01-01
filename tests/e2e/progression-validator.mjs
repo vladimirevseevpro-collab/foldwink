@@ -54,14 +54,18 @@ async function readTextOf(page, selector) {
   return (await el.textContent())?.trim() ?? null;
 }
 
+async function accessibleName(button) {
+  return (await button.getAttribute("aria-label")) ?? (await button.textContent())?.trim() ?? "";
+}
+
 async function menuMediumButton(page) {
   await openPracticePicker(page);
-  return page.locator("button", { hasText: /^Medium/ }).first();
+  return page.getByTestId("menu-practice-medium");
 }
 
 async function menuHardButton(page) {
   await openPracticePicker(page);
-  return page.locator("button", { hasText: /Master Challenge/ }).first();
+  return page.getByTestId("menu-practice-hard");
 }
 
 async function dailyButton(page) {
@@ -85,7 +89,7 @@ await runCases("progression-validator", [
       await page.goto(BASE_URL);
       await waitForMenu(page);
       const mediumBtn = await menuMediumButton(page);
-      const label = (await mediumBtn.textContent())?.trim();
+      const label = await accessibleName(mediumBtn);
       if (!label?.includes("locked"))
         throw new Error(`expected "locked" label, got "${label}"`);
       const disabled = await mediumBtn.isDisabled();
@@ -143,7 +147,7 @@ await runCases("progression-validator", [
       await page.goto(BASE_URL);
       await waitForMenu(page);
       const mediumBtn = await menuMediumButton(page);
-      const label = (await mediumBtn.textContent())?.trim();
+      const label = await accessibleName(mediumBtn);
       if (label?.includes("locked"))
         throw new Error(`Medium still locked after 5 easy wins: "${label}"`);
       const disabled = await mediumBtn.isDisabled();
@@ -164,7 +168,7 @@ await runCases("progression-validator", [
       await page.goto(BASE_URL);
       await waitForMenu(page);
       const hardBtn = await menuHardButton(page);
-      const label = (await hardBtn.textContent())?.trim() ?? "";
+      const label = await accessibleName(hardBtn);
       if (label.includes("locked") || label.includes("soon")) {
         throw new Error(`Master Challenge still gated with 3 medium wins: "${label}"`);
       }
@@ -266,7 +270,8 @@ await runCases("progression-validator", [
       await page.locator("button", { hasText: "About · Privacy" }).click();
       const resetBtn = page.locator('button[aria-label="Reset all local Foldwink data"]');
       await resetBtn.click(); // arms
-      await resetBtn.click(); // confirms — triggers reload
+      // Confirms. The menu also says "How to play", so wait for the reload itself.
+      await Promise.all([page.waitForEvent("load"), resetBtn.click()]);
       // After reload, onboarding flag is wiped → modal returns.
       await page.waitForSelector("text=How to play", { timeout: 5_000 });
       const stats = await page.evaluate(() => localStorage.getItem("foldwink:stats"));

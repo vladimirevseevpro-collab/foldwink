@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { MOTIF_CODES, motifForGroup } from "../src/figures/motifs.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT_ROOT = join(ROOT, "public", "runtime-content", "v1");
@@ -196,9 +197,14 @@ async function makeLanguage(language) {
     return { ref, puzzle: entry.puzzle };
   });
   const releasedIds = new Set(releaseRefs.map((ref) => ref.puzzleId));
-  const archivePuzzles = interleaveByDifficulty(
-    allPuzzles.filter((entry) => !releasedIds.has(entry.puzzle.id)),
-  );
+  // Practice prefers reviewed boards, but only among chunks already fetched.
+  // Put the reviewed ones first so players meet them before the wider archive.
+  const archiveEntries = allPuzzles.filter((entry) => !releasedIds.has(entry.puzzle.id));
+  const isReady = (entry) => readyById.has(entry.puzzle.id);
+  const archivePuzzles = [
+    ...interleaveByDifficulty(archiveEntries.filter(isReady)),
+    ...interleaveByDifficulty(archiveEntries.filter((entry) => !isReady(entry))),
+  ];
   assert(bootPuzzles.length === 30, `${language} boot payload must contain the 30 released boards`);
   assert(
     archivePuzzles.length === allPuzzles.length - bootPuzzles.length,
@@ -256,7 +262,11 @@ async function makeLanguage(language) {
     daily: dailyManifests,
     editorial,
   };
-  return { language, manifest, assets: [boot, ...chunks] };
+  const figures = allPuzzles.map(({ puzzle }) => [
+    puzzle.id,
+    puzzle.groups.map((group) => MOTIF_CODES[motifForGroup(group)]).join(""),
+  ]);
+  return { language, manifest, assets: [boot, ...chunks], figures };
 }
 
 const generated = await Promise.all(languages.map(makeLanguage));
@@ -265,6 +275,13 @@ for (const item of generated) {
   expected.set(join(OUTPUT_ROOT, `manifest.${item.language}.json`), outputJson(item.manifest));
   for (const asset of item.assets) expected.set(join(OUTPUT_ROOT, asset.file), asset.body);
 }
+
+// Which paper figure each group folds into, so the book can show solved puzzles
+// without loading their boards.
+expected.set(
+  join(OUTPUT_ROOT, "figures.json"),
+  outputJson(Object.fromEntries(generated.flatMap((item) => item.figures))),
+);
 
 if (checkOnly) {
   for (const [file, body] of expected) {

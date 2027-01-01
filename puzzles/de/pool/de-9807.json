@@ -1,0 +1,71 @@
+{
+  "id": "de-9807",
+  "title": "Kraftakt",
+  "difficulty": "medium",
+  "editorialSummary": "Zahn, Wurzel und Bilanz stecken in Mund, Baum und Büro, bis man daran zieht.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Zahn": [
+        "g2"
+      ],
+      "Wurzel": [
+        "g3"
+      ],
+      "Bilanz": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Das zieht man",
+      "revealHint": "ZIEHEN",
+      "items": [
+        "Zahn",
+        "Wurzel",
+        "Bilanz",
+        "Handbremse"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Im Mund",
+      "revealHint": "MUND",
+      "items": [
+        "Zunge",
+        "Gaumen",
+        "Speichel",
+        "Mandeln"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Am Baum",
+      "revealHint": "BAUM",
+      "items": [
+        "Stamm",
+        "Ast",
+        "Rinde",
+        "Blatt"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "In der Buchhaltung",
+      "revealHint": "KONTO",
+      "items": [
+        "Umsatz",
+        "Buchung",
+        "Rechnung",
+        "Steuer"
+      ]
+    }
+  ]
+}

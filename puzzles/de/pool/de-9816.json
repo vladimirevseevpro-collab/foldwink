@@ -1,0 +1,67 @@
+{
+  "id": "de-9816",
+  "title": "Stille Post",
+  "difficulty": "hard",
+  "editorialSummary": "Lärche, Wal und Saite werden beim Vorlesen zu Lerche, Wahl und Seite.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Lärche": [
+        "g2"
+      ],
+      "Wal": [
+        "g3"
+      ],
+      "Saite": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Klingt gleich, schreibt sich anders",
+      "items": [
+        "Lärche",
+        "Wal",
+        "Saite",
+        "Laib"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Bäume",
+      "items": [
+        "Tanne",
+        "Eiche",
+        "Buche",
+        "Ahorn"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Tiere im Meer",
+      "items": [
+        "Delfin",
+        "Robbe",
+        "Seelöwe",
+        "Krake"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Teile einer Gitarre",
+      "items": [
+        "Hals",
+        "Griffbrett",
+        "Wirbel",
+        "Korpus"
+      ]
+    }
+  ]
+}

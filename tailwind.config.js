@@ -69,9 +69,9 @@ export default {
         paperPressed:
           "0 1px 0 #b5a47e, 0 3px 6px -2px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.4)",
         paperSelected:
-          "0 5px 0 #b8573b, 0 14px 24px -4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.95), 0 0 0 2px rgba(226,122,91,0.6)",
+          "0 5px 0 var(--theme-accent-border, #b8573b), 0 14px 24px -4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.95), 0 0 0 2px color-mix(in srgb, var(--theme-accent, #e27a5b) 60%, transparent)",
         paperSelectedPressed:
-          "0 2px 0 #b8573b, 0 6px 10px -4px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.5)",
+          "0 2px 0 var(--theme-accent-border, #b8573b), 0 6px 10px -4px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.5)",
         solvedDepth1:
           "0 4px 0 #b88f2e, 0 10px 18px -4px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.6)",
         solvedDepth2:
@@ -82,14 +82,14 @@ export default {
           "0 4px 0 #7e69be, 0 10px 18px -4px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.6)",
         control: "0 3px 0 #18120e",
         controlPressed: "0 1px 0 #18120e",
-        accentControl: "0 3px 0 #8e382c",
-        accentControlPressed: "0 1px 0 #8e382c",
+        accentControl: "0 3px 0 var(--theme-accent-depth, #8e382c)",
+        accentControlPressed: "0 1px 0 var(--theme-accent-depth, #8e382c)",
         dangerControl: "0 3px 0 #701d14",
         dangerControlPressed: "0 1px 0 #701d14",
         tab: "0 2px 0 #18120e",
         tab3D: "0 3px 0 #18120e, 0 6px 12px -4px rgba(0,0,0,0.4)",
-        ready: "0 0 0 4px rgba(226, 122, 91, 0.2)",
-        mat: "0 24px 60px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(255,255,255,0.06), 0 0 0 1px rgba(72,57,47,0.8)",
+        ready: "0 0 0 4px color-mix(in srgb, var(--theme-accent, #e27a5b) 24%, transparent)",
+        mat: "0 24px 60px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(255,255,255,0.06), 0 0 0 1px color-mix(in srgb, var(--theme-line, #48392f) 80%, transparent)",
       },
     },
   },

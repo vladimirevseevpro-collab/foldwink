@@ -12,22 +12,14 @@ export function DailyCompleteCard({ record, currentStreak }: Props) {
   const t = useT();
   const isWin = record.result === "win";
   return (
-    <div className="w-full max-w-xs rounded-lg bg-surface border border-line px-4 py-3">
-      <div className="flex items-center justify-between gap-2">
-        <div className="text-[10px] uppercase text-accent">
-          ✦ {t.daily.label} · {isWin ? t.daily.solved : t.daily.missed}
-        </div>
-        <div className="text-[10px] text-muted tabular-nums">
-          {formatDuration(record.durationMs)} · {record.mistakesUsed}/4
-          {typeof currentStreak === "number" && currentStreak > 0 && (
-            <>
-              {" · "}
-              <span className="text-text font-semibold">×{currentStreak}</span>
-            </>
-          )}
-        </div>
-      </div>
-      <div className="mt-2 text-center text-[11px] text-muted">
+    <div className="w-full max-w-[24rem] text-center text-sm text-text">
+      <p className="tabular-nums">
+        <strong>{isWin ? t.daily.solved : t.daily.missed}</strong>
+        {" · "}
+        {formatDuration(record.durationMs)} · {record.mistakesUsed}/4
+        {typeof currentStreak === "number" && currentStreak > 0 && ` · ×${currentStreak}`}
+      </p>
+      <div className="mt-1 text-xs text-muted">
         <DailyCountdown />
       </div>
     </div>

@@ -1,5 +1,30 @@
 # TODO - Foldwink
 
+## ASMR redesign (2026-12-24, branch `claude/visual-richness`)
+
+- [x] Paper materials, live desk light, fold-into-crane, room tones, themes "By the Fire" and "Chalkboard". Report: `docs/reports/FOLDWINK_MATERIAL_REDESIGN_2026-12-24.md`.
+- [x] First run without instructions: the board teaches by light, motion and sound.
+- [x] Theme "Silk".
+- [x] Build `e29e337` live on neural-void.com/foldwink since 2026-12-24 (Cloudflare Pages `neural-void-site`).
+- [x] Every secondary screen redrawn as an object on the desk: passport, stamp album, ledger, challenge letter, theme photos, share postcard, transfer and about sheets. Report section "Second pass".
+- [x] Owner approved the second pass; build `d349031` live on neural-void.com/foldwink since 2026-12-24.
+- [x] Pop-up book in real-looking paper: menu book, seven crane forms, the Fox, launch intro, desks as photos. Report: `docs/reports/FOLDWINK_POPUP_BOOK_2026-12-24.md`.
+- [ ] Try the pop-up book on real phones: speed, warmth, battery.
+- [x] Owner approved the pop-up book; build `26fe101` live on neural-void.com/foldwink since 2027-01-01.
+- [x] Living figures, tunes, the book by the player's clock and the film postcard. Report: `docs/reports/FOLDWINK_LIVING_BOOK_2027-01-01.md`.
+- [ ] Try the film postcard on iPhone and Android: recording, sending to a messenger.
+- [ ] Owner approves and we deploy the living book with the Owl and the new puzzles.
+- [ ] Owner listens to every cue and room tone on a phone and headphones.
+
+## Progression, step 1 (2026-12-24)
+
+- [x] Folds instead of XP, the paper crane, the Fox boss and the new result block: `docs/reports/FOLDWINK_PROGRESSION_1_FOX.md`.
+- [x] Step 2: the first ability (Warmth) won from the Fox; one special move per game, chosen on the board.
+- [x] Step 3: chapter 2, the Owl boss and the Golden Seam; friend duel with both games side by side and an answer link: `docs/reports/FOLDWINK_PROGRESSION_3_OWL_DUEL.md`.
+- [x] The Owl as a paper figure in the pop-up book and in the fight.
+- [ ] Reviewed themed puzzle sets for chapters 1-6 (36 per language; 30 per language are editorially ready today, almost all easy).
+- [ ] Check fold values and growth pace with real players.
+
 ## Detailed implementation specification — 2026-09-12
 
 - [x] Produce the requested technical specification: `docs/FOLDWINK_IMPLEMENTATION_SPEC_2026-09-12.md` — architecture/persistence, fair balance, curated onboarding/daily, reward eligibility, Paper Theatre UI, audio/motion, dependencies, privacy-aware measurement, QA and rollout.
@@ -238,6 +263,8 @@
 - [x] batch-13+14 -> 437 -> 487
 - [x] batch-15 -> 487 -> 499 (2026-04-18)
 - [x] More hard puzzles - target 50 exceeded: 100 Hard boards per language since the 2026-10-10 batch 96
+- [x] 60 curated boards with declared false links, 20 per language (2027-01-01, `docs/reports/FOLDWINK_CURATED_BOARDS_2027-01-01.md`)
+- [ ] Playtest the curated boards with real people; `playtest` is still `null` on all of them
 - [ ] Editorial report per batch under `docs/reports/` (deferred - fast-track mode)
 
 ### Retention (1.1 candidates)

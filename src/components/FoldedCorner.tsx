@@ -6,11 +6,10 @@ interface Props {
 export function FoldedCorner({ className = "" }: Props) {
   return (
     <span
-      className={`pointer-events-none absolute right-0 top-0 h-[20px] w-[20px] overflow-hidden drop-shadow-[0_2px_2px_rgba(0,0,0,0.25)] ${className}`}
+      className={`pointer-events-none absolute right-0 top-0 fw-corner h-[17px] w-[17px] sm:h-[24px] sm:w-[24px] ${className}`}
       aria-hidden="true"
     >
-      <span className="absolute inset-0 bg-accent [clip-path:polygon(0_0,100%_0,100%_100%)]" />
-      <span className="absolute right-[3px] top-[5px] h-[2px] w-[7px] rotate-45 rounded-full bg-ink" />
+      <span className="fw-corner-flap absolute inset-0" />
     </span>
   );
 }

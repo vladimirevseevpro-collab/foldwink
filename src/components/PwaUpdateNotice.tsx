@@ -23,26 +23,26 @@ export function PwaUpdateNotice() {
   const copy =
     lang === "ru"
       ? {
-          title: "Обновление готово",
-          body: "Оно будет применено только после вашего выбора. Перед перезагрузкой Foldwink проверит сохранение.",
-          now: "Обновить сейчас",
+          title: "Есть свежая версия",
+          body: "Прогресс останется на месте.",
+          now: "Обновить",
           later: "Позже",
           error:
-            "Не удалось подтвердить сохранение. Оставьте вкладку открытой и попробуйте позже.",
+            "Пока не получилось сохранить игру. Не закрывай вкладку и попробуй чуть позже.",
         }
       : lang === "de"
         ? {
-            title: "Update bereit",
-            body: "Es wird erst nach deiner Auswahl angewendet. Foldwink prüft das Speichern vor dem Neuladen.",
-            now: "Jetzt aktualisieren",
+            title: "Eine neue Version ist da",
+            body: "Dein Fortschritt bleibt erhalten.",
+            now: "Aktualisieren",
             later: "Später",
             error:
               "Das Speichern konnte nicht bestätigt werden. Lass den Tab geöffnet und versuche es später erneut.",
           }
         : {
-            title: "Update ready",
-            body: "It will apply only after your choice. Foldwink checks saved progress before reloading.",
-            now: "Update now",
+            title: "A fresh version is here",
+            body: "Your progress stays where it is.",
+            now: "Update",
             later: "Later",
             error:
               "Saved progress could not be confirmed. Keep this tab open and try again later.",
@@ -50,22 +50,24 @@ export function PwaUpdateNotice() {
 
   return (
     <aside
-      className="mb-3 rounded-lg border border-accent/60 bg-surface px-3 py-3 text-left shadow-sm"
+      className="fw-sheet mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-left"
       role="status"
       aria-live="polite"
       data-testid="pwa-update-notice"
     >
-      <div className="text-sm font-bold text-text">{copy.title}</div>
-      <p className="mt-1 text-xs leading-relaxed text-muted">{copy.body}</p>
+      <div className="min-w-0 flex-1">
+        <div className="fw-display text-lg font-bold">{copy.title}</div>
+        <p className="text-xs text-muted">{copy.body}</p>
+      </div>
       {flushFailed && (
-        <p className="mt-2 text-xs font-semibold text-warning" role="alert">
+        <p className="order-last w-full text-xs font-semibold text-danger" role="alert">
           {copy.error}
         </p>
       )}
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="flex gap-2">
         <button
           type="button"
-          className="rounded-md bg-accent px-3 py-2 text-xs font-bold text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentHi"
+          className="min-h-11 rounded-md bg-accent px-4 text-sm font-bold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentHi"
           onClick={() => {
             setFlushFailed(false);
             setFlushing(true);
@@ -86,7 +88,7 @@ export function PwaUpdateNotice() {
         </button>
         <button
           type="button"
-          className="rounded-md border border-line px-3 py-2 text-xs font-bold text-text hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="min-h-11 rounded-md px-3 text-sm font-semibold text-muted hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           onClick={dismissServiceWorkerUpdate}
           disabled={update.activating || flushing}
         >

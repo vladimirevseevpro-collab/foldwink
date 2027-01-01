@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isShareCardSupported, type ShareCardOptions } from "../shareCard";
+import { getShareCardPalette, isShareCardSupported, type ShareCardOptions } from "../shareCard";
 
 describe("shareCard renderer", () => {
   it("detects whether share card canvas is supported", () => {
@@ -21,21 +21,35 @@ describe("shareCard renderer", () => {
       solvedGroupIds: ["g1", "g2", "g3", "g4"],
       winkUsed: false,
       winkAvailable: false,
-      archetype: "🎯 THE SNIPER",
+      archetype: "THE SNIPER",
       format: "square",
     };
 
     const storyOpts: ShareCardOptions = {
       ...squareOpts,
       format: "story",
-      sealIcon: "🦅",
-      sealLabel: "Raven Crest",
+      sealId: "seal_raven",
       dateStr: "2026-09-05",
     };
 
     expect(squareOpts.format).toBe("square");
     expect(storyOpts.format).toBe("story");
-    expect(storyOpts.sealIcon).toBe("🦅");
+    expect(storyOpts.sealId).toBe("seal_raven");
     expect(storyOpts.dateStr).toBe("2026-09-05");
+  });
+
+  it("maps every desk theme to distinct studio share-card colors", () => {
+    const walnut = getShareCardPalette("walnut");
+    const matcha = getShareCardPalette("matcha");
+    const midnight = getShareCardPalette("midnight");
+    const manila = getShareCardPalette("manila");
+    const accents = new Set([walnut.accent, matcha.accent, midnight.accent, manila.accent]);
+    const bgs = new Set([walnut.bg, matcha.bg, midnight.bg, manila.bg]);
+    expect(accents.size).toBe(4);
+    expect(bgs.size).toBe(4);
+    for (const p of [walnut, matcha, midnight, manila]) {
+      expect(p.accent).not.toBe("#67d7d0");
+      expect(p.bg).not.toBe("#101310");
+    }
   });
 });

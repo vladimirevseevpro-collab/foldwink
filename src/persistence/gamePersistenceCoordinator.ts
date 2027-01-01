@@ -1,4 +1,5 @@
-import type { CommitSolveRewardInput } from "../progression/archivistProfile";
+import { priorEffortFolds, type CommitSolveRewardInput } from "../progression/archivistProfile";
+import { FOX_BOSS, OWL_BOSS, isBossDefeated } from "../progression/bosses";
 import type { ArchivistProfile } from "../progression/types";
 import { evaluateRewardPolicy, type RewardReceipt } from "../game/application/rewardPolicy";
 import type { ActiveGame } from "../game/types/game";
@@ -14,6 +15,7 @@ import {
   type PersistedDailyRecord,
   type PersistedLanguage,
   type LegacyPassportDetails,
+  type PersistedOwlSession,
   type PersistedPalimpsestSession,
   type PersistedTerminalAttempt,
 } from "./gameRepository";
@@ -124,6 +126,7 @@ export class GamePersistenceCoordinator {
       currentXp: profile.xp,
       currentLevel: profile.level,
       consumedRewardKeys: profile.consumedRewardKeys ?? [],
+      priorEffort: priorEffortFolds(profile, input),
     }).receipt;
   }
 
@@ -283,14 +286,14 @@ export class GamePersistenceCoordinator {
   }
 
   /**
-   * Atomically clears the resumable board and records the one cosmetic stamp.
+   * Atomically clears the resumable board, records the stamp and grants the Fox
+   * boss folds. Returns true only for the first rewarded victory.
    * The repository treats a previously completed record as idempotent.
    */
   completePalimpsest(language: PersistedLanguage, puzzleId: string): boolean {
     const session = this.palimpsestSession(language, puzzleId);
     if (!session) return false;
-    const alreadyCollected =
-      this.optimistic.archivistProfile.collectedStampIds.includes("stamp_palimpsest");
+    const alreadyRewarded = isBossDefeated(this.optimistic.archivistProfile, FOX_BOSS);
     const enqueued = this.enqueue({
       kind: "completePalimpsest",
       commandId: `complete-palimpsest:${language}:${puzzleId}`,
@@ -300,7 +303,37 @@ export class GamePersistenceCoordinator {
       puzzleId,
       stampId: "stamp_palimpsest",
     });
-    return enqueued && !alreadyCollected;
+    return enqueued && !alreadyRewarded;
+  }
+
+  owlSession(language: PersistedLanguage, nightId: string): PersistedOwlSession | null {
+    const session = this.optimistic.owlSession ?? null;
+    return session?.language === language && session.nightId === nightId ? session : null;
+  }
+
+  saveOwl(session: PersistedOwlSession): boolean {
+    return this.enqueue({
+      kind: "saveOwl",
+      commandId: `save-owl:${session.language}:${session.nightId}:${session.savedAt}`,
+      expectedProfileRevision: this.optimistic.profileRevision,
+      expectedActiveAttemptId: this.optimistic.activeSession?.active.attemptId ?? null,
+      session,
+    });
+  }
+
+  /** Clears the finished fight and pays the Owl once. True only for that first victory. */
+  completeOwl(language: PersistedLanguage, nightId: string): boolean {
+    if (!this.owlSession(language, nightId)) return false;
+    const alreadyRewarded = isBossDefeated(this.optimistic.archivistProfile, OWL_BOSS);
+    const enqueued = this.enqueue({
+      kind: "completeOwl",
+      commandId: `complete-owl:${language}:${nightId}`,
+      expectedProfileRevision: this.optimistic.profileRevision,
+      expectedActiveAttemptId: this.optimistic.activeSession?.active.attemptId ?? null,
+      language,
+      nightId,
+    });
+    return enqueued && !alreadyRewarded;
   }
 
   updateProfileCosmetic(field: "sealId" | "nibId" | "titleId", value: string): boolean {

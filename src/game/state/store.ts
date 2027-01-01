@@ -36,6 +36,9 @@ import { canSubmit, findMatchingGroup, guessSignature, isOneAway } from "../engi
 import { applyCorrectGroup, applyIncorrectGuess, isLoss, isWin } from "../engine/progress";
 import { calculateResultSummary, type ResultSummary } from "../engine/result";
 import { canWinkGroup } from "../engine/foldwinkTabs";
+import { encodeMove } from "../engine/moves";
+import { canMend, mendMistake } from "../engine/seam";
+import { helpUsed, warmPartner, abilityAllowed } from "../engine/warmth";
 import { addForegroundDelta, foregroundDelta } from "../timing/foreground";
 import { applyGameResult } from "../../stats/stats";
 import { todayLocal } from "../../utils/date";
@@ -69,7 +72,7 @@ export interface DuelChallengeMetadata {
 // submit before the Result screen takes over. Tuned in the audit top-10
 // recommendation — 550–700 ms felt like the sweet spot between "this
 // lingered" and "why am I still on the game".
-const RESULT_HOLD_MS = 600;
+const RESULT_HOLD_MS = 520;
 
 export interface StoreState {
   screen: AppScreen;
@@ -128,6 +131,8 @@ export interface StoreState {
   openHowToPlay: () => void;
   closeHowToPlay: () => void;
   winkTab: (groupId: string) => void;
+  warmWord: (item: string) => void;
+  mendLastMistake: () => void;
   /** Lifecycle seam: flushes only a live monotonic foreground interval. */
   pauseActiveTiming: () => void;
   /** Starts a new non-persisted monotonic interval after visibility/focus. */
@@ -177,7 +182,7 @@ export interface StoreDeps {
   getPlayerSeed?: () => string | undefined;
   /**
    * Schedule a deferred action. The store uses this to hold the final
-   * painted board visible for ~600 ms after a terminal submit before
+   * painted board visible for ~520 ms after a terminal submit before
    * flipping to the Result screen, so the win/loss climax lands on the
    * grid the player was looking at. Defaults to `setTimeout` in prod;
    * tests pass a fake scheduler that records calls.
@@ -405,6 +410,7 @@ function initialActive(
     countsToStats,
     incorrectGuessSignatures: [],
     winkedGroupId: null,
+    moves: "",
   };
 }
 
@@ -465,7 +471,18 @@ export function createStore(deps: StoreDeps = defaultDeps) {
     newBest: false,
     onboarded: deps.initialOnboarded,
     howToPlayOpen: false,
-    duel: null,
+    // A duel survives a reload together with its unfinished game.
+    duel: deps.initialActive?.challenge
+      ? {
+          puzzleId: deps.initialActive.puzzleId,
+          challengerMistakes: deps.initialActive.challenge.mistakesUsed,
+          challengerTimeSec: 0,
+          challenge: {
+            source: "challenge-v2",
+            creatorResult: deps.initialActive.challenge,
+          },
+        }
+      : null,
 
     startStandard: () => {
       const state = get();
@@ -946,6 +963,7 @@ export function createStore(deps: StoreDeps = defaultDeps) {
         (deps.createAttemptId ?? createAttemptId)(),
         puzzleRef,
       );
+      if (challenge.creatorResult) active.challenge = challenge.creatorResult;
       set({
         screen: "game",
         puzzle,
@@ -1120,6 +1138,8 @@ export function createStore(deps: StoreDeps = defaultDeps) {
           lang: getLangSync(),
         },
       });
+      if (active.moves !== undefined)
+        next = { ...next, moves: active.moves + encodeMove(puzzle, active.selection) };
       const finalized = finalizeIfEnded(next, puzzle, deps.now());
       if (!finalized.ended || !finalized.active.result) {
         set({ active: finalized.active, flash });
@@ -1135,6 +1155,13 @@ export function createStore(deps: StoreDeps = defaultDeps) {
             lineageId: puzzle.id,
             context: active.context ?? (active.mode === "daily" ? "daily" : "practice"),
             result,
+            run: {
+              difficulty: puzzle.difficulty,
+              mistakesUsed: summary.mistakesUsed,
+              groupsFound: finalized.active.solvedGroupIds.length,
+              unaided:
+                (finalized.active.rules?.maxWinks ?? 0) > 0 && !helpUsed(finalized.active),
+            },
             officialLineage: active.context !== "custom" && active.context !== "duel",
           })
         : null;
@@ -1249,7 +1276,7 @@ export function createStore(deps: StoreDeps = defaultDeps) {
         }
       }
 
-      // Two-phase terminal write: keep the board visible for ~600 ms so the
+      // Two-phase terminal write: keep the board visible for ~520 ms so the
       // win/loss climax lands on the fully-painted grid, then flip to the
       // result screen. Stats + progress + summary commit immediately so
       // persistence observers fire on time; only `screen` is deferred.
@@ -1463,6 +1490,7 @@ export function createStore(deps: StoreDeps = defaultDeps) {
     winkTab: (groupId: string) => {
       const { active, puzzle } = get();
       if (!active || !puzzle || active.result) return;
+      if (helpUsed(active)) return;
       if (!canWinkGroup(puzzle, active.solvedGroupIds, active.winkedGroupId, groupId)) return;
       set({
         active: {
@@ -1480,6 +1508,29 @@ export function createStore(deps: StoreDeps = defaultDeps) {
           lang: getLangSync(),
         },
       });
+    },
+
+    // Whether the player owns Warmth is decided by the screen that offers it.
+    warmWord: (item: string) => {
+      const { active, puzzle } = get();
+      if (!active || !puzzle || active.result) return;
+      if (helpUsed(active) || !abilityAllowed(active, puzzle)) return;
+      const partner = warmPartner(puzzle, active.solvedGroupIds, active.selection, item);
+      if (partner === null) return;
+      set({
+        active: {
+          ...active,
+          revision: (active.revision ?? 0) + 1,
+          warmth: { from: item, to: partner },
+        },
+      });
+    },
+
+    // Ownership is decided by the screen here too.
+    mendLastMistake: () => {
+      const { active, puzzle } = get();
+      if (!active || !puzzle || !canMend(active, puzzle)) return;
+      set({ active: mendMistake(active) });
     },
   }));
 }

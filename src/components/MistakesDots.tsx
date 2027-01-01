@@ -9,9 +9,11 @@ interface Props {
    *  visual field as the mistakes strip. Pure CSS, ~900 ms lifetime,
    *  settles to red when the flash clears. */
   oneAwayLast?: boolean;
+  /** A mistake mended with gold: still seen, no longer counted. */
+  mended?: boolean;
 }
 
-export function MistakesDots({ used, oneAwayLast = false }: Props) {
+export function MistakesDots({ used, oneAwayLast = false, mended = false }: Props) {
   const t = useT();
   const dots = Array.from({ length: MAX_MISTAKES });
   const lastConsumedIdx = used - 1;
@@ -23,6 +25,12 @@ export function MistakesDots({ used, oneAwayLast = false }: Props) {
       aria-label={t.game.mistakesAria(used, MAX_MISTAKES)}
     >
       <span className="text-xs uppercase text-muted mr-1">{t.game.mistakesLabel}</span>
+      {mended && (
+        <span
+          className="h-3 w-3 rounded-full border border-[#f2cf7a] bg-[linear-gradient(115deg,#8a4a3c_38%,#f5cf6d_40%_58%,#8a4a3c_60%)] shadow-[0_0_8px_rgba(240,180,70,0.6)]"
+          data-testid="mended-mistake"
+        />
+      )}
       {dots.map((_, i) => {
         const consumed = i < used;
         const amber = consumed && oneAwayLast && i === lastConsumedIdx;
@@ -38,7 +46,7 @@ export function MistakesDots({ used, oneAwayLast = false }: Props) {
                   : `bg-danger shadow-[0_0_8px_rgba(200,70,53,0.7)] ${isLatest ? "fw-dot-pop" : ""}`
                 : isLastRemaining
                   ? "bg-surfaceHi border border-danger/80 shadow-[0_0_6px_rgba(200,70,53,0.5)] animate-pulse"
-                  : "bg-surfaceHi border border-line/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_1px_0_rgba(0,0,0,0.5)]"
+                  : "bg-transparent border-[1.5px] border-muted shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_1px_0_rgba(0,0,0,0.5)]"
             }`}
           />
         );

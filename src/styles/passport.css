@@ -1,0 +1,412 @@
+/* Loaded with the passport itself. */
+
+/* ---------- Passport ---------- */
+
+.fw-passport {
+  max-width: 25rem;
+  padding: 2px 8px 18px;
+  overflow-x: hidden;
+}
+.fw-passport-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 0 14px;
+}
+.fw-passport-tabs [role="tab"] {
+  min-height: 44px;
+  margin-bottom: -4px;
+  padding: 8px 16px 12px;
+  border-radius: 7px 7px 0 0;
+  color: #4a3220;
+  font-weight: 700;
+  font-size: 0.875rem;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.35), transparent 70%),
+    var(--fw-washi) 0 0 / 320px,
+    #dcc798;
+  background-blend-mode: normal, multiply, normal;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.22);
+  transform: translateY(5px);
+  transition: transform 200ms var(--fw-ease-settle);
+}
+.fw-passport-tabs [role="tab"]:hover {
+  transform: translateY(2px);
+}
+.fw-passport-tabs [aria-selected="true"] {
+  z-index: 1;
+  color: #2b1d15;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.6), transparent),
+    var(--fw-washi) 0 0 / 320px,
+    #faf0da;
+  transform: none !important;
+}
+.fw-passport-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 -10px 4px auto;
+  border-radius: 50%;
+  color: var(--theme-text);
+  opacity: 0.8;
+}
+.fw-passport-close:hover {
+  opacity: 1;
+}
+.fw-passport :focus-visible {
+  outline: 2px solid var(--theme-accent-hi);
+  outline-offset: 2px;
+}
+.fw-passport [role="tab"]:focus-visible,
+.fw-booklet :focus-visible {
+  outline-color: var(--theme-accent-depth);
+}
+
+.fw-booklet {
+  position: relative;
+  color: #2b1d15;
+  perspective: 1100px;
+  filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.5));
+}
+/* The cloth cover shows around the pages. */
+.fw-booklet::before {
+  content: "";
+  position: absolute;
+  inset: -5px -6px -8px;
+  border-radius: 9px;
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.18), transparent 40%, rgba(0, 0, 0, 0.35)),
+    var(--fw-felt), var(--theme-accent-depth);
+  background-blend-mode: normal, overlay, normal;
+}
+.fw-page {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(162deg, rgba(255, 255, 255, 0.6), transparent 44%, rgba(120, 84, 40, 0.14)),
+    var(--fw-washi) 0 0 / 320px,
+    #faf0da;
+  background-blend-mode: normal, multiply, normal;
+}
+.fw-page-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 214px;
+  padding: 22px 22px 26px;
+  border-radius: 5px 5px 0 0;
+  transform-origin: 50% 100%;
+  animation: fw-page-open 520ms var(--fw-ease-settle) both;
+}
+/* The gutter: both pages bend into the fold. */
+.fw-page-top::after,
+.fw-page-bottom::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 34px;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgba(92, 58, 22, 0.1) 55%, rgba(60, 34, 10, 0.42));
+}
+.fw-page-bottom {
+  min-height: 190px;
+  padding: 26px 22px 40px;
+  border-radius: 0 0 5px 5px;
+  border-top: 1px solid rgba(60, 34, 10, 0.5);
+}
+.fw-page-bottom::before {
+  inset: 0 0 auto;
+  height: 30px;
+  background: linear-gradient(rgba(60, 34, 10, 0.3), rgba(92, 58, 22, 0.08) 55%, transparent);
+}
+@keyframes fw-page-open {
+  from {
+    transform: rotateX(-82deg);
+    filter: brightness(0.6);
+  }
+}
+
+/* Security print, the way real passports have it. */
+.fw-rosette {
+  position: absolute;
+  right: -62px;
+  top: -34px;
+  width: 270px;
+  fill: none;
+  stroke: var(--theme-accent-depth);
+  stroke-width: 0.36;
+  opacity: 0.34;
+}
+.fw-photo {
+  position: relative;
+  flex: none;
+  width: 134px;
+  height: 162px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 40% 30%, rgba(255, 255, 255, 0.24), transparent 60%),
+    color-mix(in srgb, var(--theme-accent-depth) 42%, #4b3b30);
+  border: 6px solid #fffdf5;
+  box-shadow:
+    0 0 0 1px rgba(60, 34, 10, 0.12),
+    0 4px 10px rgba(60, 34, 10, 0.38);
+  transform: rotate(-2.2deg);
+}
+
+.fw-title-line {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: calc(100% - 84px);
+  min-height: 72px;
+  padding-bottom: 5px;
+  border-bottom: 1.5px solid rgba(92, 58, 22, 0.45);
+  text-align: left;
+}
+.fw-title-line .fw-hand {
+  font-size: 1.65rem;
+  line-height: 1.05;
+}
+.fw-writing {
+  padding: 4px 6px 2px 2px;
+  animation: fw-write 900ms linear 260ms both;
+}
+@keyframes fw-write {
+  from {
+    clip-path: inset(-10px 100% -10px 0);
+  }
+  to {
+    clip-path: inset(-10px -6px -10px 0);
+  }
+}
+/* The chosen pen runs along with the line, then goes back to the tray. */
+.fw-writing-pen {
+  position: absolute;
+  left: 0;
+  bottom: 12px;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  animation: fw-write-pen 1250ms linear both;
+}
+.fw-writing-pen svg {
+  transform-origin: 0 50%;
+  filter: drop-shadow(5px 12px 5px rgba(40, 20, 4, 0.4));
+}
+@keyframes fw-write-pen {
+  0% {
+    opacity: 0;
+    transform: translate(60px, 70px) rotate(-28deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-48deg);
+  }
+  30% {
+    transform: translate(22px, -9px) rotate(-52deg);
+  }
+  40% {
+    transform: translate(50px, 2px) rotate(-47deg);
+  }
+  50% {
+    transform: translate(82px, -10px) rotate(-52deg);
+  }
+  60% {
+    transform: translate(112px, 1px) rotate(-47deg);
+  }
+  70% {
+    transform: translate(144px, -9px) rotate(-52deg);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(180px, 0) rotate(-48deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(230px, 50px) rotate(-30deg);
+  }
+}
+
+.fw-pressed-seal {
+  position: absolute;
+  right: 12px;
+  top: 30px;
+  transform: rotate(9deg);
+  filter: drop-shadow(0 3px 2px rgba(60, 20, 6, 0.45));
+}
+.fw-pressed-seal[data-fresh="true"] {
+  animation: fw-press 460ms cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+@keyframes fw-press {
+  0% {
+    opacity: 0;
+    transform: translateY(-46px) rotate(-6deg) scale(1.5);
+  }
+  45% {
+    opacity: 1;
+    transform: rotate(9deg) scale(0.93, 0.9);
+  }
+  70% {
+    transform: rotate(9deg) scale(1.05);
+  }
+  100% {
+    transform: rotate(9deg);
+  }
+}
+.fw-machine-line {
+  position: absolute;
+  inset: auto 22px 14px;
+  overflow: hidden;
+  color: rgba(43, 29, 21, 0.5);
+  font:
+    600 11px/1 ui-monospace,
+    "Cascadia Mono",
+    Menlo,
+    monospace;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+/* The tray: six seals and four pens, waiting to be picked up. */
+.fw-tray {
+  display: grid;
+  gap: 6px;
+  margin-top: 26px;
+  padding: 10px 12px 8px;
+  border-radius: 12px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.08) 40%, rgba(255, 255, 255, 0.05)),
+    var(--fw-felt), color-mix(in srgb, var(--theme-accent-depth) 34%, #221914);
+  background-blend-mode: normal, overlay, normal;
+  box-shadow:
+    inset 0 5px 12px rgba(0, 0, 0, 0.6),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 5px color-mix(in srgb, var(--theme-surface-hi) 80%, #6b4a2e),
+    0 1px 0 5px rgba(255, 255, 255, 0.16),
+    0 16px 26px rgba(0, 0, 0, 0.5);
+}
+.fw-tray-seals {
+  display: flex;
+  justify-content: space-between;
+}
+.fw-tray-pens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+}
+.fw-tool {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  min-width: 48px;
+  border-radius: 12px;
+  transition: transform 220ms var(--fw-ease-settle);
+}
+.fw-tool svg {
+  filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.55));
+  transition:
+    opacity 220ms,
+    filter 220ms;
+}
+.fw-tray-pens .fw-tool {
+  min-height: 44px;
+}
+.fw-tray-pens .fw-tool:nth-child(odd) svg {
+  transform: rotate(-3deg);
+}
+.fw-tray-pens .fw-tool:nth-child(even) svg {
+  transform: rotate(2deg);
+}
+.fw-tool:hover {
+  transform: translateY(-4px);
+}
+.fw-tool:active {
+  transform: translateY(1px) scale(0.96);
+}
+/* What is in use has left its place in the tray. */
+.fw-tool[aria-pressed="true"] svg {
+  opacity: 0.16;
+  filter: brightness(0);
+}
+
+@media (max-height: 700px) {
+  .fw-page-top {
+    min-height: 176px;
+    padding-block: 14px 18px;
+  }
+  .fw-photo {
+    height: 138px;
+  }
+  .fw-page-bottom {
+    min-height: 164px;
+  }
+  .fw-pressed-seal {
+    top: 18px;
+  }
+  .fw-tray {
+    margin-top: 20px;
+    gap: 4px;
+  }
+}
+/* ---------- Stamp album ---------- */
+
+.fw-album {
+  min-height: 404px;
+  padding: 26px 20px 20px;
+  border-radius: 5px;
+  transform-origin: 50% 0;
+  animation: fw-page-open 520ms var(--fw-ease-settle) both;
+}
+.fw-album-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px 8px;
+  justify-items: center;
+}
+.fw-album-small {
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(92, 58, 22, 0.35);
+}
+.fw-stamp-place {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 100%;
+  transition: transform 240ms var(--fw-ease-settle);
+}
+.fw-stamp-place:nth-child(3n + 1) {
+  rotate: -1.6deg;
+}
+.fw-stamp-place:nth-child(3n) {
+  rotate: 1.3deg;
+}
+.fw-stamp-place[data-earned="true"]:hover,
+.fw-stamp-place[data-open="true"] {
+  transform: translateY(-4px) scale(1.06);
+}
+.fw-album-small .fw-stamp-slot,
+.fw-album-small .fw-stamp {
+  width: min(100%, 38px) !important;
+}
+.fw-stamp-place[data-open="true"] .fw-stamp-slot {
+  border-color: var(--theme-accent-depth);
+}
+.fw-stamp-place:has(.fw-stamp) {
+  filter: drop-shadow(0 3px 3px rgba(60, 34, 10, 0.45));
+}
+.fw-story {
+  display: grid;
+  align-items: center;
+  min-height: 84px;
+  margin-top: 14px;
+  text-align: center;
+}
+.fw-story p {
+  animation: fw-table-in 300ms ease-out both;
+}

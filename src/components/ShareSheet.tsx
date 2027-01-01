@@ -3,10 +3,13 @@ import { DialogShell } from "./DialogShell";
 import { Button } from "./Button";
 import { renderShareCard, type ShareCardOptions } from "../share/shareCard";
 import type { Lang } from "../i18n/strings";
+import { FoldwinkIcon, type FoldwinkIconName } from "./FoldwinkIcon";
 import { trackEvent } from "../analytics/eventLog";
+import { copyText, isUserCancellation, shareText, type ShareOutcome } from "../share/sendLink";
+import { usePostcardFilm } from "./usePostcardFilm";
+import "../styles/share.css";
 
-type ShareAction = "text" | "challenge" | "square" | "story";
-type ShareOutcome = "shared" | "unsupported" | "failed" | "cancelled";
+type ShareAction = "film" | "text" | "challenge" | "square" | "story";
 type Fallback =
   | { kind: "text"; text: string; label: string }
   | { kind: "image"; blob: Blob; filename: string; label: string };
@@ -16,10 +19,10 @@ interface Copy {
   close: string;
   text: string;
   challenge: string;
-  challengeUnavailable: string;
   square: string;
+  film: string;
+  filmSaved: string;
   story: string;
-  preparing: string;
   copied: string;
   downloaded: string;
   failed: string;
@@ -31,79 +34,57 @@ interface Copy {
 
 const COPY: Record<Lang, Copy> = {
   en: {
-    title: "Share Foldwink",
+    title: "Share",
     close: "Close share options",
-    text: "Result text",
-    challenge: "Official challenge link",
-    challengeUnavailable: "Official challenge is unavailable for this legacy puzzle.",
-    square: "Square image (1:1)",
-    story: "Story image (9:16)",
-    preparing: "Preparing image…",
+    text: "Text",
+    challenge: "Challenge",
+    square: "Picture",
+    film: "Film",
+    filmSaved: "Film saved.",
+    story: "Story",
     copied: "Copied.",
     downloaded: "Image downloaded.",
-    failed: "Sharing is unavailable. Use the action below instead.",
+    failed: "Direct sharing is not available here. Take it with you instead:",
     copy: "Copy",
     copyImage: "Copy image",
     download: "Download image",
     preview: "Share image preview",
   },
   ru: {
-    title: "Поделиться Foldwink",
+    title: "Поделиться",
     close: "Закрыть варианты публикации",
-    text: "Текст результата",
-    challenge: "Официальная ссылка-вызов",
-    challengeUnavailable: "Официальная ссылка недоступна для этой старой задачи.",
-    square: "Квадратное изображение (1:1)",
-    story: "Изображение для Stories (9:16)",
-    preparing: "Готовим изображение…",
+    text: "Текст",
+    challenge: "Вызов другу",
+    square: "Картинка",
+    film: "Ролик",
+    filmSaved: "Ролик сохранён.",
+    story: "Сторис",
     copied: "Скопировано.",
-    downloaded: "Изображение скачано.",
-    failed: "Поделиться не удалось. Используйте действие ниже.",
+    downloaded: "Картинка скачана.",
+    failed: "Здесь поделиться напрямую нельзя. Можно забрать вот так:",
     copy: "Копировать",
-    copyImage: "Копировать изображение",
-    download: "Скачать изображение",
+    copyImage: "Копировать",
+    download: "Скачать",
     preview: "Предпросмотр изображения",
   },
   de: {
-    title: "Foldwink teilen",
+    title: "Teilen",
     close: "Teilen-Optionen schließen",
-    text: "Ergebnistext",
-    challenge: "Offizieller Challenge-Link",
-    challengeUnavailable:
-      "Die offizielle Challenge ist für dieses ältere Rätsel nicht verfügbar.",
-    square: "Quadratisches Bild (1:1)",
-    story: "Story-Bild (9:16)",
-    preparing: "Bild wird vorbereitet…",
+    text: "Text",
+    challenge: "Herausfordern",
+    square: "Bild",
+    film: "Film",
+    filmSaved: "Film gespeichert.",
+    story: "Story",
     copied: "Kopiert.",
     downloaded: "Bild heruntergeladen.",
-    failed: "Teilen ist nicht verfügbar. Nutze stattdessen die Aktion unten.",
+    failed: "Direktes Teilen geht hier nicht. So kannst du es mitnehmen:",
     copy: "Kopieren",
     copyImage: "Bild kopieren",
     download: "Bild herunterladen",
     preview: "Vorschau des Share-Bildes",
   },
 };
-
-function isUserCancellation(error: unknown): boolean {
-  if (!error || typeof error !== "object") return false;
-  const value = error as { name?: unknown; message?: unknown };
-  return (
-    value.name === "AbortError" ||
-    (typeof value.message === "string" && /cancel|abort/i.test(value.message))
-  );
-}
-
-async function shareText(text: string, url?: string): Promise<ShareOutcome> {
-  if (typeof navigator === "undefined" || typeof navigator.share !== "function") {
-    return "unsupported";
-  }
-  try {
-    await navigator.share({ text, url });
-    return "shared";
-  } catch (error) {
-    return isUserCancellation(error) ? "cancelled" : "failed";
-  }
-}
 
 async function shareImage(blob: Blob, filename: string, text: string): Promise<ShareOutcome> {
   if (typeof navigator === "undefined" || typeof navigator.share !== "function") {
@@ -118,15 +99,6 @@ async function shareImage(blob: Blob, filename: string, text: string): Promise<S
     return "shared";
   } catch (error) {
     return isUserCancellation(error) ? "cancelled" : "failed";
-  }
-}
-
-async function copyText(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    return false;
   }
 }
 
@@ -160,18 +132,30 @@ function downloadBlob(blob: Blob, filename: string): void {
 export interface ShareSheetProps {
   card: ShareCardOptions;
   challengeUrl?: string;
+  /** What the friend reads next to the link. Gives nothing of the puzzle away. */
+  challengeText?: string;
   lang: Lang;
   onClose: () => void;
   text: string;
 }
 
-export function ShareSheet({ card, challengeUrl, lang, onClose, text }: ShareSheetProps) {
+export function ShareSheet({
+  card,
+  challengeUrl,
+  challengeText,
+  lang,
+  onClose,
+  text,
+}: ShareSheetProps) {
   const [busyAction, setBusyAction] = useState<ShareAction | null>(null);
   const [fallback, setFallback] = useState<Fallback | null>(null);
   const [status, setStatus] = useState<string>("");
   const closeRef = useRef<HTMLButtonElement>(null);
   const outcomeTrackedRef = useRef(false);
+  const firstCard = useRef(card);
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const copy = COPY[lang];
+  const film = usePostcardFilm(card);
   const previewUrl = useMemo(
     () => (fallback?.kind === "image" ? URL.createObjectURL(fallback.blob) : null),
     [fallback],
@@ -181,6 +165,21 @@ export function ShareSheet({ card, challengeUrl, lang, onClose, text }: ShareShe
     if (!previewUrl) return;
     return () => URL.revokeObjectURL(previewUrl);
   }, [previewUrl]);
+
+  // The picture itself is the first thing to see, not a list of formats.
+  useEffect(() => {
+    let url: string | null = null;
+    let alive = true;
+    void renderShareCard({ ...firstCard.current, format: "square" }).then((blob) => {
+      if (!blob || !alive) return;
+      url = URL.createObjectURL(blob);
+      setPhotoUrl(url);
+    });
+    return () => {
+      alive = false;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, []);
 
   function resetActionState(): void {
     setFallback(null);
@@ -228,8 +227,7 @@ export function ShareSheet({ card, challengeUrl, lang, onClose, text }: ShareShe
     if (!challengeUrl) return;
     resetActionState();
     setBusyAction("challenge");
-    const challengeText = `${text}\n${challengeUrl}`;
-    const outcome = await shareText(challengeText, challengeUrl);
+    const outcome = await shareText(challengeText ?? text, challengeUrl);
     reportOutcome(outcome, { kind: "text", text: challengeUrl, label: copy.copy });
     setBusyAction(null);
   }
@@ -247,6 +245,23 @@ export function ShareSheet({ card, challengeUrl, lang, onClose, text }: ShareShe
     const outcome = await shareImage(blob, filename, text);
     reportOutcome(outcome, { kind: "image", blob, filename, label: copy.download });
     setBusyAction(null);
+  }
+
+  async function handleFilm(): Promise<void> {
+    if (!film.blob) return;
+    resetActionState();
+    const filename = film.blob.type.includes("mp4") ? "foldwink.mp4" : "foldwink.webm";
+    setBusyAction("film");
+    const outcome = await shareImage(film.blob, filename, text);
+    setBusyAction(null);
+    if (outcome === "shared" || outcome === "cancelled") {
+      reportOutcome(outcome, { kind: "text", text, label: copy.copy });
+      return;
+    }
+    // Most computers cannot share files: the film is simply handed over.
+    downloadBlob(film.blob, filename);
+    trackShareOutcome("share_completed");
+    setStatus(copy.filmSaved);
   }
 
   async function handleCopy(): Promise<void> {
@@ -269,8 +284,38 @@ export function ShareSheet({ card, challengeUrl, lang, onClose, text }: ShareShe
   }
 
   const isBusy = busyAction !== null;
-  const actionLabel = (action: ShareAction, label: string): string =>
-    busyAction === action ? copy.preparing : label;
+  const actions: {
+    id: ShareAction;
+    icon: FoldwinkIconName;
+    label: string;
+    run: () => void;
+    disabled?: boolean;
+  }[] = [
+    film.state === "none"
+      ? {
+          id: "square",
+          icon: "picture",
+          label: copy.square,
+          run: () => void handleImage("square"),
+        }
+      : {
+          id: "film",
+          icon: "film",
+          label: copy.film,
+          run: () => void handleFilm(),
+          disabled: film.state === "recording",
+        },
+    { id: "story", icon: "phone", label: copy.story, run: () => void handleImage("story") },
+    { id: "text", icon: "text", label: copy.text, run: () => void handleText() },
+  ];
+  if (challengeUrl) {
+    actions.push({
+      id: "challenge",
+      icon: "link",
+      label: copy.challenge,
+      run: () => void handleChallenge(),
+    });
+  }
 
   return (
     <DialogShell
@@ -281,7 +326,7 @@ export function ShareSheet({ card, challengeUrl, lang, onClose, text }: ShareShe
       testId="share-sheet-dialog"
     >
       <div className="flex items-start justify-between gap-3">
-        <h2 id="share-sheet-title" className="text-lg font-bold text-text">
+        <h2 id="share-sheet-title" className="fw-display text-2xl font-bold text-text">
           {copy.title}
         </h2>
         <button
@@ -289,51 +334,48 @@ export function ShareSheet({ card, challengeUrl, lang, onClose, text }: ShareShe
           type="button"
           onClick={closeShareSheet}
           aria-label={copy.close}
-          className="min-h-10 min-w-10 rounded-lg border border-line text-text hover:bg-surfaceHi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="-mr-2 -mt-2 min-h-11 min-w-11 rounded-full text-2xl leading-none text-muted hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           data-testid="share-sheet-close"
         >
           ×
         </button>
       </div>
 
-      <div className="mt-4 grid gap-2">
-        <Button
-          variant="secondary"
-          onClick={handleText}
-          disabled={isBusy}
-          data-testid="share-sheet-action-text"
-        >
-          {actionLabel("text", copy.text)}
-        </Button>
-        <Button
-          variant="secondary"
-          onClick={handleChallenge}
-          disabled={isBusy || !challengeUrl}
-          data-testid="share-sheet-action-challenge"
-        >
-          {actionLabel("challenge", copy.challenge)}
-        </Button>
-        {!challengeUrl && (
-          <p className="text-xs text-muted" data-testid="share-sheet-challenge-unavailable">
-            {copy.challengeUnavailable}
-          </p>
-        )}
-        <Button
-          variant="secondary"
-          onClick={() => handleImage("square")}
-          disabled={isBusy}
-          data-testid="share-sheet-action-square"
-        >
-          {actionLabel("square", copy.square)}
-        </Button>
-        <Button
-          variant="secondary"
-          onClick={() => handleImage("story")}
-          disabled={isBusy}
-          data-testid="share-sheet-action-story"
-        >
-          {actionLabel("story", copy.story)}
-        </Button>
+      {!fallback && (
+        <div className="fw-share-photo" data-film={film.state !== "none"} aria-hidden="true">
+          {film.state === "none" && photoUrl && (
+            <img src={photoUrl} alt="" data-testid="share-sheet-photo" />
+          )}
+          {film.state === "recording" && <canvas ref={film.canvasRef} />}
+          {film.url && (
+            <video
+              src={film.url}
+              autoPlay
+              loop
+              muted
+              playsInline
+              data-testid="share-sheet-film"
+            />
+          )}
+        </div>
+      )}
+
+      <div className="fw-share-actions">
+        {actions.map(({ id, icon, label, run, disabled }) => (
+          <button
+            key={id}
+            type="button"
+            onClick={run}
+            disabled={isBusy || disabled}
+            data-busy={busyAction === id || (id === "film" && film.state === "recording")}
+            data-testid={`share-sheet-action-${id}`}
+          >
+            <span aria-hidden="true">
+              <FoldwinkIcon name={icon} size={24} />
+            </span>
+            {label}
+          </button>
+        ))}
       </div>
 
       <div className="mt-3" aria-live="polite" data-testid="share-sheet-status">

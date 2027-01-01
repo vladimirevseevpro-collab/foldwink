@@ -139,7 +139,7 @@ export const PALIMPSEST_RU: PalimpsestPuzzle = {
       },
       {
         id: "ru_obs_2",
-        label: "Хищные птицы",
+        label: "Птицы",
         revealHint: "ПТИЦЫ",
         items: ["БЕРКУТ", "СОКОЛ", "КОРШУН", "ТЕТЕРЕВ"],
       },
@@ -281,10 +281,15 @@ export function getPalimpsestPuzzle(lang: string): PalimpsestPuzzle {
   return PALIMPSEST_EN;
 }
 
-export function findMatchingPalimpsestGroup(
+interface BoardGroup {
+  items: readonly string[];
+}
+
+/** Works for every boss board, whatever else its groups carry. */
+export function findMatchingPalimpsestGroup<Group extends BoardGroup>(
   selection: readonly string[],
-  layer: PalimpsestLayer,
-): PalimpsestGroup | null {
+  layer: { groups: readonly Group[] },
+): Group | null {
   if (selection.length !== 4) return null;
   const sorted = [...selection].sort();
   for (const group of layer.groups) {
@@ -298,7 +303,7 @@ export function findMatchingPalimpsestGroup(
 
 export function isPalimpsestOneAway(
   selection: readonly string[],
-  layer: PalimpsestLayer,
+  layer: { groups: readonly BoardGroup[] },
 ): boolean {
   if (selection.length !== 4) return false;
   const selSet = new Set(selection);

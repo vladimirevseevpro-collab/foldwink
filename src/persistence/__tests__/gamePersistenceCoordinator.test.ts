@@ -152,6 +152,7 @@ describe("GamePersistenceCoordinator", () => {
       lineageId: puzzle.id,
       context: "practice",
       result: "win",
+      run: { difficulty: "easy", mistakesUsed: 0, groupsFound: 4, unaided: false },
     });
     expect(
       coordinator.finalize({
@@ -196,7 +197,7 @@ describe("GamePersistenceCoordinator", () => {
     expect(repository.state.pendingResultAttemptId).toBe("attempt-1");
     expect(repository.state.stats.gamesPlayed).toBe(1);
     expect(repository.state.standardProgress.selectionSequence).toBe(1);
-    expect(repository.state.archivistProfile.xp).toBe(80);
+    expect(repository.state.archivistProfile.xp).toBe(100);
     expect(repository.state.archivistProfile.consumedRewardKeys).toEqual([
       "unique-solve:en:puzzle-1",
     ]);
@@ -276,7 +277,38 @@ describe("GamePersistenceCoordinator", () => {
     });
   });
 
-  it("resumes an exact Palimpsest layer after reload and clears it with one cosmetic stamp", async () => {
+  it("resumes the owl's night after reload and pays the first victory once", async () => {
+    const repository = new MemoryRepository();
+    const saved = {
+      nightId: "owl_en_01",
+      language: "en" as const,
+      round: 2,
+      order: palimpsestSession().order,
+      selection: [],
+      solvedGroupIds: ["en_owl_3_1"],
+      mistakesUsed: 3,
+      savedAt: 5,
+    };
+    const firstTab = new GamePersistenceCoordinator(repository, repository.state);
+    expect(firstTab.saveOwl(saved)).toBe(true);
+    await firstTab.flush();
+
+    const reloaded = new GamePersistenceCoordinator(repository, repository.state);
+    expect(reloaded.owlSession("en", "owl_en_01")).toEqual(saved);
+    const before = repository.state.archivistProfile.xp;
+    expect(reloaded.completeOwl("en", "owl_en_01")).toBe(true);
+    await expect(reloaded.flush()).resolves.toBe(true);
+    expect(repository.state.owlSession).toBeNull();
+    expect(repository.state.archivistProfile.xp).toBe(before + 300);
+
+    // A later night is played for its own sake.
+    reloaded.saveOwl({ ...saved, savedAt: 6 });
+    expect(reloaded.completeOwl("en", "owl_en_01")).toBe(false);
+    await reloaded.flush();
+    expect(repository.state.archivistProfile.xp).toBe(before + 300);
+  });
+
+  it("resumes an exact Palimpsest layer after reload and clears it with one stamp and one boss reward", async () => {
     const repository = new MemoryRepository();
     const firstTab = new GamePersistenceCoordinator(repository, repository.state);
     const saved = palimpsestSession();
@@ -294,7 +326,7 @@ describe("GamePersistenceCoordinator", () => {
 
     expect(repository.state.palimpsestSession).toBeNull();
     expect(repository.state.archivistProfile.collectedStampIds).toContain("stamp_palimpsest");
-    expect(repository.state.archivistProfile.xp).toBe(before.xp);
+    expect(repository.state.archivistProfile.xp).toBe(before.xp + 300);
     expect(repository.state.archivistProfile.ink).toBe(before.ink);
     expect(repository.state.archivistProfile.wax).toBe(before.wax);
 
