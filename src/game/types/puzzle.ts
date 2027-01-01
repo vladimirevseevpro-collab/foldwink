@@ -17,6 +17,12 @@ export interface PuzzleMeta {
   categoryType?: "classification" | "wordplay" | "attribute" | "thematic" | "mixed";
   /** Editorial notes on the false-trail design, if any. Free text. */
   falseTrail?: string;
+  /**
+   * Designed false links: item -> ids of the OTHER groups it could also join.
+   * `curatedBoards.test.ts` counts every partition these links allow and
+   * requires exactly one. Authoring data only; never shipped to the player.
+   */
+  alsoFits?: Record<string, string[]>;
   /** Explicit word-play flag — even for borderline attribute/wordplay mediums. */
   wordplay?: boolean;
   /** Editor's assessment of fairness risk, 0–3 (0 = safe, 3 = fragile). */

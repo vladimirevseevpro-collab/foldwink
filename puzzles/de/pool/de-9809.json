@@ -1,0 +1,74 @@
+{
+  "id": "de-9809",
+  "title": "Mit fremden Federn",
+  "difficulty": "medium",
+  "editorialSummary": "Fingerhut, Rittersporn und Schneeglöckchen klingen nach Nähkorb, Burg und Winter, blühen aber alle.",
+  "meta": {
+    "theme": "nature",
+    "categoryType": "mixed",
+    "wordplay": false,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Fingerhut": [
+        "g2"
+      ],
+      "Rittersporn": [
+        "g3"
+      ],
+      "Schneeglöckchen": [
+        "g4"
+      ],
+      "Handschuhe": [
+        "g3"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Blumen",
+      "revealHint": "BLUMEN",
+      "items": [
+        "Fingerhut",
+        "Rittersporn",
+        "Schneeglöckchen",
+        "Löwenzahn"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Im Nähkorb",
+      "revealHint": "NÄHEN",
+      "items": [
+        "Faden",
+        "Nadel",
+        "Maßband",
+        "Knopf"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Im Mittelalter",
+      "revealHint": "RITTER",
+      "items": [
+        "Rüstung",
+        "Schwert",
+        "Turnier",
+        "Burgfräulein"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Im Winter",
+      "revealHint": "WINTER",
+      "items": [
+        "Schlitten",
+        "Eiszapfen",
+        "Skier",
+        "Handschuhe"
+      ]
+    }
+  ]
+}

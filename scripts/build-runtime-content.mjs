@@ -197,9 +197,14 @@ async function makeLanguage(language) {
     return { ref, puzzle: entry.puzzle };
   });
   const releasedIds = new Set(releaseRefs.map((ref) => ref.puzzleId));
-  const archivePuzzles = interleaveByDifficulty(
-    allPuzzles.filter((entry) => !releasedIds.has(entry.puzzle.id)),
-  );
+  // Practice prefers reviewed boards, but only among chunks already fetched.
+  // Put the reviewed ones first so players meet them before the wider archive.
+  const archiveEntries = allPuzzles.filter((entry) => !releasedIds.has(entry.puzzle.id));
+  const isReady = (entry) => readyById.has(entry.puzzle.id);
+  const archivePuzzles = [
+    ...interleaveByDifficulty(archiveEntries.filter(isReady)),
+    ...interleaveByDifficulty(archiveEntries.filter((entry) => !isReady(entry))),
+  ];
   assert(bootPuzzles.length === 30, `${language} boot payload must contain the 30 released boards`);
   assert(
     archivePuzzles.length === allPuzzles.length - bootPuzzles.length,

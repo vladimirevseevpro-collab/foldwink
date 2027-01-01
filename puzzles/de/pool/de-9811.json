@@ -1,0 +1,71 @@
+{
+  "id": "de-9811",
+  "title": "Kreuz und quer",
+  "difficulty": "medium",
+  "editorialSummary": "Das Kreuz ist eine Kartenfarbe, die Pause gehört zur Schule, und der Schlüssel macht Musik.",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": false,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Kreuz": [
+        "g3"
+      ],
+      "Pause": [
+        "g3"
+      ],
+      "Schlüssel": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Kartenfarben",
+      "revealHint": "KARTEN",
+      "items": [
+        "Kreuz",
+        "Pik",
+        "Herz",
+        "Karo"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "In der Schule",
+      "revealHint": "SCHULE",
+      "items": [
+        "Pause",
+        "Zeugnis",
+        "Tafel",
+        "Stundenplan"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "In der Notenschrift",
+      "revealHint": "NOTEN",
+      "items": [
+        "Schlüssel",
+        "Takt",
+        "Vorzeichen",
+        "Notenlinie"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "In der Handtasche",
+      "revealHint": "TASCHE",
+      "items": [
+        "Puderdose",
+        "Geldbeutel",
+        "Taschentuch",
+        "Lippenstift"
+      ]
+    }
+  ]
+}

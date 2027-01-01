@@ -1,0 +1,67 @@
+{
+  "id": "puzzle-9820",
+  "title": "Having It Both Ways",
+  "difficulty": "hard",
+  "editorialSummary": "Left can mean gone or still here, and to dust can mean to remove dust or to sprinkle it.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 2,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Left": [
+        "g2"
+      ],
+      "Bolt": [
+        "g3"
+      ],
+      "Screen": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Their own opposite",
+      "items": [
+        "Left",
+        "Bolt",
+        "Screen",
+        "Dust"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Directions",
+      "items": [
+        "Right",
+        "Up",
+        "Forwards",
+        "Down"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Parts of a door",
+      "items": [
+        "Hinge",
+        "Handle",
+        "Letterbox",
+        "Knocker"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "At the cinema",
+      "items": [
+        "Popcorn",
+        "Ticket",
+        "Usher",
+        "Projector"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "puzzle-9815",
+  "title": "Headliners",
+  "difficulty": "hard",
+  "editorialSummary": "Carpet, Beetroot and Ratio open with a carp, a bee and a rat.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Carpet": [
+        "g2"
+      ],
+      "Beetroot": [
+        "g3"
+      ],
+      "Ratio": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Start with an animal",
+      "items": [
+        "Carpet",
+        "Beetroot",
+        "Ratio",
+        "Antique"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Floor coverings",
+      "items": [
+        "Rug",
+        "Tiles",
+        "Laminate",
+        "Parquet"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Vegetables",
+      "items": [
+        "Turnip",
+        "Leek",
+        "Radish",
+        "Celery"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Maths lesson",
+      "items": [
+        "Fraction",
+        "Decimal",
+        "Percentage",
+        "Equation"
+      ]
+    }
+  ]
+}

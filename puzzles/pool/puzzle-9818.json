@@ -1,0 +1,67 @@
+{
+  "id": "puzzle-9818",
+  "title": "Said Out Loud",
+  "difficulty": "hard",
+  "editorialSummary": "Whales, Grease and Chilly become places the moment you say them.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Whales": [
+        "g2"
+      ],
+      "Grease": [
+        "g3"
+      ],
+      "Chilly": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Sound like a place",
+      "items": [
+        "Whales",
+        "Grease",
+        "Chilly",
+        "Roam"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Sea mammals",
+      "items": [
+        "Seals",
+        "Dolphins",
+        "Porpoises",
+        "Walruses"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Stage musicals",
+      "items": [
+        "Cats",
+        "Evita",
+        "Hairspray",
+        "Wicked"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Rather cold",
+      "items": [
+        "Frosty",
+        "Nippy",
+        "Icy",
+        "Wintry"
+      ]
+    }
+  ]
+}

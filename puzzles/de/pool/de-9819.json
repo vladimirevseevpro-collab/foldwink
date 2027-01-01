@@ -1,0 +1,67 @@
+{
+  "id": "de-9819",
+  "title": "Spiel, Satz und Sieg",
+  "difficulty": "hard",
+  "editorialSummary": "Der Absatz bleibt am Schuh, der Satz im Text, und so bleibt dem Tennis der Aufschlag.",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": false,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Absatz": [
+        "g2"
+      ],
+      "Satz": [
+        "g3"
+      ],
+      "Aufschlag": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Teile eines Schuhs",
+      "items": [
+        "Absatz",
+        "Sohle",
+        "Zunge",
+        "Schnürsenkel"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "In einem Buch",
+      "items": [
+        "Satz",
+        "Kapitel",
+        "Zeile",
+        "Überschrift"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Beim Tennis",
+      "items": [
+        "Aufschlag",
+        "Netz",
+        "Schläger",
+        "Ballwechsel"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Kommt obendrauf",
+      "items": [
+        "Zuschlag",
+        "Aufpreis",
+        "Gebühr",
+        "Trinkgeld"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "puzzle-9805",
+  "title": "Home Ground",
+  "difficulty": "medium",
+  "editorialSummary": "Court, Ring and Course look legal, glittering and edible before they look sporty.",
+  "meta": {
+    "theme": "sport",
+    "categoryType": "mixed",
+    "wordplay": false,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Court": [
+        "g2"
+      ],
+      "Ring": [
+        "g3"
+      ],
+      "Course": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Where sport is played",
+      "revealHint": "VENUE",
+      "items": [
+        "Pitch",
+        "Court",
+        "Ring",
+        "Course"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "In a trial",
+      "revealHint": "LAW",
+      "items": [
+        "Judge",
+        "Jury",
+        "Witness",
+        "Verdict"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Jewellery",
+      "revealHint": "SPARKLE",
+      "items": [
+        "Necklace",
+        "Bracelet",
+        "Brooch",
+        "Pendant"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "On a menu",
+      "revealHint": "MENU",
+      "items": [
+        "Starter",
+        "Side Dish",
+        "Dessert",
+        "Main"
+      ]
+    }
+  ]
+}

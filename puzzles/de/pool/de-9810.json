@@ -1,0 +1,71 @@
+{
+  "id": "de-9810",
+  "title": "Von hinten",
+  "difficulty": "medium",
+  "editorialSummary": "Buch, Messer und Berg gehören in andere Gruppen, aber wie die Hand haben sie einen Rücken.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Buch": [
+        "g2"
+      ],
+      "Messer": [
+        "g3"
+      ],
+      "Berg": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Hat einen Rücken",
+      "revealHint": "RÜCKEN",
+      "items": [
+        "Buch",
+        "Messer",
+        "Berg",
+        "Hand"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "In der Bibliothek",
+      "revealHint": "LESEN",
+      "items": [
+        "Regal",
+        "Ausleihe",
+        "Leihfrist",
+        "Leseecke"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Auf dem gedeckten Tisch",
+      "revealHint": "TISCH",
+      "items": [
+        "Salzstreuer",
+        "Kerzenständer",
+        "Teller",
+        "Serviette"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "In der Landschaft",
+      "revealHint": "NATUR",
+      "items": [
+        "Tal",
+        "See",
+        "Wald",
+        "Wiese"
+      ]
+    }
+  ]
+}

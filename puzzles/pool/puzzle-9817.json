@@ -1,0 +1,67 @@
+{
+  "id": "puzzle-9817",
+  "title": "Blank Sheet",
+  "difficulty": "hard",
+  "editorialSummary": "Wall, Sand and News each have company until you add one word to them.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Wall": [
+        "g2"
+      ],
+      "Sand": [
+        "g3"
+      ],
+      "News": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Add PAPER",
+      "items": [
+        "Wall",
+        "Sand",
+        "News",
+        "Rice"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "They mark a boundary",
+      "items": [
+        "Fence",
+        "Hedge",
+        "Railing",
+        "Barrier"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "At the beach",
+      "items": [
+        "Deckchair",
+        "Bucket",
+        "Sunshade",
+        "Shells"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "On television",
+      "items": [
+        "Sitcom",
+        "Quiz Show",
+        "Documentary",
+        "Soap Opera"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "puzzle-9807",
+  "title": "Not an Artist",
+  "difficulty": "medium",
+  "editorialSummary": "Curtains, Sword and Bath belong to a window, a knight and a bathroom, yet all of them are drawn.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Curtains": [
+        "g2"
+      ],
+      "Sword": [
+        "g3"
+      ],
+      "Bath": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Drawn without a pencil",
+      "revealHint": "DRAW",
+      "items": [
+        "Curtains",
+        "Sword",
+        "Bath",
+        "Breath"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Parts of a window",
+      "revealHint": "WINDOW",
+      "items": [
+        "Pane",
+        "Sill",
+        "Frame",
+        "Glazing"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Worn or carried by a knight",
+      "revealHint": "KNIGHT",
+      "items": [
+        "Helmet",
+        "Shield",
+        "Armour",
+        "Banner"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "In the bathroom",
+      "revealHint": "WASH",
+      "items": [
+        "Shower",
+        "Sink",
+        "Toilet",
+        "Towel Rail"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "de-9814",
+  "title": "Da kannst du drauf zählen",
+  "difficulty": "hard",
+  "editorialSummary": "Klavier, Wachtel, Nacht und Zweifel verstecken vier, acht, acht und zwei.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Klavier": [
+        "g2"
+      ],
+      "Wachtel": [
+        "g3"
+      ],
+      "Nacht": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Enthält eine Zahl",
+      "items": [
+        "Klavier",
+        "Wachtel",
+        "Nacht",
+        "Zweifel"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Musikinstrumente",
+      "items": [
+        "Geige",
+        "Flöte",
+        "Harfe",
+        "Trompete"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Vögel",
+      "items": [
+        "Amsel",
+        "Specht",
+        "Meise",
+        "Fasan"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Tageszeiten",
+      "items": [
+        "Morgen",
+        "Mittag",
+        "Abend",
+        "Vormittag"
+      ]
+    }
+  ]
+}

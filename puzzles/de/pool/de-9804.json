@@ -1,0 +1,71 @@
+{
+  "id": "de-9804",
+  "title": "Gut im Griff",
+  "difficulty": "medium",
+  "editorialSummary": "Pfanne, Kirsche und Besen kommen aus Küche, Obstkorb und Putzschrank, doch alle haben einen Stiel.",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": false,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Pfanne": [
+        "g2"
+      ],
+      "Kirsche": [
+        "g3"
+      ],
+      "Besen": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Hat einen Stiel",
+      "revealHint": "STIEL",
+      "items": [
+        "Pfanne",
+        "Kirsche",
+        "Besen",
+        "Weinglas"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "In der Küche",
+      "revealHint": "KÜCHE",
+      "items": [
+        "Reibe",
+        "Nudelholz",
+        "Messbecher",
+        "Schneidebrett"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Obst",
+      "revealHint": "OBST",
+      "items": [
+        "Pfirsich",
+        "Orange",
+        "Kiwi",
+        "Zitrone"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Zum Putzen",
+      "revealHint": "PUTZEN",
+      "items": [
+        "Eimer",
+        "Lappen",
+        "Schwamm",
+        "Staubsauger"
+      ]
+    }
+  ]
+}

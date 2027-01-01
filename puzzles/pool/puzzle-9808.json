@@ -1,0 +1,71 @@
+{
+  "id": "puzzle-9808",
+  "title": "House of Cards",
+  "difficulty": "medium",
+  "editorialSummary": "Palm must be a hand, so Ash must be a tree, so Poker must stay by the fire.",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": false,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Palm": [
+        "g2"
+      ],
+      "Ash": [
+        "g3"
+      ],
+      "Poker": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Parts of a hand",
+      "revealHint": "HAND",
+      "items": [
+        "Palm",
+        "Thumb",
+        "Knuckle",
+        "Fingernail"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Trees",
+      "revealHint": "TREES",
+      "items": [
+        "Ash",
+        "Oak",
+        "Elm",
+        "Birch"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "By the fireplace",
+      "revealHint": "HEARTH",
+      "items": [
+        "Poker",
+        "Log",
+        "Grate",
+        "Ember"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Card games",
+      "revealHint": "CARDS",
+      "items": [
+        "Bridge",
+        "Snap",
+        "Rummy",
+        "Whist"
+      ]
+    }
+  ]
+}

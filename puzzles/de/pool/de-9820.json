@@ -1,0 +1,67 @@
+{
+  "id": "de-9820",
+  "title": "Das gönnen wir uns",
+  "difficulty": "hard",
+  "editorialSummary": "Käse, Sand und Marmor landen nicht auf dem Brot, am Strand oder im Steinbruch, sondern im Ofen.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Käse": [
+        "g2"
+      ],
+      "Sand": [
+        "g3"
+      ],
+      "Marmor": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Mit KUCHEN dahinter",
+      "items": [
+        "Käse",
+        "Sand",
+        "Marmor",
+        "Baum"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Aufs Brot",
+      "items": [
+        "Wurst",
+        "Salami",
+        "Marmelade",
+        "Nussnougatcreme"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Am Strand",
+      "items": [
+        "Muscheln",
+        "Wellen",
+        "Strandkorb",
+        "Dünen"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Gesteine",
+      "items": [
+        "Granit",
+        "Schiefer",
+        "Basalt",
+        "Kalkstein"
+      ]
+    }
+  ]
+}

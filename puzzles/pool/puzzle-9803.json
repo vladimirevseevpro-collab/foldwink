@@ -1,0 +1,71 @@
+{
+  "id": "puzzle-9803",
+  "title": "Tough Nut",
+  "difficulty": "medium",
+  "editorialSummary": "Egg, Code and Joke each have an obvious home, yet all of them get cracked.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Egg": [
+        "g2"
+      ],
+      "Code": [
+        "g3"
+      ],
+      "Joke": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Things you crack",
+      "revealHint": "CRACK",
+      "items": [
+        "Egg",
+        "Code",
+        "Joke",
+        "Whip"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "On the breakfast table",
+      "revealHint": "MORNING",
+      "items": [
+        "Bacon",
+        "Toast",
+        "Cereal",
+        "Porridge"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Programmer's vocabulary",
+      "revealHint": "CODING",
+      "items": [
+        "Bug",
+        "Loop",
+        "Variable",
+        "Compiler"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Kinds of comedy",
+      "revealHint": "COMEDY",
+      "items": [
+        "Sketch",
+        "Satire",
+        "Farce",
+        "Parody"
+      ]
+    }
+  ]
+}

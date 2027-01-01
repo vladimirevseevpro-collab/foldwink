@@ -1,0 +1,67 @@
+{
+  "id": "puzzle-9814",
+  "title": "Left Unsaid",
+  "difficulty": "hard",
+  "editorialSummary": "Knight, Gnome and Wrist leave chess, the garden and the arm because of a letter nobody says.",
+  "meta": {
+    "theme": "wordplay",
+    "categoryType": "wordplay",
+    "wordplay": true,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Knight": [
+        "g2"
+      ],
+      "Gnome": [
+        "g3"
+      ],
+      "Wrist": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Silent first letter",
+      "items": [
+        "Knight",
+        "Gnome",
+        "Wrist",
+        "Psalm"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Chess pieces",
+      "items": [
+        "Pawn",
+        "Bishop",
+        "Rook",
+        "Queen"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "In a front garden",
+      "items": [
+        "Birdbath",
+        "Lawn",
+        "Flower Bed",
+        "Hedge"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Parts of the arm",
+      "items": [
+        "Elbow",
+        "Biceps",
+        "Forearm",
+        "Funny Bone"
+      ]
+    }
+  ]
+}

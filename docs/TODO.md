@@ -260,6 +260,8 @@
 - [x] batch-13+14 -> 437 -> 487
 - [x] batch-15 -> 487 -> 499 (2026-04-18)
 - [x] More hard puzzles - target 50 exceeded: 100 Hard boards per language since the 2026-10-10 batch 96
+- [x] 60 curated boards with declared false links, 20 per language (2027-01-01, `docs/reports/FOLDWINK_CURATED_BOARDS_2027-01-01.md`)
+- [ ] Playtest the curated boards with real people; `playtest` is still `null` on all of them
 - [ ] Editorial report per batch under `docs/reports/` (deferred - fast-track mode)
 
 ### Retention (1.1 candidates)

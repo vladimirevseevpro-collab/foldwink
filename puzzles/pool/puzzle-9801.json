@@ -1,0 +1,71 @@
+{
+  "id": "puzzle-9801",
+  "title": "Flow Chart",
+  "difficulty": "medium",
+  "editorialSummary": "Mouth, Bed and Delta hide among the face, the bedroom and the Greek alphabet; Basin gives the river away.",
+  "meta": {
+    "theme": "nature",
+    "categoryType": "mixed",
+    "wordplay": false,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Mouth": [
+        "g2"
+      ],
+      "Bed": [
+        "g3"
+      ],
+      "Delta": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Parts of a river",
+      "revealHint": "RIVER",
+      "items": [
+        "Mouth",
+        "Bed",
+        "Delta",
+        "Basin"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Parts of a face",
+      "revealHint": "FACE",
+      "items": [
+        "Chin",
+        "Cheek",
+        "Nose",
+        "Brow"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Found in a bedroom",
+      "revealHint": "SLEEP",
+      "items": [
+        "Pillow",
+        "Lamp",
+        "Wardrobe",
+        "Duvet"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Greek letters",
+      "revealHint": "GREEK",
+      "items": [
+        "Alpha",
+        "Gamma",
+        "Omega",
+        "Sigma"
+      ]
+    }
+  ]
+}

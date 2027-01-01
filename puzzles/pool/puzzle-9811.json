@@ -1,0 +1,71 @@
+{
+  "id": "puzzle-9811",
+  "title": "Fish Out of Water",
+  "difficulty": "medium",
+  "editorialSummary": "Bass has to sing, so Sole has to swim, so Tongue has to go in the shoe.",
+  "meta": {
+    "theme": "everyday",
+    "categoryType": "mixed",
+    "wordplay": false,
+    "fairnessRisk": 1,
+    "batch": "curated-2027-01",
+    "status": "approved",
+    "alsoFits": {
+      "Bass": [
+        "g2"
+      ],
+      "Sole": [
+        "g3"
+      ],
+      "Tongue": [
+        "g4"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Singing voices",
+      "revealHint": "VOICE",
+      "items": [
+        "Bass",
+        "Tenor",
+        "Alto",
+        "Soprano"
+      ]
+    },
+    {
+      "id": "g2",
+      "label": "Fish",
+      "revealHint": "FISH",
+      "items": [
+        "Sole",
+        "Perch",
+        "Pike",
+        "Trout"
+      ]
+    },
+    {
+      "id": "g3",
+      "label": "Parts of a shoe",
+      "revealHint": "SHOE",
+      "items": [
+        "Tongue",
+        "Heel",
+        "Lace",
+        "Toecap"
+      ]
+    },
+    {
+      "id": "g4",
+      "label": "Inside the mouth",
+      "revealHint": "MOUTH",
+      "items": [
+        "Teeth",
+        "Gums",
+        "Palate",
+        "Tonsils"
+      ]
+    }
+  ]
+}
