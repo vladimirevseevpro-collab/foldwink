@@ -1,0 +1,546 @@
+{
+  "language": "ru",
+  "scheduleVersion": "daily-2027-02-11-2027-04-11-v1",
+  "entries": [
+    {
+      "entryId": "daily-ru-2027-02-11-v1",
+      "date": "2027-02-11",
+      "language": "ru",
+      "puzzleId": "ru-0129",
+      "lineageId": "ru-0129",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-12-v1",
+      "date": "2027-02-12",
+      "language": "ru",
+      "puzzleId": "ru-0132",
+      "lineageId": "ru-0132",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-13-v1",
+      "date": "2027-02-13",
+      "language": "ru",
+      "puzzleId": "ru-0136",
+      "lineageId": "ru-0136",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-14-v1",
+      "date": "2027-02-14",
+      "language": "ru",
+      "puzzleId": "ru-0141",
+      "lineageId": "ru-0141",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-15-v1",
+      "date": "2027-02-15",
+      "language": "ru",
+      "puzzleId": "ru-0143",
+      "lineageId": "ru-0143",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-16-v1",
+      "date": "2027-02-16",
+      "language": "ru",
+      "puzzleId": "ru-0144",
+      "lineageId": "ru-0144",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-17-v1",
+      "date": "2027-02-17",
+      "language": "ru",
+      "puzzleId": "ru-0146",
+      "lineageId": "ru-0146",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-18-v1",
+      "date": "2027-02-18",
+      "language": "ru",
+      "puzzleId": "ru-0147",
+      "lineageId": "ru-0147",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-19-v1",
+      "date": "2027-02-19",
+      "language": "ru",
+      "puzzleId": "ru-0150",
+      "lineageId": "ru-0150",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-20-v1",
+      "date": "2027-02-20",
+      "language": "ru",
+      "puzzleId": "ru-0153",
+      "lineageId": "ru-0153",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-21-v1",
+      "date": "2027-02-21",
+      "language": "ru",
+      "puzzleId": "ru-0158",
+      "lineageId": "ru-0158",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-22-v1",
+      "date": "2027-02-22",
+      "language": "ru",
+      "puzzleId": "ru-0159",
+      "lineageId": "ru-0159",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-23-v1",
+      "date": "2027-02-23",
+      "language": "ru",
+      "puzzleId": "ru-0161",
+      "lineageId": "ru-0161",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-24-v1",
+      "date": "2027-02-24",
+      "language": "ru",
+      "puzzleId": "ru-0162",
+      "lineageId": "ru-0162",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-25-v1",
+      "date": "2027-02-25",
+      "language": "ru",
+      "puzzleId": "ru-0218",
+      "lineageId": "ru-0218",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-26-v1",
+      "date": "2027-02-26",
+      "language": "ru",
+      "puzzleId": "ru-0221",
+      "lineageId": "ru-0221",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-27-v1",
+      "date": "2027-02-27",
+      "language": "ru",
+      "puzzleId": "ru-0222",
+      "lineageId": "ru-0222",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-02-28-v1",
+      "date": "2027-02-28",
+      "language": "ru",
+      "puzzleId": "ru-0235",
+      "lineageId": "ru-0235",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-01-v1",
+      "date": "2027-03-01",
+      "language": "ru",
+      "puzzleId": "ru-0163",
+      "lineageId": "ru-0163",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-02-v1",
+      "date": "2027-03-02",
+      "language": "ru",
+      "puzzleId": "ru-0236",
+      "lineageId": "ru-0236",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-03-v1",
+      "date": "2027-03-03",
+      "language": "ru",
+      "puzzleId": "ru-0242",
+      "lineageId": "ru-0242",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-04-v1",
+      "date": "2027-03-04",
+      "language": "ru",
+      "puzzleId": "ru-0164",
+      "lineageId": "ru-0164",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-05-v1",
+      "date": "2027-03-05",
+      "language": "ru",
+      "puzzleId": "ru-0165",
+      "lineageId": "ru-0165",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-06-v1",
+      "date": "2027-03-06",
+      "language": "ru",
+      "puzzleId": "ru-0167",
+      "lineageId": "ru-0167",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-07-v1",
+      "date": "2027-03-07",
+      "language": "ru",
+      "puzzleId": "ru-0170",
+      "lineageId": "ru-0170",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-08-v1",
+      "date": "2027-03-08",
+      "language": "ru",
+      "puzzleId": "ru-0171",
+      "lineageId": "ru-0171",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-09-v1",
+      "date": "2027-03-09",
+      "language": "ru",
+      "puzzleId": "ru-0173",
+      "lineageId": "ru-0173",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-10-v1",
+      "date": "2027-03-10",
+      "language": "ru",
+      "puzzleId": "ru-0174",
+      "lineageId": "ru-0174",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-11-v1",
+      "date": "2027-03-11",
+      "language": "ru",
+      "puzzleId": "ru-0176",
+      "lineageId": "ru-0176",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-12-v1",
+      "date": "2027-03-12",
+      "language": "ru",
+      "puzzleId": "ru-0178",
+      "lineageId": "ru-0178",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-13-v1",
+      "date": "2027-03-13",
+      "language": "ru",
+      "puzzleId": "ru-0169",
+      "lineageId": "ru-0169",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-14-v1",
+      "date": "2027-03-14",
+      "language": "ru",
+      "puzzleId": "ru-0181",
+      "lineageId": "ru-0181",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-15-v1",
+      "date": "2027-03-15",
+      "language": "ru",
+      "puzzleId": "ru-0182",
+      "lineageId": "ru-0182",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-16-v1",
+      "date": "2027-03-16",
+      "language": "ru",
+      "puzzleId": "ru-0183",
+      "lineageId": "ru-0183",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-17-v1",
+      "date": "2027-03-17",
+      "language": "ru",
+      "puzzleId": "ru-0184",
+      "lineageId": "ru-0184",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-18-v1",
+      "date": "2027-03-18",
+      "language": "ru",
+      "puzzleId": "ru-0187",
+      "lineageId": "ru-0187",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-19-v1",
+      "date": "2027-03-19",
+      "language": "ru",
+      "puzzleId": "ru-0188",
+      "lineageId": "ru-0188",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-20-v1",
+      "date": "2027-03-20",
+      "language": "ru",
+      "puzzleId": "ru-0194",
+      "lineageId": "ru-0194",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-21-v1",
+      "date": "2027-03-21",
+      "language": "ru",
+      "puzzleId": "ru-0195",
+      "lineageId": "ru-0195",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-22-v1",
+      "date": "2027-03-22",
+      "language": "ru",
+      "puzzleId": "ru-0197",
+      "lineageId": "ru-0197",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-23-v1",
+      "date": "2027-03-23",
+      "language": "ru",
+      "puzzleId": "ru-0198",
+      "lineageId": "ru-0198",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-24-v1",
+      "date": "2027-03-24",
+      "language": "ru",
+      "puzzleId": "ru-0200",
+      "lineageId": "ru-0200",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-25-v1",
+      "date": "2027-03-25",
+      "language": "ru",
+      "puzzleId": "ru-0246",
+      "lineageId": "ru-0246",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-26-v1",
+      "date": "2027-03-26",
+      "language": "ru",
+      "puzzleId": "ru-0250",
+      "lineageId": "ru-0250",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-27-v1",
+      "date": "2027-03-27",
+      "language": "ru",
+      "puzzleId": "ru-0254",
+      "lineageId": "ru-0254",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-28-v1",
+      "date": "2027-03-28",
+      "language": "ru",
+      "puzzleId": "ru-0261",
+      "lineageId": "ru-0261",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-29-v1",
+      "date": "2027-03-29",
+      "language": "ru",
+      "puzzleId": "ru-0201",
+      "lineageId": "ru-0201",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-30-v1",
+      "date": "2027-03-30",
+      "language": "ru",
+      "puzzleId": "ru-0204",
+      "lineageId": "ru-0204",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-03-31-v1",
+      "date": "2027-03-31",
+      "language": "ru",
+      "puzzleId": "ru-0264",
+      "lineageId": "ru-0264",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-04-01-v1",
+      "date": "2027-04-01",
+      "language": "ru",
+      "puzzleId": "ru-0205",
+      "lineageId": "ru-0205",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-04-02-v1",
+      "date": "2027-04-02",
+      "language": "ru",
+      "puzzleId": "ru-0206",
+      "lineageId": "ru-0206",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-04-03-v1",
+      "date": "2027-04-03",
+      "language": "ru",
+      "puzzleId": "ru-0209",
+      "lineageId": "ru-0209",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-04-04-v1",
+      "date": "2027-04-04",
+      "language": "ru",
+      "puzzleId": "ru-0210",
+      "lineageId": "ru-0210",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-04-05-v1",
+      "date": "2027-04-05",
+      "language": "ru",
+      "puzzleId": "ru-0212",
+      "lineageId": "ru-0212",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-04-06-v1",
+      "date": "2027-04-06",
+      "language": "ru",
+      "puzzleId": "ru-0266",
+      "lineageId": "ru-0266",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-04-07-v1",
+      "date": "2027-04-07",
+      "language": "ru",
+      "puzzleId": "ru-0213",
+      "lineageId": "ru-0213",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-04-08-v1",
+      "date": "2027-04-08",
+      "language": "ru",
+      "puzzleId": "ru-0214",
+      "lineageId": "ru-0214",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-04-09-v1",
+      "date": "2027-04-09",
+      "language": "ru",
+      "puzzleId": "ru-0216",
+      "lineageId": "ru-0216",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-04-10-v1",
+      "date": "2027-04-10",
+      "language": "ru",
+      "puzzleId": "ru-0217",
+      "lineageId": "ru-0217",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    },
+    {
+      "entryId": "daily-ru-2027-04-11-v1",
+      "date": "2027-04-11",
+      "language": "ru",
+      "puzzleId": "ru-0219",
+      "lineageId": "ru-0219",
+      "contentVersion": "catalog-2026-09-v1",
+      "scheduleVersion": "daily-2027-02-11-2027-04-11-v1"
+    }
+  ]
+}

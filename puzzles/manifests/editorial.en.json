@@ -4575,6 +4575,1506 @@
       },
       "playtest": null,
       "status": "ready"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0126",
+        "lineageId": "puzzle-0126",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "style and play"
+      ],
+      "anchorGroupId": "headwear",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0127",
+        "lineageId": "puzzle-0127",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "wordplay"
+      ],
+      "anchorGroupId": "card",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0128",
+        "lineageId": "puzzle-0128",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "technology"
+      ],
+      "anchorGroupId": "weather",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0144",
+        "lineageId": "puzzle-0144",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "geography"
+      ],
+      "anchorGroupId": "terrain",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0147",
+        "lineageId": "puzzle-0147",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "music"
+      ],
+      "anchorGroupId": "genre",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0148",
+        "lineageId": "puzzle-0148",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "architecture"
+      ],
+      "anchorGroupId": "style",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0130",
+        "lineageId": "puzzle-0130",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "wordplay"
+      ],
+      "anchorGroupId": "sound",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0151",
+        "lineageId": "puzzle-0151",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "abstract"
+      ],
+      "anchorGroupId": "blade",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0152",
+        "lineageId": "puzzle-0152",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "abstract"
+      ],
+      "anchorGroupId": "temp",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0149",
+        "lineageId": "puzzle-0149",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "professions"
+      ],
+      "anchorGroupId": "health",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0150",
+        "lineageId": "puzzle-0150",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "nature"
+      ],
+      "anchorGroupId": "storm",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0164",
+        "lineageId": "puzzle-0164",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "daily routines"
+      ],
+      "anchorGroupId": "email-folders",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0181",
+        "lineageId": "puzzle-0181",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "nature"
+      ],
+      "anchorGroupId": "herbivores",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0182",
+        "lineageId": "puzzle-0182",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "food"
+      ],
+      "anchorGroupId": "antipasti",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0183",
+        "lineageId": "puzzle-0183",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "history"
+      ],
+      "anchorGroupId": "christian",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0185",
+        "lineageId": "puzzle-0185",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "everyday"
+      ],
+      "anchorGroupId": "sciences",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0187",
+        "lineageId": "puzzle-0187",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "nature"
+      ],
+      "anchorGroupId": "venomous",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0189",
+        "lineageId": "puzzle-0189",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "everyday"
+      ],
+      "anchorGroupId": "long",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0191",
+        "lineageId": "puzzle-0191",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "sports"
+      ],
+      "anchorGroupId": "cardio",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0194",
+        "lineageId": "puzzle-0194",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "arts"
+      ],
+      "anchorGroupId": "royalty",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0195",
+        "lineageId": "puzzle-0195",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "everyday"
+      ],
+      "anchorGroupId": "warning",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0204",
+        "lineageId": "puzzle-0204",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "experimental"
+      ],
+      "anchorGroupId": "blooms",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0206",
+        "lineageId": "puzzle-0206",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "transportation"
+      ],
+      "anchorGroupId": "train-types",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "hard-017",
+        "lineageId": "hard-017",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "unrated",
+      "vocabularyFamiliarity": "specialist",
+      "relationTypes": [
+        "thematic"
+      ],
+      "topicTags": [
+        "abstract"
+      ],
+      "anchorGroupId": "material",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "hard-018",
+        "lineageId": "hard-018",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "unrated",
+      "vocabularyFamiliarity": "specialist",
+      "relationTypes": [
+        "thematic"
+      ],
+      "topicTags": [
+        "professions"
+      ],
+      "anchorGroupId": "law",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0208",
+        "lineageId": "puzzle-0208",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "transportation"
+      ],
+      "anchorGroupId": "winged-aircraft",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0153",
+        "lineageId": "puzzle-0153",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "abstract"
+      ],
+      "anchorGroupId": "physical",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0154",
+        "lineageId": "puzzle-0154",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "colour"
+      ],
+      "anchorGroupId": "eco",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0155",
+        "lineageId": "puzzle-0155",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "abstract"
+      ],
+      "anchorGroupId": "physical",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0156",
+        "lineageId": "puzzle-0156",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "abstract"
+      ],
+      "anchorGroupId": "theatre",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0157",
+        "lineageId": "puzzle-0157",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "science"
+      ],
+      "anchorGroupId": "ocean",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0211",
+        "lineageId": "puzzle-0211",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "clothing"
+      ],
+      "anchorGroupId": "neck",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "hard-019",
+        "lineageId": "hard-019",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "unrated",
+      "vocabularyFamiliarity": "specialist",
+      "relationTypes": [
+        "thematic"
+      ],
+      "topicTags": [
+        "abstract"
+      ],
+      "anchorGroupId": "building",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "hard-020",
+        "lineageId": "hard-020",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "unrated",
+      "vocabularyFamiliarity": "specialist",
+      "relationTypes": [
+        "thematic"
+      ],
+      "topicTags": [
+        "abstract"
+      ],
+      "anchorGroupId": "chess",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0158",
+        "lineageId": "puzzle-0158",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "abstract"
+      ],
+      "anchorGroupId": "illumin",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0159",
+        "lineageId": "puzzle-0159",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "abstract"
+      ],
+      "anchorGroupId": "lock",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0160",
+        "lineageId": "puzzle-0160",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "abstract"
+      ],
+      "anchorGroupId": "jewel",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0214",
+        "lineageId": "puzzle-0214",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "weather"
+      ],
+      "anchorGroupId": "summer",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0215",
+        "lineageId": "puzzle-0215",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "kitchen"
+      ],
+      "anchorGroupId": "cookware",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0218",
+        "lineageId": "puzzle-0218",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "music"
+      ],
+      "anchorGroupId": "vocal-ranges",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0219",
+        "lineageId": "puzzle-0219",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "household"
+      ],
+      "anchorGroupId": "cleaning-tools",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0220",
+        "lineageId": "puzzle-0220",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "office"
+      ],
+      "anchorGroupId": "stationery",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0229",
+        "lineageId": "puzzle-0229",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "seaside"
+      ],
+      "anchorGroupId": "sun-gear",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0231",
+        "lineageId": "puzzle-0231",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "art"
+      ],
+      "anchorGroupId": "roles",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0232",
+        "lineageId": "puzzle-0232",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "entertainment"
+      ],
+      "anchorGroupId": "props",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0234",
+        "lineageId": "puzzle-0234",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "games"
+      ],
+      "anchorGroupId": "word-puzzles",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0235",
+        "lineageId": "puzzle-0235",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "culture"
+      ],
+      "anchorGroupId": "chinese",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0236",
+        "lineageId": "puzzle-0236",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "mythology"
+      ],
+      "anchorGroupId": "characters",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0237",
+        "lineageId": "puzzle-0237",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "entertainment"
+      ],
+      "anchorGroupId": "performers",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0239",
+        "lineageId": "puzzle-0239",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "automotive"
+      ],
+      "anchorGroupId": "engine",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0240",
+        "lineageId": "puzzle-0240",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "household"
+      ],
+      "anchorGroupId": "bedding",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "hard-024",
+        "lineageId": "hard-024",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "unrated",
+      "vocabularyFamiliarity": "specialist",
+      "relationTypes": [
+        "thematic"
+      ],
+      "topicTags": [
+        "everyday"
+      ],
+      "anchorGroupId": "supports",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0294",
+        "lineageId": "puzzle-0294",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "hard",
+      "band": "unrated",
+      "vocabularyFamiliarity": "specialist",
+      "relationTypes": [
+        "thematic"
+      ],
+      "topicTags": [
+        "cinema"
+      ],
+      "anchorGroupId": "g1",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0241",
+        "lineageId": "puzzle-0241",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "everyday"
+      ],
+      "anchorGroupId": "mailables",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0242",
+        "lineageId": "puzzle-0242",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "wine"
+      ],
+      "anchorGroupId": "reds",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0161",
+        "lineageId": "puzzle-0161",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "abstract"
+      ],
+      "anchorGroupId": "write",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0163",
+        "lineageId": "puzzle-0163",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "abstract"
+      ],
+      "anchorGroupId": "legal",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0166",
+        "lineageId": "puzzle-0166",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "abstract"
+      ],
+      "anchorGroupId": "furniture",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0167",
+        "lineageId": "puzzle-0167",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "medium",
+      "band": "unrated",
+      "vocabularyFamiliarity": "mixed",
+      "relationTypes": [
+        "attribute"
+      ],
+      "topicTags": [
+        "abstract"
+      ],
+      "anchorGroupId": "fish",
+      "ambiguityRisk": "review",
+      "tabReview": "pending",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
+    },
+    {
+      "puzzleRef": {
+        "language": "en",
+        "puzzleId": "puzzle-0243",
+        "lineageId": "puzzle-0243",
+        "contentVersion": "catalog-2026-09-v1"
+      },
+      "publicTier": "easy",
+      "band": "unrated",
+      "vocabularyFamiliarity": "common",
+      "relationTypes": [
+        "classification"
+      ],
+      "topicTags": [
+        "wellness"
+      ],
+      "anchorGroupId": "massages",
+      "ambiguityRisk": "review",
+      "tabReview": "not-applicable",
+      "mobileFit": "pending",
+      "authorReview": null,
+      "independentReview": null,
+      "playtest": null,
+      "status": "unreviewed"
     }
   ]
 }

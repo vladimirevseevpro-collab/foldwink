@@ -53,7 +53,10 @@ describe("runtime content catalog", () => {
     expect(getDailyEntry("en", "2026-12-13")?.scheduleVersion).toBe(
       "daily-2026-12-13-2027-02-10-v1",
     );
-    expect(getDailyEntry("en", "2027-02-11")).toBeUndefined();
+    expect(getDailyEntry("en", "2027-02-11")?.scheduleVersion).toBe(
+      "daily-2027-02-11-2027-04-11-v1",
+    );
+    expect(getDailyEntry("en", "2027-04-12")).toBeUndefined();
   });
 
   it("rejects a payload whose bytes do not match the manifest hash", async () => {

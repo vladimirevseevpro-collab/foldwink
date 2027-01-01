@@ -241,7 +241,7 @@ export class GamePersistenceCoordinator {
         commandId,
         revision: previous.revision + 1,
         result: "abandoned",
-        endedAt,
+        endedAt: Math.max(endedAt, active.startedAt),
       },
     });
   }

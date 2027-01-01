@@ -668,7 +668,13 @@ function appendTerminalAttempt(
 ): Record<string, PersistedTerminalAttempt> {
   const entries = Object.entries({ ...current, [terminal.attemptId]: terminal });
   if (entries.length <= TERMINAL_ATTEMPT_HISTORY_LIMIT) return Object.fromEntries(entries);
-  entries.sort(([idA, a], [idB, b]) => b.endedAt - a.endedAt || idA.localeCompare(idB));
+  // The game that just ended always stays, even if the clock makes it look old:
+  // the result screen still points to it.
+  const isNew = (id: string) => Number(id === terminal.attemptId);
+  entries.sort(
+    ([idA, a], [idB, b]) =>
+      isNew(idB) - isNew(idA) || b.endedAt - a.endedAt || idA.localeCompare(idB),
+  );
   return Object.fromEntries(entries.slice(0, TERMINAL_ATTEMPT_HISTORY_LIMIT));
 }
 
@@ -862,7 +868,7 @@ export function isPersistedAggregateV2(value: unknown): value is PersistedAggreg
   return true;
 }
 
-/** Additive compatibility only; no counters or user-entered data are inferred. */
+/** Compatibility only; no counters or user-entered data are inferred. */
 function normalizeAdditiveV2Fields(value: unknown): unknown {
   if (!isRecord(value) || value.schemaVersion !== PERSISTED_AGGREGATE_SCHEMA_VERSION) {
     return value;
@@ -899,6 +905,26 @@ function normalizeAdditiveV2Fields(value: unknown): unknown {
       }),
     );
     if (changed) normalized = { ...normalized, dailyHistory };
+  }
+  if (isRecord(value.terminalAttempts)) {
+    // Earlier versions saved games that "ended before they started" when the
+    // device clock was set back, and then refused to load the whole profile.
+    let changed = false;
+    const terminalAttempts = Object.fromEntries(
+      Object.entries(value.terminalAttempts).map(([id, attempt]) => {
+        if (
+          isRecord(attempt) &&
+          Number.isFinite(attempt.startedAt) &&
+          Number.isFinite(attempt.endedAt) &&
+          (attempt.endedAt as number) < (attempt.startedAt as number)
+        ) {
+          changed = true;
+          return [id, { ...attempt, endedAt: attempt.startedAt }];
+        }
+        return [id, attempt];
+      }),
+    );
+    if (changed) normalized = { ...normalized, terminalAttempts };
   }
   return normalized;
 }
@@ -1339,6 +1365,11 @@ export class IndexedDbGameRepository {
         );
       }
       const result = applyAggregateMutation(normalized, mutation);
+      // Never replace a good save with one that the next start would refuse.
+      if (result.ok && !isPersistedAggregateV2(result.state)) {
+        await transactionComplete(transaction);
+        return error("invalid-aggregate", "The change would leave an unreadable profile.");
+      }
       if (result.ok) {
         if (mutation.kind === "importReplace")
           store.put(normalized, PROFILE_IMPORT_RECOVERY_KEY);

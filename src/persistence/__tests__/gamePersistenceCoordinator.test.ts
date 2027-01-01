@@ -5,6 +5,7 @@ import type { Puzzle } from "../../game/types/puzzle";
 import { INITIAL_PROFILE } from "../../progression/archivistProfile";
 import {
   applyAggregateMutation,
+  isPersistedAggregateV2,
   type AggregateMutation,
   type PersistedAggregateV2,
   type PersistedPalimpsestSession,
@@ -353,5 +354,15 @@ describe("GamePersistenceCoordinator", () => {
         (stampId) => stampId === "stamp_palimpsest",
       ),
     ).toHaveLength(1);
+  });
+
+  it("keeps a readable profile when a game is left after the clock was set back", async () => {
+    const repository = new MemoryRepository();
+    const coordinator = new GamePersistenceCoordinator(repository, repository.state);
+    coordinator.start(game(0), puzzle, 100, { cursor: 0 });
+    coordinator.abandon(game(0), 50);
+    await coordinator.flush();
+    expect(repository.state.terminalAttempts["attempt-1"].endedAt).toBe(100);
+    expect(isPersistedAggregateV2(repository.state)).toBe(true);
   });
 });

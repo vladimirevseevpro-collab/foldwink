@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { INITIAL_PROFILE } from "../../progression/archivistProfile";
 import { INITIAL_STATS } from "../../game/types/stats";
 import type { Puzzle } from "../../game/types/puzzle";
@@ -594,5 +594,53 @@ describe("IndexedDbGameRepository failure boundary", () => {
     });
     expect(state.terminalAttempts).toEqual({});
     expect(state.archivistProfile.rewardReceipts).toEqual({});
+  });
+});
+
+describe("IndexedDbGameRepository and a device clock that was set back", () => {
+  function repositoryWith(state: PersistedAggregateV2) {
+    const put = vi.fn();
+    const answer = (result: unknown) => {
+      const request = { result, onsuccess: null as (() => void) | null };
+      queueMicrotask(() => request.onsuccess?.());
+      return request;
+    };
+    const database = {
+      objectStoreNames: { contains: () => true },
+      transaction: () => {
+        const transaction = {
+          oncomplete: null as (() => void) | null,
+          objectStore: () => ({ get: () => answer(state), put }),
+        };
+        setTimeout(() => transaction.oncomplete?.(), 5);
+        return transaction;
+      },
+    };
+    const indexedDb = { open: () => answer(database) } as unknown as IDBFactory;
+    return { repository: new IndexedDbGameRepository({ indexedDb }), put };
+  }
+
+  it("opens a profile that an earlier version saved with an impossible end time", async () => {
+    const committed = applyAggregateMutation(aggregate(), finalize(aggregate()));
+    if (!committed.ok) throw new Error("fixture did not finalize");
+    const damaged = structuredClone(committed.state);
+    damaged.terminalAttempts["attempt-1"].endedAt = 50;
+    expect(isPersistedAggregateV2(damaged)).toBe(false);
+
+    const loaded = await repositoryWith(damaged).repository.load();
+    expect(loaded?.terminalAttempts["attempt-1"].endedAt).toBe(100);
+    expect(loaded?.stats).toEqual(committed.state.stats);
+  });
+
+  it("does not overwrite a good save with one that could not be opened again", async () => {
+    const state = aggregate();
+    const mutation = finalize(state);
+    mutation.terminalAttempt.endedAt = 50;
+    const { repository, put } = repositoryWith(state);
+    expect(await repository.commit(mutation)).toMatchObject({
+      ok: false,
+      code: "invalid-aggregate",
+    });
+    expect(put).not.toHaveBeenCalled();
   });
 });

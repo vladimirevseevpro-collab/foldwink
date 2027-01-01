@@ -920,6 +920,41 @@ describe("store — mastery challenge", () => {
     expect(store.getState().active?.result).toBe("loss");
     expect(store.getState().stats.gamesPlayed).toBe(0);
   });
+
+  it("keeps two mistakes when a lost trial is played again", () => {
+    const store = createStore(makeDeps([mkPuzzle("m1", { difficulty: "medium" })]));
+    store.getState().startMastery();
+    for (const miss of [
+      ["a", "e", "i", "m"],
+      ["b", "f", "j", "n"],
+    ]) {
+      store.getState().clearSelection();
+      for (const item of miss) store.getState().toggleSelection(item);
+      store.getState().submit();
+    }
+    store.getState().retryCurrent();
+    expect(store.getState().active).toMatchObject({
+      context: "mastery",
+      mistakesUsed: 0,
+      rules: { maxIncorrectGuesses: 2 },
+    });
+    expect(store.getState().active?.result).toBeUndefined();
+  });
+});
+
+describe("store — device clock set back", () => {
+  it("never ends a game before it started", () => {
+    let now = 5_000;
+    const store = createStore(makeDeps([mkPuzzle("c1")], { now: () => now }));
+    store.getState().startEasy();
+    now = 1_000;
+    winCurrentPuzzle(store);
+    expect(store.getState().active).toMatchObject({
+      result: "win",
+      startedAt: 5_000,
+      endedAt: 5_000,
+    });
+  });
 });
 
 describe("store — duel mode", () => {
