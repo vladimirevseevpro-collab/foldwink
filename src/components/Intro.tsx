@@ -165,7 +165,8 @@ export function Intro({ kind, onLeave, onDone }: IntroProps) {
               rising: time - marks.rise,
               leaving: leaving01,
             },
-            bird: { ...birdPose(1_000), frame: fold * CRANE_DONE },
+            // The page arches a little, and a flat sheet has to clear it.
+            bird: { ...birdPose(1_000), frame: fold * CRANE_DONE, hover: 0.055 * (1 - fold) },
             fox: {
               near: 1,
               asleep: false,
