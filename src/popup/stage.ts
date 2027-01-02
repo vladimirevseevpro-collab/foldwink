@@ -1,21 +1,40 @@
+import type { Mesh } from "./mesh";
 import { PaperRenderer, type Camera } from "./renderer";
 import { birdPose, growthPose, type BirdPose } from "./growth";
 import { hoursAt, type Hours } from "./hours";
+import {
+  bookFrame,
+  bookRound,
+  flockAt,
+  flyIn,
+  flyOut,
+  HALF_VIEW,
+  spring,
+  wobble,
+  type DeskPose,
+  type Flight,
+} from "./flight";
+import { drawFolded } from "./paperBird";
+import type { Motif } from "../figures/motifs";
 import {
   bookAt,
   drawBird,
   drawBook,
   drawDrift,
+  drawFigure,
   drawFigures,
   drawFox,
   drawGarland,
   drawLanterns,
   drawOwl,
+  drawScraps,
+  drawThread,
   type BookFigure,
   type FoxPose,
+  type Layer,
   type OwlPose,
 } from "./scene";
-import { clamp01, DEG, mix, ramp, type Vec } from "./vec";
+import { add, clamp01, cross, DEG, mix, ramp, scale, turn, unit, type Vec } from "./vec";
 
 export { birdPose, growthPose };
 export type { BookFigure };
@@ -52,6 +71,43 @@ export interface BookView extends Common {
   /** The name of the game stands at the front instead of the grass. */
   title?: boolean;
   zoom?: number;
+  /** Seconds since the last touch: the whole scene bounces and scraps fly up. */
+  touched?: number;
+  /** Seconds since the crane took off for a round above the book. */
+  round?: number;
+  /** Seconds since the crane was seen coming home. */
+  arriving?: number;
+  /** The opening scene, see `Opening`. */
+  opening?: Opening;
+  /** Part of the picture that is kept free above the book, 0..1. */
+  headroom?: number;
+}
+
+/** The book falls on the desk, opens, its rows stand up, the crane leaves. */
+export interface Opening {
+  /** 1 = high above the desk, 0 = lies on it. */
+  fall: number;
+  /** Seconds since it hit the desk. */
+  landed: number;
+  /** Seconds since the first row began to rise. */
+  rising: number;
+  /** 0..1, the crane's way out of the book and past the player. */
+  leaving: number;
+}
+
+/** The figure of a solved group above the board, seen from straight above the desk. */
+export interface DeskView extends Common {
+  kind: "desk";
+  pose: DeskPose;
+  motif: Motif;
+  color: Vec;
+}
+
+/** The flock after a win; colours of the four groups, then the big last crane. */
+export interface FlockView extends Common {
+  kind: "flock";
+  count: number;
+  colors: readonly Vec[];
 }
 
 export interface BirdView extends Common {
@@ -71,7 +127,7 @@ export interface OwlView extends Common {
   sleep: number;
 }
 
-export type View = BookView | BirdView | FoxView | OwlView;
+export type View = BookView | BirdView | FoxView | OwlView | DeskView | FlockView;
 
 const FLAT = {
   origin: [0, 0, 0] as Vec,
@@ -111,16 +167,34 @@ function owlPose(k: number, near: number, sleep: number, joy = 0): OwlPose {
   };
 }
 
+/** Width and height of the square around a figure above the board, in scene units. */
+export const DESK_SPAN = 2.9;
+/** Above the board the desk is the screen: these point right, up and to the player. */
+const RIGHT: Vec = [0, 0, -1];
+const UP: Vec = [-1, 0, 0];
+const OUT: Vec = [0, 1, 0];
+const PERCH = { along: 0.45, depth: 0.2 };
+const PITCH = 29 * DEG;
+
 function camera(width: number, height: number, view: View): Camera {
-  const aspect = width / height;
+  if (view.kind === "desk")
+    return { eye: [0, DESK_SPAN / 2 / HALF_VIEW, 0], target: [0, 0, 0], up: UP };
+  if (view.kind === "flock") return { eye: [0, 0.4, 2 / HALF_VIEW], target: [0, 0, 0] };
   if (view.kind === "book") {
     const opened = ramp(0, 0.9, view.open);
-    const far = Math.max(4, 4.6 / aspect) * (view.zoom ?? 1);
-    const pitch = 29 * DEG;
+    const { headroom = 0 } = view;
+    const { far } = bookFrame(width, height, view.zoom, headroom);
     const middle = mix(-0.42, 0, opened) + view.look * 0.2;
+    // Looking a little higher leaves the free part above the book.
+    const raise = headroom * far * HALF_VIEW;
+    const shift: Vec = [0, Math.cos(PITCH) * raise, -Math.sin(PITCH) * raise];
+    const jolt = wobble(view.opening?.landed ?? 0, 0.05, 7, 38);
     return {
-      eye: [middle + view.look * 0.75, 0.3 + Math.sin(pitch) * far, Math.cos(pitch) * far],
-      target: [middle, 0.27, 0],
+      eye: add(
+        [middle + view.look * 0.75, 0.3 + Math.sin(PITCH) * far + jolt, Math.cos(PITCH) * far],
+        shift,
+      ),
+      target: add([middle, 0.27 + jolt, 0], shift),
     };
   }
   const pitch = (view.kind === "bird" ? 27 : 12) * DEG;
@@ -133,6 +207,24 @@ function camera(width: number, height: number, view: View): Camera {
     target,
   };
 }
+
+const SCRAPS: Vec[] = [
+  [0.95, 0.8, 0.4],
+  [0.48, 0.78, 0.56],
+  [0.92, 0.53, 0.47],
+  [0.75, 0.65, 0.95],
+  [0.99, 0.96, 0.89],
+];
+
+/** Rows of the book, one after another: on the opening they stand up, on a touch they sway. */
+const rowsOf =
+  ({ opening, touched = -1 }: BookView) =>
+  (row: number): Layer => {
+    const sway = wobble(touched - row * 0.035, 0.34 - row * 0.03);
+    if (!opening) return { stand: 1, lean: sway };
+    const after = opening.rising - row * 0.16;
+    return { stand: Math.min(1.25, spring(after, 4.6, 11)), lean: sway };
+  };
 
 /** Lamp light around the glowing forms. */
 function halo(ctx: CanvasRenderingContext2D, strength: number) {
@@ -151,6 +243,55 @@ function halo(ctx: CanvasRenderingContext2D, strength: number) {
   ctx.fillStyle = light;
   ctx.fillRect(0, 0, width, height);
 }
+
+const onDesk = ([right, up, out]: Vec): Vec => add(add(scale(RIGHT, right), UP, up), OUT, out);
+
+/** The sheet of a solved group: folds on the desk, turns to the player, takes off. */
+function drawOnDesk(mesh: Mesh, { pose, motif, color, time }: DeskView) {
+  const forward = onDesk(pose.forward);
+  // Lying flat its back faces the player; standing, it shows its side from a little above.
+  const rise = mix(90, 24, pose.stand) * DEG;
+  const wanted = onDesk([0, Math.cos(rise), Math.sin(rise)]);
+  const level = unit(cross(forward, wanted));
+  const back = unit(cross(level, forward));
+  const above = turn(back, level, -pose.bank);
+  const origin = onDesk([0, 0, pose.height]);
+  const held = drawFolded(
+    mesh,
+    {
+      model: "crane",
+      frame: pose.fold * 24,
+      // Folding takes paper away; the bird comes closer to the player to make up for it.
+      size:
+        DESK_SIZE * (1 + 0.55 * clamp01(pose.stand) + 0.08 * (pose.pop - clamp01(pose.pop))),
+      paper: "washiPaper",
+      glow: 0.04,
+      tint: color,
+    },
+    { origin, forward, above, wing: unit(cross(forward, above)) },
+    pose,
+    { floor: pose.height < 0.1 ? [OUT, 0.012] : undefined },
+  );
+  if (motif === "crane" || motif === "bird" || pose.cargo <= 0) return;
+  // The crane takes the figure of the group along, on a thread that swings behind.
+  const swing = pose.swing;
+  const down = onDesk([Math.sin(swing), -Math.cos(swing), 0.12]);
+  const size = DESK_SIZE * 0.5 * pose.cargo;
+  const top = add(held.origin, above, -0.06);
+  const ring = add(top, down, 0.42 * pose.cargo);
+  drawThread(mesh, top, ring, onDesk([1, 0, 0]));
+  const X = onDesk([Math.cos(swing), Math.sin(swing), 0]);
+  const Y = scale(down, -1);
+  drawFigure(
+    mesh,
+    { motif, color },
+    { base: add(ring, down, size * 0.85), X, Y, N: unit(cross(X, Y)) },
+    size,
+    { seconds: time, yaw: Math.sin(time * 2.6) * 0.6 },
+  );
+}
+/** Half the diagonal of the sheet on the board, in scene units. */
+export const DESK_SIZE = 0.56;
 
 export class Stage {
   private accent = "";
@@ -202,7 +343,11 @@ export class Stage {
     let lanterns: Vec[] = [];
     const { width, height } = target.canvas;
     const mesh = renderer.begin();
-    const k = Math.floor(view.time * POSES_PER_SECOND + 0.001) / POSES_PER_SECOND;
+    // Idle figures move like puppets; a flight needs every picture it can get.
+    const k =
+      view.kind === "desk" || view.kind === "flock"
+        ? view.time
+        : Math.floor(view.time * POSES_PER_SECOND + 0.001) / POSES_PER_SECOND;
     const wave = (speed: number, phase = 0) => Math.sin(k * speed + phase);
     const { joy } = view;
 
@@ -221,12 +366,26 @@ export class Stage {
         tilt: wave(0.8) * 0.05 + joy * 0.12,
       };
       if (view.kind === "book") {
-        const book = bookAt(view.open);
-        drawBook(mesh, book, view.title);
-        drawBird(mesh, book.left, view.open, bird, motion, { along: 0.45, depth: 0.2 });
+        const { opening, touched = -1 } = view;
+        // The title needs its place in front of the sheet.
+        const spot = view.title ? { ...PERCH, depth: 0.04 } : PERCH;
+        // A touch makes the open pages flap once, and everything glued to them bows.
+        const dip = wobble(touched, 0.15, 5, 12);
+        const book = bookAt(Math.min(1, view.open - Math.max(0, dip)));
+        drawBook(mesh, book, view.title, rowsOf(view));
+        let flight: Flight | null = null;
+        if (opening && opening.leaving > 0) {
+          const { eye } = camera(width, height, view);
+          const perch: Vec = [-spot.along, 0.12, spot.depth];
+          if (opening.leaving < 1) flight = flyOut(opening.leaving, view.time, perch, eye);
+        } else if (view.round !== undefined) flight = bookRound(view.round);
+        else if (view.arriving !== undefined) flight = flyIn(view.arriving);
+        if (!opening || opening.leaving < 1)
+          drawBird(mesh, book.left, view.open, bird, motion, spot, flight);
+        drawScraps(mesh, [-0.1, 0.16, 0.1], touched, 16, SCRAPS);
         if (view.fox) {
           const { near, asleep, startled, shy = 0, wink } = view.fox;
-          const pose = foxPose(k, near, Math.max(asleep ? 1 : 0, shy));
+          const pose = foxPose(k, near, Math.max(asleep ? 1 : 0, shy), joy);
           pose.duck = startled;
           if (wink) pose.eyes = "wink";
           drawFox(mesh, book.right, view.open, pose);
@@ -245,6 +404,12 @@ export class Stage {
             [-0.12, 0.98, -0.3],
             [0.88, 1.02, -0.2],
           ]);
+        if (opening)
+          mesh.move(6, {
+            lift: 1.9 * opening.fall + Math.abs(wobble(opening.landed, 0.09, 9, 17)),
+            yaw: 0.55 * opening.fall,
+            tilt: -0.5 * opening.fall,
+          });
       } else {
         drawBird(mesh, FLAT, 1, bird, motion, { along: 0, depth: 0 });
         if (bird.garland)
@@ -252,6 +417,33 @@ export class Stage {
             [-0.46, 0.86, -0.25],
             [0.46, 0.86, -0.25],
           ]);
+      }
+    } else if (view.kind === "desk") {
+      drawOnDesk(mesh, view);
+    } else if (view.kind === "flock") {
+      for (const own of flockAt(view.time, view.count, (2 * width) / height)) {
+        const level = unit(cross(own.forward, OUT));
+        const back = unit(cross(level, own.forward));
+        const above = turn(back, level, -own.bank);
+        drawFolded(
+          mesh,
+          {
+            model: "crane",
+            frame: 24,
+            size: own.size,
+            paper: own.color < 0 ? "goldPaper" : "washiPaper",
+            glow: own.color < 0 ? 0.25 : 0.05,
+            tint: own.color < 0 ? undefined : view.colors[own.color],
+          },
+          {
+            origin: own.at,
+            forward: own.forward,
+            above,
+            wing: unit(cross(own.forward, above)),
+          },
+          own,
+          { level: own.color < 0 ? 2 : 1 },
+        );
       }
     } else if (view.kind === "owl") {
       const page = { ...FLAT, along: [1, 0, 0] as Vec, origin: [-0.84, -0.42, 0.3] as Vec };
@@ -261,7 +453,12 @@ export class Stage {
       drawFox(mesh, page, 1, foxPose(k, 1, clamp01(view.sleep), joy));
     }
 
-    const model = view.kind === "book" || view.kind === "bird" ? view.bird.model : "bird";
+    const model =
+      view.kind === "book" || view.kind === "bird"
+        ? view.bird.model
+        : view.kind === "fox" || view.kind === "owl"
+          ? "bird"
+          : "crane";
     renderer.render(
       width,
       height,

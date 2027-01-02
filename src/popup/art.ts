@@ -31,6 +31,7 @@ export type PieceName =
   | "plainPaper"
   | "wavePaper"
   | "goldPaper"
+  | "washiPaper"
   | "birdCreases"
   | "craneCreases"
   | "plain";
@@ -1069,6 +1070,8 @@ export function drawAtlas({ accent, season, moon }: Print): {
     g.fillRect(-1, 0, 2, 1);
   });
   cell("wavePaper", 1, 1, 520, waves("#2f5f86", "#3a7099", "rgba(240,206,140,.85)"));
+  // Nearly white, so the colour of a solved group dyes it.
+  cell("washiPaper", 1, 1, 420, waves("#e6dfd2", "#f3ecdf", "rgba(255,255,255,.95)"));
   cell("goldPaper", 1, 1, 420, waves("#cf7d22", "#dd9234", "rgba(255,232,170,.9)"));
   // The unprinted side keeps the marks of every fold, one map per model.
   for (const model of ["bird", "crane"] as const)

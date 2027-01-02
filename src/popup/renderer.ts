@@ -48,7 +48,7 @@ void main(){
   n=normalize(abs(det)*n-.003*sign(det)*(dFdx(height)*r1+dFdy(height)*r2));
   col*=.87+.17*gr+.09*fine;col=mix(col,vec3(.98,.94,.85),smoothstep(.76,.9,fine)*.13);
   col=pow(col,vec3(2.2));
-  vec3 l=normalize(lamp-P);float facing=dot(n,l),fall=1./(1.+.3*dot(P,P));
+  vec3 l=normalize(lamp-P);float facing=dot(n,l),fall=1./(1.+.3*min(dot(P,P),1.6));
   vec3 warm=key0*fall;
   vec3 room=mix(roomLow,roomHigh,n.y*.5+.5)*(.16+.5*open+.38*close);
   vec3 lit=col*(max(facing,0.)*key*warm+room);
@@ -97,6 +97,7 @@ export interface Mood {
 export interface Camera {
   eye: Vec;
   target: Vec;
+  up?: Vec;
 }
 
 /** r: tooth and long fibres, g: fine noise. */
@@ -362,7 +363,7 @@ export class PaperRenderer {
     paper.use();
     const view = multiply(
       perspective(FOV, w / h, 0.3, 20),
-      lookAt(camera.eye, camera.target, [0, 1, 0]),
+      lookAt(camera.eye, camera.target, camera.up ?? [0, 1, 0]),
     );
     gl.uniformMatrix4fv(paper.at("view"), false, view);
     gl.uniformMatrix4fv(paper.at("lampView"), false, this.lampView);

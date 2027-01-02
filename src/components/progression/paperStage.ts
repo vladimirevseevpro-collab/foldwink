@@ -39,6 +39,9 @@ export function usePaper(): boolean {
   }, canRenderPaper);
 }
 
+/** The opening scene hands its open book over to the one on the menu. */
+export const openingScene = { left: false };
+
 export const deskAccent = () =>
   getComputedStyle(document.documentElement).getPropertyValue("--theme-accent").trim() ||
   "#e27a5b";

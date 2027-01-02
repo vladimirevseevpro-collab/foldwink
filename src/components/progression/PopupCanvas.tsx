@@ -15,6 +15,7 @@ interface Props {
   maxRatio?: number;
 }
 
+/** Resting puppets need few pictures; a flight gets one per screen refresh. */
 const TICK_MS = 1000 / 24;
 const LOOK_STILL = 0.004;
 
@@ -44,28 +45,38 @@ export function PopupCanvas({ width, height, view, fluid = false, maxRatio = 2 }
       let pose = -1;
       let visible = true;
       let timer = 0;
+      let frame = 0;
 
       const paint = (time: number, still: boolean) =>
         stage.draw(ctx, viewRef.current(time, look, still), deskAccent());
       const tick = () => {
         // The opening scene covers the page; wait for it before starting to move.
-        if (canvas.checkVisibility?.({ visibilityProperty: true }) === false) return;
+        if (canvas.checkVisibility?.({ visibilityProperty: true }) === false) return false;
         born ||= performance.now();
         const time = (performance.now() - born) / 1000;
         const moving = Math.abs(lookTarget - look) > LOOK_STILL;
         if (moving) look += (lookTarget - look) * 0.16;
         const next = Math.floor(time * 12);
         const smooth = viewRef.current(time, look, false).smooth;
-        if (next === pose && !moving && !smooth) return;
-        pose = next;
-        paint(time, false);
+        if (next !== pose || moving || smooth) {
+          pose = next;
+          paint(time, false);
+        }
+        return smooth;
+      };
+      const pause = () => {
+        window.clearTimeout(timer);
+        cancelAnimationFrame(frame);
+      };
+      const run = () => {
+        if (tick()) frame = requestAnimationFrame(run);
+        else timer = window.setTimeout(run, TICK_MS);
       };
       const sync = () => {
-        window.clearInterval(timer);
+        pause();
         if (media?.matches) paint(1, true);
         else if (visible && document.visibilityState === "visible") {
-          tick();
-          timer = window.setInterval(tick, TICK_MS);
+          run();
         }
       };
       repaint.current = () => {
@@ -86,7 +97,7 @@ export function PopupCanvas({ width, height, view, fluid = false, maxRatio = 2 }
       media?.addEventListener("change", sync);
       sync();
       stopTicking = () => {
-        window.clearInterval(timer);
+        pause();
         observer.disconnect();
         window.removeEventListener("pointermove", follow);
         document.removeEventListener("visibilitychange", sync);

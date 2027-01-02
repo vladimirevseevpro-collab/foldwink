@@ -3,8 +3,9 @@ import { figureMesh, gaitOf } from "../figures/shapes";
 import type { PieceName } from "./art";
 import type { BirdPose } from "./growth";
 import type { Season } from "./hours";
+import type { Flight } from "./flight";
 import { Surface, type Mesh, type Uv } from "./mesh";
-import origami from "./origami.json";
+import { drawFolded, finishedAt } from "./paperBird";
 import { add, clamp01, cross, DEG, mix, ramp, scale, sub, turn, unit, type Vec } from "./vec";
 
 /** One page of the open book: where it starts, which way it runs, which way it faces. */
@@ -40,6 +41,7 @@ export interface BirdMotion {
   lift: number;
   yaw: number;
   tilt: number;
+  curl?: number;
 }
 
 const Z: Vec = [0, 0, 1];
@@ -48,7 +50,6 @@ const PAGE_DEPTH = 0.72;
 const BOARD: Vec = [0.48, 0.17, 0.12];
 const PULP: Vec = [0.97, 0.92, 0.81];
 const STRIP: Vec = [0.95, 0.89, 0.76];
-const INK: Vec = [0.13, 0.07, 0.05];
 
 /** Opens the book by lifting its left board; the right one follows the spine down. */
 export function bookAt(open: number): Book {
@@ -69,7 +70,19 @@ export function bookAt(open: number): Book {
   };
 }
 
-export function drawBook(mesh: Mesh, book: Book, title = false) {
+/** How a row of cards stands: 0..1 from lying on the page to upright, and its sway. */
+export interface Layer {
+  stand: number;
+  lean: number;
+}
+const UPRIGHT: Layer = { stand: 1, lean: 0 };
+
+export function drawBook(
+  mesh: Mesh,
+  book: Book,
+  title = false,
+  layer: (row: number) => Layer = () => UPRIGHT,
+) {
   const { open, left, right } = book;
   for (const [{ origin, along, normal }, side] of [
     [left, -1],
@@ -103,13 +116,17 @@ export function drawBook(mesh: Mesh, book: Book, title = false) {
     drawCover(mesh, { origin, along, normal }, side);
   }
   drawSpine(mesh, book);
-  for (const [name, z, angle] of [
+  const rows: [PieceName, number, number][] = [
     ["back", -0.6, 97],
     ["wood", -0.4, 98],
     ["bush", -0.12, 99],
-  ] as const)
-    vFold(mesh, book, name, z, angle);
-  vFold(mesh, book, title ? "title" : "front", 0.5, title ? 80 : 82);
+    title ? ["title", 0.5, 80] : ["front", 0.5, 82],
+  ];
+  // A row stays out of sight until its turn, so nothing lies across the sheet.
+  rows.forEach(([name, z, angle], row) => {
+    const own = layer(row);
+    if (own.stand > 0.05) vFold(mesh, book, name, z, angle, own);
+  });
 }
 
 function drawPage(mesh: Mesh, page: Page, side: number, open: number) {
@@ -196,11 +213,20 @@ function drawSpine(mesh: Mesh, { left, right }: Book) {
 }
 
 /** A card glued to both pages, so the opening book itself lifts it. */
-function vFold(mesh: Mesh, book: Book, name: PieceName, z: number, angle: number) {
+function vFold(
+  mesh: Mesh,
+  book: Book,
+  name: PieceName,
+  z: number,
+  angle: number,
+  { stand, lean }: Layer,
+) {
   const s = Math.sin(angle * DEG);
   const c = Math.cos(angle * DEG);
   let rise = Math.atan2(c, -s * Math.cos(book.half));
   if (rise < 0) rise += Math.PI;
+  // A late row still lies on the page, always towards the middle, and swings up by itself.
+  rise = mix(z > 0 ? Math.PI * 0.99 : 0, rise, stand) + lean;
   const crease = add([0, 0, Math.cos(rise)], book.up, Math.sin(rise));
   const foot = add([0, book.left.origin[1] + 0.012, z], crease, -0.02);
   const right = add([0, 0, c], book.right.along, s);
@@ -260,7 +286,7 @@ export function drawFox(mesh: Mesh, page: Page, open: number, fox: FoxPose) {
   );
 }
 
-/** A sheet folded along a real crease pattern, standing on the page or carried above it. */
+/** The player's bird: standing on the page, carried above it, or on a flight of its own. */
 export function drawBird(
   mesh: Mesh,
   page: Page,
@@ -268,97 +294,64 @@ export function drawBird(
   bird: BirdPose,
   motion: BirdMotion,
   at: { along: number; depth: number },
+  flight: Flight | null = null,
+  level = 2,
 ) {
   const up = ramp(0.45, 1, open);
-  const { uv, tri, frames, eye } = origami[bird.model];
-  const frame = Math.min(frames.length - 1, bird.frame);
-  const first = Math.floor(frame);
-  const A = frames[first];
-  const B = frames[Math.min(frames.length - 1, first + 1)];
-  const k = frame - first;
-  const finished = ramp(
-    bird.model === "bird" ? 24 : 18,
-    bird.model === "bird" ? 30 : 23,
-    frame,
-  );
+  const finished = finishedAt(bird);
   const size = bird.size * mix(0.8, 1, up);
+  const air = flight?.air ?? 0;
 
   // Body axis, up and wing directions.
   const yaw = motion.yaw * up;
   const F0 = unit(add(scale(page.along, -Math.cos(yaw)), Z, -Math.sin(yaw)));
-  const wing = unit(cross(F0, page.normal));
-  const forward = turn(F0, page.normal, motion.tilt * finished);
-  const above = unit(cross(wing, forward));
+  const side = unit(cross(F0, page.normal));
+  const resting = turn(F0, page.normal, motion.tilt * finished);
+  const forward = flight ? unit(add(scale(resting, 1 - air), flight.forward, air)) : resting;
+  const level0 = flight ? unit(cross(forward, page.normal)) : side;
+  const back = unit(cross(level0, forward));
+  const above = flight ? turn(back, level0, -flight.bank * air) : back;
+  const wing = unit(cross(forward, above));
 
-  // The wings hinge where they leave the body.
-  const flap = motion.flap * finished;
-  const hinge = 0.14;
-  const local: Vec[] = [];
-  let lowest = Infinity;
-  for (let i = 0; i < uv.length; i++) {
-    const x = mix(A[i * 3], B[i * 3], k) / 1000;
-    let y = mix(A[i * 3 + 1], B[i * 3 + 1], k) / 1000;
-    let z = mix(A[i * 3 + 2], B[i * 3 + 2], k) / 1000;
-    const out = Math.abs(z) - hinge;
-    if (out > 0 && flap !== 0) {
-      y += Math.sin(flap) * out;
-      z = Math.sign(z) * (hinge + Math.cos(flap) * out);
-    }
-    y *= mix(0.03, 1, up);
-    const p = add(add(scale(forward, x * size), above, y * size), wing, z * size);
-    const height = p[0] * page.normal[0] + p[1] * page.normal[1] + p[2] * page.normal[2];
-    lowest = Math.min(lowest, height);
-    local.push(p);
-  }
-  const lift = (bird.hover + motion.lift) * up;
+  const lift = (bird.hover * (1 - air) + motion.lift) * up;
   const foot = add(add(page.origin, page.along, at.along), Z, at.depth);
-  const base = add(foot, page.normal, 0.026 - lowest + lift);
-  const points = local.map((p) => add(p, base));
-
-  const r = mesh.rects[bird.paper];
-  const surface = Surface.folded + Math.min(0.9, bird.glow);
-  const art = (i: number): Uv => [
-    r.x + (0.01 + uv[i][0] * 0.98) * r.w,
-    r.y + (0.01 + uv[i][1] * 0.98) * r.h,
-  ];
-  const paper = (i: number): Uv => [uv[i][0] * 0.7, uv[i][1] * 0.7];
-  for (const [a, b, c] of tri)
-    mesh.triangle(
-      [points[a], points[b], points[c]],
-      [art(a), art(b), art(c)],
-      [paper(a), paper(b), paper(c)],
-      [1, 1, 1],
-      surface,
-    );
-  if (finished > 0.9 && size > 0.2)
-    for (const [corners, weights, side] of eye as [number[], number[], number][])
-      drawEye(mesh, corners.map((i) => points[i]) as [Vec, Vec, Vec], weights, side);
-  if (lift > 0.06) drawStrip(mesh, page, foot, add(base, above, -0.02), up);
-}
-
-function drawEye(mesh: Mesh, [a, b, c]: [Vec, Vec, Vec], weights: number[], side: number) {
-  const normal = scale(unit(cross(sub(b, a), sub(c, a))), side);
-  const across = unit(sub(b, a));
-  const other = cross(normal, across);
-  const middle = add(
-    add(add(scale(a, weights[0]), b, weights[1]), c, weights[2]),
-    normal,
-    0.006,
+  const stand = drawFolded(
+    mesh,
+    { ...bird, size },
+    { origin: flight ? add(foot, flight.offset) : foot, forward, above, wing },
+    flight && air > 0
+      ? {
+          flap: mix(motion.flap, flight.flap, air),
+          curl: flight.curl * air,
+          neck: flight.neck,
+        }
+      : {
+          flap: motion.flap + (flight?.flap ?? 0),
+          curl: motion.curl ?? 0,
+          neck: flight?.neck ?? 0,
+        },
+    { flat: mix(0.03, 1, up), level, floor: [page.normal, 0.026 + lift] },
   );
-  const radius = 0.0085;
-  const w = mesh.blank();
-  const rim = (i: number) =>
-    add(
-      add(middle, across, Math.cos((i / 5) * Math.PI) * radius),
-      other,
-      Math.sin((i / 5) * Math.PI) * radius,
-    );
-  const flat = [0, 0] as const;
-  for (let i = 0; i < 10; i++)
-    mesh.triangle([middle, rim(i), rim(i + 1)], [w, w, w], [flat, flat, flat], INK, 0, normal);
+  if (lift > 0.06 && air < 0.05)
+    drawStrip(mesh, page, foot, add(stand.origin, above, -0.02), up);
 }
 
 /** The curved paper strip that carries a flying bird. */
+/** A figure on a paper thread under the crane that carries it. */
+export function drawThread(mesh: Mesh, top: Vec, bottom: Vec, across: Vec) {
+  const w = scale(across, 0.006);
+  mesh.plainQuad(
+    [sub(bottom, w), add(bottom, w), add(top, w), sub(top, w)],
+    [
+      [0, 0],
+      [0.01, 0],
+      [0.01, 0.3],
+      [0, 0.3],
+    ],
+    STRIP,
+  );
+}
+
 function drawStrip(mesh: Mesh, page: Page, foot: Vec, top: Vec, up: number) {
   const bottom = add(foot, page.normal, 0.02);
   const steps = 8;
@@ -427,6 +420,8 @@ export function drawGarland(
         },
         { flap: 0.35, lift: 0, yaw: Math.sin(time * 0.7 + i * 2 + line) * 0.6, tilt: 0 },
         { along: 0, depth: 0 },
+        null,
+        0,
       );
     }
   });
@@ -518,6 +513,36 @@ const AIR_SPOTS = [
 ] as const;
 const FIGURE_SIZE = 0.125;
 
+/** One figure of dyed paper. X runs to its front, Y up, N to the reader. */
+export function drawFigure(
+  mesh: Mesh,
+  { motif, color }: BookFigure,
+  { base, X, Y, N }: { base: Vec; X: Vec; Y: Vec; N: Vec },
+  size: number,
+  { seconds, yaw, deep = 1 }: { seconds: number; yaw: number; deep?: number },
+) {
+  const c = Math.cos(yaw);
+  const s = Math.sin(yaw);
+  const art = mesh.blank();
+  const at = ([x, y, z]: Vec) =>
+    add(
+      add(add(base, X, (x * c + z * s) * size), Y, -y * size),
+      N,
+      (z * c - x * s) * size * deep,
+    );
+  for (const { points, pale } of figureMesh(motif, seconds)) {
+    const [a, b, d] = points;
+    const grain = ([x, y]: Vec): Uv => [x * 0.2, y * 0.2];
+    mesh.triangle(
+      [at(a), at(d), at(b)],
+      [art, art, art],
+      [grain(a), grain(d), grain(b)],
+      pale < 0 ? blend(color, DARK, -pale) : blend(color, PALE, pale),
+      Surface.dyed,
+    );
+  }
+}
+
 /** Figures folded from solved groups; flyers hover on strips, the others stand. */
 export function drawFigures(
   mesh: Mesh,
@@ -548,31 +573,12 @@ export function drawFigures(
     const lift = "height" in spot ? (spot.height + sway * 0.02) * up : 0;
     const hop = lift ? 0 : Math.abs(Math.sin(time * 6 + index)) * 0.07 * joy;
     const base = add(foot, page.normal, lift + hop + size * 1.02);
-    const yaw = 0.35 + Math.sin(time * 0.6 + index * 2) * 0.3;
-    const c = Math.cos(yaw);
-    const s = Math.sin(yaw);
-    const art = mesh.blank();
     // Slow puppets: flyers beat calmly here, the board shows them at full speed.
-    for (const { points, pale } of figureMesh(motif, time * 0.42 + index * 3)) {
-      const at = ([x, y, z]: Vec) =>
-        add(
-          add(add(base, X, (x * c + z * s) * size), Y, -y * size),
-          N,
-          (z * c - x * s) * size * up,
-        );
-      const [a, b, d] = points;
-      mesh.triangle(
-        [at(a), at(d), at(b)],
-        [art, art, art],
-        [
-          [a[0] * 0.2, a[1] * 0.2],
-          [d[0] * 0.2, d[1] * 0.2],
-          [b[0] * 0.2, b[1] * 0.2],
-        ],
-        pale < 0 ? blend(color, DARK, -pale) : blend(color, PALE, pale),
-        Surface.dyed,
-      );
-    }
+    drawFigure(mesh, { motif, color }, { base, X, Y, N }, size, {
+      seconds: time * 0.42 + index * 3,
+      yaw: 0.35 + Math.sin(time * 0.6 + index * 2) * 0.3,
+      deep: up,
+    });
     if (lift > 0.06) drawStrip(mesh, page, foot, base, up);
   });
 }
@@ -709,6 +715,42 @@ export function drawDrift(mesh: Mesh, season: Season, time: number, open: number
     for (let n = 0; n < sides; n++)
       mesh.triangle(
         [middle, rim(n), rim(n + 1)],
+        [art, art, art],
+        [flat, flat, flat],
+        colors[i % colors.length],
+        Surface.dyed,
+      );
+  }
+}
+
+/** Scraps of coloured paper thrown up by a touch, `age` in seconds. */
+export function drawScraps(mesh: Mesh, from: Vec, age: number, count: number, colors: Vec[]) {
+  if (age < 0 || age > 1.9) return;
+  const art = mesh.blank();
+  const flat = [0, 0] as const;
+  for (let i = 0; i < count; i++) {
+    const own = (n: number) => {
+      const v = Math.sin(i * 91.7 + n * 213.3) * 43758.5453;
+      return v - Math.floor(v);
+    };
+    const angle = (i / count) * Math.PI * 2 + own(0);
+    const drag = (1 - Math.exp(-2.4 * age)) / 2.4;
+    const out = 0.5 + own(1) * 1.1;
+    const height = (2.2 + own(2) * 1.5) * drag - 0.72 * age * age;
+    if (height < -0.02) continue;
+    const middle: Vec = [
+      from[0] + Math.cos(angle) * out * drag,
+      from[1] + height,
+      from[2] + Math.sin(angle) * out * drag * 0.7,
+    ];
+    const r = (0.018 + own(3) * 0.016) * (1 - ramp(1.4, 1.9, age));
+    const spin = own(4) * 6 + age * (5 + own(5) * 6);
+    const A = turn([Math.cos(angle), 0, Math.sin(angle)], [0, 1, 0], spin);
+    const B = unit(cross(A, [Math.sin(angle), 0.4, -Math.cos(angle)]));
+    const p = (x: number, y: number) => add(add(middle, A, x * r), B, y * r);
+    for (const s of [-1, 1])
+      mesh.triangle(
+        [p(0, 1), p(s, 0), add(p(0, -1), cross(A, B), s * r * 0.3)],
         [art, art, art],
         [flat, flat, flat],
         colors[i % colors.length],
