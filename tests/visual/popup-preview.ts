@@ -1,6 +1,8 @@
 import "../../src/styles/index.css";
 import { Stage, birdPose, growthPose, type View } from "../../src/popup/stage";
 
+import { boardFlight } from "../../src/popup/flight";
+
 /** Draws any list of views side by side, for looking at figures outside the game. */
 const stage = Stage.create("#e27a5b");
 
@@ -16,4 +18,4 @@ async function show(items: { w: number; h: number; view: View }[]) {
   }
 }
 
-Object.assign(window, { show, birdPose, growthPose });
+Object.assign(window, { show, birdPose, growthPose, boardFlight });

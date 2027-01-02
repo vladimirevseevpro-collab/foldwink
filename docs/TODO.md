@@ -21,6 +21,8 @@
 - [ ] Try the film postcard on iPhone and Android: recording, sending to a messenger.
 - [x] Owner approved the living book, the Owl and the corrected puzzles; build `61ab490` live on neural-void.com/foldwink since 2027-01-01.
 - [x] Two quick taps always select two cards (2027-01-01): `docs/reports/FOLDWINK_STEADY_TAPS_2027-01-01.md`. Not deployed yet.
+- [x] The living crane: launch, touch, solved group and win played by one folded-paper model: `docs/reports/FOLDWINK_LIVING_CRANE_2027-01-02.md`. Not deployed yet.
+- [ ] Try the flights on a real iPhone: speed while the crane folds over the board.
 - [ ] Owner listens to every cue and room tone on a phone and headphones.
 
 ## Progression, step 1 (2026-12-24)

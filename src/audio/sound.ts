@@ -450,14 +450,16 @@ const RECIPES: Record<SoundEvent, Recipe> = {
       decay: 0.5,
     });
   },
-  // PAPER FOLD — two firm creases, then the wings catch air.
+  // PAPER FOLD — three firm creases, then the figure springs open.
   fold: (ctx, dest) => {
-    [0.26, 0.45].forEach((delay) =>
+    [0.5, 0.86, 1.22].forEach((delay) =>
       playTap(ctx, dest, { duration: 0.09, filterHz: 2400, gain: 0.2, delay }),
     );
-    [0.68, 0.86, 1.04].forEach((delay) =>
-      playTap(ctx, dest, { duration: 0.11, filterHz: 900, gain: 0.12, delay }),
-    );
+    playTap(ctx, dest, { duration: 0.06, filterHz: 3000, gain: 0.14, delay: 1.45 });
+  },
+  // WING STROKE — paper pushing soft air, once.
+  flutter: (ctx, dest) => {
+    playTap(ctx, dest, { duration: 0.13, filterHz: 1000, gain: 0.1 });
   },
   // CARD RIFFLE — a small stack running off the thumb.
   shuffle: (ctx, dest) => {

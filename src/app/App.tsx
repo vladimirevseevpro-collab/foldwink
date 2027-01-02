@@ -58,6 +58,7 @@ export function App() {
 
   const [askFullSize, setAskFullSize] = useState(shouldAskForFullSize);
   const [intro, setIntro] = useState(introToPlay);
+  const [introLeaves, setIntroLeaves] = useState(false);
   const [duelAnswer, setDuelAnswer] = useState<{
     puzzle: Puzzle;
     mine: DuelSide;
@@ -309,7 +310,13 @@ export function App() {
       {askFullSize ? (
         <EmbeddedMobileLaunch onContinue={() => setAskFullSize(false)} />
       ) : (
-        intro && <Intro kind={intro} onDone={() => setIntro(null)} />
+        intro && (
+          <Intro
+            kind={intro}
+            onLeave={() => setIntroLeaves(true)}
+            onDone={() => setIntro(null)}
+          />
+        )
       )}
       {duelAnswer && !askFullSize && !intro && (
         <Suspense fallback={null}>
@@ -317,7 +324,7 @@ export function App() {
         </Suspense>
       )}
       <main
-        className={`w-full ${shellClass} fw-safe-pb transition-opacity duration-500 ${intro || duelArriving ? "invisible opacity-0" : ""}`}
+        className={`w-full ${shellClass} fw-safe-pb transition-opacity duration-500 ${(intro && !introLeaves) || duelArriving ? "invisible opacity-0" : ""}`}
         data-fw-screen={onboarded ? screen : "onboarding"}
       >
         <SupporterThankYou />

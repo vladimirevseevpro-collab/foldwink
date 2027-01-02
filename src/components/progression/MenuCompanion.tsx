@@ -5,11 +5,20 @@ import { useFeedback } from "../../feedback/useFeedback";
 import { useProgressionStrings } from "../../i18n/progressionStrings";
 import type { View } from "../../popup/stage";
 import { companionForm } from "../../progression/companion";
-import { birdPose, growthPose } from "../../popup/growth";
+import {
+  ARRIVAL,
+  BOARD,
+  foldingAt,
+  MENU_BOOK as BOOK,
+  ROUND,
+  STROKES,
+} from "../../popup/flight";
+import { BIRD_DONE, birdPose, CRANE_DONE, growthPose, type BirdPose } from "../../popup/growth";
+import { mix, ramp } from "../../popup/vec";
 import { FlatCrane } from "./FlatCrane";
 import { FlatFox } from "./FlatFox";
 import { FlatOwl } from "./FlatOwl";
-import { usePaper } from "./paperStage";
+import { openingScene, usePaper } from "./paperStage";
 import { PopupCanvas } from "./PopupCanvas";
 
 interface Props {
@@ -29,11 +38,26 @@ const STARTLE_MS = 700;
 /** Without a touch for this long the fox nods off. */
 const DOZE_S = 25;
 const FLUTTER_S = 1.3;
+/** The scene sways this long after a touch. */
+const BOUNCE_S = 2;
 const OPEN_S = 1.7;
 const GROW_S = 1.9;
 
 /** What the crane looked like when the book was last closed. */
 let foldsLastSeen: number | null = null;
+
+const doneFrame = ({ model }: BirdPose) => (model === "bird" ? BIRD_DONE : CRANE_DONE);
+
+/** Until it is a bird, a touched sheet dreams of it: folds, flies a round, and unfolds again. */
+function dream(sheet: BirdPose, t: number): { bird: BirdPose; round: number; over: boolean } {
+  const back = BOARD.folded + ROUND;
+  const fold = foldingAt(t) * (1 - ramp(back, back + 0.9, t));
+  return {
+    bird: { ...sheet, frame: mix(sheet.frame, doneFrame(sheet), fold) },
+    round: t - BOARD.folded,
+    over: t > back + 0.9,
+  };
+}
 
 /** The player's crane on the desk, and whoever is creeping up to it. */
 export function MenuCompanion({
@@ -53,18 +77,23 @@ export function MenuCompanion({
   const paper = usePaper();
   const figures = useLivingFigures(useGameStore((state) => state.stats.solvedPuzzleIds));
   const flutterAt = useRef(-Infinity);
+  const touchedAt = useRef(-Infinity);
+  const roundAt = useRef(-Infinity);
+  /** The opening scene has just shown this book open, so it is open already. */
+  const handedOver = useRef<boolean | null>(null);
   const wokenAt = useRef(0);
   const [seen] = useState(() => foldsLastSeen ?? folds);
   const [firstOpening] = useState(() => foldsLastSeen === null);
   useEffect(() => {
     foldsLastSeen = folds;
   }, [folds]);
-  const timers = useRef<{ number?: number; startle?: number }>({});
+  const timers = useRef<{ number?: number; startle?: number; strokes?: number[] }>({});
   useEffect(() => {
     const running = timers.current;
     return () => {
       window.clearTimeout(running.number);
       window.clearTimeout(running.startle);
+      running.strokes?.forEach((timer) => window.clearTimeout(timer));
     };
   }, []);
 
@@ -72,8 +101,25 @@ export function MenuCompanion({
   const foxIsHere = foxApproach >= 1;
   const owlIsHere = owlApproach >= 1;
 
-  const touchCrane = () => {
-    feedback("tabReveal");
+  /** Sends the crane on its round, unless it is still out there. */
+  const takeOff = () => {
+    const now = clock.current;
+    flutterAt.current = now;
+    // A click by keyboard has no pointer, and the book should bounce all the same.
+    touchedAt.current = now;
+    const whole = birdPose(folds);
+    const isBird = whole.frame >= doneFrame(whole);
+    if (now - roundAt.current < (isBird ? ROUND : BOARD.folded + ROUND + 0.9)) return null;
+    roundAt.current = now;
+    const leap = (isBird ? 0 : BOARD.folded) + 0.2;
+    timers.current.strokes = STROKES.map((at) =>
+      window.setTimeout(() => feedback("flutter"), (leap + at) * 1000),
+    );
+    return isBird ? "tabReveal" : "fold";
+  };
+
+  const touchCrane = (sound: "tabReveal" | "fold" | null) => {
+    feedback(sound ?? "tabReveal");
     setTaps((n) => n + 1);
     setNumberShown(true);
     window.clearTimeout(timers.current.number);
@@ -106,21 +152,40 @@ export function MenuCompanion({
   const clock = useRef(0);
   const drawBook = (time: number, look: number, still: boolean): View => {
     clock.current = time;
-    const opening = still ? 1 : Math.min(1, time / (firstOpening ? OPEN_S : OPEN_S / 2));
+    handedOver.current ??= openingScene.left;
+    openingScene.left = false;
+    const length = firstOpening ? OPEN_S : OPEN_S / 2;
+    const opening = still || handedOver.current ? 1 : Math.min(1, time / length);
     const open = 1 - Math.pow(1 - opening, 3);
     const grown = still || seen === folds ? 1 : Math.min(1, (time - OPEN_S / 2) / GROW_S);
     const flutter = Math.max(0, 1 - (time - flutterAt.current) / FLUTTER_S);
+    const touched = time - touchedAt.current;
+    const resting = grown < 1 ? growthPose(seen, folds, grown) : birdPose(folds);
+    const isBird = resting.frame >= doneFrame(resting);
+    const sinceTouch = time - roundAt.current;
+    const dreamt = !isBird && sinceTouch >= 0 ? dream(resting, sinceTouch) : null;
+    const flying = isBird ? sinceTouch < ROUND : dreamt !== null && !dreamt.over;
+    const arriving = handedOver.current && isBird && time < ARRIVAL;
+    // Every row of cards stands up a moment after the one behind it.
+    const rising = !still && !handedOver.current && time < length + 2;
     const dozing = !still && time - wokenAt.current > DOZE_S;
     return {
       kind: "book",
       time,
       look,
       open,
-      zoom: 0.86,
-      smooth: opening < 1 || grown < 1,
+      zoom: BOOK.zoom,
+      headroom: BOOK.sky / (BOOK.height + BOOK.sky),
+      smooth: rising || grown < 1 || touched < BOUNCE_S || flying || arriving,
+      touched: touched < BOUNCE_S ? touched : undefined,
+      round: flying ? (dreamt ? dreamt.round : sinceTouch) : undefined,
+      arriving: arriving ? time : undefined,
+      opening: rising
+        ? { fall: 0, landed: 9, rising: (time - length * 0.3) * (OPEN_S / length), leaving: 0 }
+        : undefined,
       joy: flutter,
       figures,
-      bird: grown < 1 ? growthPose(seen, folds, grown) : birdPose(folds),
+      bird: flying && dreamt ? dreamt.bird : resting,
       fox:
         foxApproach > 0
           ? {
@@ -143,18 +208,25 @@ export function MenuCompanion({
   if (paper)
     return (
       <div
-        className="relative w-full max-w-[24rem]"
+        className="relative flow-root w-full max-w-[24rem]"
         data-testid="menu-companion"
         onPointerDown={() => {
           wokenAt.current = clock.current;
+          touchedAt.current = clock.current;
         }}
       >
-        <PopupCanvas width={384} height={246} view={drawBook} fluid />
+        <div className="flow-root" style={{ marginTop: `${(-100 * BOOK.sky) / BOOK.width}%` }}>
+          <PopupCanvas
+            width={BOOK.width}
+            height={BOOK.height + BOOK.sky}
+            view={drawBook}
+            fluid
+          />
+        </div>
         <button
           type="button"
           onClick={() => {
-            flutterAt.current = clock.current;
-            touchCrane();
+            touchCrane(takeOff());
           }}
           aria-label={s.companionAria(form, folds)}
           className="absolute bottom-[14%] left-[8%] h-[62%] w-[42%] rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -198,7 +270,7 @@ export function MenuCompanion({
     >
       <button
         type="button"
-        onClick={touchCrane}
+        onClick={() => touchCrane(null)}
         aria-label={s.companionAria(form, folds)}
         className="absolute left-[38%] top-0 -translate-x-1/2 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         data-testid="menu-crane"

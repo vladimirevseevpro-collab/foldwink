@@ -22,6 +22,21 @@ export class Mesh {
     this.count = 0;
   }
 
+  /** Lifts and turns everything drawn since vertex `from` as one piece. */
+  move(from: number, { lift, yaw, tilt }: { lift: number; yaw: number; tilt: number }) {
+    const [cy, sy, ct, st] = [Math.cos(yaw), Math.sin(yaw), Math.cos(tilt), Math.sin(tilt)];
+    const d = this.data;
+    for (let v = from; v < this.count; v++)
+      for (const at of [v * FLOATS, v * FLOATS + 3]) {
+        const [x, y, z] = [d[at], d[at + 1], d[at + 2]];
+        const y1 = y * ct - z * st;
+        const z1 = y * st + z * ct;
+        d[at] = x * cy + z1 * sy;
+        d[at + 1] = y1 + (at % FLOATS ? 0 : lift);
+        d[at + 2] = z1 * cy - x * sy;
+      }
+  }
+
   private vertex(p: Vec, n: Vec, art: Uv, paper: Uv, tint: Vec, surface: number) {
     let at = this.count * FLOATS;
     if (at + FLOATS > this.data.length) {

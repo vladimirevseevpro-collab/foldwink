@@ -16,8 +16,8 @@ export interface CardRect {
   height: number;
 }
 
-/** Timeline in ms. The "fold" sound cue is cut to the same marks. */
-export const FOLD_TIMELINE = { gather: 260, first: 460, second: 640, open: 860, end: 2700 };
+/** Timeline in ms. The "fold" sound cue follows them. */
+export const FOLD_TIMELINE = { gather: 420, first: 900, second: 1300, open: 1620, end: 3600 };
 
 const HALF_TURN = Math.PI * 0.985;
 
@@ -137,6 +137,8 @@ export function playFoldCrane(
   tint: Tint,
   motif: Motif,
   color: readonly [number, number, number],
+  /** On real paper only the gathering is drawn here; it ends in a sheet of this size. */
+  paperSheet = 0,
 ): () => void {
   const ctx = canvas.getContext("2d");
   if (!ctx || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
@@ -145,7 +147,7 @@ export function playFoldCrane(
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   canvas.width = window.innerWidth * dpr;
   canvas.height = window.innerHeight * dpr;
-  const size = Math.min(92, 48 + window.innerWidth / 22);
+  const size = paperSheet / 2 || Math.min(92, 48 + window.innerWidth / 22);
   const side = target.x > window.innerWidth / 2 ? -1 : 1;
   const T = FOLD_TIMELINE;
   const gait = gaitOf(motif);
@@ -157,9 +159,9 @@ export function playFoldCrane(
     const t = now - start;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (t >= T.end || document.hidden) return;
+    if (t >= (paperSheet ? T.gather + 40 : T.end) || document.hidden) return;
 
-    if (t < T.gather) {
+    if (t < T.gather || paperSheet) {
       const p = smooth(0, T.gather, t);
       cards.forEach((card, i) => {
         const x = card.x + (target.x - card.x) * p;

@@ -414,25 +414,25 @@ function buildCues(raw) {
         },
       ],
     }),
-    // Cut to FOLD_TIMELINE in src/fx/foldCrane.ts: gather, crease, crease, open, wing beats.
+    // Cut to BOARD in src/popup/flight.ts: gather, three creases, the figure opens.
     fold: makeCue({
       durationMs: 1_700,
       targetPeak: 0.42,
       tracks: [
-        { source: source.paperB, atMs: 20, gain: 0.35, rate: 1.1, lowPassHz: 5_500, fadeOutMs: 60 },
-        { source: source.paperA, atMs: 270, gain: 0.95, rate: 0.82, highPassHz: 120, lowPassHz: 7_500 },
-        { source: source.woodA, atMs: 420, gain: 0.16, rate: 0.7, lowPassHz: 900 },
-        { source: source.paperB, atMs: 460, gain: 0.85, rate: 0.9, highPassHz: 120, lowPassHz: 7_000 },
-        { source: source.paperA, atMs: 650, gain: 0.5, rate: 1.3, highPassHz: 300, lowPassHz: 8_000 },
-        ...[840, 1_010, 1_180, 1_350].map((atMs, beat) => ({
-          source: beat % 2 ? source.paperB : source.paperA,
-          atMs,
-          gain: 0.34 - beat * 0.07,
-          rate: 0.75,
-          lowPassHz: 1_600 - beat * 250,
-          fadeInMs: 35,
-          fadeOutMs: 90,
-        })),
+        { source: source.paperB, atMs: 40, gain: 0.35, rate: 1.1, lowPassHz: 5_500, fadeOutMs: 60 },
+        { source: source.paperA, atMs: 470, gain: 0.95, rate: 0.82, highPassHz: 120, lowPassHz: 7_500 },
+        { source: source.woodA, atMs: 690, gain: 0.16, rate: 0.7, lowPassHz: 900 },
+        { source: source.paperB, atMs: 830, gain: 0.85, rate: 0.9, highPassHz: 120, lowPassHz: 7_000 },
+        { source: source.paperA, atMs: 1_190, gain: 0.7, rate: 1.05, highPassHz: 160, lowPassHz: 7_500 },
+        { source: source.paperB, atMs: 1_420, gain: 0.6, rate: 1.35, highPassHz: 300, lowPassHz: 8_000 },
+      ],
+    }),
+    // One stroke of paper wings; the flight plays it in time with what is seen.
+    flutter: makeCue({
+      durationMs: 260,
+      targetPeak: 0.16,
+      tracks: [
+        { source: source.paperA, gain: 0.5, rate: 0.72, lowPassHz: 1_500, fadeInMs: 35, fadeOutMs: 110 },
       ],
     }),
     shuffle: makeCue({

@@ -187,7 +187,8 @@ Do not:
   active puzzle, paid retries) — monetization must stay peripheral
 - add auto-play ads, interstitials, or banners (only opt-in rewarded)
 - add a motion framework or animation library
-- add a 3D engine, or use `src/popup/` outside the book, its figures and the intro
+- add a 3D engine, or use `src/popup/` outside the book, its figures, the intro and the paper flights
+  after a solved group or a win (asked for by the product owner on 2027-01-01)
 - generate large batches of puzzles without validator + editorial sign-off
 - make core gameplay dependent on sound being on
 - use network analytics without an explicit privacy surface
